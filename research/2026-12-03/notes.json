@@ -1,0 +1,134 @@
+{
+  "changes": [
+    {
+      "title": "12 月价格已切换，旧优惠仅作历史对照",
+      "body": "Carbon / Argon 自 12-01 起按每百万输入 / 缓存 / 输出 $4 / $0.20 / $20 计费。GPT-5.6 Sol 的优惠也已结束，本次官网为 $5 / $0.50 / $30，>272k 输入仍触发整次请求长上下文价。预算默认采用当前价，可切回 11 月优惠比较。",
+      "sources": [
+        {
+          "label": "Google 价格与生效日",
+          "url": "https://aistudio.google.com/docs/changelog#12-01-2026"
+        },
+        {
+          "label": "GPT-5.6 Sol 规格与单价",
+          "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol.md"
+        }
+      ]
+    },
+    {
+      "title": "Argon 已弃用，12-15 起自动转向 Carbon",
+      "body": "Google 12-01 发布记录现已列出 Argon 弃用：12-15 起 AI Studio 不再可选，API 请求自动转向 Carbon。两者单价与 API schema 相同，但 Carbon 可能使用更多推理 token；迁移前核对推理档位、输出上限和客户端超时。旧 Argon 成绩保留，不作为转向后 Carbon 的成绩。",
+      "sources": [
+        {
+          "label": "Google 弃用与自动转向公告",
+          "url": "https://aistudio.google.com/docs/changelog#12-01-2026"
+        }
+      ]
+    },
+    {
+      "title": "Amazon Ergo 与 Step 5 正式版加入跨厂对照",
+      "body": "Amazon Ergo 1.0 于 12-01 发布，开放权重，支持 1M 文本窗口、128K 输出。AA 为 38.02 分、每任务 $1.6746；LiveBench 为 63.1 分、每成功任务 $0.676。Step 5 正式版在 AA 为 40.40 分、每任务 $2.5331，官方输入 / 输出 $1 / $2.70；与 Step 5 Preview 分开辨识。",
+      "sources": [
+        {
+          "label": "Amazon 官方模型卡",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        },
+        {
+          "label": "StepFun 型号目录",
+          "url": "https://platform.stepfun.ai/docs/en/guides/models/overview"
+        },
+        {
+          "label": "AA 总榜",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "label": "LiveBench",
+          "url": "https://livebench.ai/"
+        }
+      ]
+    },
+    {
+      "title": "GLM-5.4 已开放 API，独立综合分仍待补",
+      "body": "官方模型文档现已列出 glm-5.4 API：1M 上下文、128K 输出，支持图像、视频、文本与文件输入。输入 / 缓存 / 输出为每百万 token $1.40 / $0.26 / $4.40。本期 AA 和 LiveBench 仍无其综合成绩，跨榜保留缺测；不以 GLM-5.3 或发布方的小模型消融实验代填。",
+      "sources": [
+        {
+          "label": "GLM-5.4 官方 API",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4"
+        },
+        {
+          "label": "Z.AI 定价",
+          "url": "https://docs.z.ai/guides/overview/pricing"
+        }
+      ]
+    },
+    {
+      "title": "Gemini 4 Live 与实时翻译于 12-02 发布",
+      "body": "Gemini 4 Live 将快速对话与后台推理放在同一端点，默认 minimal，也支持 low / medium / high；官方称首段语音延迟比 3.8 Live 提升逾三倍。Live Translate 覆盖 70 多种语言，计价分别沿用对应前代。这些是实时语音产品更新，不借用 Neon / Carbon 的通用基准成绩。",
+      "sources": [
+        {
+          "label": "Google Live 发布说明",
+          "url": "https://aistudio.google.com/docs/changelog#12-02-2026"
+        },
+        {
+          "label": "Gemini 4 Live",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-live"
+        }
+      ]
+    },
+    {
+      "title": "Claude 旧型号与快速模式的可用性变化",
+      "body": "Sonnet 4.5 在 Claude API 已于 11-30 退役，旧成绩保留，当前预算停止计算。Opus 4.5 已弃用，计划于 2027-01-22 退役。Opus 4.8 的 fast mode 也已移除，Standard 仍可调用；需快速模式可迁移至 Opus 5.5。合作平台的生命周期可能不同。",
+      "sources": [
+        {
+          "label": "Claude 生命周期",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+        },
+        {
+          "label": "Claude 发布记录",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ]
+    },
+    {
+      "title": "主力榜首未变，Scale 扩充条目并调整标注",
+      "body": "AA v5.0.2 的 87 个已测配置综合分与费用不变，30 档 Briefcase Elo 小幅调整，最大绝对变化 1.77 Elo；Fable 5.2 max 64.77、Astra 6.2 max 62.19、Neon xhigh 61.55。LiveBench 仍采用 11-06 题集，Arena 三榜测量日期仍为 11-22 / 11-23。Scale HLE Diamond 本期共 36 项，新增 Inkling 2 Small 等条目；来源不再逐行注明 one-pass-agent，页面按未注明框架显示。",
+      "sources": [
+        {
+          "label": "AA 方法与版本",
+          "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        },
+        {
+          "label": "Arena 固定数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/57ee062ff482e3c3ab14c3edad4e39e506e886da"
+        },
+        {
+          "label": "Scale HLE Diamond",
+          "url": "https://labs.scale.com/leaderboard/hle-diamond"
+        }
+      ]
+    },
+    {
+      "title": "OpenRouter 周用量更新至 12-01",
+      "body": "滚动七日文本用量榜中，DeepSeek V4.1 Flash 1017 为 111.0 万亿 token，Hy4 flash 为 20.7 万亿。Hy4 flash 的星号仍表示部分日期 BYOK 流量触及统计上限。该榜是平台用量，不能视为模型能力或用户规模。",
+      "sources": [
+        {
+          "label": "OpenRouter 周用量与统计口径",
+          "url": "https://openrouter.ai/rankings"
+        }
+      ]
+    }
+  ],
+  "vendors": {
+    "OpenAI": "Astra 6.2 max 在 AA v5.0.2 得 62.19 分，每个加权任务 $3.9979。Arena Agent 的 Astra / Sol 6.2 max 分列第 7 / 11。11-23 的 ChatGPT 对话版本与 11-24 的医疗配置各有独立用途。",
+    "Anthropic": "Fable 5.2 max 在 AA v5.0.2 得 64.77 分，每任务 $26.5386。Fable 5.2 和 Sonnet 5.5 在 Vals 行业指数居前两位。Arena 的 WebDev 榜首为 Fable xhigh，Agent 榜首为 Fable max。 Sonnet 4.5 已退役，旧型号须检查 API 可用性。",
+    "Google": "Neon 在 LiveBench 得 87.4 分，每成功任务 $2.654。专家题可看 Scale HLE Diamond 的 high 档（65.30%），视觉推理可看 HSS 的 xhigh 档（75.86%）。Carbon high 仍领跑 Arena 文本榜。 Carbon / Argon 已恢复常规价。 Argon 已弃用，12-15 起 API 自动转向 Carbon；新集成优先使用当前型号。",
+    "xAI": "Grok 4.7 high / xhigh 在 AA v5.0.2 分别得 35.18 / 35.37 分，每个加权任务 $6.18 / $7.77。API 的长上下文价从 200k 输入 token 起适用。",
+    "Meta": "Muse Ember max 在 AA v5.0.2 得 36.09 分，每个加权任务 $0.1359。API 输入超过 200k 时整次请求按长上下文价计算。Wonder Full 通过 Muse Code 提供，公开 API 预算缺值。"
+  },
+  "official": {
+    "OpenAI": "Astra / Sol 6.2 Standard 为 $8 / $40、$2 / $10；GPT-5.6 Sol 官网现为 $5 / $30。",
+    "Anthropic": "Sonnet 4.5 已退役；Opus 4.5 计划于 2027-01-22 退役；Opus 4.8 移除 fast mode。",
+    "Google": "Carbon / Argon 自 12-01 为 $4 / $0.20 / $20；12-02 新增 Gemini 4 Live / Translate。 Argon 已弃用，12-15 起 AI Studio 不再可选、API 自动转向 Carbon。",
+    "xAI": "公开文本 API 目录列出 Grok 4.7。低于 200k 输入时，输入 / 缓存读取 / 输出为 $2 / $0.50 / $6。",
+    "Meta": "Standard 价格表列出 Wonder、Spark 1.3 与 Ember。Ember 以 200k 输入 token 为常规价上限。"
+  }
+}

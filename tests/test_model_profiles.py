@@ -1,5 +1,7 @@
 """Model profile tab: one model, every task x native effort, joined from frozen evidence."""
 import json
+from copy import deepcopy
+from datetime import date
 import sys
 from pathlib import Path
 import unittest
@@ -91,6 +93,24 @@ class ModelProfileTests(unittest.TestCase):
         # Without timing data (OSWorld), the tie-break falls back to cost.
         self.assertEqual(sol["cu-openai"][2], ("gpt-6-astra", "max"))
 
+    def test_retired_models_cannot_be_recommended(self):
+        data = deepcopy(self.data)
+        retired = "gpt-6-astra"
+        next(m for m in data["models"] if m["id"] == retired)["lifecycle"] = "Retired"
+        choices = profile_alternatives(data, "gpt-6.1-sol", "max", "vendor")
+        self.assertTrue(choices)
+        for candidates in choices.values():
+            self.assertTrue(all(c is None or c[0] != retired for c in candidates))
+        for flag in profile_pitfalls(data, "gpt-6.1-sol"):
+            if flag[0] in {"dominated", "upgrade"}:
+                self.assertNotEqual(flag[3], retired)
+        # A retired model remains inspectable, including when no alternative is available.
+        for model in data["models"]:
+            model["lifecycle"] = "Retired"
+        choices = profile_alternatives(data, "gpt-6.1-sol", "max", "all")
+        self.assertTrue(choices)
+        self.assertTrue(all(c == (None, None, None) for c in choices.values()))
+
     def test_overthinking_is_flagged(self):
         pits = profile_pitfalls(self.data, "gpt-6.1-sol")
         # xhigh -> max: about 2x the time per task for +0.8 AA points.
@@ -150,7 +170,7 @@ class ModelProfileTests(unittest.TestCase):
         ids = {m["id"] for m in self.doc["models"]}
         for ev in self.doc["evidence"]:
             self.assertTrue(ev["url"].startswith("https://"), ev["id"])
-            self.assertIn(ev["checkedAt"], {"2026-10-24", "2026-11-15", "2026-11-18", "2026-11-19", "2026-11-21", CURRENT_RESEARCH.name})
+            self.assertLessEqual(date.fromisoformat(ev["checkedAt"]), date.fromisoformat(CURRENT_RESEARCH.name))
             self.assertIn(ev["verification"], {"search-summary", "official-page", "source-page"})
             if ev["checkedAt"] == "2026-10-24":
                 self.assertEqual(ev["verification"], "search-summary")

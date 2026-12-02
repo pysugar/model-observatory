@@ -187,6 +187,7 @@ def _release_date(data, model_id):
 def profile_pitfalls(data, model_id):
     """Set of (kind, series_key, effort[, alt_model_id, alt_effort]) flagged for one model."""
     vendor = {m["id"]: m["vendor"] for m in data["models"]}
+    retired = {m["id"] for m in data["models"] if m.get("lifecycle") == "Retired"}
     mine = _profile_points(data, model_id)
     flags = set()
     for key, (pts, elo, spread) in mine.items():
@@ -204,7 +205,7 @@ def profile_pitfalls(data, model_id):
                 flags.add(("overthink", key, p["effort"]))
     # Same-vendor comprehensive dominance: another active model's effort is at least as good and no more
     # expensive on every benchmark series both have measured with costs (strictly better on at least one).
-    others = [m["id"] for m in data["model_effort_profiles"]["models"] if m["id"] != model_id and vendor[m["id"]] == vendor[model_id]]
+    others = [m["id"] for m in data["model_effort_profiles"]["models"] if m["id"] != model_id and m["id"] not in retired and vendor[m["id"]] == vendor[model_id]]
     other_points = {o: _profile_points(data, o) for o in others}
     mine_date = _release_date(data, model_id)
     line = {m["id"]: m["line"] for m in data["model_effort_profiles"]["models"]}
@@ -251,8 +252,9 @@ def profile_alternatives(data, model_id, effort, scope="vendor"):
     Candidates are active profile models (same vendor, or all four vendors), own other efforts included.
     """
     vendor = {m["id"]: m["vendor"] for m in data["models"]}
-    pool = [m["id"] for m in data["model_effort_profiles"]["models"] if scope == "all" or vendor[m["id"]] == vendor[model_id]]
-    series = {o: _profile_points(data, o) for o in pool}
+    retired = {m["id"] for m in data["models"] if m.get("lifecycle") == "Retired"}
+    pool = [m["id"] for m in data["model_effort_profiles"]["models"] if m["id"] not in retired and (scope == "all" or vendor[m["id"]] == vendor[model_id])]
+    series = {o: _profile_points(data, o) for o in set(pool) | {model_id}}
     out = {}
     for key, (pts, _elo, spread) in series[model_id].items():
         p = next((x for x in pts if x["effort"] == effort), None)
@@ -264,8 +266,8 @@ def profile_alternatives(data, model_id, effort, scope="vendor"):
                          key=lambda c: (c[1]["cost"], -c[1]["score"], c[0], EFFORT_ORDER.index(c[1]["effort"])))
         stronger = sorted((c for c in cands if c[1]["cost"] <= p["cost"] and c[1]["score"] > p["score"]),
                           key=lambda c: (-c[1]["score"], c[1]["cost"], c[0], EFFORT_ORDER.index(c[1]["effort"])))
-        pool_all = cands + [(model_id, p)]
-        top = max(c[1]["score"] for c in pool_all)
+        pool_all = cands + ([(model_id, p)] if model_id not in retired else [])
+        top = max((c[1]["score"] for c in pool_all), default=-math.inf)
         ties = [c for c in pool_all if c[1]["score"] >= top - TIE_SHARE * spread]
         timed = all(_finite(c[1].get("time")) for c in ties)
         unbounded = sorted(ties, key=lambda c: ((c[1]["time"] if timed else c[1]["cost"]), -c[1]["score"], c[0], EFFORT_ORDER.index(c[1]["effort"])))

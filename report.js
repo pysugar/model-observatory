@@ -73,7 +73,7 @@
     $("claudeCount").textContent = `${models.length} 款 · 起步建议不等于已测甜蜜点`;
     $("claudeCatalog").innerHTML = `<table class="task-table"><caption>Claude 型号、推理起点与证据覆盖</caption><thead><tr>${["型号 / 入口","推理控制 / API 默认","编码起步 / 依据","保留、升档或换模型条件","本报告证据"].map(title => `<th scope="col">${title}</th>`).join("")}</tr></thead><tbody>${models.map(m => {
       const advice = claudeAdvice.get(m.name), coverage = claudeCoverage(m.name);
-      return `<tr><th scope="row">${link(m.source,m.short)}<span class="task-detail">${esc(m.lifecycle)}${m.screenshot_visible ? " · 客户端常见" : " · 扩展目录"}</span>${m.lifecycle === "Deprecated" ? '<span class="evidence-badge">11-30 退役</span>' : ""}${m.short === "Fable 5" ? '<span class="evidence-badge">需 usage credits</span>' : ""}</th><td data-label="推理控制 / API 默认">${esc(m.efforts)}<span class="task-detail">默认：${esc(m.default_effort)}</span></td><td data-label="编码起步 / 依据"><strong>${esc(advice.start)}</strong><span class="task-detail">${esc(advice.basis)}</span></td><td data-label="保留、升档或换模型条件">${esc(advice.upgrade)}</td><td data-label="本报告证据">AA 智能指数：${coverage.aa_url ? link(coverage.aa_url,coverage.aa) : coverage.aa}<span class="task-detail">英文写作：${coverage.writing ? coverage.writing+" 个配置" : "缺测"}<br>Vulcan v4：${coverage.coding ? coverage.coding+" 个配置" : "缺同版数据"}</span><button class="inline-button" data-claude-reasoning="${esc(m.name)}">查看档位证据 →</button></td></tr>`;
+      return `<tr><th scope="row">${link(m.source,m.short)}<span class="task-detail">${esc(m.lifecycle)}${m.screenshot_visible ? " · 客户端常见" : " · 扩展目录"}</span>${["Deprecated","Retired"].includes(m.lifecycle) ? `<span class="evidence-badge">${m.lifecycle === "Retired" ? "已退役" : `计划 ${esc(m.retirement_date || "待定")} 退役`}</span>` : ""}${m.short === "Fable 5" ? '<span class="evidence-badge">需 usage credits</span>' : ""}</th><td data-label="推理控制 / API 默认">${esc(m.efforts)}<span class="task-detail">默认：${esc(m.default_effort)}</span></td><td data-label="编码起步 / 依据"><strong>${esc(advice.start)}</strong><span class="task-detail">${esc(advice.basis)}</span></td><td data-label="保留、升档或换模型条件">${esc(advice.upgrade)}</td><td data-label="本报告证据">AA 智能指数：${coverage.aa_url ? link(coverage.aa_url,coverage.aa) : coverage.aa}<span class="task-detail">英文写作：${coverage.writing ? coverage.writing+" 个配置" : "缺测"}<br>Vulcan v4：${coverage.coding ? coverage.coding+" 个配置" : "缺同版数据"}</span><button class="inline-button" data-claude-reasoning="${esc(m.name)}">查看档位证据 →</button></td></tr>`;
     }).join("")}</tbody></table>`;
     $("claudeCatalog").querySelectorAll("[data-claude-reasoning]").forEach(button => button.addEventListener("click", () => {
       $("deltaModel").value = button.dataset.claudeReasoning;
@@ -356,18 +356,20 @@
     if (vals.some(v => !finite(v) || v < 0) || cache > 100 || count < 1 || ![input,answer,reason,count].every(Number.isSafeInteger)) {
       $("calcSummary").textContent="请输入非负整数 token、至少1次请求，以及0–100%的缓存占比。"; $("costTable").innerHTML=""; return;
     }
-    const future=$("priceScenario").value === "afterPromo";
+    const historical=$("priceScenario").value === "beforeChange";
+    const afterPromo=$("priceScenario").value === "afterPromo";
     const costs=shownModels().map(m => {
-      let prices={input:m.input,cached:m.cached,output:m.output},note="核验日 Standard";
-      if (future && m.promo_end) {
+      const rate = historical && m.previous_price ? m.previous_price : m;
+      let prices={input:rate.input,cached:rate.cached,output:rate.output};
+      let note=historical && m.previous_price ? `历史优惠价 · 截至 ${rate.valid_until}` : "核验日 Standard";
+      if (afterPromo && m.promo_end) {
         prices={input:m.future_input,cached:m.future_cached,output:m.future_output};
         note=`优惠 ${m.promo_end} 结束后`;
       } else if (usesLongContextPrice(m,input)) {
-        prices={input:m.tier_input,cached:m.tier_cached,output:m.tier_output};
-        note=`prompt ${m.tier_inclusive ? "≥" : ">"}${fmt(m.tier_threshold,0)}；整次升档`;
+        prices={input:rate.tier_input,cached:rate.tier_cached,output:rate.tier_output};
+        note+=` · prompt ${m.tier_inclusive ? "≥" : ">"}${fmt(m.tier_threshold,0)}；整次升档`;
       }
-      const missingPrice = future && m.promo_end ? "优惠结束后费率待公布" : "未公开完整 API 定价";
-      const over=m.api_available === false ? "暂不提供公开 API 预算" : ![prices.input,prices.cached,prices.output].every(finite) ? missingPrice : finite(m.max_output) && answer+reason > m.max_output ? "超出同步输出上限" : finite(m.context) && (input > m.context || m.context_kind === "shared" && input+answer+reason > m.context) ? "超出上下文窗口" : null;
+      const over=m.api_available === false ? (m.api_unavailable_reason || "暂不提供公开 API 预算") : ![prices.input,prices.cached,prices.output].every(finite) ? "未公开完整 API 定价" : finite(m.max_input) && input > m.max_input ? "超出最大输入上限" : finite(m.max_output) && answer+reason > m.max_output ? "超出同步输出上限" : finite(m.context) && (input > m.context || m.context_kind === "shared" && input+answer+reason > m.context) ? "超出上下文窗口" : null;
       const per=over ? null : (input*(1-cache/100)*prices.input+input*cache/100*prices.cached+(answer+reason)*prices.output)/1e6;
       return {m,prices,note,over,per,total:per === null ? null : per*count};
     }).sort((a,b) => (a.total ?? Infinity)-(b.total ?? Infinity));
@@ -2114,7 +2116,7 @@
       });
     });
     // Comprehensive same-vendor dominance, judged per effort across every series both models measured with costs.
-    const others=MP.models.filter(m=>m.id!==entry.id&&mpCat(m.id)?.vendor===cat.vendor), myDate=mpReleaseDate(entry);
+    const others=MP.models.filter(m=>m.id!==entry.id&&mpCat(m.id)?.lifecycle!=="Retired"&&mpCat(m.id)?.vendor===cat.vendor), myDate=mpReleaseDate(entry);
     const at=(series,e)=>series.points.find(x=>x.effort===e);
     mpEffortOrder.filter(e=>mine.some(s=>at(s,e))).forEach(e=>{
       const mineAt=mine.filter(s=>{const p=at(s,e);return p&&finite(p.cost);});
@@ -2141,7 +2143,7 @@
   //  stronger = highest-scoring config costing no more and scoring strictly higher.
   const mpAltView={effort:null,scope:"vendor"};
   function mpAlternatives(entry,effort,scope){
-    const vendor=mpCat(entry.id).vendor, pool=MP.models.filter(m=>scope==="all"||mpCat(m.id)?.vendor===vendor);
+    const vendor=mpCat(entry.id).vendor, pool=MP.models.filter(m=>mpCat(m.id)?.lifecycle!=="Retired"&&(scope==="all"||mpCat(m.id)?.vendor===vendor));
     const ord=e=>mpEffortOrder.indexOf(e);
     return mpSeriesOf(entry).map(s=>{
       const p=s.points.find(x=>x.effort===effort);
@@ -2152,8 +2154,8 @@
       const cheaper=cands.filter(c=>c.q.score>=p.score&&c.q.cost<p.cost).sort((a,b)=>a.q.cost-b.q.cost||b.q.score-a.q.score||tie(a,b))[0]||null;
       const stronger=cands.filter(c=>c.q.cost<=p.cost&&c.q.score>p.score).sort((a,b)=>b.q.score-a.q.score||a.q.cost-b.q.cost||tie(a,b))[0]||null;
       // Unbounded: ignore cost, treat scores within 3% of the spread of the top as a tie, then take the fastest
-      // (the cheapest when timing is missing). The current config competes too.
-      const all=[...cands,{o:entry,q:p}], topScore=Math.max(...all.map(c=>c.q.score)), ties=all.filter(c=>c.q.score>=topScore-MP_TIE_SHARE*s.spread);
+      // (the cheapest when timing is missing). A retired current config cannot be recommended.
+      const all=mpCat(entry.id).lifecycle==="Retired" ? cands : [...cands,{o:entry,q:p}], topScore=Math.max(...all.map(c=>c.q.score)), ties=all.filter(c=>c.q.score>=topScore-MP_TIE_SHARE*s.spread);
       const timed=ties.every(c=>finite(c.q.time)), top=all.slice().sort((a,b)=>b.q.score-a.q.score||a.q.cost-b.q.cost||tie(a,b))[0];
       const unbounded=ties.slice().sort((a,b)=>(timed?a.q.time-b.q.time:a.q.cost-b.q.cost)||b.q.score-a.q.score||tie(a,b))[0];
       return {s,p,cheaper,stronger,unbounded,top,timed};
@@ -2172,6 +2174,7 @@
   const mpVoiceList=items=>`<ul class="mp-voices">${items.map(x=>`<li><span class="evidence-badge basis-official">社区主流声音 · ${esc(x.stance)}</span>${esc(x.statement)} <b>动作：</b>${esc(x.action)}<span class="task-detail">${esc(x.agreement)} · ${x.sources.map(s=>link(s.url,s.label)).join(" · ")} · ${x.verification==="source-checked"?"已对照原页":"检索摘要，原页尚未逐条核对"} · ${esc(x.checkedAt)}</span>${x.correction?`<span class="task-detail voice-fix">本期修正：${esc(x.correction)}</span>`:""}</li>`).join("")}</ul>`;
   function mpUnboundedCell(x,entry){
     const c=x.unbounded, s=x.s, u=s.unit==="%"||s.unit==="% 通过"?"%":" "+s.unit;
+    if(!c) return '<span class="muted">暂无可用替代</span>';
     const isSelf=c.o.id===entry.id&&c.q===x.p, alt=mpCat(c.o.id), name=c.o.id===entry.id?"同模型":alt.short||alt.name;
     const speed=x.timed?`${mpSec(c.q.time)}`:"无耗时数据，按费用";
     const head=isSelf?`<b>当前就是</b>`:`<b>${esc(name)} ${esc(c.q.effort)}</b>`;
@@ -2232,10 +2235,10 @@
     sel.innerHTML=efforts.map(e=>`<option value="${esc(e)}">${esc(mpEffortLabel(e))}</option>`).join("");sel.value=mpAltView.effort;
     $("profileAltScope").value=mpAltView.scope;
     const rows=mpAlternatives(a.entry,mpAltView.effort,mpAltView.scope);
-    const nC=rows.filter(r=>r.cheaper).length,nS=rows.filter(r=>r.stronger).length,nT=rows.filter(r=>!(r.unbounded.o.id===a.entry.id&&r.unbounded.q===r.p)).length;
+    const nC=rows.filter(r=>r.cheaper).length,nS=rows.filter(r=>r.stronger).length,nT=rows.filter(r=>r.unbounded&&!(r.unbounded.o.id===a.entry.id&&r.unbounded.q===r.p)).length;
     $("profileAltSummary").textContent=`${a.cat.name} · ${mpAltView.effort}：在 ${rows.length} 项有费用的评测里，${nC} 项能在分数不降的情况下更省钱，${nS} 项能在不加预算的情况下拿到更高分，${nT} 项不看预算时推荐换别的配置（范围：${mpAltView.scope==="all"?"目录全部活跃型号":"同厂商活跃型号"}，含本模型其它档位）。`;
     box.innerHTML=`<table class="mp-alt-table"><thead><tr><th scope="col">任务 · 评测</th><th scope="col">当前 ${esc(mpAltView.effort)}</th><th scope="col">同分最省<span class="task-detail">分数不低于当前，费用最低</span></th><th scope="col">同预算最强<span class="task-detail">费用不超过当前，分数最高</span></th><th scope="col">不限预算推荐<span class="task-detail">与最高分打平的配置里最快的</span></th></tr></thead><tbody>${rows.map(x=>{const u=x.s.unit==="%"||x.s.unit==="% 通过"?"%":" "+x.s.unit;
-      return `<tr data-alt-series="${esc(x.s.key)}" data-cheaper="${x.cheaper?esc(x.cheaper.o.id+"|"+x.cheaper.q.effort):""}" data-stronger="${x.stronger?esc(x.stronger.o.id+"|"+x.stronger.q.effort):""}" data-unbounded="${esc(x.unbounded.o.id+"|"+x.unbounded.q.effort)}"><th scope="row">${esc(mpSeriesName(x.s))}</th><td>${mpFmt(x.s,x.p.score)}${esc(u)}<span class="mp-cost">${money(x.p.cost)}</span></td><td>${mpAltCell(x,x.cheaper,"cheaper",a.entry)}</td><td>${mpAltCell(x,x.stronger,"stronger",a.entry)}</td><td>${mpUnboundedCell(x,a.entry)}</td></tr>`;}).join("")}</tbody></table>`;
+      return `<tr data-alt-series="${esc(x.s.key)}" data-cheaper="${x.cheaper?esc(x.cheaper.o.id+"|"+x.cheaper.q.effort):""}" data-stronger="${x.stronger?esc(x.stronger.o.id+"|"+x.stronger.q.effort):""}" data-unbounded="${x.unbounded?esc(x.unbounded.o.id+"|"+x.unbounded.q.effort):""}"><th scope="row">${esc(mpSeriesName(x.s))}</th><td>${mpFmt(x.s,x.p.score)}${esc(u)}<span class="mp-cost">${money(x.p.cost)}</span></td><td>${mpAltCell(x,x.cheaper,"cheaper",a.entry)}</td><td>${mpAltCell(x,x.stronger,"stronger",a.entry)}</td><td>${mpUnboundedCell(x,a.entry)}</td></tr>`;}).join("")}</tbody></table>`;
   }
   function mpAnalyse(entry){
     const cat=mpCat(entry.id), efforts=mpEfforts(entry,cat), series=mpSeriesOf(entry);
@@ -2339,7 +2342,7 @@
     const tasksCovered=new Set(a.series.filter(s=>s.points.length).map(s=>s.task));
     const fallback=a.series.some(s=>s.points.some(p=>p.fallback));
     const price=finite(cat.input)?`$${fmt(cat.input)} / $${fmt(cat.output)} 每百万 token（输入 / 输出）`:"未提供";
-    $("profileHeader").innerHTML=`<div class="mp-head"><div><span class="eyebrow">${esc(cat.vendor)} · ${esc(tier?.label||"")}</span><h3>${link(cat.source,cat.name)}</h3><p class="small muted">${esc(cat.role||"")}${cat.availability_note ? ` · ${esc(cat.availability_note)}` : ""}${cat.lifecycle==="Deprecated"?" · <strong>已弃用</strong>":""}</p></div>
+    $("profileHeader").innerHTML=`<div class="mp-head"><div><span class="eyebrow">${esc(cat.vendor)} · ${esc(tier?.label||"")}</span><h3>${link(cat.source,cat.name)}</h3><p class="small muted">${esc(cat.role||"")}${cat.availability_note ? ` · ${esc(cat.availability_note)}` : ""}${cat.lifecycle==="Retired"?" · <strong>已退役</strong>":cat.lifecycle==="Deprecated"?" · <strong>已弃用</strong>":""}</p></div>
       <dl class="mp-facts"><div><dt>原生档位</dt><dd>${a.efforts.listed.length?a.efforts.listed.map(e=>`<span class="mp-chip e-${esc(e)}">${esc(e)}</span>`).join(""):esc(cat.efforts)}${a.efforts.pending.map(e=>`<span class="mp-chip pending" title="待核验">${esc(e)}?</span>`).join("")}</dd></div>
       <div><dt>官方默认</dt><dd>${esc(cat.default_effort||"未提供")}</dd></div><div><dt>Standard 单价</dt><dd>${price}</dd></div><div><dt>上下文</dt><dd>${finite(cat.context)?fmt(cat.context,0)+" tokens":"未提供"}</dd></div>
       <div><dt>证据覆盖</dt><dd>${tasksCovered.size} / ${(MP.taskAxis||[]).length} 类任务有实测 · ${multi} 条逐档曲线 · ${single} 个单点</dd></div></dl></div>
@@ -2433,7 +2436,7 @@
   }
   if($("profileModel")){
     const vendors=["Anthropic","OpenAI","Google","Meta","xAI"];
-    $("profileModel").innerHTML=vendors.map(v=>`<optgroup label="${v}">${MP.models.filter(m=>mpCat(m.id)?.vendor===v).map(m=>{const c=mpCat(m.id),t=(MP.tiers||[]).find(x=>x.id===m.tier);return `<option value="${esc(m.id)}">${esc(c.name)} · ${esc(t?.label||"")}${c.lifecycle==="Deprecated"?" · 已弃用":""}</option>`;}).join("")}</optgroup>`).join("");
+    $("profileModel").innerHTML=vendors.map(v=>`<optgroup label="${v}">${MP.models.filter(m=>mpCat(m.id)?.vendor===v).map(m=>{const c=mpCat(m.id),t=(MP.tiers||[]).find(x=>x.id===m.tier);return `<option value="${esc(m.id)}">${esc(c.name)} · ${esc(t?.label||"")}${c.lifecycle==="Retired"?" · 已退役":c.lifecycle==="Deprecated"?" · 已弃用":""}</option>`;}).join("")}</optgroup>`).join("");
     const setModel=id=>{mpView.model=id;mpView.task=null;mpAltView.effort=null;renderModelProfile();if(!$("profiles").hidden)history.replaceState(null,"","#profiles?m="+encodeURIComponent(id));};
     $("profileModel").addEventListener("change",e=>setModel(e.target.value));
     $("profileTolerance").addEventListener("change",renderModelProfile);
@@ -2574,13 +2577,23 @@
       const sources = (change.sources || []).map(s => link(s.url, s.label)).join(" · ");
       return `<div class="research-update"><span class="update-index">0${i+1}</span><div><h4>${esc(change.title)}</h4><p>${esc(change.body)}</p>${sources ? `<p class="small">${sources}</p>` : ""}</div></div>`;
     }).join("");
-    $("priceCalendar").innerHTML = DATA.models.filter(model => model.promo_end)
-      .sort((a,b) => a.promo_end.localeCompare(b.promo_end))
-      .map(model => {
-        const next = finite(model.future_input) && finite(model.future_output)
-          ? `结束后 ${money(model.future_input)} / ${money(model.future_output)}` : "结束后费率待公布";
-        return `<div class="price-event"><time datetime="${esc(model.promo_end)}">${esc(model.promo_end)}</time><b>${esc(model.name)}</b><p>输入 / 输出 ${money(model.input)} / ${money(model.output)}<br>${next}<small>USD / 百万 token · ${link(model.price_source,"官方价格")}</small></p></div>`;
-      }).join("");
+    const events = DATA.models.flatMap(model => {
+      const items=[];
+      if (model.price_effective && model.previous_price) items.push({date:model.price_effective, model,
+        status:model.price_effective_kind === "observed" ? "现价已核实" : "价格已生效", text:`输入 / 输出：${money(model.previous_price.input)} / ${money(model.previous_price.output)} → ${money(model.input)} / ${money(model.output)}`,
+        detail:"USD / 百万 token", url:model.price_source});
+      if (model.promo_end) items.push({date:model.promo_end, model, status:"优惠截止",
+        text:`输入 / 输出 ${money(model.input)} / ${money(model.output)}；结束后 ${finite(model.future_input)&&finite(model.future_output) ? `${money(model.future_input)} / ${money(model.future_output)}` : "费率待公布"}`,
+        detail:"USD / 百万 token", url:model.price_source});
+      if (model.retirement_date && ["Retired","Deprecated"].includes(model.lifecycle)) items.push({date:model.retirement_date, model,
+        status:model.lifecycle === "Retired" ? "已退役" : "计划退役", text:model.availability_note,
+        detail:"Claude API 生命周期", url:model.lifecycle_source});
+      if (model.redirect_date) items.push({date:model.redirect_date, model,
+        status:"计划自动转向", text:model.availability_note,
+        detail:"API 型号迁移", url:model.lifecycle_source});
+      return items;
+    }).sort((a,b) => b.date.localeCompare(a.date) || a.model.name.localeCompare(b.model.name));
+    $("priceCalendar").innerHTML = events.map(event => `<div class="price-event"><time datetime="${esc(event.date)}">${esc(event.date)} · ${esc(event.status)}</time><b>${esc(event.model.name)}</b><p>${esc(event.text)}<small>${esc(event.detail)} · ${link(event.url,"官方说明")}</small></p></div>`).join("");
     $("officialChecks").innerHTML = '<span class="small">官方来源 · 各项核验日期</span>' + market.official_sources.map(source => `<a href="${esc(source.url)}" target="_blank" rel="noopener" title="${esc(source.note)}"><span aria-hidden="true">✓</span> ${esc(source.vendor)} <span class="check-date">${esc(source.checked_at)}</span><span aria-hidden="true">↗</span></a>`).join("");
   }
   $("marketSearch").addEventListener("input", () => {marketState.expanded=false;renderMarket();});
