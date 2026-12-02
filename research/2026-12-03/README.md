@@ -7,6 +7,7 @@
 | 变化 | 本次核实 | 对选型的影响 |
 | --- | --- | --- |
 | Gemini 4 Carbon / Argon | 12-01 起 Standard 输入 / 缓存 / 输出为每百万 token $4 / $0.20 / $20。[Google 发布记录](https://aistudio.google.com/docs/changelog#12-01-2026) | 预算默认采用常规价，11 月优惠价只作历史对照。AA 已使用常规价，其任务费用保持来源原值。 |
+| Gemini 4 Argon 生命周期 | 发布前复核的 Google 页面新增 Argon 弃用说明；12-15 起 AI Studio 不再可选，API 自动转向 Carbon。[Google 发布记录](https://aistudio.google.com/docs/changelog#12-01-2026) | 当前仍可调用，目录标为 Deprecated，日历列出自动转向日期。单价一致不代表同任务用量与延迟相同；迁移前核对推理档位、输出预算和超时。旧 Argon 分数不能当作转向后 Carbon 的成绩。 |
 | GPT-5.6 Sol | 11-30 优惠结束；12-03 官网显示 $5 / $0.50 / $30。输入严格 >272k 时，整次请求输入与缓存价格 ×2、输出 ×1.5；最大输入 922k。[官方模型页](https://developers.openai.com/api/docs/models/gpt-5.6-sol.md) | 当前预算与缓存、长上下文边界同步更新。价格日历以“现价已核实”标注 12-03，不将观察日冒充官方生效日。 |
 | Gemini 3.8 Flash | $0.75 / $0.075 / $3.75 优惠仍至 12-31，2027-01-01 起翻倍。[Google 定价](https://aistudio.google.com/docs/pricing#gemini-3.8-flash) | 保留尚有效优惠的结束后情景，与历史对照分开。 |
 | Claude 生命周期 | Sonnet 4.5 已于 11-30 在 Claude API 退役。Opus 4.5 已弃用，计划于 2027-01-22 退役。Opus 4.8 移除 fast mode，Standard 仍可用。[生命周期](https://platform.claude.com/docs/en/about-claude/model-deprecations) · [发布记录](https://platform.claude.com/docs/en/release-notes/overview) | Sonnet 4.5 保留历史成绩，排除当前候选、替代推荐与可调用预算。其他平台按各自时间表。 |
@@ -27,6 +28,8 @@
 | OpenRouter | 截至 12-01 的滚动七日文本用量前十。 | DeepSeek V4.1 Flash 1017 为 111.0 万亿 token；Hy4 flash 为 20.7 万亿，BYOK 统计上限标记保留。平台用量不作为能力分。[用量榜](https://openrouter.ai/rankings) |
 
 ARC、Epoch、METR 的既有模型证据与 11-19 社区条目保留各自原核验日期。读取机构主页不等于重新核实全部历史文章。新模型缺少可比成绩、指定档位或公开框架时保持缺值，不推算成“综合能力”排名。
+
+发布前独立预览复核修正了 Claude 速查介绍中 Sonnet 4.5 仍在服务的旧文案，并补入 Argon 弃用与自动转向。Google 发布记录的这次响应与初次冻结内容不同；来源清单已更新指纹，旧响应保存在忽略目录供追溯。
 
 ## 数据与复算
 

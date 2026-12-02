@@ -13,7 +13,7 @@
       "vendor": "Google",
       "id": "gemini-4-argon",
       "color": "#2867c9",
-      "role": "旗舰推理与多模态候选",
+      "role": "已弃用的旧版兼容候选；优先迁移",
       "context_kind": "shared",
       "context_note": "输入、思考、输出共享 1,048,576；同步输出最多 65,536，long decode 另有条件，可至剩余窗口。",
       "default_effort": "medium",
@@ -31,7 +31,14 @@
         "checked_at": "2026-11-28",
         "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
       },
-      "price_effective": "2026-12-01"
+      "price_effective": "2026-12-01",
+      "lifecycle": "Deprecated",
+      "lifecycle_checked": "2026-12-03",
+      "lifecycle_source": "https://aistudio.google.com/docs/changelog#12-01-2026",
+      "redirect_date": "2026-12-15",
+      "replacement_id": "gemini-4-carbon",
+      "api_available": true,
+      "availability_note": "12-01 已弃用；12-15 起 AI Studio 不再可选，API 请求自动转向 Carbon。单价相同不代表同任务用量或延迟相同，迁移前核对推理档位、输出上限与超时；旧 Argon 成绩不代表转向后的 Carbon。"
     },
     {
       "context": 1048576,

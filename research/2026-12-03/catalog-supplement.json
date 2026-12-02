@@ -848,10 +848,10 @@
     {
       "id": "DEC03_GOOGLE_LIVE",
       "type": "官方",
-      "title": "Gemini 4 Live / Translate 发布与价格生效",
+      "title": "Gemini 4 Live 发布、价格生效与 Argon 弃用",
       "url": "https://aistudio.google.com/docs/changelog",
       "status": "本次已读",
-      "note": "12-02 发布 Live / Translate；12-01 Carbon / Argon 常规价生效。",
+      "note": "12-02 发布 Live / Translate；12-01 Carbon / Argon 常规价生效。 Argon 已弃用，12-15 起 AI Studio 不再可选、API 自动转向 Carbon。",
       "accessed": "2026-12-03"
     },
     {

@@ -179,7 +179,7 @@
   <div id="panoramaTable" class="table-scroll"></div>
   <details class="note-box"><summary>Scale SEAL 六张专项榜的前四条记录（{{edition:date}} 核验）</summary><div id="scaleHighlightsTable" class="table-scroll"></div><p class="small">HLE Diamond、HSS 和 MultiChallenge 按来源逐行标注推理档位与已披露的测试框架。SWE-Bench Pro V2 将 642 题全集与 51 题高难集分开，保留 Claude Code、Codex 或 mini-swe-agent 等运行环境。榜单按来源顺序显示，# 为来源名次，允许并列。<a href="https://labs.scale.com/leaderboard" target="_blank" rel="noopener">Scale Labs 原榜</a></p></details>
 
-  <div class="section-heading"><h2>Claude 全型号速查</h2><p>共纳入 15 款通用型号：包含 Fable 5.2 与 Claude 5.5 主力、主流客户端常见 8 款（Claude 5.0 / 4.x 系列），以及仍处于服务期的 Opus 4.5 与 Sonnet 4.5。Active 代表官方在服；Deprecated 仍可调用但建议按期迁移。</p></div>
+  <div class="section-heading"><h2>Claude 全型号速查</h2><p>共纳入 15 款通用型号：包含 Fable 5.2 与 Claude 5.5 主力、主流客户端常见 8 款（Claude 5.0 / 4.x 系列），以及已弃用的 Opus 4.5 和已退役的 Sonnet 4.5。Active 代表官方在服；Deprecated 仍可调用但建议按期迁移；Retired 只保留历史证据，不作为当前候选。</p></div>
   <p class="task-guide-intro"><strong>存量 Claude 5.0 / 4.x 兼容环境选型：</strong>若当前接入渠道仅开放 Claude 5.0 / 4.x 子集，日常编码优先从 <strong>Sonnet 5 high</strong>（范围明确时用 medium）起步；复杂架构推演、疑难定位与重要复核比较 <strong>Opus 5 high</strong>；<strong>Fable 5</strong> 作为高价值难题升级候选（部分渠道需额外 usage credits）。</p>
   <div class="toolbar"><label>Claude 范围<select id="claudeScope"><option value="all">全部 15 款通用型号</option><option value="screenshot">客户端常见 8 款（Claude 5.0 / 4.x）</option></select></label><button id="exportClaude">导出 Claude 选型 CSV</button><span id="claudeCount" class="small"></span></div>
   <div id="claudeCatalog" class="table-scroll claude-catalog"></div>
@@ -437,7 +437,7 @@
     <label>请求次数<input type="number" id="requestCount" value="1000" min="1" step="1"></label>
     <label>价格情景<select id="priceScenario"><option value="current">核验日 Standard</option><option value="afterPromo">尚有效的优惠结束后</option><option value="beforeChange">上次调价前（历史对照）</option></select></label>
   </div><p id="calcSummary" aria-live="polite"></p><div id="costTable" class="table-scroll"></div><p class="small">费用＝[输入×(1−缓存占比)×输入价＋输入×缓存占比×缓存读取价＋(可见输出＋推理)×输出价]÷1,000,000×请求数。缓存比例表示已有命中，不包含建立缓存的写入/存储成本。工具、检索、区域加价、税费、失败重试与人工复核另计。超出窗口或同步输出上限时不估价。</p></div>
-  <p class="callout">Carbon / Argon 自 12 月 1 日起为 $4 / $20；GPT-5.6 Sol 本次核实为 $5 / $30。Flash 3.8 的优惠仍至 12 月 31 日，可切换结束后情景。历史对照仅还原前三款的 11 月优惠价，其余沿用核验价。Haiku 5.5 >100k、GPT >272k 的整次请求阶梯价会自动应用；Argon long decode 属于单独模式。已退役的 Claude API 型号保留历史成绩，预算留空。</p>
+  <p class="callout">Carbon / Argon 自 12 月 1 日起为 $4 / $20；GPT-5.6 Sol 本次核实为 $5 / $30。Flash 3.8 的优惠仍至 12 月 31 日，可切换结束后情景。历史对照仅还原前三款的 11 月优惠价，其余沿用核验价。Haiku 5.5 >100k、GPT >272k 的整次请求阶梯价会自动应用；Argon long decode 属于单独模式。Argon 已弃用，12 月 15 日起 API 自动转向 Carbon；相同单价不保证同任务 token 用量与延迟相同。已退役的 Claude API 型号保留历史成绩，预算留空。</p>
   <div class="section-heading"><h2>订阅用户更应该比较“验收后的完整交付”</h2></div><p>不能把榜单上的 $0.33 理解为套餐扣了 $0.33，也不能从 API 单价推导“max 消耗几次额度”。实际比较应记录：任务是否完成、总等待时间、人工修改时间、重试次数，以及产品界面实际显示的额度变化。额度规则未核验时保持未知。</p>
 </section>
 

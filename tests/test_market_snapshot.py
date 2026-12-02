@@ -148,6 +148,10 @@ class MarketSnapshotTests(unittest.TestCase):
         sol = models["gpt-5.6-sol"]
         self.assertEqual([sol[k] for k in ("input", "cached", "output", "tier_input", "tier_cached", "tier_output")], [5, .5, 30, 10, 1, 45])
         self.assertEqual(sol["max_input"], 922000)
+        argon = models["gemini-4-argon"]
+        self.assertEqual(argon["lifecycle"], "Deprecated")
+        self.assertEqual((argon["redirect_date"], argon["replacement_id"]), ("2026-12-15", "gemini-4-carbon"))
+        self.assertTrue(argon["api_available"])  # Future routing is distinct from current retirement.
         retired = models["claude-sonnet-4-5-20250929"]
         self.assertEqual(retired["lifecycle"], "Retired")
         self.assertFalse(retired["current"] or retired["api_available"])

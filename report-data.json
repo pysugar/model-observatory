@@ -13,7 +13,7 @@
       "vendor": "Google",
       "id": "gemini-4-argon",
       "color": "#2867c9",
-      "role": "旗舰推理与多模态候选",
+      "role": "已弃用的旧版兼容候选；优先迁移",
       "context_kind": "shared",
       "context_note": "输入、思考、输出共享 1,048,576；同步输出最多 65,536，long decode 另有条件，可至剩余窗口。",
       "default_effort": "medium",
@@ -31,7 +31,14 @@
         "checked_at": "2026-11-28",
         "source_url": "https://aistudio.google.com/docs/pricing#gemini-4-argon"
       },
-      "price_effective": "2026-12-01"
+      "price_effective": "2026-12-01",
+      "lifecycle": "Deprecated",
+      "lifecycle_checked": "2026-12-03",
+      "lifecycle_source": "https://aistudio.google.com/docs/changelog#12-01-2026",
+      "redirect_date": "2026-12-15",
+      "replacement_id": "gemini-4-carbon",
+      "api_available": true,
+      "availability_note": "12-01 已弃用；12-15 起 AI Studio 不再可选，API 请求自动转向 Carbon。单价相同不代表同任务用量或延迟相同，迁移前核对推理档位、输出上限与超时；旧 Argon 成绩不代表转向后的 Carbon。"
     },
     {
       "context": 1048576,
@@ -2031,10 +2038,10 @@
     {
       "id": "DEC03_GOOGLE_LIVE",
       "type": "官方",
-      "title": "Gemini 4 Live / Translate 发布与价格生效",
+      "title": "Gemini 4 Live 发布、价格生效与 Argon 弃用",
       "url": "https://aistudio.google.com/docs/changelog",
       "status": "本次已读",
-      "note": "12-02 发布 Live / Translate；12-01 Carbon / Argon 常规价生效。",
+      "note": "12-02 发布 Live / Translate；12-01 Carbon / Argon 常规价生效。 Argon 已弃用，12-15 起 AI Studio 不再可选、API 自动转向 Carbon。",
       "accessed": "2026-12-03"
     },
     {
@@ -40530,6 +40537,16 @@
         ]
       },
       {
+        "title": "Argon 已弃用，12-15 起自动转向 Carbon",
+        "body": "Google 12-01 发布记录现已列出 Argon 弃用：12-15 起 AI Studio 不再可选，API 请求自动转向 Carbon。两者单价与 API schema 相同，但 Carbon 可能使用更多推理 token；迁移前核对推理档位、输出上限和客户端超时。旧 Argon 成绩保留，不作为转向后 Carbon 的成绩。",
+        "sources": [
+          {
+            "label": "Google 弃用与自动转向公告",
+            "url": "https://aistudio.google.com/docs/changelog#12-01-2026"
+          }
+        ]
+      },
+      {
         "title": "Amazon Ergo 与 Step 5 正式版加入跨厂对照",
         "body": "Amazon Ergo 1.0 于 12-01 发布，开放权重，支持 1M 文本窗口、128K 输出。AA 为 38.02 分、每任务 $1.6746；LiveBench 为 63.1 分、每成功任务 $0.676。Step 5 正式版在 AA 为 40.40 分、每任务 $2.5331，官方输入 / 输出 $1 / $2.70；与 Step 5 Preview 分开辨识。",
         "sources": [
@@ -40627,7 +40644,7 @@
         "vendor": "Google",
         "url": "https://aistudio.google.com/docs/pricing",
         "checked_at": "2026-12-03",
-        "note": "Carbon / Argon 自 12-01 为 $4 / $0.20 / $20；12-02 新增 Gemini 4 Live / Translate。"
+        "note": "Carbon / Argon 自 12-01 为 $4 / $0.20 / $20；12-02 新增 Gemini 4 Live / Translate。 Argon 已弃用，12-15 起 AI Studio 不再可选、API 自动转向 Carbon。"
       },
       {
         "vendor": "Anthropic",
@@ -41794,7 +41811,7 @@
           "gemini-4-hydrogen",
           "gemini-4-hydrogen-high"
         ],
-        "note": "Neon 在 LiveBench 得 87.4 分，每成功任务 $2.654。专家题可看 Scale HLE Diamond 的 high 档（65.30%），视觉推理可看 HSS 的 xhigh 档（75.86%）。Carbon high 仍领跑 Arena 文本榜。 Carbon / Argon 已恢复常规价。",
+        "note": "Neon 在 LiveBench 得 87.4 分，每成功任务 $2.654。专家题可看 Scale HLE Diamond 的 high 档（65.30%），视觉推理可看 HSS 的 xhigh 档（75.86%）。Carbon high 仍领跑 Arena 文本榜。 Carbon / Argon 已恢复常规价。 Argon 已弃用，12-15 起 API 自动转向 Carbon；新集成优先使用当前型号。",
         "url": "https://aistudio.google.com/docs/models"
       },
       {

@@ -2588,6 +2588,9 @@
       if (model.retirement_date && ["Retired","Deprecated"].includes(model.lifecycle)) items.push({date:model.retirement_date, model,
         status:model.lifecycle === "Retired" ? "已退役" : "计划退役", text:model.availability_note,
         detail:"Claude API 生命周期", url:model.lifecycle_source});
+      if (model.redirect_date) items.push({date:model.redirect_date, model,
+        status:"计划自动转向", text:model.availability_note,
+        detail:"API 型号迁移", url:model.lifecycle_source});
       return items;
     }).sort((a,b) => b.date.localeCompare(a.date) || a.model.name.localeCompare(b.model.name));
     $("priceCalendar").innerHTML = events.map(event => `<div class="price-event"><time datetime="${esc(event.date)}">${esc(event.date)} · ${esc(event.status)}</time><b>${esc(event.model.name)}</b><p>${esc(event.text)}<small>${esc(event.detail)} · ${link(event.url,"官方说明")}</small></p></div>`).join("");
