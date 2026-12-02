@@ -26,7 +26,7 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(self.snapshot, merge_aa_v5(raw, v5))
         self.assertEqual([b["id"] for b in raw["boards"]],
                          ["aa", "arena", "arena_webdev", "arena_agent", "livebench", "scale", "openrouter"])
-        self.assertEqual(sum(len(b["rows"]) for b in raw["boards"]), 233)
+        self.assertEqual(sum(len(b["rows"]) for b in raw["boards"]), 237)
         for board in raw["boards"]:
             self.assertEqual(urlsplit(board["source_url"]).scheme, "https")
             self.assertTrue(board["selection"] and board["cost_basis"])
@@ -71,7 +71,7 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(round(overall, 1), 84.0)
         neon = boards["livebench"]["rows"][0]
         self.assertEqual((neon["model"], neon["score"], neon["cost_usd"]), ("Gemini 4 Neon", 87.4, 2.654))
-        self.assertEqual(len(boards["scale"]["rows"]), 32)
+        self.assertEqual(len(boards["scale"]["rows"]), 35)
         manual = json.loads((folder / "manual-boards.json").read_text())
         in_scope = [r for r in manual["scale"]["rows"] if not r["model"].startswith("Muse Spark Open ")]
         for row, source in zip(boards["scale"]["rows"], in_scope, strict=True):
@@ -86,13 +86,13 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(full["source_ranks"], [1, 2, 2, 3])
         self.assertIn("Claude Fable 5.1 (Claude Code) high", full["top3"])
         self.assertEqual(raw["scale_highlight_updates"]["3"]["top1"], "Claude Opus 5 (Claude Code) xhigh (98.00%)")
-        self.assertEqual(boards["openrouter"]["source_updated_at"], "2026-11-27")
+        self.assertEqual(boards["openrouter"]["source_updated_at"], "2026-12-01")
 
     def test_cross_source_ranks_stay_within_each_source(self):
         cs = self.snapshot["cross_source"]
         board_ids = {b["id"] for b in self.snapshot["boards"]}
         self.assertTrue({c["id"] for c in cs["columns"]} <= board_ids)
-        self.assertEqual(len(cs["models"]), 30)
+        self.assertEqual(len(cs["models"]), 33)
         for col in cs["columns"]:
             ranks = sorted(m["cells"][col["id"]]["rank"] for m in cs["models"] if col["id"] in m["cells"])
             self.assertEqual(len(ranks), col["covered"])
@@ -121,6 +121,38 @@ class MarketSnapshotTests(unittest.TestCase):
             ranks = [c["rank"] for k, c in m["cells"].items() if k != "openrouter"]
             self.assertEqual(m["spread"], max(ranks) - min(ranks) if len(ranks) > 1 else None)
 
+    def test_new_releases_keep_identity_and_missing_evidence(self):
+        cross = {m["model"]: m for m in self.snapshot["cross_source"]["models"]}
+        self.assertEqual(cross["GLM-5.4"]["cells"], {})
+        self.assertIsNone(cross["GLM-5.4"]["spread"])
+        self.assertEqual(set(cross["Step 5"]["cells"]), {"aa5"})
+        self.assertFalse(cross["Step 5"]["open_weights"])
+        self.assertEqual(set(cross["Amazon Ergo 1.0"]["cells"]), {"aa5", "livebench"})
+        board = next(b for b in self.snapshot["boards"] if b["id"] == "aa5")
+        step = next(r for r in board["rows"] if r["model"] == "Step 5")
+        self.assertIsNone(step["prev_score"])  # Preview is a different release.
+        live = json.loads((CURRENT_RESEARCH / "livebench.json").read_text())
+        ergo = next(r for r in live["rows"] if r["slug"] == "ergo-1.0")
+        self.assertEqual(ergo["suites"]["browser"], 0)  # A measured zero stays in the denominator.
+        weights = live["weights"]
+        overall = sum(ergo["suites"][k] * w for k, w in weights.items()) / sum(weights.values())
+        self.assertEqual(round(overall, 3), ergo["overall_exact"])
+
+    def test_current_prices_and_retirement_are_not_historical_defaults(self):
+        models = {m["id"]: m for m in self.data["models"]}
+        for name in ("gemini-4-argon", "gemini-4-carbon"):
+            model = models[name]
+            self.assertEqual([model[k] for k in ("input", "cached", "output")], [4, .2, 20])
+            self.assertEqual([model["previous_price"][k] for k in ("input", "cached", "output")], [2, .1, 10])
+            self.assertNotIn("promo_end", model)
+        sol = models["gpt-5.6-sol"]
+        self.assertEqual([sol[k] for k in ("input", "cached", "output", "tier_input", "tier_cached", "tier_output")], [5, .5, 30, 10, 1, 45])
+        self.assertEqual(sol["max_input"], 922000)
+        retired = models["claude-sonnet-4-5-20250929"]
+        self.assertEqual(retired["lifecycle"], "Retired")
+        self.assertFalse(retired["current"] or retired["api_available"])
+        self.assertEqual(models["claude-opus-4-5-20251101"]["retirement_date"], "2027-01-22")
+
     def test_aa_v5_board_is_separate_and_traceable(self):
         boards = {b["id"]: b for b in self.snapshot["boards"]}
         self.assertEqual([b["id"] for b in self.snapshot["boards"]][:2], ["aa5", "aa"])
@@ -134,7 +166,8 @@ class MarketSnapshotTests(unittest.TestCase):
         argon = next(r for r in v5["rows"] if r["model"] == "Gemini 4 Argon")
         self.assertEqual(argon["cost_usd"], 7.0616)  # AA uses the December list price.
         retail = next(m for m in self.data["models"] if m["id"] == "gemini-4-argon")
-        self.assertEqual((retail["input"], retail["output"], retail["promo_end"]), (2, 10, "2026-11-30"))
+        self.assertEqual((retail["input"], retail["output"], retail["price_effective"]), (4, 20, "2026-12-01"))
+        self.assertEqual(retail["previous_price"]["valid_until"], "2026-11-30")
         self.assertIn("12-01", v5["note"])
         self.assertIsNone(v5["source_updated_at"])
         self.assertEqual(sum(c["weight"] for c in v5["methodology"]["categories"]), 100)
@@ -165,20 +198,20 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(rows[("Claude Opus 5.5", "max · 含回退")]["cost_usd"], 10.0364)
         self.assertIsNone(rows[("Muse Wonder Full", "max")]["cost_usd"])
         self.assertEqual(self.snapshot["highlights"][0]["board_id"], "aa5")
-        self.assertEqual(self.snapshot["changes"][0]["title"], "AA 更新编程评分，终端任务切换至 Terminal-Bench 4.1")
+        self.assertEqual(self.snapshot["changes"][0]["title"], "AA v5.0.2 补入 Step 5 正式版与 Amazon Ergo")
         titles = [c["title"] for c in self.snapshot["changes"]]
         self.assertEqual(len(titles), len(set(titles)))  # the AA note must not repeat a snapshot change
 
     def test_correct_model_costs_replace_old_panorama_estimates(self):
         rows = {r["model"]:r for r in self.data["external_leaderboards"]["four_family_matrix"]}
         self.assertIn("RLI #2 21.25%", rows["Claude Opus 5.5"]["scale_seal"])
-        self.assertIn("MultiChallenge #15 high (67.67 ±5.34)%", rows["Claude Haiku 5.5"]["scale_seal"])
-        self.assertIn("HLE Diamond #24 high · 未注明代理框架", rows["Grok 4.7"]["scale_seal"])
+        self.assertIn("MultiChallenge #15 high · 未注明代理框架 (67.67 ±5.34)%", rows["Claude Haiku 5.5"]["scale_seal"])
+        self.assertIn("HLE Diamond #26 high · 未注明代理框架", rows["Grok 4.7"]["scale_seal"])
         self.assertIn("未列出", rows["Gemini 3.5 Flash-Lite"]["scale_seal"])
         self.assertEqual({r["scale_snapshot"] for r in rows.values()}, {CURRENT_RESEARCH.name + " 核验"})
         self.assertIn("67.9 · $4.175/成功任务", rows["Grok 4.7"]["livebench_2"])
         self.assertIn("68.9 · $1.264/成功任务", rows["Claude Haiku 5.5"]["livebench_2"])
-        self.assertIn("6.36T tokens", rows["Claude Opus 5.5"]["openrouter"])
+        self.assertIn("7.1T tokens", rows["Claude Opus 5.5"]["openrouter"])
         self.assertIn("1519.8 ±5.0", rows["Gemini 4 Argon"]["arena"])
         self.assertEqual(len(self.data["rows"]), 169)
         self.assertEqual(self.data["aa_effort_evals"]["fetched_at"],

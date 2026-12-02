@@ -1,0 +1,161 @@
+{
+  "checked_at": "2026-12-03",
+  "pages": [
+    {
+      "id": "openai-pricing",
+      "url": "https://developers.openai.com/api/docs/pricing?latest-pricing-expanded=true",
+      "checked_at": "2026-12-03",
+      "sha256": "2970d2d4a4cb7003df2888c45b7a5fa93ac47216cf3cee233cf1f5e30ac84aa0"
+    },
+    {
+      "id": "openai-sol56",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "checked_at": "2026-12-03",
+      "sha256": "16f56dbbf6cd19ade0628864fba279156c2d32138846718715274e1b8df54d78"
+    },
+    {
+      "id": "openai-sol56-markdown",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol.md",
+      "checked_at": "2026-12-03",
+      "sha256": "811be9b4d82372f7b16e2bfbcc8e27467f2e24dc33297d67e189f5d45832ab64"
+    },
+    {
+      "id": "openai-changelog",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "checked_at": "2026-12-03",
+      "sha256": "d4f0315a20127b604131e1132f1f029753d01d27d5a5a4ca5eac594ed3f5c079"
+    },
+    {
+      "id": "google-pricing",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "checked_at": "2026-12-03",
+      "sha256": "e441940bb9211fbb173a5383ccfc3357a5b331a8b1d25ac6ea960c27908b2212"
+    },
+    {
+      "id": "google-changelog",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "checked_at": "2026-12-03",
+      "sha256": "827625462180f041ed65bddb4188895197bad75e2340775beffa7b3031f15b27"
+    },
+    {
+      "id": "google-live",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+      "checked_at": "2026-12-03",
+      "sha256": "217c35bcf04af95b770fea266e1f3241c7d2cd695c30268d15c31fd7cf43fec9"
+    },
+    {
+      "id": "google-translate",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+      "checked_at": "2026-12-03",
+      "sha256": "8c7754d6e83febbfa82775546df748388c247df6f2c46672c6ae4cd21cd87033"
+    },
+    {
+      "id": "claude-pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-03",
+      "sha256": "96bddf7bdc8cdbb32f63101e5eec3996dd804584609db272a9af3d33a44038f0"
+    },
+    {
+      "id": "claude-deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "checked_at": "2026-12-03",
+      "sha256": "e2e381e7997e462b2be4c1e5c056c48a68d2dee6e66e06014d0ff35c482f8811"
+    },
+    {
+      "id": "claude-changelog",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "checked_at": "2026-12-03",
+      "sha256": "3798ad2e4804c7412e16e871158630747a9818d300532a9ac43f1bc2e996cc2f"
+    },
+    {
+      "id": "meta-models",
+      "url": "https://dev.meta.ai/docs/models",
+      "checked_at": "2026-12-03",
+      "sha256": "a598b7cb0f396a8c9e1085e164e200dbe53766525063d7f980d7ae4a4b9f119e"
+    },
+    {
+      "id": "meta-pricing",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "checked_at": "2026-12-03",
+      "sha256": "6131007fdebb2bfa7ac4c56b16beea83fdd0e6c8a7968693dea7cd7861a94e11"
+    },
+    {
+      "id": "grok-models",
+      "url": "https://docs.x.ai/developers/models",
+      "checked_at": "2026-12-03",
+      "sha256": "efc12d275a9f86c1e47848ef13e2e24b8d799b4dfb74de127840470d9e8597d4"
+    },
+    {
+      "id": "grok-pricing",
+      "url": "https://docs.x.ai/developers/pricing",
+      "checked_at": "2026-12-03",
+      "sha256": "3e639ea4afb6ee0063c8dead56e3e8a8d5e6ebadb087dbcb821937c10b06eb41"
+    },
+    {
+      "id": "grok-changelog",
+      "url": "https://docs.x.ai/developers/release-notes",
+      "checked_at": "2026-12-03",
+      "sha256": "fc9f073c5d7f5d1cd3a0ab63f9c567eadaede99052f2f4fc7bbae28b1f74a9b1"
+    },
+    {
+      "id": "glm-model",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "checked_at": "2026-12-03",
+      "sha256": "3fc18a23fb09b0e4d5ffb52f82fc4b7cf8bed3e2705f1ae914e213e69a14b0a3"
+    },
+    {
+      "id": "glm-pricing",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "checked_at": "2026-12-03",
+      "sha256": "66a2817f8815c406c49ca64c478bdc86ebc921aae8811ea320fad42b69f324ae"
+    },
+    {
+      "id": "glm-release",
+      "url": "https://z.ai/blog/glm-5.4",
+      "checked_at": "2026-12-03",
+      "sha256": "1ccab50ac94ace8c7d2ca78dbb192b85ff08ed65e8593d5ff815c35c810ef5e8"
+    },
+    {
+      "id": "amazon-ergo",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "checked_at": "2026-12-03",
+      "sha256": "3733746fc439345ae20aaf0f9d2de641c8286a32295b68d6880c6c08e9015d46"
+    },
+    {
+      "id": "step-models",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/overview",
+      "checked_at": "2026-12-03",
+      "sha256": "270a804a97467e6720fe11b3e7642fb488135167cd7f6a1ecf19f28de6620271"
+    },
+    {
+      "id": "step-pricing",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "checked_at": "2026-12-03",
+      "sha256": "525169bf16c654c859cba1f7035fa42f5a53233633d1e0e1bfee4a69efb41aee"
+    },
+    {
+      "id": "vals-index",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "checked_at": "2026-12-03",
+      "sha256": "b3c8de6811388b3efca933fa2f4b0a3ade6c0313aa0ed9f1d17fb71f07d3fbe0"
+    },
+    {
+      "id": "vals-terminal",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "checked_at": "2026-12-03",
+      "sha256": "6748a9061217be3c3fbc89f539d37762ee6e5a4c8bd18cd510527a2219bd4db3"
+    },
+    {
+      "id": "epoch",
+      "url": "https://epoch.ai/frontiermath",
+      "checked_at": "2026-12-03",
+      "sha256": "b502ae6aba225c51dfda93cddfedfaebb46dc080231c9a45350f28473227ce7f"
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/blog/",
+      "checked_at": "2026-12-03",
+      "sha256": "1f41e26e088721285c1262bcf86a17e5614eacc48dae1cc523708ce38594213f"
+    }
+  ]
+}

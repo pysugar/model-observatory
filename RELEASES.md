@@ -238,6 +238,15 @@
 
 本次在 Mac 本地完成实现与验证；最终源码的本地 77 项单元测试、静态构建和完整 Chrome smoke 已通过。发布后本地 `main` 已快进同步到上述合并提交，核验时工作区干净。验收记录保存在忽略目录 `test-results/pr37-release/verification.json`，同目录保留预览 / 正式产物、probe 结果及响应头记录；临时预览与 GitHub artifact 不作为永久归档入口。
 
+## 2026-11-22 PR50 与 PR51 模型评测与能力图表
+
+| 已上线的改动 | 合并至 main（台北时间） | 正式发布与双入口验收 | Cloudflare 版本 |
+| --- | --- | --- | --- |
+| [PR #50](https://github.com/pysugar/model-observatory/pull/50) 刷新多机构评测、模型档案与价格 | 11-21 23:09 · `0c74d4cdfde8b8a98fa0961b4ea33c0d3cdbb61b` | [run 44917669824](https://github.com/pysugar/model-observatory/actions/runs/44917669824) 通过 | `68947b87-7e2e-4220-a797-36c1ce215cd9` |
+| [PR #51](https://github.com/pysugar/model-observatory/pull/51) 新增「基础测试 · 科学与编程」，四项成绩覆盖 26 个版本、87 个档位 | 11-22 00:53 · `060bd74720e60ec27833ad38b9cdba7f114c9135` | [run 44926986786](https://github.com/pysugar/model-observatory/actions/runs/44926986786) 通过 | `d55da7a3-ef17-4413-bd1c-2096f5ea8ced` |
+
+两次正式发布均通过 `verify` 和 `deploy`，发布流程逐一核对了两处正式入口与当次产物。11 月 22 日收尾时再次读取两个入口的 `version.json`，两处的源码和构建均为 `060bd74`，环境为 `release / main`，工作树标记为 clean，报告资料核查日为 11 月 21 日。[主站版本](https://models.localgpt.net/version.json) · [备用入口版本](https://model-observatory.openai-proxy-local.workers.dev/version.json)
+
 ## 2026-11-19 PR48 Gemini 4 Neon 与多机构评测刷新正式发布收束
 
 [PR #48](https://github.com/pysugar/model-observatory/pull/48) 已于 **2026-11-19 17:19:08（Asia/Taipei）** 合并，并经既有 `release` 环境完成正式发布。以下是这次更新的验收记录，不自动追随后续文档发布；最新线上提交以 [version.json](https://models.localgpt.net/version.json) 为准。

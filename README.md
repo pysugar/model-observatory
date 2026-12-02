@@ -18,7 +18,15 @@
 
 工程入口和功能决策维护在本页，跨机器协作规则见 [研究与协作边界](RESEARCH_WORKFLOW.md#当前维护入口与执行边界2026-10-26)，发布事实维护在 `RELEASES.md`。
 
-## 当前研究版（2026-11-28）
+## 当前研究版（2026-12-03）
+
+本期覆盖 **35 款目录模型、33 款跨榜对照型号与 110 条索引来源**，八张榜单共选录 **317 行**。数据口径、原始来源、复算与验证见 [12-03 研究记录](research/2026-12-03/README.md)，可直接打开[离线观测站](model-capability-cost.html)。本节记录本期研究内容，线上版本以[正式版本清单](https://models.localgpt.net/version.json)为准。
+
+- **价格与可用性**：Carbon / Argon 已恢复 $4 / $20，GPT-5.6 Sol 当前为 $5 / $30，缓存与长上下文费率同步更新。预算默认采用当前价，保留历史优惠对照与 Flash 3.8 的 12-31 优惠结束后情景。Sonnet 4.5 已退役，不再进入当前候选、替代推荐或可调用预算；Opus 4.5 标注 2027-01-22 计划退役。
+- **发布与跨厂参照**：补入 Amazon Ergo 1.0、Step 5 正式版和 GLM-5.4 的 API 可用性；Step 5 与 Preview 分开，GLM-5.4 综合成绩缺测留空。Gemini 4 Live / Translate 作为实时语音更新列出，不混入通用基准。
+- **多源评测**：AA v5.0.2 综合分与任务费用未变，30 档 Briefcase Elo 小幅调整。Arena 保留 11-22 / 11-23 测量日期，LiveBench 保留 11-06 题集并补入 Ergo，Scale HLE Diamond 选录 35 项，OpenRouter 更新至 12-01。未披露的代理框架不继承旧标注。
+
+## 上一期研究版（2026-11-28）
 
 本期覆盖 **35 款目录模型、30 款跨榜对照型号和 103 条索引来源**。八张榜单共选录 312 行，含保留原日期的 AA v4.3.2 历史榜。可直接打开[离线观测站](model-capability-cost.html)，或查看[本期来源、日期和复算方法](research/2026-11-28/README.md)。
 
@@ -31,11 +39,13 @@
 
 从[离线观察站](model-capability-cost.html)查看本轮变化。报告覆盖 **35 款目录模型、26 款跨榜对照型号、94 条索引来源**。本期新增的模型档案证据包括 LiveBench、Scale、Vals、Epoch、METR 和 OpenAI 的 MedChemBench。榜单日期、协议、费用单位、采集脚本及复算入口见 [11-21 研究记录](research/2026-11-21/README.md)。
 
+11 月 21 日上线评测与价格更新，11 月 22 日上线科学与编程图表。两次发布的提交、正式产物和双入口验收见 [PR #50 与 #51 发布记录](RELEASES.md#2026-11-22-pr50-与-pr51-模型评测与能力图表)。
+
 - LiveBench 的 11-06 题集补入 Gemini 4 Neon。它以 87.4 分居首，每成功任务 $2.654。Fable 5.2 和 GPT-6.2 Astra 均显示 84.9 分，分别为 $9.850 和 $1.941。
 - Arena 的 Text、WebDev、Agent 榜分别更新至 11-19、11-20、11-18。Scale 六张专项榜已重新读取，保留测试档位、运行环境及来源并列名次。
 - AA v5 本期选录 76 个配置。Argon high 仍为 50.41 分，但 AA 改用常规价后，每任务费用升至 $9.9466。价格预算按 Google 11-30 前的优惠价与 12-01 起的常规价分期显示。
 - Qwen4-Max 已补入跨厂对照。GPT-Live-1.1 实时语音与 Genie 4 世界模拟的进展和计价列在“本期更新”。社区实践沿用 [11-19 原页核对记录](research/2026-11-19/community-consensus.json)。
-- 在「分项能力 → 能力指数对比」可切换六个行业指数与 AA v5 的四项科学、编程测试。后者占总分 50%，图中按当前配置集合排名，模型明细和 CSV 同时给出原始百分比、总分权重及加权贡献。
+- 「分项能力 → 能力指数对比」可切换六个行业指数和「基础测试 · 科学与编程」。AA v5 总分来自九项基础测试，六个行业指数各有自己的权重。科研终端任务（15%）、物理难题（10%）、代码库编程（15%）和终端执行（10%）合占总分的 50%。每个版本的代表档按综合分选定，各列再按当前范围独立排名。模型明细和 CSV 可查看原始百分比、权重和加权贡献估算。
 
 ## 上一期项目状态（2026-11-19 Gemini 4 Neon、多机构评测刷新与社区最佳实践补全）
 
@@ -165,15 +175,15 @@ Artificial Analysis 于 2026-10-27 发布智能指数 v5：约 60% 权重改用�
 
 | 功能 / 数据结构 | 冻结输入与渲染入口 | 回归入口 |
 | --- | --- | --- |
-| 最新榜单、跨榜对照、官方价格日期提醒、主题选择 | [market-snapshot.json](research/2026-11-28/market-snapshot.json)（`research/2026-11-28/build_snapshot.py` 由各来源输入生成，含 `cross_source`）+ [aa-index-v5.json](research/2026-11-28/aa-index-v5.json)（`scripts/market_snapshot.py:merge_aa_v5` 插入 AA v5 页签）→ `market_snapshot`；`scripts/market_snapshot.py:refresh_panorama` 同步全景；`report.js:renderMarket` / `marketRows` / `marketExportRows` / `renderMarketIntro` / `renderCrossSource`；价格日历来自目录 `promo_end` / `future_*` | [test_market_snapshot.py](tests/test_market_snapshot.py)、`scripts/smoke.py:check_market_ui` |
+| 最新榜单、跨榜对照、官方价格日期提醒、主题选择 | [market-snapshot.json](research/2026-12-03/market-snapshot.json)（`research/2026-12-03/build_snapshot.py` 由各来源输入生成，含 `cross_source`）+ [aa-index-v5.json](research/2026-12-03/aa-index-v5.json)（`scripts/market_snapshot.py:merge_aa_v5` 插入 AA v5 页签）→ `market_snapshot`；`scripts/market_snapshot.py:refresh_panorama` 同步全景；`report.js:renderMarket` / `marketRows` / `marketExportRows` / `renderMarketIntro` / `renderCrossSource`；价格与可用性日历来自目录 `price_effective` / `previous_price` / `promo_end` / `future_*` / `retirement_date` | [test_market_snapshot.py](tests/test_market_snapshot.py)、`scripts/smoke.py:check_market_ui` |
 | 既有记录、AA 代表配置、Opus 独立证据 | `research/2026-10-15/aa-pair-*.json`、[tonebench-leaderboard.json](research/2026-10-15/tonebench-leaderboard.json)、[arena-web-extract.json](research/2026-10-15/arena-web-extract.json)；`research/2026-10-16/claude-catalog/claude-supplement.json`、`research/2026-10-16/opus55-coding-supplement.json`；后者进入 `opus_coding_evidence` | `tests/test_publish.py`、`scripts/smoke.py`；历史复算入口见下文 |
-| AA v5 发布系列、六域与逐档评测（默认视图） | [aa-v5-series.json](research/2026-11-28/aa-v5-series.json) → `aa_v5`（`build_report.py:build_aa_v5` / `v5_task_scores`）；`report.js` 顶部按版本装入，`TASK_DEFINITIONS_V5`、`sweetTasks`、档案任务轴随版本切换 | [test_aa_v5.py](tests/test_aa_v5.py)、[v5_smoke.py](scripts/v5_smoke.py) |
+| AA v5 发布系列、六域与逐档评测（默认视图） | [aa-v5-series.json](research/2026-12-03/aa-v5-series.json) → `aa_v5`（`build_report.py:build_aa_v5` / `v5_task_scores`）；`report.js` 顶部按版本装入，`TASK_DEFINITIONS_V5`、`sweetTasks`、档案任务轴随版本切换 | [test_aa_v5.py](tests/test_aa_v5.py)、[v5_smoke.py](scripts/v5_smoke.py) |
 | AA 六域、发布系列与五站全景 | [multi-benchmark-supplement.json](research/2026-10-19/multi-benchmark-supplement.json) → `aa_capability_indexes`、`aa_release_series`、`external_leaderboards`；`build_report.py:bind_panorama_capabilities`，`report.js:renderCapIndexChart` / `renderCapDetail`，计算/CSV 共用 `capScore` / `capRanking` / `capExportRows` | [test_capability_integrity.py](tests/test_capability_integrity.py)、[capability_smoke.py](scripts/capability_smoke.py) |
 | 44 配置底层子评测 | [aa-effort-evals.json](research/2026-10-20/aa-effort-evals.json) → `aa_effort_evals` 及精确 variant 的 `evalMetrics` / `evalSourceUrl`；构建中另保留并标注派生 `taskScores`；`effortRows` / `renderReasoningCharts`、`renderEffortScalingChart` | `tests/test_report_claims.py`、`tests/test_capability_integrity.py`、`scripts/capability_smoke.py`、`scripts/scaling_smoke.py` |
 | 原生档位建议 | [task-effort-guidance.json](research/2026-10-20/task-effort-guidance.json) → `task_effort_guidance`；`renderTaskAdvice`（`#taskEffortAdvice`） | [test_selection_guidance.py](tests/test_selection_guidance.py)、[selection_smoke.py](scripts/selection_smoke.py) |
 | 第三方方法导航、实战证据卡 | [practical-evidence.json](research/2026-10-20/practical-evidence.json) → `practical_evidence`；`report.js` 中 `#practicalEvidence`，静态说明 `report.template.html:#benchmarkGuide` | `scripts/capability_smoke.py`、`scripts/selection_smoke.py` |
 | 选档速查矩阵、官方/社区参考、避坑清单、象限分界 | `aa_release_series` 逐档数据 + `task_effort_guidance` + 编码行（Vulcan）；`report.js:renderSweetSpot` / `sweetPick` / `kneeOf` / `sweetRefs`，`taskQuadrant`；避坑数字用 `{{aa:…}}` 构建时解析；Python 参考实现 [sweet_spot.py](scripts/sweet_spot.py) | [test_sweet_spot.py](tests/test_sweet_spot.py)、`scripts/smoke.py:check_overview_ui` |
-| 模型档案（单模型 × 任务 × 档位、选档卡、避坑指南、深链） | [model-effort-profiles.json](research/2026-11-28/model-effort-profiles.json) → `model_effort_profiles`（构建校验 `build_report.py:check_model_profiles`）；`report.js:renderModelProfile` / `mpSeries` / `mpPick` / `mpStart` / `mpExplain` / `mpPitfalls` / `mpAlternatives`，AA 行复用 `upperHull` / `kneeOf` / `sweetThreshold`；Python 参考 `scripts/sweet_spot.py:profile_series` / `profile_pitfalls` | [test_model_profiles.py](tests/test_model_profiles.py)、`scripts/smoke.py:check_profile_ui` |
+| 模型档案（单模型 × 任务 × 档位、选档卡、避坑指南、深链） | [model-effort-profiles.json](research/2026-12-03/model-effort-profiles.json) → `model_effort_profiles`（构建校验 `build_report.py:check_model_profiles`）；`report.js:renderModelProfile` / `mpSeries` / `mpPick` / `mpStart` / `mpExplain` / `mpPitfalls` / `mpAlternatives`，AA 行复用 `upperHull` / `kneeOf` / `sweetThreshold`；Python 参考 `scripts/sweet_spot.py:profile_series` / `profile_pitfalls` | [test_model_profiles.py](tests/test_model_profiles.py)、`scripts/smoke.py:check_profile_ui` |
 | Computer Use、限定协议替代组合、三张经验卡 | [computer-use-evidence.json](research/2026-10-20/computer-use-evidence.json) → `computer_use_evidence`；`renderComputerUseEvidence`、`renderPitfallGuide` / `renderObservedConfig`；同一 `renderEffortScalingChart` 切换 OpenAI 曲线；`scalingRows` / `scalingPath`、`osworldSweepPoints` / `observedAlternatives` 负责差分、缺档和限定范围计算 | [test_computer_use.py](tests/test_computer_use.py)、[scaling_smoke.py](scripts/scaling_smoke.py) |
 
 建议记录含 `modelId`、`nativeEffort`、`taskType`、`evidenceType`、`sourceUrl`、`checkedAt`、`caveats` 和已知时的 `sampleSize` / `harness`；`support` 将官方支持与任务经验映射分开。Computer Use 使用 `openaiSweep`、`anthropicMax`、`geminiReference`、`grokReference`、`pitfallExperience`、`pitfallReminders` 独立分组。来源 URL、版本、统计量、原生档位与未知协议字段应随记录保存；未知保持 null，不借用相邻来源补齐。
@@ -267,6 +277,6 @@ python3 validate_report.py
 
 不同基准的费用、分数、样本和时间不可直接混算。AA 的任务时间是估算值；Vulcan 和 ToneBench 的耗时来自各自运行口径。缺失费用保持为空，失败不会被剔除。默认配置、混合回退、Ultra 与未确认档位单独标记；前沿仅是当前筛选内的点估计，不证明统计显著性。
 
-用户截图只证明选择器可见，不证明 API 授权或实际调用成功。Sonnet 4.5 已弃用但到 2026-11-30 才退役；Haiku 4.5 当前仍 Active。Haiku 4.5 / Sonnet 4.5 没有 effort 档位，Opus 4.5 的 thinking 预算独立于 effort；Opus / Sonnet 4.6 没有 xhigh。中文任务甜蜜点全部未实测。AA 中 Sonnet 4.5 的 1M 标注与当前官方 200k 不一致，规格和预算采用官方 200k / 64k，保留原始评测而不据此声称在当前窗口下复测过。
+用户截图只证明选择器可见，不证明 API 授权或实际调用成功。Sonnet 4.5 已于 2026-11-30 在 Claude API 退役；Opus 4.5 已弃用，计划于 2027-01-22 退役；Haiku 4.5 当前仍 Active。Haiku 4.5 / Sonnet 4.5 没有 effort 档位，Opus 4.5 的 thinking 预算独立于 effort；Opus / Sonnet 4.6 没有 xhigh。中文任务甜蜜点全部未实测。AA 中 Sonnet 4.5 的 1M 标注与当前官方 200k 不一致，规格和预算采用官方 200k / 64k，保留原始评测而不据此声称在当前窗口下复测过。
 
-官方 API 单价不能换算产品订阅额度。预算计算器固定各模型使用相同 token 数，未保证同任务同用量；推理输出计费，工具、缓存写入/存储、税费和重试另算。Google 优惠结束情景只应用已公布的 Google 价格，其余维持核验日价格。最初研究整理阶段未执行部署；PR14 的正式上线已另行完成，见 RELEASES.md，后续发布入口仍见 DEPLOYMENT.md。
+官方 API 单价不能换算产品订阅额度。预算计算器固定各模型使用相同 token 数，未保证同任务同用量；推理输出计费，工具、缓存写入/存储、税费和重试另算。尚有效优惠的结束后情景只使用已公布费率；历史对照仅还原明确留档的旧价。已退役型号不计算可调用预算，也不作替代推荐，历史成绩仍可查看。最初研究整理阶段未执行部署；PR14 的正式上线已另行完成，见 RELEASES.md，后续发布入口仍见 DEPLOYMENT.md。
