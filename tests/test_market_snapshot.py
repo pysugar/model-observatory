@@ -10,7 +10,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from build_report import CURRENT_RESEARCH
+from build_report import ADDENDUM, CURRENT_RESEARCH
 from scripts.market_snapshot import merge_aa_v5  # noqa: E402
 
 
@@ -23,7 +23,11 @@ class MarketSnapshotTests(unittest.TestCase):
     def test_sources_dates_and_missing_costs_survive_build(self):
         raw = json.loads((CURRENT_RESEARCH / "market-snapshot.json").read_text())
         v5 = json.loads((CURRENT_RESEARCH / "aa-index-v5.json").read_text())
-        self.assertEqual(self.snapshot, merge_aa_v5(raw, v5))
+        addendum = json.loads(ADDENDUM.read_text())
+        merged = merge_aa_v5(raw, v5)
+        expected = {**merged, "updates_reviewed_at": addendum["checked_at"],
+                    "changes": [*addendum["changes"], *merged["changes"]]}
+        self.assertEqual(self.snapshot, expected)
         self.assertEqual([b["id"] for b in raw["boards"]],
                          ["aa", "arena", "arena_webdev", "arena_agent", "livebench", "scale", "openrouter"])
         self.assertEqual(sum(len(b["rows"]) for b in raw["boards"]), 237)
@@ -202,7 +206,8 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(rows[("Claude Opus 5.5", "max · 含回退")]["cost_usd"], 10.0364)
         self.assertIsNone(rows[("Muse Wonder Full", "max")]["cost_usd"])
         self.assertEqual(self.snapshot["highlights"][0]["board_id"], "aa5")
-        self.assertEqual(self.snapshot["changes"][0]["title"], "AA v5.0.2 补入 Step 5 正式版与 Amazon Ergo")
+        late = len(json.loads(ADDENDUM.read_text())["changes"])
+        self.assertEqual(self.snapshot["changes"][late]["title"], "AA v5.0.2 补入 Step 5 正式版与 Amazon Ergo")
         titles = [c["title"] for c in self.snapshot["changes"]]
         self.assertEqual(len(titles), len(set(titles)))  # the AA note must not repeat a snapshot change
 
@@ -259,3 +264,19 @@ assert(!usesLongContextPrice({},999999));
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AddendumAndStaticSummaryTests(unittest.TestCase):
+    def test_addendum_is_newer_dated_and_visible_without_js(self):
+        addendum = json.loads(ADDENDUM.read_text())
+        self.assertGreater(addendum["checked_at"], CURRENT_RESEARCH.name)
+        for change in addendum["changes"]:
+            self.assertLessEqual(change["date"], addendum["checked_at"])
+            self.assertTrue(all(urlsplit(src["url"]).scheme == "https" for src in change["sources"]))
+        html = (ROOT / "model-capability-cost.html").read_text()
+        self.assertIn('<link rel="canonical" href="https://models.localgpt.net/">', html)
+        self.assertRegex(html, r'"@type":\s*"Dataset"')
+        noscript = html.split('<noscript><section class="static-summary"', 1)[1].split("</noscript>", 1)[0]
+        for model in addendum["catalog_models"]:
+            self.assertIn(model["name"], noscript)
+        self.assertNotIn("{{", html)

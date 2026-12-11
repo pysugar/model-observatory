@@ -22,6 +22,7 @@ from urllib.request import Request, urlopen
 from report_claims import render_claims
 
 ROOT = Path(__file__).resolve().parents[1]
+CANONICAL_URL = "https://models.localgpt.net/"  # a canonical link is metadata, not a loaded resource
 ASSETS = {"index.html", "report-data.json", "report-data.csv", "_headers"}
 FILES = ASSETS | {"version.json"}
 PROBE_USER_AGENT = "model-observatory-release-probe/1.0 (+https://github.com/pysugar/model-observatory)"
@@ -54,6 +55,9 @@ class Resources(HTMLParser):
         attrs = dict(attrs)
         require(tag not in {"iframe", "object", "embed", "form"}, f"Unexpected active element: {tag}")
         require(not any(k.startswith("on") for k in attrs), "Inline event handler needs review")
+        if tag == "link" and attrs.get("rel") == "canonical":
+            require(attrs.get("href") == CANONICAL_URL, "Canonical link must point at the production entry")
+            return
         if tag in {"script", "img", "link", "video", "audio", "source"}:
             require(not attrs.get("src") and not attrs.get("href"), "Report must have no external loaded resources")
 

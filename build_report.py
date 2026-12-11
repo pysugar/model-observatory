@@ -13,6 +13,8 @@ from scripts.market_snapshot import merge_aa_v5, refresh_panorama
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
+# Incremental catalog/news check on top of CURRENT_RESEARCH; boards keep their own dates.
+ADDENDUM = ROOT / "research" / "2026-12-11" / "addendum.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
@@ -94,6 +96,26 @@ def build_aa_v5(doc):
     }
 
 
+def apply_addendum_catalog(catalog, addendum):
+    """Patch and extend the catalog from a dated incremental check without rewriting older snapshots."""
+    if addendum["checked_at"] < CURRENT_RESEARCH.name:
+        raise ValueError("Addendum must not predate the current research snapshot")
+    by_id = {m["id"]: m for m in catalog["models"]}
+    for model_id, fields in addendum.get("catalog_patches", {}).items():
+        if model_id not in by_id:
+            raise ValueError(f"Addendum patches unknown model {model_id}")
+        by_id[model_id].update(fields)
+    for model in addendum["catalog_models"]:
+        if model["id"] in by_id:
+            raise ValueError(f"Addendum adds duplicate model {model['id']}")
+        model.setdefault("added_in", addendum["checked_at"])
+    catalog["models"].extend(addendum["catalog_models"])
+    catalog["sources"].extend(addendum["sources"])
+    for change in addendum["changes"]:
+        if not change.get("date") or not change["sources"] or not all(s["url"].startswith("https://") for s in change["sources"]):
+            raise ValueError(f"Addendum change needs a date and https sources: {change['title']}")
+
+
 def check_model_profiles(doc, catalog, multi, extra_releases=()):
     """The profile tab joins catalog, AA releases and guidance by id; every link must resolve."""
     catalog_ids = {m["id"] for m in catalog["models"]}
@@ -150,6 +172,8 @@ def build(output_dir=ROOT):
     supplement = read_json(CURRENT_RESEARCH / "catalog-supplement.json")
     catalog["models"].extend(supplement["models"])
     catalog["sources"].extend(supplement["sources"])
+    addendum = read_json(ADDENDUM)
+    apply_addendum_catalog(catalog, addendum)
     model_names = [m["name"] for m in catalog["models"]]
     profiles = []
     for path in sorted(RESEARCH.glob("aa-pair-*.json")):
@@ -291,6 +315,8 @@ def build(output_dir=ROOT):
     refresh_panorama(multi["external_leaderboards"], market, read_json(CURRENT_RESEARCH / "manual-boards.json"))
     # v5 is a separate, newer board; the panorama keeps its v4.3.2 references.
     market = merge_aa_v5(market, read_json(CURRENT_RESEARCH / "aa-index-v5.json"))
+    market = {**market, "updates_reviewed_at": addendum["checked_at"],
+              "changes": [*addendum["changes"], *market["changes"]]}
     for index, row in enumerate(rows):
         row["id"] = index
     data = {
@@ -312,7 +338,7 @@ def build(output_dir=ROOT):
         "aa_v5": aa_v5,
         "external_leaderboards": multi["external_leaderboards"],
         "market_snapshot": market,
-        "meta": {"reviewed_at": market["reviewed_at"], "original_rows": 121,
+        "meta": {"reviewed_at": market["reviewed_at"], "updates_reviewed_at": market["updates_reviewed_at"], "original_rows": 121,
                  "tonebench_sha256": tone_hash, "tonebench_fingerprint": tone["provenance"],
                  "not_run": "未做新的模型调用或中文任务实验；使用公开基准与官方证据。"},
     }

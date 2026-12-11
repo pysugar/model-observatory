@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-11",
+  "based_on": "2026-12-03",
+  "scope": "增量核查：12-03 之后的官方发布、价格与可用性。八张榜单的数据与日期沿用 12-03 快照，未重新采集。",
+  "catalog_models": [
+    {
+      "id": "muse-ember-1.1",
+      "name": "Muse Ember 1.1",
+      "short": "Ember 1.1",
+      "vendor": "Meta",
+      "current": true,
+      "color": "#0284c7",
+      "context": 1048576,
+      "max_output": 524288,
+      "context_kind": "shared",
+      "context_note": "输入与输出共享1,048,576；独立最大输出524,288。",
+      "input_modalities": "文本、图像、音频、视频、PDF",
+      "output_modalities": "文本",
+      "efforts": "minimal / low / medium / high / xhigh / max",
+      "default_effort": "max",
+      "input": 0.07,
+      "cached": 0.002,
+      "output": 0.35,
+      "price_checked": "2026-12-11",
+      "source": "https://dev.meta.ai/docs/muse-ember",
+      "price_source": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "role": "闭源低成本执行与子代理；官方标为新项目推荐版本",
+      "price_note": "仅 Standard；任意上下文长度同价，没有 1.0 的 >200k 整次 ×3 阶梯。Model API 免费试用至 12-15 23:59（太平洋时间），试用期限 150 RPM / 3M TPM。",
+      "availability_note": "12-08 发布；Model API 与 Muse Code，另经 Google Cloud、Cloudflare、OpenRouter、Vercel 等提供。AA 逐档成绩尚未入库，档位图表仍为 1.0。"
+    }
+  ],
+  "catalog_patches": {
+    "muse-ember-1.0": {
+      "availability_note": "官方文档现以 1.1 为新项目推荐版本；1.0 仍列在 Standard 型号中，未见弃用日期（12-11 核查）。"
+    }
+  },
+  "sources": [
+    {"id": "DEC11_EMBER11", "type": "官方", "title": "Muse Ember 1.1 发布说明", "url": "https://research.meta.ai/blog/muse-ember-1-1", "status": "本次已读", "note": "12-08 发布；$0.07 / $0.35，较 1.0 低 30%，无长上下文加价。", "accessed": "2026-12-11"},
+    {"id": "DEC11_META_PRICING", "type": "官方", "title": "Meta Model API 定价", "url": "https://dev.meta.ai/docs/pricing-rate-limits", "status": "本次已读", "note": "1.1：$0.07 / $0.002 / $0.35，免费试用至 12-15；1.0 仍为 $0.10 / $0.004 / $0.50 并保留 >200k 阶梯。", "accessed": "2026-12-11"},
+    {"id": "DEC11_EMBER_DOC", "type": "官方", "title": "Muse Ember 型号文档", "url": "https://dev.meta.ai/docs/muse-ember", "status": "本次已读", "note": "1.1 与 1.0 同为 1,048,576 上下文、524,288 输出，minimal–max，默认 max。", "accessed": "2026-12-11"},
+    {"id": "DEC11_AA_EMBER11", "type": "第三方评测", "title": "AA：Muse Ember 1.1 分析", "url": "https://artificialanalysis.ai/articles/muse-ember-1-1", "status": "本次已读", "note": "max 档 41 分（整数）、每任务约 $0.08；幻觉率随作答增多而上升。", "accessed": "2026-12-11"},
+    {"id": "DEC11_CODEX", "type": "官方", "title": "Codex 更新日志", "url": "https://learn.chatgpt.com/docs/changelog", "status": "本次已读", "note": "12-02 起 Codex 选择器移除 GPT-5.6 Sol / Terra，12-23 起旧线程自动切换。", "accessed": "2026-12-11"},
+    {"id": "DEC11_AI4SCI", "type": "第三方评测", "title": "Scale AI4Sci-Bench", "url": "https://labs.scale.com/blog/ai4sci", "status": "本次已读", "note": "12-07；100 道计算科研任务，每配置 3 次；未公布框架与费用。", "accessed": "2026-12-11"}
+  ],
+  "changes": [
+    {
+      "date": "2026-12-08",
+      "title": "Muse Ember 1.1：单价降 30%，取消长上下文阶梯",
+      "body": "Meta 于 12-08 发布 muse-ember-1.1，每百万输入 / 缓存 / 输出为 $0.07 / $0.002 / $0.35，任意上下文长度同价；1.0 仍为 $0.10 / $0.004 / $0.50，且 >200k 输入整次 ×3。上下文、输出上限与 minimal–max 档位和 1.0 相同。Model API 免费试用至 12-15（太平洋时间）。AA 总榜显示 max 档 41 分、每任务 $0.0773，1.0 的 max 档为 36.09 分；AA 同时指出幻觉率从 17.4% 升至 24.2%，原因是作答更多。逐档数据尚未入库，本页图表与档位建议仍按 1.0。",
+      "sources": [
+        {"label": "Meta 发布说明", "url": "https://research.meta.ai/blog/muse-ember-1-1"},
+        {"label": "Meta 定价", "url": "https://dev.meta.ai/docs/pricing-rate-limits"},
+        {"label": "AA 分析", "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"},
+        {"label": "AA 总榜", "url": "https://artificialanalysis.ai/leaderboards/models"}
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Scale AI4Sci-Bench：Astra 6.2 high 与 max 同为 24.3%",
+      "body": "Scale 发布 100 道计算科研任务，每个配置做 3 次、单次最长 8 小时。GPT-6.2 Astra 的 high 与 max 单次通过率都是 24.3%；Fable 5.2 两档为 20.3% / 16.7%，Gemini 4 Neon 为 14.3%（正文未注明档位）。31 道题没有任何配置通过。Scale 记录了 15 份判为通过、但结论与产出文件矛盾的提交（14 份来自 Gemini），仍按通过计。来源未公布代理框架与费用，本页不把它纳入成本计算。",
+      "sources": [
+        {"label": "Scale 方法与结果", "url": "https://labs.scale.com/blog/ai4sci"},
+        {"label": "Scale 榜单", "url": "https://labs.scale.com/ai4science"}
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "title": "Codex 移除 GPT-5.6 Sol / Terra，12-23 起旧线程自动切换",
+      "body": "OpenAI 更新日志称，12-02 起多数用户的 Codex 模型选择器不再提供 GPT-5.6 Sol 和 GPT-5.6 Terra。12-23 起，受影响的线程在下一次发消息时分别切换到 GPT-6.2 Sol 和 GPT-6.1 Terra。这是 Codex 产品的变更；本次没有核查 API 是否同步弃用，API 价格仍以官方模型页为准。",
+      "sources": [
+        {"label": "Codex 更新日志", "url": "https://learn.chatgpt.com/docs/changelog"}
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Qwen4-35B-A3B 开放权重；GLM-5.4 登陆 Bedrock",
+      "body": "Qwen4-35B-A3B 以 Apache-2.0 开放权重，每 token 激活约 3.8B，1M 上下文，支持文本、图像、视频输入；它不在本站五厂目录内，也还没有本站采用的独立综合分。同日 AWS 向符合条件的企业客户提供 GLM-5.4，走 US 与 Global 跨区域推理配置，1M 上下文、128K 输出；Bedrock 价格本次未核实，Z.AI 官方 API 价格见 12-03 记录。",
+      "sources": [
+        {"label": "Qwen4 发布（Hugging Face）", "url": "https://huggingface.co/blog/qwen4"},
+        {"label": "AWS 公告", "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"}
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Google 发布 Nano Banana 3 与 Gemini Transcribe 1",
+      "body": "Nano Banana 3（12-08）在 Gemini API 付费层提供图层拆分、透明背景和可编辑文字的 SVG 输出。Gemini Transcribe 1（12-10）单次可转写最长 8 小时音频，最多 8 人的说话人区分只适用于 15 分钟以内的录音；实时版 Transcribe Live 1 同时上线。两者是图像与语音模型，不借用通用模型的基准成绩；单价本次未在官方定价页核实。",
+      "sources": [
+        {"label": "Nano Banana 3 发布", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"},
+        {"label": "Gemini Transcribe 1 发布", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"}
+      ]
+    }
+  ]
+}
