@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_report import CURRENT_RESEARCH
+from build_report import ADDENDUM, CURRENT_RESEARCH
 from sweet_spot import PRESETS, picks, profile_alternatives, profile_pitfalls, profile_series  # noqa: E402
 
 
@@ -26,7 +26,10 @@ class ModelProfileTests(unittest.TestCase):
         catalog = {m["id"]: m for m in self.data["models"]}
         ids = [m["id"] for m in self.doc["models"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(set(ids), set(catalog))
+        # Models added by a later addendum have no frozen per-effort AA data yet.
+        late = {m["id"] for m in json.loads(ADDENDUM.read_text())["catalog_models"]}
+        self.assertFalse(late & set(ids))
+        self.assertEqual(set(ids), set(catalog) - late)
         for vendor in ("Anthropic", "OpenAI", "Google", "Meta", "xAI"):
             self.assertTrue(any(catalog[m["id"]]["vendor"] == vendor and m["tier"] == "main" for m in self.doc["models"]), vendor)
         # The user asked for the GPT-5.6 generation as well.

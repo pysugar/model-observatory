@@ -204,7 +204,7 @@ def check_v5_views(page, data, origin, output):
     page.locator('[data-panel="overview"]').click()
     expect(page.locator("#vendorCoverage .vendor-card")).to_have_count(5)
     # Footer and hero dates both follow the snapshot review date, so neither goes stale on refresh.
-    expect(page.locator("#footerDate")).to_have_text(data["market_snapshot"]["reviewed_at"])
+    expect(page.locator("#footerDate")).to_have_text(data["market_snapshot"].get("updates_reviewed_at", data["market_snapshot"]["reviewed_at"]))
     factbook = "https://www.modelfactbook.com/"
     referral = "?utm_source=model-observatory&utm_medium=referral&utm_content="
     for selector, path in (("#crossSource", "model-family-checkpoint-version/" + referral + "cross-source"),

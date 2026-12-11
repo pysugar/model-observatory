@@ -2559,9 +2559,10 @@
   function renderMarketIntro() {
     $("snapshotDate").textContent = market.reviewed_at;
     $("reviewDate").textContent = `${market.reviewed_at} 核验`;
-    $("footerDate").textContent = market.reviewed_at;
+    const updatedAt = market.updates_reviewed_at || market.reviewed_at;
+    $("footerDate").textContent = updatedAt;
     $("heroNewsText").textContent = market.changes[0]?.title || "查看本期更新";
-    document.querySelector(".edition b").textContent = market.reviewed_at.slice(5).replace("-", " / ");
+    document.querySelector(".edition b").textContent = updatedAt.slice(5).replace("-", " / ");
     $("heroStats").innerHTML = [[market.boards.length,"主流榜单"],[DATA.models.length,"规格型号"],[Object.keys(DATA.aa_effort_evals.variants).length,"已测档位"],[market.boards.reduce((n,b)=>n+b.rows.length,0),"榜单选录"]].map(([value,label]) => `<span><b>${value}</b>${label}</span>`).join("");
     $("heroSignals").innerHTML = market.highlights.map(item => {
       const board = market.boards.find(b => b.id === item.board_id), row = board.rows.find(r => r.id === item.row_id);
@@ -2575,7 +2576,8 @@
     $("boardButtons").querySelectorAll("button").forEach(button => button.addEventListener("click", () => selectMarketBoard(button.dataset.board)));
     $("marketUpdates").innerHTML = market.changes.map((change,i) => {
       const sources = (change.sources || []).map(s => link(s.url, s.label)).join(" · ");
-      return `<div class="research-update"><span class="update-index">0${i+1}</span><div><h4>${esc(change.title)}</h4><p>${esc(change.body)}</p>${sources ? `<p class="small">${sources}</p>` : ""}</div></div>`;
+      const dated = change.date ? `<time class="update-date" datetime="${esc(change.date)}">${esc(change.date.slice(5))}</time> ` : "";
+      return `<div class="research-update"><span class="update-index">${String(i+1).padStart(2,"0")}</span><div><h4>${dated}${esc(change.title)}</h4><p>${esc(change.body)}</p>${sources ? `<p class="small">${sources}</p>` : ""}</div></div>`;
     }).join("");
     const events = DATA.models.flatMap(model => {
       const items=[];

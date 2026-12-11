@@ -6,6 +6,15 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="模型观测站：对照 Artificial Analysis、Arena、LiveBench、Scale 与 OpenRouter，比较 AI 模型能力、推理档位和真实成本。每项数据保留来源与日期。">
   <title>模型观测站 · Model Observatory｜AI 模型能力与成本</title>
+  <link rel="canonical" href="https://models.localgpt.net/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="模型观测站 · Model Observatory">
+  <meta property="og:title" content="模型观测站｜AI 模型能力、推理档位与真实成本">
+  <meta property="og:description" content="对照 Artificial Analysis、Arena、LiveBench、Scale 与 OpenRouter，比较 OpenAI、Anthropic、Google、xAI、Meta 模型的能力、推理档位和 API 成本。发布与价格核查至 {{edition:updates}}。">
+  <meta property="og:url" content="https://models.localgpt.net/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"模型观测站 · Model Observatory","alternateName":"Model Observatory","description":"AI 模型能力与成本对照：汇集 Artificial Analysis、Arena、LiveBench、Scale SEAL、Vals 与 OpenRouter 的公开评测，以及各厂商官方 API 价格与生命周期。每项数据保留来源链接与核验日期。","url":"https://models.localgpt.net/","inLanguage":"zh-CN","dateModified":"{{edition:updates}}","isAccessibleForFree":true,"keywords":["AI 模型对比","LLM 价格","推理档位","Artificial Analysis","LMArena","LiveBench","模型选型"],"variableMeasured":["AA 智能指数","Arena 评分","LiveBench 分数","每任务费用（USD）","API 单价（USD / 百万 token）"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://models.localgpt.net/report-data.json"},{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://models.localgpt.net/report-data.csv"}]}</script>
   <style>/* REPORT_CSS */</style>
 </head>
 <body>
@@ -38,6 +47,7 @@
   <button role="tab" id="tab-evidence" aria-controls="evidence" aria-selected="false" data-panel="evidence" tabindex="-1">证据与方法</button>
 </nav><nav id="pageToc" class="page-toc" aria-label="本页目录"></nav></div>
 <main id="report-main">
+{{static:summary}}
 <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
   <section id="latestBenchmarks" class="latest-section" aria-labelledby="latest-heading" data-toc="最新榜单">
     <div class="section-heading latest-heading"><div><span class="eyebrow">01 / THE MODEL LANDSCAPE</span><h2 id="latest-heading">把分数放回它的评测里。</h2><p>综合能力、人类偏好、真实代理会话、长程任务与调用热度，分别看，再对照看。</p></div><span class="snapshot-label"><span class="status-dot"></span> 本期核验 <span id="snapshotDate">{{edition:date}}</span></span></div>
@@ -58,7 +68,7 @@
         <details id="boardMethod" class="market-method" hidden><summary>新版计算方式</summary><div id="boardMethodBody"></div></details>
       </div>
       <aside class="research-rail" aria-label="本期更新与价格日历">
-        <article class="rail-card" id="editionUpdates" data-toc="本期更新"><span class="eyebrow">RESEARCH NOTES</span><h3>本期更新</h3><div id="marketUpdates"></div></article>
+        <article class="rail-card" id="editionUpdates" data-toc="本期更新"><span class="eyebrow">RESEARCH NOTES</span><h3>本期更新</h3><p class="small muted">发布与价格动态核查至 {{edition:updates}}；八张榜单沿用 {{edition:date}} 快照，各自保留来源日期。</p><div id="marketUpdates"></div></article>
         <article class="rail-card price-calendar"><span class="eyebrow">PRICE & AVAILABILITY</span><h3>价格与可用性</h3><div id="priceCalendar"></div><button data-jump="specs" class="inline-button">按当前价格估算预算 →</button></article>
       </aside>
     </div>
@@ -189,7 +199,7 @@
 
   <div data-aa-version="v5">
   <div class="section-heading" id="task-routing-heading-v5"><h2>按任务类型选型</h2><p>复杂问题解决 · 编程工程 · 方案设计 · 长文档研究。{{edition:date}} 整合更新：结合 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA v5.0.2（9 项评测）</a>、<a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain" target="_blank" rel="noopener">AA Coding Agent Index</a>、Arena（Text {{edition:arena}}、WebDev {{edition:arena_webdev}}、Agent {{edition:arena_agent}}）、LiveBench 2.0、Vals Index v2.2、Scale SEAL 与五厂最新工程指南整理。“甜蜜点”综合考量质量、端到端总费用、墙钟耗时与脚手架约束。</p></div>
-  <p class="task-guide-intro"><strong>2026-11 跨家族选型主线：</strong>高性价比日常编程与多步代理优先 <strong>GPT 6.2 Sol <code>medium / high</code></strong>（升级前与 6.1 Sol 对照代码问答与易引导性）或 <strong>Gemini 4 Hydrogen <code>high</code></strong>；中高端编码代理、长 PDF 与速度均衡主力首选 <strong>Gemini 4 Neon <code>high / xhigh</code></strong>（AA Coding Agent 59、Arena Agent #3）与 <strong>Claude Opus 5.5 <code>medium / high</code></strong>；极限架构规划、最难排障与长程交付上限看 <strong>Claude Fable 5.2 <code>high / xhigh</code></strong>（Claude Code 从 <code>medium</code> 起步）与 <strong>GPT 6.2 Astra <code>high / xhigh</code></strong>；高吞吐轻量路由与提取优先 <strong>Muse Ember <code>xhigh / max</code></strong>（注意 &gt;200k 三倍价）、<strong>Haiku 5.5 <code>low</code></strong> 或 <strong>Luna 6 <code>low</code></strong>。</p>
+  <p class="task-guide-intro"><strong>2026-11 跨家族选型主线：</strong>高性价比日常编程与多步代理优先 <strong>GPT 6.2 Sol <code>medium / high</code></strong>（升级前与 6.1 Sol 对照代码问答与易引导性）或 <strong>Gemini 4 Hydrogen <code>high</code></strong>；中高端编码代理、长 PDF 与速度均衡主力首选 <strong>Gemini 4 Neon <code>high / xhigh</code></strong>（AA Coding Agent 59、Arena Agent #3）与 <strong>Claude Opus 5.5 <code>medium / high</code></strong>；极限架构规划、最难排障与长程交付上限看 <strong>Claude Fable 5.2 <code>high / xhigh</code></strong>（Claude Code 从 <code>medium</code> 起步）与 <strong>GPT 6.2 Astra <code>high / xhigh</code></strong>；高吞吐轻量路由与提取优先 <strong>Muse Ember <code>xhigh / max</code></strong>（1.0 注意 &gt;200k 三倍价；12-08 发布的 1.1 单价低 30% 且无此阶梯，逐档成绩待入库）、<strong>Haiku 5.5 <code>low</code></strong> 或 <strong>Luna 6 <code>low</code></strong>。</p>
   <p class="evidence-legend"><span class="evidence-badge basis-measured">公开实测</span> 有 AA v5 / 多机构同口径评测支持；<span class="evidence-badge basis-official">官方起点</span> 来自厂商最新文档建议；<span class="evidence-badge basis-inferred">工程最佳实践</span> 结合社区轨迹实测与脚手架经验。</p>
   <div class="table-scroll task-table-wrap"><table class="task-table" id="engineering-guide-v5" aria-describedby="engineering-guide-note-v5"><caption>软件工程、方案设计与复杂问题求解 · 9 类核心任务（2026-11 v5 视图）</caption><thead><tr><th scope="col">任务类型</th><th scope="col">默认主力 / reasoning 甜蜜点</th><th scope="col">跨家族主力与兼容替代</th><th scope="col">升档、换模型与脚手架条件</th><th scope="col">依据与限制</th></tr></thead><tbody>
     <tr><th scope="row">代码库理解、技术问答与接口梳理<span class="task-detail">Code Comprehension &amp; Docs</span></th><td data-label="默认主力 / reasoning 甜蜜点"><strong>GPT 6.1 Sol <code>low / medium</code></strong><br><strong>Gemini 4 Hydrogen <code>medium / high</code></strong></td><td data-label="跨家族主力与兼容替代">Gemini 4 Neon <code>medium</code>（${{aa5:gemini-4-neon:medium:costPerTask:2}}） · Claude Opus 5.5 <code>medium</code> · Muse Ember <code>max</code>（${{aa5:muse-ember:max:costPerTask:2}}）</td><td data-label="升档、换模型与脚手架条件">AA 评测显示 Sol 6.2 在 SWE-Atlas-QnA 较 6.1 下降 14 分，代码问答类任务切 6.2 前须先回归；涉及隐含状态机或跨服务契约时升 Neon <code>high</code> 或 Opus 5.5 <code>high</code>。</td><td data-label="依据与限制"><span class="evidence-badge basis-measured">AA v5＋Coding Agent 分析</span><span class="task-detail">Hydrogen medium ${{aa5:gemini-4-hydrogen:medium:costPerTask:2}}、Neon medium ${{aa5:gemini-4-neon:medium:costPerTask:2}}；Ember 拒答率高，仅适合有明确原文的定位。</span></td></tr>
@@ -566,7 +576,7 @@
   <div class="section-heading"><h2>可追溯来源</h2><p>以下列出图表、规格和主要结论的原始来源。解读厂商对测试条件和适用范围的说明，可参阅 <a href="https://www.modelfactbook.com/how-to-read-a-model-card/?utm_source=model-observatory&amp;utm_medium=referral&amp;utm_content=evidence" target="_blank" rel="noopener">Model Factbook 的模型卡阅读指南</a>。</p></div><div id="sourceList"></div>
   <details class="note-box"><summary>复算与文件说明</summary><p>主 HTML 含全部数据、样式与脚本，可单独离线打开。旁边的 <code>report-data.json</code> 与 <code>report-data.csv</code> 保存完整数据；<code>report-content.json</code> 保存官方规格与说明；<code>build_report.py</code> 负责从原始快照重建。原 121 条字段和值未改写。</p><p>前沿定义：在当前基准、横轴和筛选中，如果另一个可参与配置的成本/时间不高于本点、分数不低于本点，且至少一项严格更好，则本点受支配。这个点估计前沿不检验显著性，也不代表所有未测配置。</p><p id="integrityNote" class="mono"></p></details>
 </section>
-<footer><p>报告更新：<span id="footerDate">{{edition:date}}</span>（Asia/Taipei）；覆盖 Google、Meta、xAI、OpenAI、Anthropic 公开评测；Meta 仅主流闭源系列。各基准使用各自明确标注的快照，所有筛选与计算在本地完成。候选与建议仅供公共工程与研究选型参考，落地前请结合真实业务样本与中文盲评验收。</p><p><a href="https://www.modelfactbook.com/" target="_blank" rel="noopener">Model Factbook · 查阅 AI 模型资料与出处</a></p><!-- BUILD_INFO --></footer>
+<footer><p>报告更新：<span id="footerDate">{{edition:updates}}</span>（Asia/Taipei）；榜单数据核验：{{edition:date}}；覆盖 Google、Meta、xAI、OpenAI、Anthropic 公开评测；Meta 仅主流闭源系列。各基准使用各自明确标注的快照，所有筛选与计算在本地完成。候选与建议仅供公共工程与研究选型参考，落地前请结合真实业务样本与中文盲评验收。</p><p><a href="https://www.modelfactbook.com/" target="_blank" rel="noopener">Model Factbook · 查阅 AI 模型资料与出处</a></p><!-- BUILD_INFO --></footer>
 </main>
 <noscript>请启用 JavaScript 查看交互图表、完整规格和数据表；静态结论仍可阅读。</noscript>
 <script id="report-data" type="application/json">REPORT_DATA_JSON</script>

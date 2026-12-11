@@ -6,12 +6,51 @@ from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 
 
+def _money(value):
+    return "—" if value is None else f"${value:g}"
+
+
+def _summary_row(m):
+    context = f"{m['context']:,}" if m.get("context") else "—"
+    return (f'<tr><th scope="row">{escape(m["name"])}</th><td>{escape(m["vendor"])}</td>'
+            f"<td>{_money(m.get('input'))}</td><td>{_money(m.get('output'))}</td>"
+            f"<td>{context}</td><td>{escape(m.get('price_checked') or '—')}</td></tr>")
+
+
+def _summary_change(c):
+    date = f'<time datetime="{escape(c["date"])}">{escape(c["date"])}</time> ' if c.get("date") else ""
+    return f"<li>{date}{escape(c['title'])}</li>"
+
+
+def static_summary(data):
+    """Plain-HTML digest for readers and crawlers that do not run JavaScript; values come from the same data."""
+    market = data["market_snapshot"]
+    updated = market.get("updates_reviewed_at", market["reviewed_at"])
+    models = [m for m in data["models"] if m.get("current") and m.get("lifecycle") != "Retired"]
+    return (
+        '<noscript><section class="static-summary" aria-labelledby="static-summary-heading">'
+        '<h2 id="static-summary-heading">本页要点（无需 JavaScript）</h2>'
+        f'<p>发布与价格核查至 {escape(updated)}；榜单数据沿用 {escape(market["reviewed_at"])} 快照，各榜单保留来源日期。'
+        '交互图表、档位曲线与预算工具需要启用 JavaScript；完整数据见 '
+        '<a href="report-data.json">JSON</a> 与 <a href="report-data.csv">CSV</a>。</p>'
+        f'<h3>本期更新</h3><ul>{"".join(_summary_change(c) for c in market["changes"][:8])}</ul>'
+        f'<h3>当前型号 API 标准单价（{len(models)} 款，USD / 百万 token）</h3>'
+        '<table><thead><tr><th scope="col">型号</th><th scope="col">厂商</th><th scope="col">输入</th>'
+        '<th scope="col">输出</th><th scope="col">上下文</th><th scope="col">价格核验</th></tr></thead>'
+        f'<tbody>{"".join(_summary_row(m) for m in models)}</tbody></table>'
+        '<p>阶梯价、缓存、优惠与退役日期以页面内各型号说明为准；“—”表示无公开 API 单价或未核实。</p>'
+        '</section></noscript>')
+
+
 def render_claims(text, data):
+    if "{{static:summary}}" in text:
+        text = text.replace("{{static:summary}}", static_summary(data))
     if "{{edition:" in text:
         market = data["market_snapshot"]
         boards = {b["id"]: b for b in market["boards"]}
         reviewed = market["reviewed_at"]
-        edition = {"date": reviewed, "issue": reviewed[5:].replace("-", " / "), "headline": market["changes"][0]["title"],
+        updated = market.get("updates_reviewed_at", reviewed)
+        edition = {"date": reviewed, "updates": updated, "issue": updated[5:].replace("-", " / "), "headline": market["changes"][0]["title"],
                    "aa_count": len(boards["aa5"]["rows"]), "hle_count": len(boards["scale"]["rows"])}
         for key in ("arena", "arena_webdev", "arena_agent", "openrouter"):
             edition[key] = boards[key]["source_updated_at"][5:]
