@@ -2468,7 +2468,7 @@
   function marketExportRows(board, rows) {
     return rows.map(row => ({...row, source:board.name, metric:board.metric, unit:board.unit,
       version:board.version, cost_basis:board.cost_basis, source_updated_at:board.source_updated_at,
-      checked_at:board.checked_at, source_url:row.source_url || board.source_url}));
+      checked_at:row.checked_at || board.checked_at, source_url:row.source_url || board.source_url}));
   }
   // END MARKET_MATH
 
