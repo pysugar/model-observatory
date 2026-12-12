@@ -41,12 +41,21 @@
 - “本期要点”与“按任务类型选型”的编辑性文字仍基于 12-03 逐档数据，未改写为 6.3 Astra。
 - 能力—成本象限的横轴是 AA 每任务加权成本（按 API token 单价 × 实际 token），不反映订阅额度。
 
+## 模型档案占位（12-12 下午）
+
+GPT-6.3 Astra 发布次日，AA 还没有逐档成本，档案页先占位，等评测补齐再换成实测曲线：
+
+- 新档位层级“新发布 · 档案占位”，排在“当前主力”之后；6.2 Astra 仍是“当前主力”，直到 6.3 有逐档数据。
+- `aaRelease` 为空，所以选档速查、甜蜜点、避坑和替代表都不含 6.3；档案页顶部显示“暂定”说明。
+- 证据 7 条，均于 12-12 打开原页核对：AA 发布页整数分、OpenAI 发布页（厂商自报，表内未注明档位）、迁移指南、persistent 推理指南、Vals 首测（推荐从 high 起步）、CodeRabbit 代码审查首测、OpenAI 开发者论坛早期反馈（个人报告，未复现）。
+- 冻结的 `2026-12-03/model-effort-profiles.json` 未改动。
+
 ## 构建与检查
 
 ```
 python3 research/2026-12-12/build_backfill.py
 python3 build_report.py
-python3 -m unittest discover -s tests      # 85 项通过
+python3 -m unittest discover -s tests      # 86 项通过
 node --check report.js
 python3 scripts/publish.py build --site-dir /tmp/mo-site
 python3 scripts/publish.py check --site-dir /tmp/mo-site

@@ -18,6 +18,7 @@ CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
 ADDENDA = [ROOT / "research" / day / "addendum.json" for day in ("2026-12-11", "2026-12-12")]
 ADDENDUM = ADDENDA[-1]
 AA_V5_BACKFILL = ROOT / "research" / "2026-12-12" / "aa-v5-backfill.json"
+PROFILE_ADDENDA = [ROOT / "research" / "2026-12-12" / "model-profiles-addendum.json"]
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
@@ -117,6 +118,22 @@ def apply_addendum_catalog(catalog, addendum):
     for change in addendum["changes"]:
         if not change.get("date") or not change["sources"] or not all(s["url"].startswith("https://") for s in change["sources"]):
             raise ValueError(f"Addendum change needs a date and https sources: {change['title']}")
+
+
+def apply_profile_addendum(doc, addendum):
+    """Add provisional profiles and dated evidence for models released after the frozen profile research."""
+    known = {m["id"] for m in doc["models"]}
+    tiers = list(doc["tiers"])
+    for tier in addendum.get("tiers", []):
+        at = next(i for i, t in enumerate(tiers) if t["id"] == tier["after"]) + 1
+        tiers.insert(at, {"id": tier["id"], "label": tier["label"]})
+    tier_ids = {t["id"] for t in tiers}
+    for m in addendum["models"]:
+        if m["id"] in known or m["tier"] not in tier_ids or not m.get("provisional", {}).get("note"):
+            raise ValueError(f"Profile addendum model {m['id']} must be new, use a known tier and carry a provisional note")
+    return {**doc, "tiers": tiers, "models": [*doc["models"], *addendum["models"]],
+            "evidence": [*doc["evidence"], *addendum["evidence"]],
+            "addenda": [*doc.get("addenda", []), {"checkedAt": addendum["checked_at"], "scope": addendum["scope"]}]}
 
 
 def check_model_profiles(doc, catalog, multi, extra_releases=()):
@@ -313,6 +330,8 @@ def build(output_dir=ROOT):
     aa_v5 = build_aa_v5(read_json(CURRENT_RESEARCH / "aa-v5-series.json"))
 
     profiles_doc = read_json(CURRENT_RESEARCH / "model-effort-profiles.json")
+    for path in PROFILE_ADDENDA:
+        profiles_doc = apply_profile_addendum(profiles_doc, read_json(path))
     check_model_profiles(profiles_doc, catalog, multi,
                          (r["releaseSlug"] for r in aa_v5["aa_release_series"]["releases"]))
     community_doc = read_json(COMMUNITY_RESEARCH / "community-consensus.json")

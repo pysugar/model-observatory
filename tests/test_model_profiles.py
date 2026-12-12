@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_report import ADDENDA, CURRENT_RESEARCH
+from build_report import ADDENDA, CURRENT_RESEARCH, PROFILE_ADDENDA, apply_profile_addendum
 from sweet_spot import PRESETS, picks, profile_alternatives, profile_pitfalls, profile_series  # noqa: E402
 
 
@@ -20,7 +20,30 @@ class ModelProfileTests(unittest.TestCase):
         cls.source = json.loads((CURRENT_RESEARCH / "model-effort-profiles.json").read_text())
 
     def test_build_embeds_the_frozen_research_file(self):
-        self.assertEqual(self.doc, self.source)
+        expected = self.source
+        for path in PROFILE_ADDENDA:
+            expected = apply_profile_addendum(expected, json.loads(path.read_text()))
+        self.assertEqual(self.doc, expected)
+        # The frozen research file itself stays untouched; later models only arrive through dated addenda.
+        self.assertNotIn("gpt-6.3-astra", {m["id"] for m in self.source["models"]})
+
+    def test_provisional_profiles_are_marked_and_invent_no_curves(self):
+        provisional = [m for m in self.doc["models"] if m.get("provisional")]
+        self.assertEqual([m["id"] for m in provisional], ["gpt-6.3-astra"])
+        for m in provisional:
+            self.assertEqual(m["tier"], "new")
+            self.assertIsNone(m["aaRelease"])
+            self.assertEqual((m["guidanceId"], m["cuIds"]), (None, []))
+            self.assertIn("占位", m["provisional"]["note"])
+            self.assertEqual(profile_series(self.data, m["id"], PRESETS["balanced"]), {})
+            self.assertEqual(profile_pitfalls(self.data, m["id"]), set())
+            evidence = [e for e in self.doc["evidence"] if m["id"] in e["modelIds"]]
+            self.assertGreaterEqual(len(evidence), 5)
+            for e in evidence:
+                self.assertEqual(e["checkedAt"], m["provisional"]["since"])
+                # Every early claim says what kind of source it is: vendor, official guide, early test or community.
+                self.assertTrue(any(k in e["kind"] for k in ("厂商自报", "官方指南", "早期", "社区")), e["id"])
+        self.assertEqual(next(t["label"] for t in self.doc["tiers"] if t["id"] == "new"), "新发布 · 档案占位")
 
     def test_every_active_catalog_model_has_a_profile(self):
         catalog = {m["id"]: m for m in self.data["models"]}
@@ -28,8 +51,9 @@ class ModelProfileTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         # Models added by a later addendum have no frozen per-effort AA data yet.
         late = {m["id"] for path in ADDENDA for m in json.loads(path.read_text())["catalog_models"]}
-        self.assertFalse(late & set(ids))
-        self.assertEqual(set(ids), set(catalog) - late)
+        provisional = {m["id"] for m in self.doc["models"] if m.get("provisional")}
+        self.assertFalse((late - provisional) & set(ids))
+        self.assertEqual(set(ids), set(catalog) - (late - provisional))
         for vendor in ("Anthropic", "OpenAI", "Google", "Meta", "xAI"):
             self.assertTrue(any(catalog[m["id"]]["vendor"] == vendor and m["tier"] == "main" for m in self.doc["models"]), vendor)
         # The user asked for the GPT-5.6 generation as well.
@@ -173,7 +197,8 @@ class ModelProfileTests(unittest.TestCase):
         ids = {m["id"] for m in self.doc["models"]}
         for ev in self.doc["evidence"]:
             self.assertTrue(ev["url"].startswith("https://"), ev["id"])
-            self.assertLessEqual(date.fromisoformat(ev["checkedAt"]), date.fromisoformat(CURRENT_RESEARCH.name))
+            latest = max(json.loads(p.read_text())["checked_at"] for p in PROFILE_ADDENDA)
+            self.assertLessEqual(date.fromisoformat(ev["checkedAt"]), date.fromisoformat(latest))
             self.assertIn(ev["verification"], {"search-summary", "official-page", "source-page"})
             if ev["checkedAt"] == "2026-10-24":
                 self.assertEqual(ev["verification"], "search-summary")

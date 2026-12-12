@@ -24,7 +24,7 @@
 
 **12-11 增量核查**：在 12-03 快照上补入 12-03 之后的发布、价格与可用性（新增 Muse Ember 1.1，目录 36 款），八张榜单沿用 12-03 数据；见 [12-11 记录](research/2026-12-11/README.md)，数据由 [addendum.json](research/2026-12-11/addendum.json) 经 `build_report.py:apply_addendum_catalog` 合并。
 
-**12-12 增量核查**：补入 GPT-6.3 Astra（目录 37 款），并把仍可在 Codex / Claude Code / Antigravity 选择的旧型号补回 AA v5 总榜（共 26 档，总榜 106 档）；见 [12-12 记录](research/2026-12-12/README.md)。`build_report.py` 按 `ADDENDA` 依次合并各期 addendum，v5 回填行由 `scripts/market_snapshot.py:add_aa_v5_backfill` 并入总榜并重算跨榜对照的 AA v5 列。
+**12-12 增量核查**：补入 GPT-6.3 Astra（目录 37 款），并把仍可在 Codex / Claude Code / Antigravity 选择的旧型号补回 AA v5 总榜（共 26 档，总榜 106 档）；见 [12-12 记录](research/2026-12-12/README.md)。`build_report.py` 按 `ADDENDA` 依次合并各期 addendum，v5 回填行由 `scripts/market_snapshot.py:add_aa_v5_backfill` 并入总榜并重算跨榜对照的 AA v5 列。同日为 GPT-6.3 Astra 加了模型档案占位（`research/2026-12-12/model-profiles-addendum.json`，经 `PROFILE_ADDENDA` 合并）：只汇总已核对的厂商说明、第三方首测与社区早期反馈，档案页标“暂定”，不造逐档曲线。
 
 - **价格与可用性**：Carbon / Argon 已恢复 $4 / $20，GPT-5.6 Sol 当前为 $5 / $30，缓存与长上下文费率同步更新。预算默认采用当前价，保留历史优惠对照与 Flash 3.8 的 12-31 优惠结束后情景。Argon 已弃用，12-15 起 AI Studio 不再可选、API 自动转向 Carbon；保留当前可调用状态及旧成绩，提示迁移后的用量与延迟差异。Sonnet 4.5 已退役，不再进入当前候选、替代推荐或可调用预算；Opus 4.5 标注 2027-01-22 计划退役。
 - **发布与跨厂参照**：补入 Amazon Ergo 1.0、Step 5 正式版和 GLM-5.4 的 API 可用性；Step 5 与 Preview 分开，GLM-5.4 综合成绩缺测留空。Gemini 4 Live / Translate 作为实时语音更新列出，不混入通用基准。
