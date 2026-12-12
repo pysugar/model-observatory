@@ -1,0 +1,225 @@
+{
+  "checked_at": "2026-12-12",
+  "version": "AA 智能指数 v5.0.2",
+  "note": "12-12 读取 AA 型号页（经页面存档副本），只取页面直接列出的数值。发布页的分项评测只给每个发布的代表档位；其余档位只有整数综合分、输出速度与单任务时间。",
+  "series_backfill": {
+    "why": "12-03 快照的 v5 发布序列已含这些型号的逐档数据，但总榜只选录了当前型号；这些型号仍可在 Codex、Claude Code 或 Antigravity 中选择，AA 页面标为已弃用。",
+    "releases": [
+      "gpt-6-astra",
+      "gpt-6-1-sol",
+      "claude-fable-5-1",
+      "gemini-3-8-flash"
+    ],
+    "omniscience_split": {
+      "gpt-6-astra": {
+        "accuracy": 0.6157,
+        "non_hallucination": 0.5022,
+        "url": "https://artificialanalysis.ai/models/gpt-6-astra"
+      },
+      "gpt-6-1-sol": {
+        "accuracy": 0.6183,
+        "non_hallucination": 0.4812,
+        "url": "https://artificialanalysis.ai/models/gpt-6-1-sol"
+      },
+      "claude-fable-5-1": {
+        "accuracy": 0.684,
+        "non_hallucination": 0.2996,
+        "url": "https://artificialanalysis.ai/models/claude-fable-5-1"
+      },
+      "gemini-3-8-flash": {
+        "accuracy": 0.5053,
+        "non_hallucination": 0.4488,
+        "url": "https://artificialanalysis.ai/models/gemini-3-8-flash"
+      }
+    },
+    "page_drift": {
+      "gpt-6-astra": "页面 max 档每任务 $7.09、44 tok/s；12-02 序列为 $6.2447、47.2 tok/s。",
+      "gpt-6-1-sol": "页面 max 档每任务 $1.46；12-02 序列为 $1.2721。",
+      "gpt-6-luna": "页面 max 档每任务 $0.20；12-02 总榜为 $0.152（已在榜，本次未改）。"
+    }
+  },
+  "manual_rows": [
+    {
+      "slug": "gpt-6-3-astra",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "configuration": "max · 整数分",
+      "score": 64,
+      "cost_usd": 6.13,
+      "output_tps": 64,
+      "evals": null,
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+    },
+    {
+      "slug": "gpt-6-3-astra-persistent",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "configuration": "persistent · 整数分",
+      "score": 63,
+      "cost_usd": null,
+      "output_tps": null,
+      "evals": {
+        "AA-Briefcase (Elo)": 1737,
+        "AutomationBench-AA": 0.748,
+        "GDP.pdf": 0.32,
+        "FrontierCode 2.0": 0.481,
+        "Terminal-Bench-Science": 0.79,
+        "CritPt v2 hard": 0.715,
+        "AA-Omniscience 准确率": 0.6623,
+        "AA-Omniscience 不幻觉率": 0.3366,
+        "HLE-Diamond": 0.746,
+        "Terminal-Bench 4.1": 0.636
+      },
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+    },
+    {
+      "slug": "gpt-6-3-astra-xhigh",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "configuration": "xhigh · 整数分",
+      "score": 62,
+      "cost_usd": null,
+      "output_tps": 61,
+      "evals": null,
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+    },
+    {
+      "slug": "gpt-6-3-astra-high",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "configuration": "high · 整数分",
+      "score": 61,
+      "cost_usd": null,
+      "output_tps": 59,
+      "evals": null,
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+    },
+    {
+      "slug": "gpt-6-3-astra-medium",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "configuration": "medium · 整数分",
+      "score": 57,
+      "cost_usd": null,
+      "output_tps": 61,
+      "evals": null,
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+    },
+    {
+      "slug": "gpt-6-3-astra-low",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "configuration": "low · 整数分",
+      "score": 43,
+      "cost_usd": null,
+      "output_tps": 56,
+      "evals": null,
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+    },
+    {
+      "slug": "claude-opus-5",
+      "model": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "configuration": "max · 整数分",
+      "score": 44,
+      "cost_usd": 11.82,
+      "output_tps": 74,
+      "evals": {
+        "AA-Briefcase (Elo)": 1650,
+        "AutomationBench-AA": 0.566,
+        "GDP.pdf": 0.216,
+        "FrontierCode 2.0": 0.312,
+        "Terminal-Bench-Science": 0.286,
+        "CritPt v2 hard": 0.5,
+        "AA-Omniscience 准确率": 0.6087,
+        "AA-Omniscience 不幻觉率": 0.4063,
+        "HLE-Diamond": 0.448,
+        "Terminal-Bench 4.1": 0.49
+      },
+      "url": "https://artificialanalysis.ai/models/releases/claude-opus-5"
+    },
+    {
+      "slug": "claude-4-5-haiku-reasoning",
+      "model": "Claude Haiku 4.5",
+      "vendor": "Anthropic",
+      "configuration": "reasoning · 整数分",
+      "score": 7,
+      "cost_usd": 0.53,
+      "output_tps": 103,
+      "evals": {
+        "AA-Briefcase (Elo)": 622,
+        "AutomationBench-AA": 0.032,
+        "GDP.pdf": 0.038,
+        "FrontierCode 2.0": 0.004,
+        "Terminal-Bench-Science": 0.0,
+        "CritPt v2 hard": 0.015,
+        "AA-Omniscience 准确率": 0.1753,
+        "AA-Omniscience 不幻觉率": 0.7656,
+        "HLE-Diamond": 0.045,
+        "Terminal-Bench 4.1": 0.0
+      },
+      "url": "https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning"
+    }
+  ],
+  "no_v5_score": [
+    {
+      "model": "Claude Fable 5",
+      "url": "https://artificialanalysis.ai/models/releases/claude-fable-5"
+    },
+    {
+      "model": "Claude Sonnet 5",
+      "url": "https://artificialanalysis.ai/models/releases/claude-sonnet-5"
+    },
+    {
+      "model": "Claude Opus 4.8",
+      "url": "https://artificialanalysis.ai/models/releases/claude-opus-4-8"
+    },
+    {
+      "model": "Claude Opus 4.7",
+      "url": "https://artificialanalysis.ai/models/releases/claude-opus-4-7"
+    },
+    {
+      "model": "Claude Opus 4.6",
+      "url": "https://artificialanalysis.ai/models/releases/claude-opus-4-6"
+    },
+    {
+      "model": "Claude Sonnet 4.6",
+      "url": "https://artificialanalysis.ai/models/releases/claude-sonnet-4-6"
+    },
+    {
+      "model": "Gemini 3.7 Flash",
+      "url": "https://artificialanalysis.ai/models/releases/gemini-3-7-flash"
+    },
+    {
+      "model": "Gemini 3.6 Flash",
+      "url": "https://artificialanalysis.ai/models/gemini-3-6-flash"
+    },
+    {
+      "model": "Gemini 3.1 Pro Preview",
+      "url": "https://artificialanalysis.ai/models/releases/gemini-3-1-pro-preview"
+    },
+    {
+      "model": "Claude Opus 5 low–xhigh、Claude Haiku 4.5 非推理档",
+      "url": "https://artificialanalysis.ai/models/releases/claude-opus-5"
+    }
+  ],
+  "cross_aliases": {
+    "GPT-6 Astra": "GPT-6 Astra",
+    "GPT-6.1 Sol": "GPT-6.1 Sol",
+    "Claude Fable 5.1": "Claude Fable 5.1",
+    "Gemini 3.8 Flash": "Gemini 3.8 Flash",
+    "GPT-6.3 Astra": "GPT-6.3 Astra"
+  },
+  "cross_models": [
+    "GPT-6.3 Astra"
+  ],
+  "vendor_updates": {
+    "OpenAI": {
+      "slugs": [
+        "gpt-6-3-astra",
+        "gpt-6-3-astra-xhigh"
+      ],
+      "note": "Astra 6.3（12-11）在 AA v5.0.2 的 max 档得 64 分（页面只给整数），每个加权任务 $6.13，高于 6.2 max 的 62.19 分、$3.9979；API 单价与 6.2 相同。GPT-6 Astra、GPT-6.1 Sol 仍可在 Codex 选择，12-12 已补入 v5 逐档分。11-23 的 ChatGPT 对话版本与 11-24 的医疗配置各有独立用途。"
+    }
+  }
+}

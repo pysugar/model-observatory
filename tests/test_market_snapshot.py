@@ -10,8 +10,8 @@ from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from build_report import ADDENDUM, CURRENT_RESEARCH
-from scripts.market_snapshot import merge_aa_v5  # noqa: E402
+from build_report import AA_V5_BACKFILL, ADDENDA, ADDENDUM, CURRENT_RESEARCH
+from scripts.market_snapshot import add_aa_v5_backfill, merge_aa_v5  # noqa: E402
 
 
 class MarketSnapshotTests(unittest.TestCase):
@@ -23,10 +23,10 @@ class MarketSnapshotTests(unittest.TestCase):
     def test_sources_dates_and_missing_costs_survive_build(self):
         raw = json.loads((CURRENT_RESEARCH / "market-snapshot.json").read_text())
         v5 = json.loads((CURRENT_RESEARCH / "aa-index-v5.json").read_text())
-        addendum = json.loads(ADDENDUM.read_text())
-        merged = merge_aa_v5(raw, v5)
-        expected = {**merged, "updates_reviewed_at": addendum["checked_at"],
-                    "changes": [*addendum["changes"], *merged["changes"]]}
+        addenda = [json.loads(path.read_text()) for path in ADDENDA]
+        merged = add_aa_v5_backfill(merge_aa_v5(raw, v5), json.loads(AA_V5_BACKFILL.read_text()))
+        expected = {**merged, "updates_reviewed_at": addenda[-1]["checked_at"],
+                    "changes": [*(c for a in reversed(addenda) for c in a["changes"]), *merged["changes"]]}
         self.assertEqual(self.snapshot, expected)
         self.assertEqual([b["id"] for b in raw["boards"]],
                          ["aa", "arena", "arena_webdev", "arena_agent", "livebench", "scale", "openrouter"])
@@ -96,7 +96,7 @@ class MarketSnapshotTests(unittest.TestCase):
         cs = self.snapshot["cross_source"]
         board_ids = {b["id"] for b in self.snapshot["boards"]}
         self.assertTrue({c["id"] for c in cs["columns"]} <= board_ids)
-        self.assertEqual(len(cs["models"]), 33)
+        self.assertEqual(len(cs["models"]), 34)
         for col in cs["columns"]:
             ranks = sorted(m["cells"][col["id"]]["rank"] for m in cs["models"] if col["id"] in m["cells"])
             self.assertEqual(len(ranks), col["covered"])
@@ -120,7 +120,10 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(set(by["Qwen4-Max"]["cells"]), {"aa5", "arena_webdev", "arena_agent", "livebench"})
         self.assertTrue(by["Kimi K3.1 Pro"]["open_weights"])
         self.assertEqual(by["GPT-6.2 Sol"]["cells"]["livebench"]["value"], 80.3)
-        self.assertNotIn("aa5", by["GPT-6 Astra"]["cells"])  # left the current AA board
+        # Still selectable in Codex / Antigravity, so the 12-12 backfill puts them back on the v5 board.
+        self.assertEqual(by["GPT-6 Astra"]["cells"]["aa5"], {"rank": 8, "value": 56.85, "config": "max"})
+        self.assertEqual(by["Gemini 3.8 Flash"]["cells"]["aa5"]["config"], "high")
+        self.assertEqual(by["GPT-6.3 Astra"]["cells"], {"aa5": {"rank": 2, "value": 64, "config": "max · 整数分"}})
         for m in cs["models"]:
             ranks = [c["rank"] for k, c in m["cells"].items() if k != "openrouter"]
             self.assertEqual(m["spread"], max(ranks) - min(ranks) if len(ranks) > 1 else None)
@@ -168,7 +171,7 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual({**boards["aa"], "short": raw["boards"][0]["short"]}, raw["boards"][0])  # only the tab label changes
         self.assertEqual(boards["aa"]["short"], "AA v4.3.2（旧）")
         ranked = sorted(boards["aa5"]["rows"], key=lambda r: -r["score"])
-        self.assertEqual([r["model"] for r in ranked[:2]], ["Claude Fable 5.2", "Claude Fable 5.2"])
+        self.assertEqual([r["model"] for r in ranked[:2]], ["Claude Fable 5.2", "GPT-6.3 Astra"])
         v5 = boards["aa5"]
         self.assertEqual(v5["checked_at"], CURRENT_RESEARCH.name)
         argon = next(r for r in v5["rows"] if r["model"] == "Gemini 4 Argon")
@@ -206,7 +209,7 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(rows[("Claude Opus 5.5", "max · 含回退")]["cost_usd"], 10.0364)
         self.assertIsNone(rows[("Muse Wonder Full", "max")]["cost_usd"])
         self.assertEqual(self.snapshot["highlights"][0]["board_id"], "aa5")
-        late = len(json.loads(ADDENDUM.read_text())["changes"])
+        late = sum(len(json.loads(path.read_text())["changes"]) for path in ADDENDA)
         self.assertEqual(self.snapshot["changes"][late]["title"], "AA v5.0.2 补入 Step 5 正式版与 Amazon Ergo")
         titles = [c["title"] for c in self.snapshot["changes"]]
         self.assertEqual(len(titles), len(set(titles)))  # the AA note must not repeat a snapshot change
@@ -268,15 +271,43 @@ if __name__ == "__main__":
 
 class AddendumAndStaticSummaryTests(unittest.TestCase):
     def test_addendum_is_newer_dated_and_visible_without_js(self):
-        addendum = json.loads(ADDENDUM.read_text())
-        self.assertGreater(addendum["checked_at"], CURRENT_RESEARCH.name)
-        for change in addendum["changes"]:
-            self.assertLessEqual(change["date"], addendum["checked_at"])
-            self.assertTrue(all(urlsplit(src["url"]).scheme == "https" for src in change["sources"]))
+        addenda = [json.loads(path.read_text()) for path in ADDENDA]
+        self.assertEqual(addenda[-1], json.loads(ADDENDUM.read_text()))
+        for addendum in addenda:
+            self.assertGreater(addendum["checked_at"], CURRENT_RESEARCH.name)
+            for change in addendum["changes"]:
+                self.assertLessEqual(change["date"], addendum["checked_at"])
+                self.assertTrue(all(urlsplit(src["url"]).scheme == "https" for src in change["sources"]))
         html = (ROOT / "model-capability-cost.html").read_text()
         self.assertIn('<link rel="canonical" href="https://models.localgpt.net/">', html)
         self.assertRegex(html, r'"@type":\s*"Dataset"')
         noscript = html.split('<noscript><section class="static-summary"', 1)[1].split("</noscript>", 1)[0]
-        for model in addendum["catalog_models"]:
+        for model in (m for addendum in addenda for m in addendum["catalog_models"]):
             self.assertIn(model["name"], noscript)
         self.assertNotIn("{{", html)
+
+    def test_v5_backfill_is_dated_and_matches_the_release_series(self):
+        backfill = json.loads(AA_V5_BACKFILL.read_text())
+        data = json.loads((ROOT / "report-data.json").read_text())
+        board = next(b for b in data["market_snapshot"]["boards"] if b["id"] == "aa5")
+        self.assertEqual([r["id"] for r in board["rows"]], [f"r{i}" for i in range(1, len(board["rows"]) + 1)])
+        self.assertEqual(len(board["rows"]), 80 + len(backfill["rows"]))
+        rows = {r["slug"]: r for r in board["rows"]}
+        self.assertTrue(all(rows[r["slug"]]["checked_at"] == "2026-12-12" for r in backfill["rows"]))
+        astra = rows["gpt-6-astra"]
+        self.assertEqual((astra["score_exact"], astra["change"]), (56.85, "+4 · 原 53"))
+        self.assertEqual(astra["evals"]["AA-Omniscience 准确率"], 0.6157)
+        self.assertIsNone(rows["gpt-6-astra-xhigh"]["evals"]["AA-Omniscience 准确率"])  # page lists the split for max only
+        self.assertEqual(rows["claude-fable-5-1"]["configuration"], "max · 含回退")
+        self.assertEqual(rows["gemini-3-8-flash"]["change"], "−10 · 原 41")
+        # Page-only rows keep AA's whole-number index and say so in the configuration.
+        for slug in ("gpt-6-3-astra", "claude-opus-5", "claude-4-5-haiku-reasoning"):
+            self.assertTrue(rows[slug]["configuration"].endswith("整数分"))
+            self.assertEqual(rows[slug]["score_raw"], rows[slug]["score"])
+            self.assertTrue(rows[slug]["source_url"].startswith("https://artificialanalysis.ai/"))
+        self.assertEqual(rows["gpt-6-3-astra"]["cost_usd"], 6.13)
+        self.assertTrue(all(len(r["evals"]) == 10 for r in backfill["rows"]))
+        names = {r["model"] for r in board["rows"]}
+        for missing in backfill["no_v5_score"]:
+            self.assertNotIn(missing["model"], names)
+            self.assertTrue(missing["url"].startswith("https://artificialanalysis.ai/"))

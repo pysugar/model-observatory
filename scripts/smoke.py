@@ -267,8 +267,10 @@ def check_market_ui(page, data, output):
     page.locator('[data-board="aa5"]').click()
     expect(page.locator("#boardMethod")).to_be_visible()
     expect(page.locator("#marketTable tbody tr").first).to_contain_text("Claude Fable 5.2")
-    expect(page.locator("#marketTable")).to_contain_text("Gemini 4 Neon")
+    # GPT-6.3 Astra (12-12, whole-number index) now ranks second, pushing Neon below the first eight rows.
+    expect(page.locator("#marketTable tbody tr").nth(1)).to_contain_text("GPT-6.3 Astra")
     page.locator("#marketMore").click()
+    expect(page.locator("#marketTable")).to_contain_text("Gemini 4 Neon")
     expect(page.locator("#marketTable")).to_contain_text("+1 · 原 58")
     require(not page.locator("#marketSort option[value=cost]").evaluate("o => o.disabled"), "AA v5 cost sort disabled")
     page.select_option("#marketSort", "cost")

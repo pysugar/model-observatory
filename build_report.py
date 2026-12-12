@@ -8,13 +8,16 @@ import math
 import re
 import argparse
 from scripts.report_claims import render_claims
-from scripts.market_snapshot import merge_aa_v5, refresh_panorama
+from scripts.market_snapshot import add_aa_v5_backfill, merge_aa_v5, refresh_panorama
 
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
 # Incremental catalog/news check on top of CURRENT_RESEARCH; boards keep their own dates.
-ADDENDUM = ROOT / "research" / "2026-12-11" / "addendum.json"
+# Incremental checks after the current snapshot, oldest first; each adds catalog entries and dated changes.
+ADDENDA = [ROOT / "research" / day / "addendum.json" for day in ("2026-12-11", "2026-12-12")]
+ADDENDUM = ADDENDA[-1]
+AA_V5_BACKFILL = ROOT / "research" / "2026-12-12" / "aa-v5-backfill.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
@@ -172,8 +175,11 @@ def build(output_dir=ROOT):
     supplement = read_json(CURRENT_RESEARCH / "catalog-supplement.json")
     catalog["models"].extend(supplement["models"])
     catalog["sources"].extend(supplement["sources"])
-    addendum = read_json(ADDENDUM)
-    apply_addendum_catalog(catalog, addendum)
+    addenda = [read_json(path) for path in ADDENDA]
+    if [a["checked_at"] for a in addenda] != sorted({a["checked_at"] for a in addenda}):
+        raise ValueError("Addenda must be listed oldest first with distinct dates")
+    for addendum in addenda:
+        apply_addendum_catalog(catalog, addendum)
     model_names = [m["name"] for m in catalog["models"]]
     profiles = []
     for path in sorted(RESEARCH.glob("aa-pair-*.json")):
@@ -315,8 +321,9 @@ def build(output_dir=ROOT):
     refresh_panorama(multi["external_leaderboards"], market, read_json(CURRENT_RESEARCH / "manual-boards.json"))
     # v5 is a separate, newer board; the panorama keeps its v4.3.2 references.
     market = merge_aa_v5(market, read_json(CURRENT_RESEARCH / "aa-index-v5.json"))
-    market = {**market, "updates_reviewed_at": addendum["checked_at"],
-              "changes": [*addendum["changes"], *market["changes"]]}
+    market = add_aa_v5_backfill(market, read_json(AA_V5_BACKFILL))
+    market = {**market, "updates_reviewed_at": addenda[-1]["checked_at"],
+              "changes": [*(c for a in reversed(addenda) for c in a["changes"]), *market["changes"]]}
     for index, row in enumerate(rows):
         row["id"] = index
     data = {

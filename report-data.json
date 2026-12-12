@@ -549,7 +549,7 @@
       "vendor": "OpenAI",
       "id": "gpt-6-astra",
       "color": "#85447d",
-      "role": "上一代仍可用；新任务优先对照 GPT-6.2 Astra",
+      "role": "两代前型号，Codex 仍可选；新任务优先对照 GPT-6.3 Astra",
       "context_kind": "shared",
       "default_effort": "按端点明确设置",
       "input": 10,
@@ -1022,7 +1022,7 @@
       "tier_output": 60,
       "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
       "price_source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
-      "role": "复杂研究、形式化推理与科研代理候选；较 GPT-6 Astra 降价 20%",
+      "role": "上一代仍可用；新任务优先对照同价的 GPT-6.3 Astra",
       "price_note": "Standard；prompt >272k 整次输入与缓存 ×2、输出 ×1.5。不支持 Flex，改用后台完成窗口（2h −30% / 8h −40%）；Batch 半价，Fast ×2。不支持 none。"
     },
     {
@@ -1079,6 +1079,37 @@
       "price_note": "仅 Standard；任意上下文长度同价，没有 1.0 的 >200k 整次 ×3 阶梯。Model API 免费试用至 12-15 23:59（太平洋时间），试用期限 150 RPM / 3M TPM。",
       "availability_note": "12-08 发布；Model API 与 Muse Code，另经 Google Cloud、Cloudflare、OpenRouter、Vercel 等提供。AA 逐档成绩尚未入库，档位图表仍为 1.0。",
       "added_in": "2026-12-11"
+    },
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT 6.3 Astra",
+      "short": "Astra 6.3",
+      "color": "#c2306e",
+      "vendor": "OpenAI",
+      "current": true,
+      "context": 1050000,
+      "max_input": 922000,
+      "max_output": 128000,
+      "context_kind": "shared",
+      "context_note": "1.05M上下文，最大输入922k、最大输出128k；知识截止 2026-05-18。",
+      "input_modalities": "文本、图像、音频",
+      "output_modalities": "文本",
+      "efforts": "low / medium / high / xhigh / max；另有 persistent 模式",
+      "default_effort": "未公布（persistent 模式不设档位）",
+      "price_checked": "2026-12-12",
+      "tier_threshold": 272000,
+      "input": 8,
+      "cached": 0.4,
+      "output": 40,
+      "tier_input": 16,
+      "tier_cached": 0.8,
+      "tier_output": 60,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "price_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "role": "OpenAI 当前旗舰：长时科研代理与复杂推理；API 单价与 6.2 Astra 相同",
+      "price_note": "Standard；prompt >272k 整次输入与缓存 ×2、输出 ×1.5。缓存写入另计：30 分钟 $10、12 小时 $20（>272k 为 $20 / $40）。Batch 半价，Fast ×2；不支持 ultrafast 与 Pro 模式。",
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。Codex 每 5 小时用量估算为 18–150 条，是 6.2 Astra（6–50 条）的 3 倍。AA 只公布整数分，逐档成本与档位图表尚未入库。",
+      "added_in": "2026-12-12"
     }
   ],
   "sources": [
@@ -2178,6 +2209,87 @@
       "status": "本次已读",
       "note": "12-07；100 道计算科研任务，每配置 3 次；未公布框架与费用。",
       "accessed": "2026-12-11"
+    },
+    {
+      "id": "DEC12_ASTRA63",
+      "type": "官方规格",
+      "title": "GPT-6.3 Astra 型号页",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "status": "本次已读",
+      "note": "$8 / $0.40 / $40，>272k 为 $16 / $0.80 / $60；缓存写入 30 分钟 $10；1.05M 上下文、128k 输出；文本、图像、音频输入。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_ASTRA63_GUIDE",
+      "type": "官方",
+      "title": "OpenAI 最新型号指南（GPT-6.3 Astra）",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra",
+      "status": "本次已读",
+      "note": "persistent 模式单任务最长 24 小时；原生音视频理解；不支持 Pro 模式；未给基准分。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_CODEX_MODELS",
+      "type": "官方",
+      "title": "Codex 可选型号",
+      "url": "https://learn.chatgpt.com/docs/models",
+      "status": "本次已读",
+      "note": "GPT-6.3 Astra、6.2 Sol、6.2 Astra、GPT-6 Astra、6.1 Sol、6.1 Terra、GPT-6 Luna。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_CODEX_PRICING",
+      "type": "官方",
+      "title": "Codex 计费与用量",
+      "url": "https://learn.chatgpt.com/docs/pricing",
+      "status": "本次已读",
+      "note": "Plus / Business 每 5 小时估算：6.3 Astra 18–150、6.2 Astra 6–50、GPT-6 Astra 5–45 条。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_AA_ASTRA63",
+      "type": "第三方评测",
+      "title": "AA：GPT-6.3 Astra 发布页",
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+      "status": "本次已读",
+      "note": "v5.0.2：max 64、persistent 63、xhigh 62、high 61、medium 57、low 43（整数）；max 每任务 $6.13。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_AA_OPUS5",
+      "type": "第三方评测",
+      "title": "AA：Claude Opus 5 发布页",
+      "url": "https://artificialanalysis.ai/models/releases/claude-opus-5",
+      "status": "本次已读",
+      "note": "v5.0.2 只有 max 档：44 分（整数），每任务 $11.82。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_AA_HAIKU45",
+      "type": "第三方评测",
+      "title": "AA：Claude Haiku 4.5（推理）",
+      "url": "https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning",
+      "status": "本次已读",
+      "note": "v5.0.2：7 分（整数），每任务 $0.53。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_CLAUDE_CODE",
+      "type": "官方",
+      "title": "Claude Code 型号配置",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "status": "本次已读",
+      "note": "别名 fable / opus / sonnet / haiku 指向当前型号；旧型号可用完整 ID 选择。",
+      "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC12_ANTIGRAVITY",
+      "type": "官方",
+      "title": "Antigravity 可选型号",
+      "url": "https://antigravity.google/docs/models",
+      "status": "本次已读",
+      "note": "Gemini 4 Neon / Carbon / Hydrogen / Argon，Gemini 3.8 / 3.7 / 3.6 Flash、3.1 Pro，Claude Opus 5.5 与 Sonnet 5.5。",
+      "accessed": "2026-12-12"
     }
   ],
   "official_metrics": [
@@ -35556,7 +35668,7 @@
         "extra_key": "change",
         "extra_label": "较 v4.3.2",
         "extra_unit": "",
-        "selection": "选录五厂已跟踪系列及跨厂参照，补入 Step 5 正式版与 Amazon Ergo。Meta 仅闭源系列。",
+        "selection": "选录五厂已跟踪系列及跨厂参照，补入 Step 5 正式版与 Amazon Ergo。Meta 仅闭源系列。 12-12 补入仍可在 Codex、Claude Code 或 Antigravity 选择的旧型号，以及 GPT-6.3 Astra；“整数分”档位只有 AA 页面公布的整数。",
         "note": "各型号保留 AA 实际采用的配置与费用。Carbon / Argon 的费用使用 12-01 起常规价，已与官方当前费率一致。单任务费用由评测方估算，不按本页单价重算。",
         "checked_at": "2026-12-03",
         "rows": [
@@ -35588,7 +35700,65 @@
             "score_raw": 64.7656159586463
           },
           {
-            "id": "r2",
+            "slug": "gpt-6-3-astra",
+            "model": "GPT-6.3 Astra",
+            "vendor": "OpenAI",
+            "configuration": "max · 整数分",
+            "score": 64,
+            "score_exact": 64,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 6.13,
+            "output_tps": 64,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode 2.0": null,
+              "Terminal-Bench-Science": null,
+              "CritPt v2 hard": null,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": null,
+              "Terminal-Bench 4.1": null
+            },
+            "score_raw": 64,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+            "id": "r2"
+          },
+          {
+            "slug": "gpt-6-3-astra-persistent",
+            "model": "GPT-6.3 Astra",
+            "vendor": "OpenAI",
+            "configuration": "persistent · 整数分",
+            "score": 63,
+            "score_exact": 63,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": null,
+            "output_tps": null,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1737,
+              "AutomationBench-AA": 0.748,
+              "GDP.pdf": 0.32,
+              "FrontierCode 2.0": 0.481,
+              "Terminal-Bench-Science": 0.79,
+              "CritPt v2 hard": 0.715,
+              "AA-Omniscience 准确率": 0.6623,
+              "AA-Omniscience 不幻觉率": 0.3366,
+              "HLE-Diamond": 0.746,
+              "Terminal-Bench 4.1": 0.636
+            },
+            "score_raw": 63,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+            "id": "r3"
+          },
+          {
+            "id": "r4",
             "slug": "claude-fable-5-2-xhigh",
             "model": "Claude Fable 5.2",
             "vendor": "Anthropic",
@@ -35615,7 +35785,7 @@
             "score_raw": 62.2167392403357
           },
           {
-            "id": "r3",
+            "id": "r5",
             "slug": "gpt-6-2-astra",
             "model": "GPT-6.2 Astra",
             "vendor": "OpenAI",
@@ -35642,7 +35812,36 @@
             "score_raw": 62.189304109902
           },
           {
-            "id": "r4",
+            "slug": "gpt-6-3-astra-xhigh",
+            "model": "GPT-6.3 Astra",
+            "vendor": "OpenAI",
+            "configuration": "xhigh · 整数分",
+            "score": 62,
+            "score_exact": 62,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": null,
+            "output_tps": 61,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode 2.0": null,
+              "Terminal-Bench-Science": null,
+              "CritPt v2 hard": null,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": null,
+              "Terminal-Bench 4.1": null
+            },
+            "score_raw": 62,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+            "id": "r6"
+          },
+          {
+            "id": "r7",
             "slug": "claude-fable-5-2-high",
             "model": "Claude Fable 5.2",
             "vendor": "Anthropic",
@@ -35669,7 +35868,7 @@
             "score_raw": 61.8723835945334
           },
           {
-            "id": "r5",
+            "id": "r8",
             "slug": "gpt-6-2-astra-xhigh",
             "model": "GPT-6.2 Astra",
             "vendor": "OpenAI",
@@ -35696,7 +35895,7 @@
             "score_raw": 61.762252739159
           },
           {
-            "id": "r6",
+            "id": "r9",
             "slug": "gemini-4-neon",
             "model": "Gemini 4 Neon",
             "vendor": "Google",
@@ -35723,7 +35922,36 @@
             "score_raw": 61.5497642907825
           },
           {
-            "id": "r7",
+            "slug": "gpt-6-3-astra-high",
+            "model": "GPT-6.3 Astra",
+            "vendor": "OpenAI",
+            "configuration": "high · 整数分",
+            "score": 61,
+            "score_exact": 61,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": null,
+            "output_tps": 59,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode 2.0": null,
+              "Terminal-Bench-Science": null,
+              "CritPt v2 hard": null,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": null,
+              "Terminal-Bench 4.1": null
+            },
+            "score_raw": 61,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+            "id": "r10"
+          },
+          {
+            "id": "r11",
             "slug": "gpt-6-2-astra-high",
             "model": "GPT-6.2 Astra",
             "vendor": "OpenAI",
@@ -35750,7 +35978,7 @@
             "score_raw": 60.2902482358449
           },
           {
-            "id": "r8",
+            "id": "r12",
             "slug": "gemini-4-carbon",
             "model": "Gemini 4 Carbon",
             "vendor": "Google",
@@ -35777,7 +36005,7 @@
             "score_raw": 60.1267489305361
           },
           {
-            "id": "r9",
+            "id": "r13",
             "slug": "gemini-4-neon-high",
             "model": "Gemini 4 Neon",
             "vendor": "Google",
@@ -35804,7 +36032,7 @@
             "score_raw": 59.8209643895434
           },
           {
-            "id": "r10",
+            "id": "r14",
             "slug": "claude-opus-5-5",
             "model": "Claude Opus 5.5",
             "vendor": "Anthropic",
@@ -35831,7 +36059,7 @@
             "score_raw": 59.1249717392035
           },
           {
-            "id": "r11",
+            "id": "r15",
             "slug": "gemini-4-carbon-medium",
             "model": "Gemini 4 Carbon",
             "vendor": "Google",
@@ -35858,7 +36086,7 @@
             "score_raw": 58.3597925032889
           },
           {
-            "id": "r12",
+            "id": "r16",
             "slug": "claude-opus-5-5-xhigh",
             "model": "Claude Opus 5.5",
             "vendor": "Anthropic",
@@ -35885,7 +36113,7 @@
             "score_raw": 57.5154105625052
           },
           {
-            "id": "r13",
+            "id": "r17",
             "slug": "gpt-6-2-sol",
             "model": "GPT-6.2 Sol",
             "vendor": "OpenAI",
@@ -35912,7 +36140,7 @@
             "score_raw": 57.2576209885477
           },
           {
-            "id": "r14",
+            "id": "r18",
             "slug": "gpt-6-2-astra-medium",
             "model": "GPT-6.2 Astra",
             "vendor": "OpenAI",
@@ -35939,7 +36167,64 @@
             "score_raw": 57.0491302643707
           },
           {
-            "id": "r15",
+            "slug": "gpt-6-3-astra-medium",
+            "model": "GPT-6.3 Astra",
+            "vendor": "OpenAI",
+            "configuration": "medium · 整数分",
+            "score": 57,
+            "score_exact": 57,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": null,
+            "output_tps": 61,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode 2.0": null,
+              "Terminal-Bench-Science": null,
+              "CritPt v2 hard": null,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": null,
+              "Terminal-Bench 4.1": null
+            },
+            "score_raw": 57,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+            "id": "r19"
+          },
+          {
+            "slug": "gpt-6-astra",
+            "model": "GPT-6 Astra",
+            "vendor": "OpenAI",
+            "configuration": "max",
+            "score": 57,
+            "score_exact": 56.85,
+            "prev_score": 53,
+            "change": "+4 · 原 53",
+            "cost_usd": 6.2447,
+            "output_tps": 47,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1569.78,
+              "AutomationBench-AA": 0.6849,
+              "GDP.pdf": 0.31,
+              "FrontierCode 2.0": 0.4237,
+              "Terminal-Bench-Science": 0.6333,
+              "CritPt v2 hard": 0.705,
+              "AA-Omniscience 准确率": 0.6157,
+              "AA-Omniscience 不幻觉率": 0.5022,
+              "HLE-Diamond": 0.638,
+              "Terminal-Bench 4.1": 0.5909
+            },
+            "score_raw": 56.8538559596797,
+            "checked_at": "2026-12-12",
+            "id": "r20"
+          },
+          {
+            "id": "r21",
             "slug": "claude-fable-5-2-medium",
             "model": "Claude Fable 5.2",
             "vendor": "Anthropic",
@@ -35966,7 +36251,7 @@
             "score_raw": 56.3220356596468
           },
           {
-            "id": "r16",
+            "id": "r22",
             "slug": "gpt-6-2-sol-xhigh",
             "model": "GPT-6.2 Sol",
             "vendor": "OpenAI",
@@ -35993,7 +36278,35 @@
             "score_raw": 55.6340966236337
           },
           {
-            "id": "r17",
+            "slug": "gpt-6-astra-xhigh",
+            "model": "GPT-6 Astra",
+            "vendor": "OpenAI",
+            "configuration": "xhigh",
+            "score": 55,
+            "score_exact": 55.36,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 3.6589,
+            "output_tps": 46,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1545.94,
+              "AutomationBench-AA": 0.6718,
+              "GDP.pdf": 0.322,
+              "FrontierCode 2.0": 0.414,
+              "Terminal-Bench-Science": 0.5476,
+              "CritPt v2 hard": 0.71,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.615,
+              "Terminal-Bench 4.1": 0.601
+            },
+            "score_raw": 55.3562519074731,
+            "checked_at": "2026-12-12",
+            "id": "r23"
+          },
+          {
+            "id": "r24",
             "slug": "gemini-4-neon-medium",
             "model": "Gemini 4 Neon",
             "vendor": "Google",
@@ -36020,7 +36333,35 @@
             "score_raw": 54.91279955124
           },
           {
-            "id": "r18",
+            "slug": "gpt-6-astra-high",
+            "model": "GPT-6 Astra",
+            "vendor": "OpenAI",
+            "configuration": "high",
+            "score": 55,
+            "score_exact": 54.9,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 3.2386,
+            "output_tps": 50,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1504,
+              "AutomationBench-AA": 0.6661,
+              "GDP.pdf": 0.31,
+              "FrontierCode 2.0": 0.4014,
+              "Terminal-Bench-Science": 0.5952,
+              "CritPt v2 hard": 0.715,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.593,
+              "Terminal-Bench 4.1": 0.5455
+            },
+            "score_raw": 54.900343373011,
+            "checked_at": "2026-12-12",
+            "id": "r25"
+          },
+          {
+            "id": "r26",
             "slug": "gpt-6-2-sol-high",
             "model": "GPT-6.2 Sol",
             "vendor": "OpenAI",
@@ -36047,7 +36388,7 @@
             "score_raw": 54.8393607736891
           },
           {
-            "id": "r19",
+            "id": "r27",
             "slug": "claude-sonnet-5-5",
             "model": "Claude Sonnet 5.5",
             "vendor": "Anthropic",
@@ -36074,7 +36415,35 @@
             "score_raw": 54.7282014953324
           },
           {
-            "id": "r20",
+            "slug": "gpt-6-1-sol",
+            "model": "GPT-6.1 Sol",
+            "vendor": "OpenAI",
+            "configuration": "max",
+            "score": 55,
+            "score_exact": 54.66,
+            "prev_score": 52,
+            "change": "+3 · 原 52",
+            "cost_usd": 1.2721,
+            "output_tps": 51,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1556.32,
+              "AutomationBench-AA": 0.6487,
+              "GDP.pdf": 0.31,
+              "FrontierCode 2.0": 0.4063,
+              "Terminal-Bench-Science": 0.581,
+              "CritPt v2 hard": 0.695,
+              "AA-Omniscience 准确率": 0.6183,
+              "AA-Omniscience 不幻觉率": 0.4812,
+              "HLE-Diamond": 0.588,
+              "Terminal-Bench 4.1": 0.5657
+            },
+            "score_raw": 54.6592388643199,
+            "checked_at": "2026-12-12",
+            "id": "r28"
+          },
+          {
+            "id": "r29",
             "slug": "gemini-4-carbon-low",
             "model": "Gemini 4 Carbon",
             "vendor": "Google",
@@ -36101,7 +36470,7 @@
             "score_raw": 54.1701063997873
           },
           {
-            "id": "r21",
+            "id": "r30",
             "slug": "gemini-4-hydrogen",
             "model": "Gemini 4 Hydrogen",
             "vendor": "Google",
@@ -36128,7 +36497,7 @@
             "score_raw": 54.0707438832693
           },
           {
-            "id": "r22",
+            "id": "r31",
             "slug": "claude-fable-5-2-low",
             "model": "Claude Fable 5.2",
             "vendor": "Anthropic",
@@ -36155,7 +36524,7 @@
             "score_raw": 53.8923138799182
           },
           {
-            "id": "r23",
+            "id": "r32",
             "slug": "gpt-6-2-sol-medium",
             "model": "GPT-6.2 Sol",
             "vendor": "OpenAI",
@@ -36182,7 +36551,35 @@
             "score_raw": 52.4252053351351
           },
           {
-            "id": "r24",
+            "slug": "gpt-6-1-sol-xhigh",
+            "model": "GPT-6.1 Sol",
+            "vendor": "OpenAI",
+            "configuration": "xhigh",
+            "score": 52,
+            "score_exact": 52.41,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 0.764,
+            "output_tps": 49,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1507.57,
+              "AutomationBench-AA": 0.6657,
+              "GDP.pdf": 0.318,
+              "FrontierCode 2.0": 0.3852,
+              "Terminal-Bench-Science": 0.5048,
+              "CritPt v2 hard": 0.695,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.558,
+              "Terminal-Bench 4.1": 0.5354
+            },
+            "score_raw": 52.407714202786,
+            "checked_at": "2026-12-12",
+            "id": "r33"
+          },
+          {
+            "id": "r34",
             "slug": "claude-opus-5-5-high",
             "model": "Claude Opus 5.5",
             "vendor": "Anthropic",
@@ -36209,7 +36606,35 @@
             "score_raw": 51.7854907722244
           },
           {
-            "id": "r25",
+            "slug": "gpt-6-astra-medium",
+            "model": "GPT-6 Astra",
+            "vendor": "OpenAI",
+            "configuration": "medium",
+            "score": 52,
+            "score_exact": 51.71,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 2.7324,
+            "output_tps": 49,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1462.35,
+              "AutomationBench-AA": 0.6459,
+              "GDP.pdf": 0.304,
+              "FrontierCode 2.0": 0.3658,
+              "Terminal-Bench-Science": 0.5333,
+              "CritPt v2 hard": 0.72,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.527,
+              "Terminal-Bench 4.1": 0.5101
+            },
+            "score_raw": 51.7063545379264,
+            "checked_at": "2026-12-12",
+            "id": "r35"
+          },
+          {
+            "id": "r36",
             "slug": "gpt-6-1-terra",
             "model": "GPT-6.1 Terra",
             "vendor": "OpenAI",
@@ -36236,7 +36661,7 @@
             "score_raw": 51.3907865344692
           },
           {
-            "id": "r26",
+            "id": "r37",
             "slug": "gemini-4-hydrogen-high",
             "model": "Gemini 4 Hydrogen",
             "vendor": "Google",
@@ -36263,7 +36688,7 @@
             "score_raw": 50.9891028971506
           },
           {
-            "id": "r27",
+            "id": "r38",
             "slug": "gemini-4-argon",
             "model": "Gemini 4 Argon",
             "vendor": "Google",
@@ -36290,7 +36715,63 @@
             "score_raw": 50.513203691549
           },
           {
-            "id": "r28",
+            "slug": "gpt-6-1-sol-high",
+            "model": "GPT-6.1 Sol",
+            "vendor": "OpenAI",
+            "configuration": "high",
+            "score": 50,
+            "score_exact": 50.28,
+            "prev_score": 50,
+            "change": "持平 · 原 50",
+            "cost_usd": 0.591,
+            "output_tps": 49,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1470.63,
+              "AutomationBench-AA": 0.645,
+              "GDP.pdf": 0.32,
+              "FrontierCode 2.0": 0.3674,
+              "Terminal-Bench-Science": 0.4619,
+              "CritPt v2 hard": 0.685,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.519,
+              "Terminal-Bench 4.1": 0.5101
+            },
+            "score_raw": 50.2786181431485,
+            "checked_at": "2026-12-12",
+            "id": "r39"
+          },
+          {
+            "slug": "claude-fable-5-1-xhigh",
+            "model": "Claude Fable 5.1",
+            "vendor": "Anthropic",
+            "configuration": "xhigh · 含回退",
+            "score": 50,
+            "score_exact": 50.04,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 10.8475,
+            "output_tps": 85,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1647.8,
+              "AutomationBench-AA": 0.5777,
+              "GDP.pdf": 0.262,
+              "FrontierCode 2.0": 0.3552,
+              "Terminal-Bench-Science": 0.4048,
+              "CritPt v2 hard": 0.6,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.588,
+              "Terminal-Bench 4.1": 0.5556
+            },
+            "score_raw": 50.0408215056713,
+            "checked_at": "2026-12-12",
+            "id": "r40"
+          },
+          {
+            "id": "r41",
             "slug": "muse-wonder-full",
             "model": "Muse Wonder Full",
             "vendor": "Meta",
@@ -36317,7 +36798,7 @@
             "score_raw": 49.9256972111869
           },
           {
-            "id": "r29",
+            "id": "r42",
             "slug": "claude-sonnet-5-5-xhigh",
             "model": "Claude Sonnet 5.5",
             "vendor": "Anthropic",
@@ -36344,7 +36825,35 @@
             "score_raw": 49.8735277282191
           },
           {
-            "id": "r30",
+            "slug": "claude-fable-5-1",
+            "model": "Claude Fable 5.1",
+            "vendor": "Anthropic",
+            "configuration": "max · 含回退",
+            "score": 49,
+            "score_exact": 49.28,
+            "prev_score": 53,
+            "change": "−4 · 原 53",
+            "cost_usd": 12.994,
+            "output_tps": 88,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1668.77,
+              "AutomationBench-AA": 0.5938,
+              "GDP.pdf": 0.262,
+              "FrontierCode 2.0": 0.314,
+              "Terminal-Bench-Science": 0.4333,
+              "CritPt v2 hard": 0.525,
+              "AA-Omniscience 准确率": 0.684,
+              "AA-Omniscience 不幻觉率": 0.2996,
+              "HLE-Diamond": 0.601,
+              "Terminal-Bench 4.1": 0.5354
+            },
+            "score_raw": 49.2782199915657,
+            "checked_at": "2026-12-12",
+            "id": "r43"
+          },
+          {
+            "id": "r44",
             "slug": "claude-opus-5-5-medium",
             "model": "Claude Opus 5.5",
             "vendor": "Anthropic",
@@ -36371,7 +36880,7 @@
             "score_raw": 48.2586075465741
           },
           {
-            "id": "r31",
+            "id": "r45",
             "slug": "gemini-4-argon-medium",
             "model": "Gemini 4 Argon",
             "vendor": "Google",
@@ -36398,7 +36907,35 @@
             "score_raw": 47.7050699299147
           },
           {
-            "id": "r32",
+            "slug": "claude-fable-5-1-high",
+            "model": "Claude Fable 5.1",
+            "vendor": "Anthropic",
+            "configuration": "high · 含回退",
+            "score": 47,
+            "score_exact": 47.17,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 7.54,
+            "output_tps": 84,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1576.91,
+              "AutomationBench-AA": 0.5532,
+              "GDP.pdf": 0.268,
+              "FrontierCode 2.0": 0.303,
+              "Terminal-Bench-Science": 0.3952,
+              "CritPt v2 hard": 0.62,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.504,
+              "Terminal-Bench 4.1": 0.5202
+            },
+            "score_raw": 47.174988245604,
+            "checked_at": "2026-12-12",
+            "id": "r46"
+          },
+          {
+            "id": "r47",
             "slug": "kimi-k3-1-pro",
             "model": "Kimi K3.1 Pro",
             "vendor": "Moonshot AI",
@@ -36426,7 +36963,35 @@
             "score_raw": 46.553633775429
           },
           {
-            "id": "r33",
+            "slug": "gpt-6-1-sol-medium",
+            "model": "GPT-6.1 Sol",
+            "vendor": "OpenAI",
+            "configuration": "medium",
+            "score": 46,
+            "score_exact": 46.35,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 0.3594,
+            "output_tps": 46,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1360.5,
+              "AutomationBench-AA": 0.6257,
+              "GDP.pdf": 0.3,
+              "FrontierCode 2.0": 0.3339,
+              "Terminal-Bench-Science": 0.3714,
+              "CritPt v2 hard": 0.67,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.46,
+              "Terminal-Bench 4.1": 0.4798
+            },
+            "score_raw": 46.3468797067114,
+            "checked_at": "2026-12-12",
+            "id": "r48"
+          },
+          {
+            "id": "r49",
             "slug": "gpt-6-2-astra-low",
             "model": "GPT-6.2 Astra",
             "vendor": "OpenAI",
@@ -36453,7 +37018,7 @@
             "score_raw": 45.6504174923967
           },
           {
-            "id": "r34",
+            "id": "r50",
             "slug": "gpt-6-1-terra-xhigh",
             "model": "GPT-6.1 Terra",
             "vendor": "OpenAI",
@@ -36480,7 +37045,7 @@
             "score_raw": 45.250051789066
           },
           {
-            "id": "r35",
+            "id": "r51",
             "slug": "gemini-4-neon-low",
             "model": "Gemini 4 Neon",
             "vendor": "Google",
@@ -36507,7 +37072,36 @@
             "score_raw": 44.0831506204565
           },
           {
-            "id": "r36",
+            "slug": "claude-opus-5",
+            "model": "Claude Opus 5",
+            "vendor": "Anthropic",
+            "configuration": "max · 整数分",
+            "score": 44,
+            "score_exact": 44,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 11.82,
+            "output_tps": 74,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1650,
+              "AutomationBench-AA": 0.566,
+              "GDP.pdf": 0.216,
+              "FrontierCode 2.0": 0.312,
+              "Terminal-Bench-Science": 0.286,
+              "CritPt v2 hard": 0.5,
+              "AA-Omniscience 准确率": 0.6087,
+              "AA-Omniscience 不幻觉率": 0.4063,
+              "HLE-Diamond": 0.448,
+              "Terminal-Bench 4.1": 0.49
+            },
+            "score_raw": 44,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/releases/claude-opus-5",
+            "id": "r52"
+          },
+          {
+            "id": "r53",
             "slug": "muse-wonder",
             "model": "Muse Wonder",
             "vendor": "Meta",
@@ -36534,7 +37128,92 @@
             "score_raw": 43.7263377513583
           },
           {
-            "id": "r37",
+            "slug": "gpt-6-astra-low",
+            "model": "GPT-6 Astra",
+            "vendor": "OpenAI",
+            "configuration": "low",
+            "score": 43,
+            "score_exact": 43.49,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 1.4237,
+            "output_tps": 48,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1256.24,
+              "AutomationBench-AA": 0.591,
+              "GDP.pdf": 0.304,
+              "FrontierCode 2.0": 0.2622,
+              "Terminal-Bench-Science": 0.3714,
+              "CritPt v2 hard": 0.63,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.451,
+              "Terminal-Bench 4.1": 0.4343
+            },
+            "score_raw": 43.4864974743676,
+            "checked_at": "2026-12-12",
+            "id": "r54"
+          },
+          {
+            "slug": "claude-fable-5-1-medium",
+            "model": "Claude Fable 5.1",
+            "vendor": "Anthropic",
+            "configuration": "medium · 含回退",
+            "score": 43,
+            "score_exact": 43.22,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 5.5643,
+            "output_tps": 82,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1522.54,
+              "AutomationBench-AA": 0.5466,
+              "GDP.pdf": 0.268,
+              "FrontierCode 2.0": 0.2877,
+              "Terminal-Bench-Science": 0.2905,
+              "CritPt v2 hard": 0.585,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.45,
+              "Terminal-Bench 4.1": 0.4545
+            },
+            "score_raw": 43.222102878789,
+            "checked_at": "2026-12-12",
+            "id": "r55"
+          },
+          {
+            "slug": "gpt-6-3-astra-low",
+            "model": "GPT-6.3 Astra",
+            "vendor": "OpenAI",
+            "configuration": "low · 整数分",
+            "score": 43,
+            "score_exact": 43,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": null,
+            "output_tps": 56,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": null,
+              "AutomationBench-AA": null,
+              "GDP.pdf": null,
+              "FrontierCode 2.0": null,
+              "Terminal-Bench-Science": null,
+              "CritPt v2 hard": null,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": null,
+              "Terminal-Bench 4.1": null
+            },
+            "score_raw": 43,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+            "id": "r56"
+          },
+          {
+            "id": "r57",
             "slug": "qwen4-max",
             "model": "Qwen4 Max",
             "vendor": "Alibaba",
@@ -36561,7 +37240,7 @@
             "score_raw": 42.7904442277464
           },
           {
-            "id": "r38",
+            "id": "r58",
             "slug": "gpt-6-1-terra-high",
             "model": "GPT-6.1 Terra",
             "vendor": "OpenAI",
@@ -36588,7 +37267,7 @@
             "score_raw": 42.5354609722664
           },
           {
-            "id": "r39",
+            "id": "r59",
             "slug": "claude-sonnet-5-5-high",
             "model": "Claude Sonnet 5.5",
             "vendor": "Anthropic",
@@ -36615,7 +37294,7 @@
             "score_raw": 41.4835446931087
           },
           {
-            "id": "r40",
+            "id": "r60",
             "slug": "gemini-4-hydrogen-medium",
             "model": "Gemini 4 Hydrogen",
             "vendor": "Google",
@@ -36642,7 +37321,7 @@
             "score_raw": 41.1319465982478
           },
           {
-            "id": "r41",
+            "id": "r61",
             "slug": "gpt-6-2-sol-low",
             "model": "GPT-6.2 Sol",
             "vendor": "OpenAI",
@@ -36669,7 +37348,7 @@
             "score_raw": 40.552508943285
           },
           {
-            "id": "r42",
+            "id": "r62",
             "slug": "muse-wonder-high",
             "model": "Muse Wonder",
             "vendor": "Meta",
@@ -36696,7 +37375,7 @@
             "score_raw": 40.5266079185604
           },
           {
-            "id": "r43",
+            "id": "r63",
             "slug": "step-5",
             "model": "Step 5",
             "vendor": "StepFun",
@@ -36723,7 +37402,35 @@
             "score_raw": 40.3986490634184
           },
           {
-            "id": "r44",
+            "slug": "claude-fable-5-1-low",
+            "model": "Claude Fable 5.1",
+            "vendor": "Anthropic",
+            "configuration": "low · 含回退",
+            "score": 39,
+            "score_exact": 38.68,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 4.4711,
+            "output_tps": 82,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1476.72,
+              "AutomationBench-AA": 0.5224,
+              "GDP.pdf": 0.28,
+              "FrontierCode 2.0": 0.2284,
+              "Terminal-Bench-Science": 0.2143,
+              "CritPt v2 hard": 0.495,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.374,
+              "Terminal-Bench 4.1": 0.404
+            },
+            "score_raw": 38.683648810734,
+            "checked_at": "2026-12-12",
+            "id": "r64"
+          },
+          {
+            "id": "r65",
             "slug": "gpt-6-1-terra-medium",
             "model": "GPT-6.1 Terra",
             "vendor": "OpenAI",
@@ -36750,7 +37457,7 @@
             "score_raw": 38.1147026172924
           },
           {
-            "id": "r45",
+            "id": "r66",
             "slug": "amazon-ergo",
             "model": "Amazon Ergo",
             "vendor": "Amazon",
@@ -36801,11 +37508,11 @@
               "Terminal-Bench 4.1": 0.3333
             },
             "source_url": "https://artificialanalysis.ai/zh/models/releases/muse-spark-1-3",
-            "id": "r46",
+            "id": "r67",
             "score_raw": 36.6172039139368
           },
           {
-            "id": "r47",
+            "id": "r68",
             "slug": "claude-haiku-5-5",
             "model": "Claude Haiku 5.5",
             "vendor": "Anthropic",
@@ -36832,7 +37539,7 @@
             "score_raw": 36.5350486385192
           },
           {
-            "id": "r48",
+            "id": "r69",
             "slug": "muse-ember",
             "model": "Muse Ember",
             "vendor": "Meta",
@@ -36859,7 +37566,7 @@
             "score_raw": 36.0920058571983
           },
           {
-            "id": "r49",
+            "id": "r70",
             "slug": "grok-4-7",
             "model": "Grok 4.7",
             "vendor": "xAI",
@@ -36886,7 +37593,7 @@
             "score_raw": 35.3663261006589
           },
           {
-            "id": "r50",
+            "id": "r71",
             "slug": "grok-4-7-high",
             "model": "Grok 4.7",
             "vendor": "xAI",
@@ -36913,7 +37620,35 @@
             "score_raw": 35.1761675080915
           },
           {
-            "id": "r51",
+            "slug": "gpt-6-1-sol-low",
+            "model": "GPT-6.1 Sol",
+            "vendor": "OpenAI",
+            "configuration": "low",
+            "score": 35,
+            "score_exact": 34.8,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 0.1615,
+            "output_tps": 46,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1115.45,
+              "AutomationBench-AA": 0.5257,
+              "GDP.pdf": 0.27,
+              "FrontierCode 2.0": 0.2016,
+              "Terminal-Bench-Science": 0.1095,
+              "CritPt v2 hard": 0.625,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.382,
+              "Terminal-Bench 4.1": 0.3081
+            },
+            "score_raw": 34.8029244314559,
+            "checked_at": "2026-12-12",
+            "id": "r72"
+          },
+          {
+            "id": "r73",
             "slug": "claude-opus-5-5-low",
             "model": "Claude Opus 5.5",
             "vendor": "Anthropic",
@@ -36940,7 +37675,7 @@
             "score_raw": 34.752785007759
           },
           {
-            "id": "r52",
+            "id": "r74",
             "slug": "claude-haiku-5-5-xhigh",
             "model": "Claude Haiku 5.5",
             "vendor": "Anthropic",
@@ -36967,7 +37702,7 @@
             "score_raw": 34.5882708981578
           },
           {
-            "id": "r53",
+            "id": "r75",
             "slug": "tencent-hy4",
             "model": "Tencent Hy4",
             "vendor": "Tencent",
@@ -36994,7 +37729,7 @@
             "score_raw": 34.5713610139983
           },
           {
-            "id": "r54",
+            "id": "r76",
             "slug": "muse-ember-xhigh",
             "model": "Muse Ember",
             "vendor": "Meta",
@@ -37021,7 +37756,7 @@
             "score_raw": 34.1654659114838
           },
           {
-            "id": "r55",
+            "id": "r77",
             "slug": "deepseek-v4-1-flash-1017",
             "model": "DeepSeek V4.1 Flash 1017",
             "vendor": "DeepSeek",
@@ -37048,7 +37783,7 @@
             "score_raw": 32.4041772319906
           },
           {
-            "id": "r56",
+            "id": "r78",
             "slug": "glm-5-3",
             "model": "GLM-5.3",
             "vendor": "Z.AI",
@@ -37075,7 +37810,7 @@
             "score_raw": 31.5523717428719
           },
           {
-            "id": "r57",
+            "id": "r79",
             "slug": "grok-4-7-low",
             "model": "Grok 4.7",
             "vendor": "xAI",
@@ -37102,7 +37837,7 @@
             "score_raw": 31.132077602567
           },
           {
-            "id": "r58",
+            "id": "r80",
             "slug": "claude-sonnet-5-5-medium",
             "model": "Claude Sonnet 5.5",
             "vendor": "Anthropic",
@@ -37129,7 +37864,35 @@
             "score_raw": 30.8700572653482
           },
           {
-            "id": "r59",
+            "slug": "gemini-3-8-flash",
+            "model": "Gemini 3.8 Flash",
+            "vendor": "Google",
+            "configuration": "high",
+            "score": 31,
+            "score_exact": 30.7,
+            "prev_score": 41,
+            "change": "−10 · 原 41",
+            "cost_usd": 3.0217,
+            "output_tps": 99,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1204.47,
+              "AutomationBench-AA": 0.5993,
+              "GDP.pdf": 0.21,
+              "FrontierCode 2.0": 0.1874,
+              "Terminal-Bench-Science": 0.1,
+              "CritPt v2 hard": 0.465,
+              "AA-Omniscience 准确率": 0.5053,
+              "AA-Omniscience 不幻觉率": 0.4488,
+              "HLE-Diamond": 0.331,
+              "Terminal-Bench 4.1": 0.1818
+            },
+            "score_raw": 30.695296844214,
+            "checked_at": "2026-12-12",
+            "id": "r81"
+          },
+          {
+            "id": "r82",
             "slug": "inkling-2-small",
             "model": "Inkling 2 Small",
             "vendor": "Thinking Machines",
@@ -37156,7 +37919,7 @@
             "score_raw": 30.6791832004009
           },
           {
-            "id": "r60",
+            "id": "r83",
             "slug": "gpt-6-1-terra-non-reasoning",
             "model": "GPT-6.1 Terra",
             "vendor": "OpenAI",
@@ -37183,7 +37946,35 @@
             "score_raw": 30.465393816852
           },
           {
-            "id": "r61",
+            "slug": "gemini-3-8-flash-medium",
+            "model": "Gemini 3.8 Flash",
+            "vendor": "Google",
+            "configuration": "medium",
+            "score": 30,
+            "score_exact": 30.08,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 2.6064,
+            "output_tps": 97,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1183.63,
+              "AutomationBench-AA": 0.6089,
+              "GDP.pdf": 0.228,
+              "FrontierCode 2.0": 0.1647,
+              "Terminal-Bench-Science": 0.1048,
+              "CritPt v2 hard": 0.45,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.291,
+              "Terminal-Bench 4.1": 0.197
+            },
+            "score_raw": 30.078569475636,
+            "checked_at": "2026-12-12",
+            "id": "r84"
+          },
+          {
+            "id": "r85",
             "slug": "claude-haiku-5-5-high",
             "model": "Claude Haiku 5.5",
             "vendor": "Anthropic",
@@ -37210,7 +38001,7 @@
             "score_raw": 29.9753255687531
           },
           {
-            "id": "r62",
+            "id": "r86",
             "slug": "mimo-v2-6-pro",
             "model": "MiMo-V2.6-Pro",
             "vendor": "Xiaomi",
@@ -37237,7 +38028,7 @@
             "score_raw": 29.9402883598371
           },
           {
-            "id": "r63",
+            "id": "r87",
             "slug": "ling-3-1-flash",
             "model": "Ling 3.1 Flash 1019",
             "vendor": "InclusionAI",
@@ -37264,7 +38055,7 @@
             "score_raw": 29.654715329433
           },
           {
-            "id": "r64",
+            "id": "r88",
             "slug": "gpt-6-1-terra-low",
             "model": "GPT-6.1 Terra",
             "vendor": "OpenAI",
@@ -37291,7 +38082,7 @@
             "score_raw": 29.4169280792131
           },
           {
-            "id": "r65",
+            "id": "r89",
             "slug": "minimax-m3-1-flash",
             "model": "MiniMax-M3.1-Flash",
             "vendor": "MiniMax",
@@ -37318,7 +38109,7 @@
             "score_raw": 29.0595214290458
           },
           {
-            "id": "r66",
+            "id": "r90",
             "slug": "deepseek-v4-1-flash-1017-high",
             "model": "DeepSeek V4.1 Flash 1017",
             "vendor": "DeepSeek",
@@ -37345,7 +38136,7 @@
             "score_raw": 28.7447492550503
           },
           {
-            "id": "r67",
+            "id": "r91",
             "slug": "gpt-6-luna",
             "model": "GPT-6 Luna",
             "vendor": "OpenAI",
@@ -37372,7 +38163,7 @@
             "score_raw": 27.8552004938153
           },
           {
-            "id": "r68",
+            "id": "r92",
             "slug": "gemini-4-hydrogen-low",
             "model": "Gemini 4 Hydrogen",
             "vendor": "Google",
@@ -37399,7 +38190,7 @@
             "score_raw": 26.8936694361562
           },
           {
-            "id": "r69",
+            "id": "r93",
             "slug": "claude-sonnet-5-5-low",
             "model": "Claude Sonnet 5.5",
             "vendor": "Anthropic",
@@ -37426,7 +38217,7 @@
             "score_raw": 25.599199499284
           },
           {
-            "id": "r70",
+            "id": "r94",
             "slug": "claude-haiku-5-5-medium",
             "model": "Claude Haiku 5.5",
             "vendor": "Anthropic",
@@ -37453,7 +38244,7 @@
             "score_raw": 24.6013254343023
           },
           {
-            "id": "r71",
+            "id": "r95",
             "slug": "gpt-6-luna-xhigh",
             "model": "GPT-6 Luna",
             "vendor": "OpenAI",
@@ -37480,7 +38271,7 @@
             "score_raw": 23.4508728089378
           },
           {
-            "id": "r72",
+            "id": "r96",
             "slug": "glm-5-3-low",
             "model": "GLM-5.3",
             "vendor": "Z.AI",
@@ -37507,7 +38298,35 @@
             "score_raw": 23.1079373025379
           },
           {
-            "id": "r73",
+            "slug": "gemini-3-8-flash-low",
+            "model": "Gemini 3.8 Flash",
+            "vendor": "Google",
+            "configuration": "low",
+            "score": 22,
+            "score_exact": 22.5,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": null,
+            "output_tps": 92,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 1063.62,
+              "AutomationBench-AA": 0.3651,
+              "GDP.pdf": 0.186,
+              "FrontierCode 2.0": 0.0806,
+              "Terminal-Bench-Science": 0.081,
+              "CritPt v2 hard": 0.335,
+              "AA-Omniscience 准确率": null,
+              "AA-Omniscience 不幻觉率": null,
+              "HLE-Diamond": 0.243,
+              "Terminal-Bench 4.1": 0.096
+            },
+            "score_raw": 22.497797187349,
+            "checked_at": "2026-12-12",
+            "id": "r97"
+          },
+          {
+            "id": "r98",
             "slug": "gpt-6-luna-high",
             "model": "GPT-6 Luna",
             "vendor": "OpenAI",
@@ -37534,7 +38353,7 @@
             "score_raw": 21.4795221369633
           },
           {
-            "id": "r74",
+            "id": "r99",
             "slug": "inkling-2-mini",
             "model": "Inkling 2 Mini",
             "vendor": "Thinking Machines",
@@ -37561,7 +38380,7 @@
             "score_raw": 20.1315214698783
           },
           {
-            "id": "r75",
+            "id": "r100",
             "slug": "claude-haiku-5-5-low",
             "model": "Claude Haiku 5.5",
             "vendor": "Anthropic",
@@ -37588,7 +38407,7 @@
             "score_raw": 18.6180055310996
           },
           {
-            "id": "r76",
+            "id": "r101",
             "slug": "deepseek-v4-1-flash-1017-non-reasoning",
             "model": "DeepSeek V4.1 Flash 1017",
             "vendor": "DeepSeek",
@@ -37615,7 +38434,7 @@
             "score_raw": 18.5131594039446
           },
           {
-            "id": "r77",
+            "id": "r102",
             "slug": "gpt-6-luna-medium",
             "model": "GPT-6 Luna",
             "vendor": "OpenAI",
@@ -37642,7 +38461,7 @@
             "score_raw": 18.4542156192416
           },
           {
-            "id": "r78",
+            "id": "r103",
             "slug": "gemini-3-5-flash-lite",
             "model": "Gemini 3.5 Flash-Lite",
             "vendor": "Google",
@@ -37669,7 +38488,7 @@
             "score_raw": 11.6563462044212
           },
           {
-            "id": "r79",
+            "id": "r104",
             "slug": "gpt-6-luna-low",
             "model": "GPT-6 Luna",
             "vendor": "OpenAI",
@@ -37696,7 +38515,7 @@
             "score_raw": 9.66610812336462
           },
           {
-            "id": "r80",
+            "id": "r105",
             "slug": "gpt-6-luna-non-reasoning",
             "model": "GPT-6 Luna",
             "vendor": "OpenAI",
@@ -37721,6 +38540,35 @@
               "Terminal-Bench 4.1": 0.0152
             },
             "score_raw": 9.44244373619813
+          },
+          {
+            "slug": "claude-4-5-haiku-reasoning",
+            "model": "Claude Haiku 4.5",
+            "vendor": "Anthropic",
+            "configuration": "reasoning · 整数分",
+            "score": 7,
+            "score_exact": 7,
+            "prev_score": null,
+            "change": "旧选录无此档",
+            "cost_usd": 0.53,
+            "output_tps": 103,
+            "open_weights": false,
+            "evals": {
+              "AA-Briefcase (Elo)": 622,
+              "AutomationBench-AA": 0.032,
+              "GDP.pdf": 0.038,
+              "FrontierCode 2.0": 0.004,
+              "Terminal-Bench-Science": 0.0,
+              "CritPt v2 hard": 0.015,
+              "AA-Omniscience 准确率": 0.1753,
+              "AA-Omniscience 不幻觉率": 0.7656,
+              "HLE-Diamond": 0.045,
+              "Terminal-Bench 4.1": 0.0
+            },
+            "score_raw": 7,
+            "checked_at": "2026-12-12",
+            "source_url": "https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning",
+            "id": "r106"
           }
         ],
         "methodology": {
@@ -37808,7 +38656,8 @@
         "pending": [
           "GLM-5.4 已开放 API，本期 AA 总榜仍未列出其综合分。",
           "Step 5 正式版与 Preview 分开辨识；不把模型换版解释为同配置进步。",
-          "旧型号保留各自有实测的指数版本。"
+          "旧型号保留各自有实测的指数版本。",
+          "GPT-6.3 Astra、Claude Opus 5、Claude Haiku 4.5 只有整数分，待下次全量刷新补小数与逐档成本。"
         ]
       },
       {
@@ -40594,6 +41443,52 @@
     ],
     "changes": [
       {
+        "date": "2026-12-11",
+        "title": "GPT-6.3 Astra：API 同价，AA v5 max 档 64 分",
+        "body": "OpenAI 于 12-11 发布 gpt-6.3-astra，每百万输入 / 缓存 / 输出 $8 / $0.40 / $40，与 6.2 Astra 相同；>272k 整次计价不变，新增缓存写入费（30 分钟 $10）。新增音频输入与 persistent 模式（单任务最长 24 小时）。AA v5.0.2 max 档 64 分、每个加权任务 $6.13，仅次于 Fable 5.2 max（64.77）；6.2 Astra max 为 62.19 分、$3.9979。AA 只公布整数分，逐档成本未入库，档位曲线与能力—成本象限暂不含 6.3。Codex 中 6.3 Astra 每 5 小时用量估算是 6.2 Astra 的 3 倍。",
+        "sources": [
+          {
+            "label": "OpenAI 型号页",
+            "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+          },
+          {
+            "label": "OpenAI 型号指南",
+            "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra"
+          },
+          {
+            "label": "AA 发布页",
+            "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+          },
+          {
+            "label": "Codex 计费与用量",
+            "url": "https://learn.chatgpt.com/docs/pricing"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "title": "AA v5 总榜补入仍可选的旧型号",
+        "body": "GPT-6 Astra、GPT-6.1 Sol、Claude Fable 5.1 与 Gemini 3.8 Flash 仍可在 Codex、Claude Code 或 Antigravity 选择，12-03 发布序列已有逐档 v5 数据，本次补入总榜共 18 档；Claude Opus 5（max 44 分）与 Claude Haiku 4.5（推理 7 分）按 AA 页面整数分补入。Claude Fable 5、Sonnet 5、Opus 4.8 / 4.7 / 4.6、Sonnet 4.6、Gemini 3.7 / 3.6 Flash、3.1 Pro 在 AA v5 没有综合分，不补。AA 页面上 GPT-6 Astra 与 6.1 Sol 的每任务费用已高于 12-02 记录，本页仍用 12-02 值以便与档位曲线一致。",
+        "sources": [
+          {
+            "label": "AA 型号总榜",
+            "url": "https://artificialanalysis.ai/leaderboards/models"
+          },
+          {
+            "label": "Codex 可选型号",
+            "url": "https://learn.chatgpt.com/docs/models"
+          },
+          {
+            "label": "Claude Code 型号配置",
+            "url": "https://code.claude.com/docs/en/model-config"
+          },
+          {
+            "label": "Antigravity 可选型号",
+            "url": "https://antigravity.google/docs/models"
+          }
+        ]
+      },
+      {
         "date": "2026-12-08",
         "title": "Muse Ember 1.1：单价降 30%，取消长上下文阶梯",
         "body": "Meta 于 12-08 发布 muse-ember-1.1，每百万输入 / 缓存 / 输出为 $0.07 / $0.002 / $0.35，任意上下文长度同价；1.0 仍为 $0.10 / $0.004 / $0.50，且 >200k 输入整次 ×3。上下文、输出上限与 minimal–max 档位和 1.0 相同。Model API 免费试用至 12-15（太平洋时间）。AA 总榜显示 max 档 41 分、每任务 $0.0773，1.0 的 max 档为 36.09 分；AA 同时指出幻觉率从 17.4% 升至 24.2%，原因是作答更多。逐档数据尚未入库，本页图表与档位建议仍按 1.0。",
@@ -40838,7 +41733,7 @@
           "label": "AA v5",
           "group": "能力",
           "unit": "智能指数",
-          "covered": 27
+          "covered": 32
         },
         {
           "id": "arena",
@@ -40888,6 +41783,11 @@
           "model": "GPT-6 Astra",
           "open_weights": false,
           "cells": {
+            "aa5": {
+              "rank": 8,
+              "value": 56.85,
+              "config": "max"
+            },
             "arena": {
               "rank": 15,
               "value": 1475.4,
@@ -40920,6 +41820,11 @@
           "model": "GPT-6.1 Sol",
           "open_weights": false,
           "cells": {
+            "aa5": {
+              "rank": 10,
+              "value": 54.66,
+              "config": "max"
+            },
             "arena": {
               "rank": 12,
               "value": 1481.9,
@@ -40953,7 +41858,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 26,
+              "rank": 31,
               "value": 27.86,
               "config": "max"
             },
@@ -40983,14 +41888,14 @@
               "config": "平台全部已统计档位"
             }
           },
-          "spread": 7
+          "spread": 10
         },
         {
           "model": "Claude Opus 5.5",
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 5,
+              "rank": 6,
               "value": 59.12,
               "config": "max · 含回退"
             },
@@ -41031,6 +41936,11 @@
           "model": "Claude Fable 5.1",
           "open_weights": false,
           "cells": {
+            "aa5": {
+              "rank": 14,
+              "value": 50.04,
+              "config": "xhigh · 含回退"
+            },
             "arena": {
               "rank": 7,
               "value": 1502.1,
@@ -41057,14 +41967,14 @@
               "config": "high · 未注明代理框架"
             }
           },
-          "spread": 6
+          "spread": 9
         },
         {
           "model": "Claude Sonnet 5.5",
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 7,
+              "rank": 9,
               "value": 54.73,
               "config": "max · 含回退"
             },
@@ -41101,7 +42011,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 18,
+              "rank": 22,
               "value": 36.54,
               "config": "max"
             },
@@ -41138,7 +42048,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 10,
+              "rank": 13,
               "value": 50.51,
               "config": "high"
             },
@@ -41174,6 +42084,11 @@
           "model": "Gemini 3.8 Flash",
           "open_weights": false,
           "cells": {
+            "aa5": {
+              "rank": 28,
+              "value": 30.7,
+              "config": "high"
+            },
             "arena": {
               "rank": 8,
               "value": 1498.0,
@@ -41200,14 +42115,14 @@
               "config": "high · 未注明代理框架"
             }
           },
-          "spread": 19
+          "spread": 20
         },
         {
           "model": "Grok 4.7",
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 20,
+              "rank": 24,
               "value": 35.37,
               "config": "xhigh"
             },
@@ -41237,14 +42152,14 @@
               "config": "high · 未注明代理框架"
             }
           },
-          "spread": 2
+          "spread": 4
         },
         {
           "model": "DeepSeek V4.1 Flash 1017",
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 22,
+              "rank": 26,
               "value": 32.4,
               "config": "max · 开放权重"
             },
@@ -41274,14 +42189,14 @@
               "config": "平台全部已统计档位"
             }
           },
-          "spread": 7
+          "spread": 10
         },
         {
           "model": "Kimi K3.1 Pro",
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 12,
+              "rank": 16,
               "value": 46.55,
               "config": "页面未注明档位 · 开放权重"
             },
@@ -41323,7 +42238,7 @@
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 23,
+              "rank": 27,
               "value": 31.55,
               "config": "max · 开放权重"
             },
@@ -41353,14 +42268,14 @@
               "config": "平台全部已统计档位"
             }
           },
-          "spread": 12
+          "spread": 13
         },
         {
           "model": "MiMo V2.6 Pro",
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 25,
+              "rank": 30,
               "value": 29.94,
               "config": "页面未注明档位 · 开放权重"
             },
@@ -41385,14 +42300,14 @@
               "config": "页面未注明档位 · 开放权重"
             }
           },
-          "spread": 12
+          "spread": 17
         },
         {
           "model": "Gemini 4 Carbon",
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 4,
+              "rank": 5,
               "value": 60.13,
               "config": "high"
             },
@@ -41429,7 +42344,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 9,
+              "rank": 12,
               "value": 51.39,
               "config": "max"
             },
@@ -41459,14 +42374,14 @@
               "config": "high · 未注明代理框架"
             }
           },
-          "spread": 7
+          "spread": 6
         },
         {
           "model": "Muse Wonder",
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 13,
+              "rank": 17,
               "value": 43.73,
               "config": "max"
             },
@@ -41503,7 +42418,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 11,
+              "rank": 15,
               "value": 49.93,
               "config": "max"
             },
@@ -41525,7 +42440,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 17,
+              "rank": 21,
               "value": 36.62,
               "config": "max · 发布页补充"
             },
@@ -41555,7 +42470,7 @@
               "config": "high · 未注明代理框架"
             }
           },
-          "spread": 11
+          "spread": 12
         },
         {
           "model": "Claude Fable 5.2",
@@ -41599,7 +42514,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 8,
+              "rank": 11,
               "value": 54.07,
               "config": "xhigh"
             },
@@ -41636,7 +42551,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 3,
+              "rank": 4,
               "value": 61.55,
               "config": "xhigh"
             },
@@ -41673,7 +42588,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 19,
+              "rank": 23,
               "value": 36.09,
               "config": "max"
             },
@@ -41700,7 +42615,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 2,
+              "rank": 3,
               "value": 62.19,
               "config": "max"
             },
@@ -41737,7 +42652,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 6,
+              "rank": 7,
               "value": 57.26,
               "config": "max"
             },
@@ -41774,7 +42689,7 @@
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 14,
+              "rank": 18,
               "value": 42.79,
               "config": "页面未注明档位"
             },
@@ -41794,14 +42709,14 @@
               "config": "页面未注明档位"
             }
           },
-          "spread": 6
+          "spread": 9
         },
         {
           "model": "Tencent Hy4",
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 21,
+              "rank": 25,
               "value": 34.57,
               "config": "页面未注明档位 · 开放权重"
             },
@@ -41816,7 +42731,7 @@
               "config": "未注明档位"
             }
           },
-          "spread": 5
+          "spread": 9
         },
         {
           "model": "Hy4 flash",
@@ -41835,7 +42750,7 @@
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 24,
+              "rank": 29,
               "value": 30.68,
               "config": "页面未注明档位 · 开放权重"
             },
@@ -41865,14 +42780,14 @@
               "config": "high · 未注明代理框架"
             }
           },
-          "spread": 6
+          "spread": 11
         },
         {
           "model": "Inkling 2 Mini",
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 27,
+              "rank": 32,
               "value": 20.13,
               "config": "页面未注明档位 · 开放权重"
             },
@@ -41897,14 +42812,14 @@
               "config": "页面未注明档位 · 开放权重"
             }
           },
-          "spread": 5
+          "spread": 8
         },
         {
           "model": "Step 5",
           "open_weights": false,
           "cells": {
             "aa5": {
-              "rank": 15,
+              "rank": 19,
               "value": 40.4,
               "config": "页面未注明档位"
             }
@@ -41916,7 +42831,7 @@
           "open_weights": true,
           "cells": {
             "aa5": {
-              "rank": 16,
+              "rank": 20,
               "value": 38.02,
               "config": "页面未注明档位 · 开放权重"
             },
@@ -41926,21 +42841,35 @@
               "config": "页面未注明档位 · 开放权重"
             }
           },
-          "spread": 6
+          "spread": 2
         },
         {
           "model": "GLM-5.4",
           "open_weights": false,
           "cells": {},
           "spread": null
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "open_weights": false,
+          "cells": {
+            "aa5": {
+              "rank": 2,
+              "value": 64,
+              "config": "max · 整数分"
+            }
+          },
+          "spread": null
         }
       ],
-      "note": "名次只在这 33 款型号内计算，每款取该来源最高分。按保留精度排序，同分并列。空格表示缺测，用量不计入名次跨度。"
+      "note": "名次只在这 34 款型号内计算，每款取该来源最高分。按保留精度排序，同分并列。空格表示缺测，用量不计入名次跨度。"
     },
     "vendor_updates": [
       {
         "vendor": "OpenAI",
         "slugs": [
+          "gpt-6-3-astra",
+          "gpt-6-3-astra-xhigh",
           "gpt-6-2-astra",
           "gpt-6-2-astra-xhigh",
           "gpt-6-2-sol",
@@ -41948,7 +42877,7 @@
           "gpt-6-1-terra",
           "gpt-6-luna"
         ],
-        "note": "Astra 6.2 max 在 AA v5.0.2 得 62.19 分，每个加权任务 $3.9979。Arena Agent 的 Astra / Sol 6.2 max 分列第 7 / 11。11-23 的 ChatGPT 对话版本与 11-24 的医疗配置各有独立用途。",
+        "note": "Astra 6.3（12-11）在 AA v5.0.2 的 max 档得 64 分（页面只给整数），每个加权任务 $6.13，高于 6.2 max 的 62.19 分、$3.9979；API 单价与 6.2 相同。GPT-6 Astra、GPT-6.1 Sol 仍可在 Codex 选择，12-12 已补入 v5 逐档分。11-23 的 ChatGPT 对话版本与 11-24 的医疗配置各有独立用途。",
         "url": "https://developers.openai.com/api/docs/models"
       },
       {
@@ -41996,11 +42925,11 @@
         "url": "https://dev.meta.ai/docs/models"
       }
     ],
-    "updates_reviewed_at": "2026-12-11"
+    "updates_reviewed_at": "2026-12-12"
   },
   "meta": {
     "reviewed_at": "2026-12-03",
-    "updates_reviewed_at": "2026-12-11",
+    "updates_reviewed_at": "2026-12-12",
     "original_rows": 121,
     "tonebench_sha256": "9cb40d5512ca5f338e720edcb12d0fe5368b3812482afa2bd63c225f385b380b",
     "tonebench_fingerprint": {
