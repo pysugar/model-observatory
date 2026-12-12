@@ -2613,7 +2613,7 @@
     // "New" means released within the week before this edition's review date.
     const freshDate=date=>{const t=Date.parse(date||"");return finite(t)&&reviewed-t>=0&&reviewed-t<=7*864e5?date.slice(5):null;};
     const taskCost=v=>!finite(v)?"费用未公布":"$"+(v>=1?v.toFixed(2):v.toPrecision(3));
-    const flagInfo={"含回退":["†","含 AA 默认回退（比例未披露）"],"发布页补充":["‡","当前榜单缺此点，取自 AA 发布版本页"]};
+    const flagInfo={"含回退":["†","含 AA 默认回退（比例未披露）"],"发布页补充":["‡","当前榜单缺此点，取自 AA 发布版本页"],"整数分":["§","AA 页面只公布整数分"]};
     const flagMark=f=>flagInfo[f]||["*",f];
     $("vendorCoverage").innerHTML=(market.vendor_updates||[]).map(item=>{
       const groups=[];

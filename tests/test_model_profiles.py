@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_report import ADDENDUM, CURRENT_RESEARCH
+from build_report import ADDENDA, CURRENT_RESEARCH
 from sweet_spot import PRESETS, picks, profile_alternatives, profile_pitfalls, profile_series  # noqa: E402
 
 
@@ -27,7 +27,7 @@ class ModelProfileTests(unittest.TestCase):
         ids = [m["id"] for m in self.doc["models"]]
         self.assertEqual(len(ids), len(set(ids)))
         # Models added by a later addendum have no frozen per-effort AA data yet.
-        late = {m["id"] for m in json.loads(ADDENDUM.read_text())["catalog_models"]}
+        late = {m["id"] for path in ADDENDA for m in json.loads(path.read_text())["catalog_models"]}
         self.assertFalse(late & set(ids))
         self.assertEqual(set(ids), set(catalog) - late)
         for vendor in ("Anthropic", "OpenAI", "Google", "Meta", "xAI"):

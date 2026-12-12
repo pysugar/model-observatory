@@ -25,6 +25,58 @@ def merge_aa_v5(snapshot, v5):
             "changes": [v5["change_note"], *snapshot["changes"]]}
 
 
+def add_aa_v5_backfill(snapshot, backfill):
+    """Append dated v5 rows for still-selectable models; re-rank the board and the cross-source aa5 column."""
+    boards = [dict(b) for b in snapshot["boards"]]
+    board = next(b for b in boards if b["id"] == "aa5")
+    known = {r["slug"] for r in board["rows"]}
+    if known & {r["slug"] for r in backfill["rows"]}:
+        raise ValueError("Backfill rows must not repeat a board slug")
+    rows = sorted([*board["rows"], *backfill["rows"]], key=lambda r: (-r["score_raw"], r["slug"]))
+    board.update(rows=[{**r, "id": f"r{i}"} for i, r in enumerate(rows, 1)],
+                 selection=f'{board["selection"]} {backfill["selection"]}',
+                 pending=[*board["pending"], backfill["pending"]])
+    top = max(board["rows"], key=lambda row: row["score_raw"])
+    highlights = [{**h, "row_id": top["id"]} if h["board_id"] == "aa5" else h for h in snapshot["highlights"]]
+    cross = snapshot["cross_source"]
+    models = [{**m, "cells": dict(m["cells"])} for m in cross["models"]]
+    models += [dict(model=name, open_weights=False, cells={}) for name in backfill["cross_models"]]
+    # Board names map to cross-source names through the cells the snapshot already matched.
+    aliases = dict(backfill["cross_aliases"])
+    for m in models:
+        cell = m["cells"].get("aa5")
+        if cell:
+            row = next(r for r in rows if r["score_exact"] == cell["value"] and r["configuration"] == cell["config"])
+            aliases[row["model"]] = m["model"]
+    best = {}
+    for row in board["rows"]:
+        name = aliases.get(row["model"])
+        if name and (name not in best or row["score_raw"] > best[name]["score_raw"]):
+            best[name] = row
+    by = {m["model"]: m for m in models}
+    for m in models:
+        m["cells"].pop("aa5", None)
+    previous = None
+    for i, (name, row) in enumerate(sorted(best.items(), key=lambda item: -item[1]["score_raw"]), 1):
+        if row["score_raw"] != previous:
+            rank = i
+        by[name]["cells"]["aa5"] = dict(rank=rank, value=row["score_exact"], config=row["configuration"])
+        previous = row["score_raw"]
+    order = [c["id"] for c in cross["columns"]]
+    for m in models:
+        m["cells"] = {k: m["cells"][k] for k in order if k in m["cells"]}
+        ranks = [c["rank"] for k, c in m["cells"].items() if k != "openrouter"]
+        m["spread"] = max(ranks) - min(ranks) if len(ranks) > 1 else None
+    columns = [{**c, "covered": len(best)} if c["id"] == "aa5" else c for c in cross["columns"]]
+    note = cross["note"].replace(f"这 {len(cross['models'])} 款", f"这 {len(models)} 款")
+    vendor_updates = []
+    for item in snapshot.get("vendor_updates", []):
+        patch = backfill.get("vendor_updates", {}).get(item["vendor"])
+        vendor_updates.append({**item, "slugs": [*patch["slugs"], *item["slugs"]], "note": patch["note"]} if patch else item)
+    return {**snapshot, "boards": boards, "highlights": highlights, "vendor_updates": vendor_updates,
+            "cross_source": {**cross, "columns": columns, "models": models, "note": note}}
+
+
 def refresh_panorama(external, snapshot, scale_boards):
     """Refresh only observed fields; each source retains its own date and metric."""
     boards = {board["id"]: board for board in snapshot["boards"]}

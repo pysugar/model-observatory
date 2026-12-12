@@ -1,0 +1,80 @@
+{
+  "checked_at": "2026-12-12",
+  "based_on": "2026-12-03",
+  "scope": "增量核查：GPT-6.3 Astra 发布，以及仍可在 Codex、Claude Code、Antigravity 选择的旧型号的 AA v5 分数回填。其余榜单数据与日期沿用 12-03 快照。",
+  "catalog_models": [
+    {
+      "id": "gpt-6.3-astra",
+      "name": "GPT 6.3 Astra",
+      "short": "Astra 6.3",
+      "color": "#c2306e",
+      "vendor": "OpenAI",
+      "current": true,
+      "context": 1050000,
+      "max_input": 922000,
+      "max_output": 128000,
+      "context_kind": "shared",
+      "context_note": "1.05M上下文，最大输入922k、最大输出128k；知识截止 2026-05-18。",
+      "input_modalities": "文本、图像、音频",
+      "output_modalities": "文本",
+      "efforts": "low / medium / high / xhigh / max；另有 persistent 模式",
+      "default_effort": "未公布（persistent 模式不设档位）",
+      "price_checked": "2026-12-12",
+      "tier_threshold": 272000,
+      "input": 8,
+      "cached": 0.4,
+      "output": 40,
+      "tier_input": 16,
+      "tier_cached": 0.8,
+      "tier_output": 60,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "price_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "role": "OpenAI 当前旗舰：长时科研代理与复杂推理；API 单价与 6.2 Astra 相同",
+      "price_note": "Standard；prompt >272k 整次输入与缓存 ×2、输出 ×1.5。缓存写入另计：30 分钟 $10、12 小时 $20（>272k 为 $20 / $40）。Batch 半价，Fast ×2；不支持 ultrafast 与 Pro 模式。",
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。Codex 每 5 小时用量估算为 18–150 条，是 6.2 Astra（6–50 条）的 3 倍。AA 只公布整数分，逐档成本与档位图表尚未入库。"
+    }
+  ],
+  "catalog_patches": {
+    "gpt-6.2-astra": {
+      "role": "上一代仍可用；新任务优先对照同价的 GPT-6.3 Astra"
+    },
+    "gpt-6-astra": {
+      "role": "两代前型号，Codex 仍可选；新任务优先对照 GPT-6.3 Astra"
+    }
+  },
+  "sources": [
+    {"id": "DEC12_ASTRA63", "type": "官方规格", "title": "GPT-6.3 Astra 型号页", "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra", "status": "本次已读", "note": "$8 / $0.40 / $40，>272k 为 $16 / $0.80 / $60；缓存写入 30 分钟 $10；1.05M 上下文、128k 输出；文本、图像、音频输入。", "accessed": "2026-12-12"},
+    {"id": "DEC12_ASTRA63_GUIDE", "type": "官方", "title": "OpenAI 最新型号指南（GPT-6.3 Astra）", "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra", "status": "本次已读", "note": "persistent 模式单任务最长 24 小时；原生音视频理解；不支持 Pro 模式；未给基准分。", "accessed": "2026-12-12"},
+    {"id": "DEC12_CODEX_MODELS", "type": "官方", "title": "Codex 可选型号", "url": "https://learn.chatgpt.com/docs/models", "status": "本次已读", "note": "GPT-6.3 Astra、6.2 Sol、6.2 Astra、GPT-6 Astra、6.1 Sol、6.1 Terra、GPT-6 Luna。", "accessed": "2026-12-12"},
+    {"id": "DEC12_CODEX_PRICING", "type": "官方", "title": "Codex 计费与用量", "url": "https://learn.chatgpt.com/docs/pricing", "status": "本次已读", "note": "Plus / Business 每 5 小时估算：6.3 Astra 18–150、6.2 Astra 6–50、GPT-6 Astra 5–45 条。", "accessed": "2026-12-12"},
+    {"id": "DEC12_AA_ASTRA63", "type": "第三方评测", "title": "AA：GPT-6.3 Astra 发布页", "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra", "status": "本次已读", "note": "v5.0.2：max 64、persistent 63、xhigh 62、high 61、medium 57、low 43（整数）；max 每任务 $6.13。", "accessed": "2026-12-12"},
+    {"id": "DEC12_AA_OPUS5", "type": "第三方评测", "title": "AA：Claude Opus 5 发布页", "url": "https://artificialanalysis.ai/models/releases/claude-opus-5", "status": "本次已读", "note": "v5.0.2 只有 max 档：44 分（整数），每任务 $11.82。", "accessed": "2026-12-12"},
+    {"id": "DEC12_AA_HAIKU45", "type": "第三方评测", "title": "AA：Claude Haiku 4.5（推理）", "url": "https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning", "status": "本次已读", "note": "v5.0.2：7 分（整数），每任务 $0.53。", "accessed": "2026-12-12"},
+    {"id": "DEC12_CLAUDE_CODE", "type": "官方", "title": "Claude Code 型号配置", "url": "https://code.claude.com/docs/en/model-config", "status": "本次已读", "note": "别名 fable / opus / sonnet / haiku 指向当前型号；旧型号可用完整 ID 选择。", "accessed": "2026-12-12"},
+    {"id": "DEC12_ANTIGRAVITY", "type": "官方", "title": "Antigravity 可选型号", "url": "https://antigravity.google/docs/models", "status": "本次已读", "note": "Gemini 4 Neon / Carbon / Hydrogen / Argon，Gemini 3.8 / 3.7 / 3.6 Flash、3.1 Pro，Claude Opus 5.5 与 Sonnet 5.5。", "accessed": "2026-12-12"}
+  ],
+  "changes": [
+    {
+      "date": "2026-12-11",
+      "title": "GPT-6.3 Astra：API 同价，AA v5 max 档 64 分",
+      "body": "OpenAI 于 12-11 发布 gpt-6.3-astra，每百万输入 / 缓存 / 输出 $8 / $0.40 / $40，与 6.2 Astra 相同；>272k 整次计价不变，新增缓存写入费（30 分钟 $10）。新增音频输入与 persistent 模式（单任务最长 24 小时）。AA v5.0.2 max 档 64 分、每个加权任务 $6.13，仅次于 Fable 5.2 max（64.77）；6.2 Astra max 为 62.19 分、$3.9979。AA 只公布整数分，逐档成本未入库，档位曲线与能力—成本象限暂不含 6.3。Codex 中 6.3 Astra 每 5 小时用量估算是 6.2 Astra 的 3 倍。",
+      "sources": [
+        {"label": "OpenAI 型号页", "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"},
+        {"label": "OpenAI 型号指南", "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra"},
+        {"label": "AA 发布页", "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"},
+        {"label": "Codex 计费与用量", "url": "https://learn.chatgpt.com/docs/pricing"}
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "title": "AA v5 总榜补入仍可选的旧型号",
+      "body": "GPT-6 Astra、GPT-6.1 Sol、Claude Fable 5.1 与 Gemini 3.8 Flash 仍可在 Codex、Claude Code 或 Antigravity 选择，12-03 发布序列已有逐档 v5 数据，本次补入总榜共 18 档；Claude Opus 5（max 44 分）与 Claude Haiku 4.5（推理 7 分）按 AA 页面整数分补入。Claude Fable 5、Sonnet 5、Opus 4.8 / 4.7 / 4.6、Sonnet 4.6、Gemini 3.7 / 3.6 Flash、3.1 Pro 在 AA v5 没有综合分，不补。AA 页面上 GPT-6 Astra 与 6.1 Sol 的每任务费用已高于 12-02 记录，本页仍用 12-02 值以便与档位曲线一致。",
+      "sources": [
+        {"label": "AA 型号总榜", "url": "https://artificialanalysis.ai/leaderboards/models"},
+        {"label": "Codex 可选型号", "url": "https://learn.chatgpt.com/docs/models"},
+        {"label": "Claude Code 型号配置", "url": "https://code.claude.com/docs/en/model-config"},
+        {"label": "Antigravity 可选型号", "url": "https://antigravity.google/docs/models"}
+      ]
+    }
+  ]
+}
