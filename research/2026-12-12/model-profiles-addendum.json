@@ -1,0 +1,141 @@
+{
+  "checked_at": "2026-12-12",
+  "scope": "GPT-6.3 Astra 档案占位：发布次日先汇总已核对的厂商说明、第三方首测与社区早期反馈；AA 逐档成本与档位曲线入库后再补实测曲线。",
+  "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "tier": "new",
+      "line": "astra",
+      "aaRelease": null,
+      "guidanceId": null,
+      "cuIds": [],
+      "provisional": {
+        "since": "2026-12-12",
+        "note": "占位档案：12-11 发布，本页数据截至 12-12。AA 只公布整数分，逐档成本未入库，所以下表没有逐档曲线、甜蜜点和避坑计算。下方厂商自报与第三方首测都是发布当天的单一来源，社区反馈只是个别早期报告，评测补齐后会替换。"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "astra63-aa-integer",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "ii"
+      ],
+      "kind": "第三方评测原页（早期）",
+      "statement": "AA v5.0.2 发布页只给整数综合分：max 64（每加权任务 $6.13）、persistent 63、xhigh 62、high 61、medium 57、low 43。分项评测只给 persistent 一档：Terminal-Bench 4.1 63.6%、HLE-Diamond 74.6%、CritPt v2 hard 71.5%、AA-Omniscience 准确率 66.2%、不幻觉率 33.7%。",
+      "action": "medium→high 多 4 分、high→max 多 3 分，low 比 medium 少 14 分；逐档成本未公布前不判断甜蜜点，先避免 low 用于难任务。",
+      "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+      "verification": "source-page",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "id": "astra63-vendor-launch",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "coding",
+        "complex",
+        "agentic"
+      ],
+      "kind": "厂商自报（发布页）",
+      "statement": "OpenAI 发布页对比表：Terminal-Bench 4.1 67.3%（每任务 $4.40，Fable 5.2 为 65.8% / $49.98）、FrontierCode-AA 2.0 48.4%（Fable 5.2 48.8%）、Vals Code Migration 89.6%、Terminal-Bench-Science 78.9%、内部数据分析评测 51.0%。表内未注明档位，正文称 medium 档已在关键评测上同时拿到最高分与最低单任务成本；API 标准与 fast 模式提速 25%。",
+      "action": "厂商自报、档位不明，只作方向参考；编码代理先在自己的仓库上对比 medium 与 high。",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "verification": "official-page",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "id": "astra63-migration",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "官方指南",
+      "statement": "OpenAI 迁移指南：从 6.2 Astra 迁移只需改型号名，其余设置与推理档位可沿用；不支持 Pro 模式与 ultrafast（改用 fast）；原生理解音频与视频。指南没有给默认档位或推荐起步档。",
+      "action": "沿用现有档位起步；提示词里关于格式、代码风格、前端设计的笼统要求逐条删掉试，保留项目自己的设计约束。",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra",
+      "verification": "official-page",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "id": "astra63-persistent",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "complex",
+        "coding"
+      ],
+      "kind": "官方指南",
+      "statement": "persistent 推理在 Responses API 为 beta：deadline 只能设 24h，须带 clock 工具且不能同时设推理档位；不支持 Conversations API、truncation 与多代理；超时返回 incomplete。文档未给计费说明，只提示 token 与费用可能上升。发布页称在 24 小时预算下，数学研究难题 78.5%（max 67.3%）、KernelGen 1P 76.5%（max 60.8%）。",
+      "action": "只给能自查进度的长任务用（大型迁移、长时作业监控），先与固定 max 档比较质量和 token 用量，并走后台模式以免客户端超时。",
+      "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+      "verification": "official-page",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "id": "astra63-vals-effort",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "agentic",
+        "planning",
+        "coding"
+      ],
+      "kind": "第三方评测原页（早期）",
+      "statement": "Vals 12-11 首测：Vals Index max 71.74%（每测试 $19.70，56.6 分钟），超过 Fable 5.2 high 的 70.35%；high 68.0%（$5.31，16.8 分钟），low 56.3%（$1.68）。21 项里 high 有 12 项与 max 相差 2 分以内，low 有 14 项掉 5 分以上。短板：截图修 bug（SWE-bench Multimodal）43.1%，最好成绩 70.2%；税务代理 31.0%。",
+      "action": "从 high 起步；长时构建和失败代价高的任务再升 max；low 只给答案明确的短任务。",
+      "efforts": {
+        "start": "high"
+      },
+      "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+      "verification": "source-page",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "id": "astra63-coderabbit-review",
+      "modelIds": [
+        "gpt-6.3-astra",
+        "gpt-6.2-astra"
+      ],
+      "tasks": [
+        "coding"
+      ],
+      "kind": "第三方评测原页（早期）",
+      "statement": "CodeRabbit 12-11 在自家审查流水线用 medium 档重放 69 个已知问题：召回 68.8%、精确率 31.5%、评论 165–177 条；6.2 Astra 召回 69.9%、精确率 12.2%、评论 589 条。两次重放召回 65.2% 与 72.5%，作者说明各型号的运行不是同一批 PR、同一配置。",
+      "action": "代码审查可从 medium 试起；用一个已知有 bug 的历史 PR 与现用模型对比，看谁更少追问就标出阻断合并的问题。",
+      "url": "https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review",
+      "verification": "source-page",
+      "checkedAt": "2026-12-12"
+    },
+    {
+      "id": "astra63-forum-early",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "社区早期反馈",
+      "statement": "OpenAI 开发者论坛发布帖 12-11 至 12-12 的回复：有人称速度快、能直接做出小游戏；多名用户在 Codex 里传音频失败（m4a 在 CLI v0.177.3 Linux 报错），拆成 base64 分块或经 MCP 传入可用；Sign in with ChatGPT 的应用调用音视频报不支持。都是个人报告，未经复现。",
+      "action": "在 Codex 里依赖音频或视频输入前先用自己的文件试一次，失败时先升级 CLI 或改走 API。",
+      "url": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732",
+      "verification": "source-page",
+      "checkedAt": "2026-12-12"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "new",
+      "label": "新发布 · 档案占位",
+      "after": "main"
+    }
+  ]
+}
