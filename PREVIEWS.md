@@ -30,8 +30,8 @@
 
 - PR CI 本身没有排除 Draft 或 fork；能否运行仍受 GitHub 权限/审批和合并冲突等条件影响。**云端预览只接受本仓库分支、打开且非 Draft、目标为 main 的当前 PR**。fork 不发布预览；最新 head、main base、run attempt、七天有效期与 artifact 完整性仍须通过下文的核验。
 - 当前 `pull_request` 未指定 `types`，采用 GitHub 默认的 `opened / synchronize / reopened`。**仅将 Draft 改为 Ready 不会触发新 CI**；可在 Ready 后推送新提交，或重跑原 PR 对应的 CI run。基线已变更或 run 过期时，先更新分支产生新的验证。本次未改动这一行为。参见 [GitHub PR 事件说明](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#pull_request)。
-- 手动运行 **Verify static report** 使用 `workflow_dispatch`，只做验证，不自动发布 PR 预览。**Native PR previews** 的手动菜单仅有 `permission-smoke / initialize / cleanup / cleanup-smoke`，没有手动部署任意开放 PR 的选项；统一从可信 main 运行。
-- 自动创建/更新和关闭清理均要求 Repository variable `CLOUDFLARE_PREVIEWS_ENABLED=true`，目前已开启。关闭或合并 PR 后自动清理；手动清理用于失败恢复，详见下文。
+- 手动运行 **Verify static report** 使用 `workflow_dispatch`，只做验证，不自动发布 PR 预览。**Native PR previews** 的手动菜单仅有 `permission-smoke / initialize / cleanup / sweep / cleanup-smoke`，没有手动部署任意开放 PR 的选项；统一从可信 main 运行。
+- 自动创建/更新和关闭清理均要求 Repository variable `CLOUDFLARE_PREVIEWS_ENABLED=true`，目前已开启。关闭或合并 PR 后由巡检自动清理；手动清理用于失败恢复，详见下文。
 
 ## 两套 Environment，同名配置项
 
@@ -72,15 +72,15 @@ Cloudflare token 仅进入单独的发布/清理步骤。发布先确认目标�
 
 ## 清理与失败恢复
 
-启用自动预览后，PR close/merge 触发可信 `pull_request_target: closed` 清理任务；它只运行 main 脚本，不取 PR 代码。API 再次确认 PR 已关闭，只删除指定 `pr-<编号>` 的 Preview 及其历史部署，不删除父 Worker。已经不存在时视为成功。DELETE 返回后按 2、4、8、8、8 秒间隔回查（约 30 秒），确认消失才记为 `deleted`；Cloudflare 列表可能短暂滞后，30 秒后仍在才报 `Preview deletion is not confirmed`（PR46 起）。
+启用自动预览后，关闭 PR 的清理由可信 main 上的“已关闭 PR 巡检”（operation=`sweep`）完成：每次 **Deploy static preview**（main 合并后的正式发布）结束后运行一次，另有每天一次定时运行（UTC 19:23，台北 03:23）兜底未合并就关闭的 PR。它只运行 main 脚本，不取 PR 代码；逐个检查最近 14 天内关闭的本仓库 PR，只删除对应 `pr-<编号>` 的 Preview 及其历史部署，不删除父 Worker；删除了预览或原有预览评论时，把评论改为“已清理”，从未有过预览的 PR 不发评论。GitHub 现在默认禁止公开仓库使用 `pull_request_target`，原先的 PR close 触发从 PR #54（2026-12-11）起每次都以 startup_failure 结束，因此改为巡检。已经不存在时视为成功。DELETE 返回后按 2、4、8、8、8 秒间隔回查（约 30 秒），确认消失才记为 `deleted`；Cloudflare 列表可能短暂滞后，30 秒后仍在才报 `Preview deletion is not confirmed`（PR46 起）。
 
-- 自动清理失败、workflow 被禁用或关闭了预览开关：手动运行同一 workflow，operation=`cleanup`，填已关闭 PR 的编号。开放 PR 会被拒绝。
+- 自动清理失败、workflow 被禁用或关闭了预览开关：手动运行同一 workflow，operation=`sweep` 巡检最近 14 天关闭的 PR，或 operation=`cleanup` 并填已关闭 PR 的编号。开放 PR 会被拒绝。
 - 权限试验留下了 Preview：operation=`cleanup-smoke`，只清理固定的 `permission-smoke`。
 - HTTP 401/403 或 Cloudflare code：保留 run 链接和 `preview-record` artifact，报告失败动作、端点与错误码。停止该动作，不自动扩成 All Workers/Admin，也不反复创建 token。
 - 上传超时或未收到预期 JSON：记录是 `upload-started` 或 `uploaded`，结果可能不确定。先到指定 Worker 的对应 Preview 检查，不把失败日志理解为没有上传，也不宣称已验证成功。
 - 旧 head/base 的任务失败是保护行为；先更新 PR，再等新的成功验证。Draft→Ready 的重新验证方式见 [触发限制](#自动触发限制与手动入口)。
 
-关掉 `CLOUDFLARE_PREVIEWS_ENABLED` 会同时停掉自动创建与自动 close 清理；手动清理仍可用。关闭开关前应清理现有临时预览，或记录后续手动清理清单。
+关掉 `CLOUDFLARE_PREVIEWS_ENABLED` 会同时停掉自动创建与自动巡检清理；手动清理仍可用。关闭开关前应清理现有临时预览，或记录后续手动清理清单。
 
 预览公开访问，workers.dev 原生提供 `X-Robots-Tag: noindex`；这不是身份认证。Free 计划每 Worker 100 个 Preview、每 Preview 100 个部署，超限会清除最旧记录。固定部署地址也可能因超限或 PR 清理失效，不当作永久归档。项目长期证据保留在 Git；每次运行记录保留为 90 天 GitHub artifact。
 

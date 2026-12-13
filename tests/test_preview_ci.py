@@ -302,6 +302,71 @@ class PreviewTests(unittest.TestCase):
                     self.assertEqual(caught.exception.code, code)
                     self.assertFalse((Path(temp) / "out").exists())
 
+    def resolve_with(self, kind, event):
+        with tempfile.TemporaryDirectory() as temp:
+            path, out = Path(temp) / "event.json", Path(temp) / "out"
+            path.write_text(json.dumps(event))
+            env = {"GITHUB_REPOSITORY": ci.REPO, "GITHUB_REF": "refs/heads/main", "GITHUB_EVENT_NAME": kind,
+                   "GITHUB_EVENT_PATH": str(path), "GITHUB_OUTPUT": str(out)}
+            with patch.dict(os.environ, env):
+                ci.resolve()
+            return out.read_text()
+
+    def test_release_schedule_and_manual_sweep_resolve_without_pr_target(self):
+        release = {"path": ci.RELEASE_WORKFLOW, "event": "push", "head_branch": "main",
+                   "head_repository": {"full_name": ci.REPO}}
+        self.assertEqual(self.resolve_with("workflow_run", {"workflow_run": release}), "mode=sweep\npr=sweep\n")
+        self.assertEqual(self.resolve_with("schedule", {}), "mode=sweep\npr=sweep\n")
+        self.assertEqual(self.resolve_with("workflow_dispatch", {"inputs": {"operation": "sweep", "pr": ""}}),
+                         "mode=sweep\npr=sweep\n")
+        self.assertEqual(self.resolve_with("workflow_dispatch", {"inputs": {"operation": "cleanup", "pr": "57"}}),
+                         "mode=cleanup\npr=57\n")
+        for bad in ({**release, "head_branch": "feature"}, {**release, "event": "pull_request"},
+                    {**release, "head_repository": {"full_name": "someone/fork"}}):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "release run"):
+                self.resolve_with("workflow_run", {"workflow_run": bad})
+        with self.assertRaisesRegex(ValueError, "Unexpected workflow event"):
+            self.resolve_with("pull_request_target", {"action": "closed", "number": 5})
+
+    def test_sweep_cleans_recent_closed_prs_and_comments_only_where_a_preview_existed(self):
+        def pr(number, state="closed", closed="2026-10-15T00:00:00Z", repo=ci.REPO):
+            return {"number": number, "state": state, "closed_at": closed, "base": {"repo": {"full_name": repo}}}
+        pulls = [pr(7), pr(6), pr(5), pr(4, closed="2026-09-01T00:00:00Z"), pr(3, repo="someone/fork"),
+                 pr(2, state="open", closed=None)]
+        results = {"pr-7": "deleted", "pr-6": "already-absent", "pr-5": "already-absent"}
+        existing = {7: [], 6: [], 5: [{"id": 55, "body": ci.MARKER + "\nold link"}]}
+        calls = []
+
+        def api(path, method="GET", data=None):
+            calls.append((method, path, data))
+            if path.startswith("/pulls?state=closed"):
+                return pulls
+            match = path.split("/issues/")[1].split("/comments")[0] if "/issues/" in path and "/comments?" in path else None
+            if match:
+                return [{"user": {"login": "github-actions[bot]"}, **c} for c in existing[int(match)]]
+            return {}
+
+        with tempfile.TemporaryDirectory() as temp, patch.object(ci, "RECORD", Path(temp) / "record.json"), \
+                patch.object(ci, "repo_api", side_effect=api), \
+                patch.object(ci, "delete_preview", side_effect=lambda name: results[name]) as delete:
+            ci.sweep(now=NOW)
+            record = json.loads(ci.RECORD.read_text())
+        self.assertEqual([c.args[0] for c in delete.call_args_list], ["pr-7", "pr-6", "pr-5"])
+        self.assertEqual(record["status"], "swept")
+        self.assertEqual([c["pr"] for c in record["checked"]], [7, 6, 5])
+        writes = [(m, p) for m, p, _ in calls if m != "GET"]
+        # PR 7's preview was deleted: new comment. PR 5 had a stale link: updated. PR 6 never had one: silent.
+        self.assertEqual(writes, [("POST", "/issues/7/comments"), ("PATCH", "/issues/comments/55")])
+        self.assertTrue(all(d == {"body": ci.CLEANED} for m, _, d in calls if m != "GET"))
+
+    def test_workflow_never_uses_pull_request_target(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/preview.yml").read_text()
+        triggers = workflow.split("\npermissions:")[0]
+        self.assertNotIn("\n  pull_request_target:", triggers)
+        self.assertIn("workflows: [Verify static report, Deploy static preview]", triggers)
+        self.assertIn("schedule:", triggers)
+        self.assertIn("sweep) python scripts/preview_ci.py sweep ;;", workflow)
+
     def test_workflow_publishes_nothing_after_a_skip(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/preview.yml").read_text()
         self.assertIn("if: needs.resolve.outputs.mode != 'skip'", workflow)
