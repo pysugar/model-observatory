@@ -40,7 +40,8 @@ class ModelProfileTests(unittest.TestCase):
             evidence = [e for e in self.doc["evidence"] if m["id"] in e["modelIds"]]
             self.assertGreaterEqual(len(evidence), 5)
             for e in evidence:
-                self.assertEqual(e["checkedAt"], m["provisional"]["since"])
+                # Evidence dates start with the placeholder and may follow in later dated addenda.
+                self.assertGreaterEqual(e["checkedAt"], m["provisional"]["since"])
                 # Every early claim says what kind of source it is: vendor, official guide, early test or community.
                 self.assertTrue(any(k in e["kind"] for k in ("厂商自报", "官方指南", "早期", "社区")), e["id"])
         self.assertEqual(next(t["label"] for t in self.doc["tiers"] if t["id"] == "new"), "新发布 · 档案占位")

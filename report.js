@@ -2605,6 +2605,41 @@
   $("marketReset").addEventListener("click", () => {$("marketSearch").value="";$("marketVendor").value="all";$("marketSort").value="score";marketState.expanded=false;renderMarket();});
   $("exportMarket").addEventListener("click", () => exportCSV(marketExportRows(currentMarketBoard(),currentMarketRows()),`模型观测-${marketState.board}-${market.reviewed_at}.csv`));
   document.querySelectorAll("[data-scroll]").forEach(button => button.addEventListener("click", () => {showPanel("overview");$(button.dataset.scroll)?.scrollIntoView({block:"start"});}));
+  // Three-lab flagship comparison. Third-party and vendor-reported numbers are separate views and never mixed.
+  function renderFlagship() {
+    const fc = DATA.flagship_compare;
+    if (!fc) { $("flagshipCompare").hidden = true; return; }
+    const state = renderFlagship.state || (renderFlagship.state = {view: fc.views[0].id});
+    const view = fc.views.find(v => v.id === state.view) || fc.views[0];
+    const marks = {"整数":["§","AA 只公布整数"], "非代表档":["◇","不是该模型的代表档位"]};
+    const short = m => m.name.replace(/^GPT /, "GPT-");
+    $("flagshipIntro").textContent = `各家当前旗舰：${fc.models.filter(m => m.role === "旗舰").map(short).join("、")}；另附 ${fc.models.filter(m => m.role !== "旗舰").map(short).join("、")} 作对照。核验于 ${fc.checked_at}，每行只在同一评测内比较。`;
+    $("flagshipViews").innerHTML = fc.views.map(v => `<button type="button" data-fc-view="${esc(v.id)}" aria-pressed="${v.id === view.id}">${esc(v.label)}</button>`).join("");
+    $("flagshipViews").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { state.view = b.dataset.fcView; renderFlagship(); }));
+    $("flagshipModels").innerHTML = fc.models.map(m => `<div class="fc-model${m.role === "旗舰" ? "" : " is-ref"}" style="--fc:${esc(m.color)}"><span class="fc-swatch"></span><b>${esc(short(m))}</b><small>${esc(m.lab)} · ${esc(m.role)} · API ${money(m.input)} / ${money(m.output)}</small></div>`).join("");
+    const flags = new Set();
+    $("flagshipChart").innerHTML = view.metrics.map(metric => {
+      const scores = Object.values(metric.values).filter(Boolean).map(v => v.score);
+      const best = Math.max(...scores);
+      const rows = fc.models.map(m => {
+        const v = metric.values[m.id];
+        if (!v) return `<li class="fc-row is-missing" style="--fc:${esc(m.color)}"><span class="fc-name">${esc(short(m))}</span><span class="fc-track"></span><span class="fc-val"><small>未列出</small></span></li>`;
+        if (v.flag) flags.add(v.flag);
+        const mark = v.flag ? `<sup class="fc-mark" title="${esc((marks[v.flag] || ["*", v.flag])[1])}">${(marks[v.flag] || ["*"])[0]}</sup>` : "";
+        const detail = [finite(v.cost) ? `${money(v.cost)} / ${metric.cost_label || "任务"}` : "", v.config || ""].filter(Boolean).join(" · ");
+        const width = Math.max(1, Math.min(100, v.score)).toFixed(1);
+        const label = `${short(m)}：${fmt(v.score, 2)}${metric.unit === "%" ? "%" : " 分"}${detail ? "，" + detail : ""}`;
+        return `<li class="fc-row${v.score === best ? " is-best" : ""}${m.role === "旗舰" ? "" : " is-ref"}" style="--fc:${esc(m.color)}" title="${esc(label)}"><span class="fc-name">${esc(short(m))}</span><span class="fc-track" aria-hidden="true"><i style="width:${width}%"></i></span><span class="fc-val"><b>${fmt(v.score, 2)}${metric.unit === "%" ? "%" : ""}</b>${mark}${v.score === best ? '<span class="fc-best">最高</span>' : ""}${detail ? `<small>${esc(detail)}</small>` : ""}</span></li>`;
+      }).join("");
+      const sources = [...new Set(Object.values(metric.values).filter(Boolean).map(v => v.url))];
+      return `<article class="fc-metric"><header><b>${esc(metric.label)}</b><small>${esc(metric.group)} · ${metric.unit === "%" ? "得分 %" : "指数分"} · ${sources.map((u, i) => link(u, sources.length > 1 ? "来源 " + (i + 1) : "来源")).join(" ")}</small></header><ul class="fc-rows">${rows}</ul></article>`;
+    }).join("");
+    const legend = [...flags].map(f => `${(marks[f] || ["*"])[0]} ${(marks[f] || [, f])[1]}`).join("；");
+    $("flagshipNote").innerHTML = `${esc(view.note)}${legend ? " " + esc(legend) + "。" : ""}${view.url ? " " + link(view.url, "原始对比表 ↗") : ""}`;
+    const t = fc.tracker;
+    $("flagshipTrackerTitle").textContent = t.title;
+    $("flagshipTracker").innerHTML = table(["评测站", "状态", "结果", "核验"], t.rows.map(r => `<tr><td>${link(r.url, r.source)}</td><td><span class="fc-status s-${esc(r.status)}">${esc(r.status)}</span></td><td>${esc(r.detail)}</td><td>${esc(r.checked_at)}</td></tr>`).join(""));
+  }
   function renderVendorCoverage() {
     const board=market.boards.find(b=>b.id==="aa5");
     const releases=DATA.aa_v5.aa_release_series.releases;
@@ -2638,6 +2673,6 @@
       return `<article class="rail-card vendor-card" data-vendor="${esc(item.vendor)}"><header class="vc-head"><h3>${esc(item.vendor)}</h3><span>${groups.length} 款</span></header><div class="vc-cols" aria-hidden="true"><span>档位</span><span>AA 智能指数</span><span>单任务</span></div>${models}${legend}<p class="vc-note">${esc(item.note)}</p>${link(item.url,"官方型号与可用性 ↗")}</article>`;
     }).join("");
   }
-  renderVendorCoverage();renderMarketIntro();selectMarketBoard(market.boards[0].id);renderCrossSource();
+  renderVendorCoverage();renderFlagship();renderMarketIntro();selectMarketBoard(market.boards[0].id);renderCrossSource();
   renderSweetSpot();renderReasoningCharts();renderTaskEffortChart();renderEffortScalingChart();renderPanorama();renderClaudeCatalog();renderProfiles();renderCapIndexChart();renderSpecs();renderDeltas();changeGroup("general");showPanel(location.hash.slice(1)||"overview",false);
 })();

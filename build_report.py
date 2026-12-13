@@ -8,17 +8,20 @@ import math
 import re
 import argparse
 from scripts.report_claims import render_claims
-from scripts.market_snapshot import add_aa_v5_backfill, merge_aa_v5, refresh_panorama
+from scripts.market_snapshot import add_aa_v5_backfill, apply_aa_v5_patch, merge_aa_v5, refresh_panorama
 
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
 # Incremental catalog/news check on top of CURRENT_RESEARCH; boards keep their own dates.
 # Incremental checks after the current snapshot, oldest first; each adds catalog entries and dated changes.
-ADDENDA = [ROOT / "research" / day / "addendum.json" for day in ("2026-12-11", "2026-12-12")]
+ADDENDA = [ROOT / "research" / day / "addendum.json" for day in ("2026-12-11", "2026-12-12", "2026-12-13")]
 ADDENDUM = ADDENDA[-1]
 AA_V5_BACKFILL = ROOT / "research" / "2026-12-12" / "aa-v5-backfill.json"
-PROFILE_ADDENDA = [ROOT / "research" / "2026-12-12" / "model-profiles-addendum.json"]
+PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in ("2026-12-12", "2026-12-13")]
+# Later re-reads of AA pages for rows already on the v5 board, oldest first.
+AA_V5_PATCHES = [ROOT / "research" / "2026-12-13" / "aa-v5-patch.json"]
+FLAGSHIP_COMPARE = ROOT / "research" / "2026-12-13" / "flagship-compare.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
@@ -131,7 +134,15 @@ def apply_profile_addendum(doc, addendum):
     for m in addendum["models"]:
         if m["id"] in known or m["tier"] not in tier_ids or not m.get("provisional", {}).get("note"):
             raise ValueError(f"Profile addendum model {m['id']} must be new, use a known tier and carry a provisional note")
-    return {**doc, "tiers": tiers, "models": [*doc["models"], *addendum["models"]],
+    models = [dict(m) for m in doc["models"]]
+    by_id = {m["id"]: m for m in models}
+    # A later addendum may only refresh the provisional note of a model that is still provisional.
+    for model_id, patch in addendum.get("model_patches", {}).items():
+        if model_id not in by_id or not by_id[model_id].get("provisional") or set(patch) != {"provisional"} \
+                or not patch["provisional"].get("note"):
+            raise ValueError(f"Profile patch for {model_id} may only replace an existing provisional note")
+        by_id[model_id].update(patch)
+    return {**doc, "tiers": tiers, "models": [*models, *addendum["models"]],
             "evidence": [*doc["evidence"], *addendum["evidence"]],
             "addenda": [*doc.get("addenda", []), {"checkedAt": addendum["checked_at"], "scope": addendum["scope"]}]}
 
@@ -177,6 +188,50 @@ def check_community(doc, profiles_doc):
     for ph in doc.get("workPhases", []):
         if ph["tier"] not in tiers or not all(t in tiers for t in ph["range"]) or not ph["sources"]:
             raise ValueError(f"Work phase {ph['id']} needs a valid tier, range and sources")
+
+
+def build_flagship(doc, market, catalog, profiles_doc):
+    """Resolve the three-lab comparison: board references become dated values with their own source."""
+    board = next(b for b in market["boards"] if b["id"] == "aa5")
+    rows = {r["slug"]: r for r in board["rows"]}
+    names = {m["id"]: m for m in catalog["models"]}
+    model_ids = [m["id"] for m in doc["models"]]
+    if not set(model_ids) <= set(names):
+        raise ValueError("Flagship models must be catalog ids")
+    views = []
+    for view in doc["views"]:
+        metrics = []
+        for metric in view["metrics"]:
+            if set(metric["values"]) != set(model_ids):
+                raise ValueError(f"Flagship metric {metric['id']} must list every model (null when not shown)")
+            values = {}
+            for model_id, ref in metric["values"].items():
+                if ref is None:
+                    values[model_id] = None
+                    continue
+                if "aa5" in ref:
+                    row = rows[ref["aa5"]]
+                    raw = row["score_exact"] if "eval" not in ref else row["evals"].get(ref["eval"])
+                    url = (row.get("evals_source_url") if "eval" in ref else None) or row.get("source_url") or board["source_url"]
+                    value = {"score": None if raw is None else (raw if "eval" not in ref else round(raw * 100, 2)),
+                             "cost": row["cost_usd"] if "eval" not in ref else None, "config": row["configuration"],
+                             "url": url, "checked_at": row.get("checked_at", board["checked_at"]),
+                             "flag": "整数" if "整数分" in row["configuration"] else None}
+                else:
+                    value = {"score": ref["score"], "cost": ref.get("cost"), "config": ref.get("config"),
+                             "url": ref.get("url", view.get("url")), "checked_at": ref.get("checked_at", view.get("checked_at")),
+                             "flag": ref.get("flag")}
+                if value["score"] is None or not str(value["url"]).startswith("https://") or not value["checked_at"]:
+                    raise ValueError(f"Flagship value {metric['id']}/{model_id} needs a score, https source and date")
+                values[model_id] = value
+            metrics.append({**metric, "values": values})
+        views.append({**view, "metrics": metrics})
+    for row in doc["tracker"]["rows"]:
+        if not row["url"].startswith("https://") or not row["checked_at"]:
+            raise ValueError(f"Tracker row {row['source']} needs an https source and date")
+    models = [{**m, "name": names[m["id"]]["name"], "color": names[m["id"]]["color"],
+               "input": names[m["id"]]["input"], "output": names[m["id"]]["output"]} for m in doc["models"]]
+    return {**doc, "models": models, "views": views}
 
 
 def build(output_dir=ROOT):
@@ -341,6 +396,8 @@ def build(output_dir=ROOT):
     # v5 is a separate, newer board; the panorama keeps its v4.3.2 references.
     market = merge_aa_v5(market, read_json(CURRENT_RESEARCH / "aa-index-v5.json"))
     market = add_aa_v5_backfill(market, read_json(AA_V5_BACKFILL))
+    for path in AA_V5_PATCHES:
+        market = apply_aa_v5_patch(market, read_json(path))
     market = {**market, "updates_reviewed_at": addenda[-1]["checked_at"],
               "changes": [*(c for a in reversed(addenda) for c in a["changes"]), *market["changes"]]}
     for index, row in enumerate(rows):
@@ -364,6 +421,7 @@ def build(output_dir=ROOT):
         "aa_v5": aa_v5,
         "external_leaderboards": multi["external_leaderboards"],
         "market_snapshot": market,
+        "flagship_compare": build_flagship(read_json(FLAGSHIP_COMPARE), market, catalog, profiles_doc),
         "meta": {"reviewed_at": market["reviewed_at"], "updates_reviewed_at": market["updates_reviewed_at"], "original_rows": 121,
                  "tonebench_sha256": tone_hash, "tonebench_fingerprint": tone["provenance"],
                  "not_run": "未做新的模型调用或中文任务实验；使用公开基准与官方证据。"},

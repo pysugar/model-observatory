@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-13",
+  "based_on": "2026-12-03",
+  "scope": "增量核查：GPT-6.3 Astra 发布两天后各评测站的新数据（AA 逐档速度与 max 分项、Vals、Arena WebDev、OpenRouter），以及三家旗舰对比图所用数据。其余榜单数据与日期沿用 12-03 快照。",
+  "catalog_models": [],
+  "catalog_patches": {
+    "gpt-6.3-astra": {
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。Codex 每 5 小时用量估算为 18–150 条，是 6.2 Astra（6–50 条）的 3 倍。截至 12-13，AA 仍只公布整数分和 max 档单任务费用，逐档成本与档位图表尚未入库。"
+    }
+  },
+  "sources": [
+    {"id": "DEC13_VALS_INDEX", "type": "第三方评测", "title": "Vals Index v2.3", "url": "https://www.vals.ai/benchmarks/vals_index", "status": "本次已读", "note": "页面标注 12-10 更新、v2.3：GPT-6.3 Astra 71.74%（每测试 $19.70）第 1，Fable 5.2 70.35%、Gemini 4 Neon 69.76%、Sonnet 5.5 69.67%、Opus 5.5 68.60%。", "accessed": "2026-12-13"},
+    {"id": "DEC13_VALS_ASTRA63", "type": "第三方评测", "title": "Vals：GPT-6.3 Astra 型号页", "url": "https://www.vals.ai/models/openai_gpt-6.3-astra", "status": "本次已读", "note": "max 档，12-11 更新：Terminal-Bench 4.1 71.72%（1/43）、Terminal-Bench-Science 81.43%（1/52）、Code Migration 91.83%（1/33）、SWE-bench Multimodal 43.13%（14/25）、Tax Agent 31.03%（38/97）。", "accessed": "2026-12-13"},
+    {"id": "DEC13_AA_ASTRA63_ARTICLE", "type": "第三方评测", "title": "AA：GPT-6.3 Astra 解读文章", "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence", "status": "本次已读", "note": "12-11：max 档分项（整数）Terminal-Bench-Science 83%、HLE-Diamond 74%、CritPt 72%、AutomationBench 76%、FrontierCode 48%、AA-Briefcase 1755；persistent 单任务费用约为 max 的 3 倍。", "accessed": "2026-12-13"},
+    {"id": "DEC13_AA_ASTRA63_MODEL", "type": "第三方评测", "title": "AA：GPT-6.3 Astra 型号页", "url": "https://artificialanalysis.ai/models/gpt-6-3-astra", "status": "本次已读", "note": "仍为整数分；逐档输出速度 max 58、xhigh 59、high 56、medium 57、low 55 tok/s，单任务耗时 12.9 / 5.7 / 4.1 / 2.3 / 1.0 分钟。单任务费用只给 max（$6.13）。", "accessed": "2026-12-13"},
+    {"id": "DEC13_OPENROUTER", "type": "使用统计", "title": "OpenRouter 周用量排行", "url": "https://openrouter.ai/rankings", "status": "本次已读", "note": "数据截至 12-11：GPT-6.3 Astra 未进周用量前十，在本周新上榜模型中排第 3（163 亿 token）。", "accessed": "2026-12-13"},
+    {"id": "DEC13_ARENA_WEBDEV_NEWS", "type": "新闻转述", "title": "Crypto Briefing：Arena WebDev 榜首", "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/", "status": "本次已读（转述）", "note": "转述 Arena 12-11 的公告：GPT-6.3 Astra (Max) 1829 分居 Code Arena WebDev 第 1，Opus 5.5 1817、Fable 5.2 1815。Arena 原页本次未能打开，置信区间与票数未核。", "accessed": "2026-12-13"},
+    {"id": "DEC13_OPENAI_LAUNCH_TABLE", "type": "厂商自报", "title": "OpenAI：GPT-6.3 Astra 发布页对比表", "url": "https://openai.com/index/introducing-gpt-6-3-astra/", "status": "本次已读", "note": "9 项对比（GPT-6.3 Astra / Opus 5.5 / Fable 5.2 / Gemini 4 Neon），每项附单任务费用；表内未注明档位。", "accessed": "2026-12-13"}
+  ],
+  "changes": [
+    {"date": "2026-12-11", "title": "Vals Index：GPT-6.3 Astra 71.74% 居首", "body": "Vals Index v2.3 中 GPT-6.3 Astra（max）71.74%、每测试 $19.70，领先 Fable 5.2 的 70.35% 与 Gemini 4 Neon 的 69.76%。型号页上 Terminal-Bench 4.1（71.72%）、Terminal-Bench-Science、Code Migration 等 9 项排第 1；SWE-bench Multimodal 43.13% 排第 14、税务代理 31.03% 排第 38。OpenAI 发布页引用的 Vals 每测试费用是 $15.94，与 Vals 页面的 $19.70 不一致，本站按 Vals 页面记录。", "sources": [{"label": "Vals Index", "url": "https://www.vals.ai/benchmarks/vals_index"}, {"label": "Vals 型号页", "url": "https://www.vals.ai/models/openai_gpt-6.3-astra"}]},
+    {"date": "2026-12-11", "title": "AA：6.3 Astra max 档分项公布，逐档费用仍缺", "body": "AA 解读文章给出 max 档分项（整数）：Terminal-Bench-Science 83%、HLE-Diamond 74%（Fable 5.2 为 80%）、CritPt 72%（Fable 77%）、AutomationBench 76%、FrontierCode 48%、AA-Briefcase 1755。型号页新增逐档速度和单任务耗时，但综合分仍是整数、只有 max 档有费用，所以 6.3 依旧不进能力—成本象限和档位曲线。", "sources": [{"label": "AA 解读文章", "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"}, {"label": "AA 型号页", "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"}]},
+    {"date": "2026-12-11", "title": "Arena WebDev 与 OpenRouter：6.3 Astra 首周位置", "body": "据 Crypto Briefing 转述 Arena 的公告，GPT-6.3 Astra (Max) 以 1829 分登上 Code Arena WebDev 第 1（Opus 5.5 1817、Fable 5.2 1815）；Arena 原页本次未能打开，未收入跨榜对照。OpenRouter 截至 12-11 的周用量里，6.3 Astra 未进前十，在新上榜模型中排第 3。", "sources": [{"label": "Crypto Briefing（转述）", "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/"}, {"label": "OpenRouter 排行", "url": "https://openrouter.ai/rankings"}]},
+    {"date": "2026-12-13", "title": "新增：三家旗舰对比图", "body": "在选型概览加入 OpenAI、Anthropic、Google 当前旗舰的对比图：GPT-6.3 Astra、Claude Fable 5.2、Gemini 4 Neon，另附 Claude Opus 5.5。默认显示第三方评测（AA、Vals）；可切换到 OpenAI 发布页的厂商自报对比表。两种口径分开显示，不混算。", "sources": [{"label": "OpenAI 发布页", "url": "https://openai.com/index/introducing-gpt-6-3-astra/"}, {"label": "Vals Index", "url": "https://www.vals.ai/benchmarks/vals_index"}]}
+  ]
+}

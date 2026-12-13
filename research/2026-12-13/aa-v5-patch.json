@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-13",
+  "version": "AA 智能指数 v5.0.2",
+  "note": "12-13 再读 AA 页面：综合分仍为整数，逐档费用仍只有 max。只更新页面直接给出的值：逐档输出速度（12-12 读到的是较早的页面存档）以及 AA 解读文章给出的 max 档分项（整数百分比）。max 档的 Terminal-Bench 4.1 与 AA-Omniscience 拆分未公布，保持为空。",
+  "rows": {
+    "gpt-6-3-astra": {
+      "output_tps": 58,
+      "evals": {"AA-Briefcase (Elo)": 1755, "AutomationBench-AA": 0.76, "GDP.pdf": null, "FrontierCode 2.0": 0.48, "Terminal-Bench-Science": 0.83, "CritPt v2 hard": 0.72, "AA-Omniscience 准确率": null, "AA-Omniscience 不幻觉率": null, "HLE-Diamond": 0.74, "Terminal-Bench 4.1": null},
+      "evals_note": "max 档分项取自 AA 解读文章，只有整数百分比。",
+      "evals_source_url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    },
+    "gpt-6-3-astra-xhigh": {"output_tps": 59},
+    "gpt-6-3-astra-high": {"output_tps": 56},
+    "gpt-6-3-astra-medium": {"output_tps": 57},
+    "gpt-6-3-astra-low": {"output_tps": 55}
+  },
+  "source_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "time_per_task_minutes": {"max": 12.9, "xhigh": 5.7, "high": 4.1, "medium": 2.3, "low": 1.0},
+  "output_tokens_per_task": {"persistent": 83500, "max": 44600, "xhigh": 20200, "high": 14000, "medium": 7940, "low": 3130}
+}
