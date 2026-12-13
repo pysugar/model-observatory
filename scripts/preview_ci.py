@@ -27,12 +27,16 @@ REPO = "pysugar/model-observatory"
 ACCOUNT = "cf37bfe5ee78022d9099c57673e50dbc"
 WORKER = "model-observatory-preview"
 WORKFLOW = ".github/workflows/verify.yml"
+RELEASE_WORKFLOW = ".github/workflows/deploy.yml"
+# Closed PRs re-checked by each sweep; covers a missed day or two of scheduled runs.
+SWEEP_DAYS = 14
 ROOT = publish.ROOT
 SITE = ROOT / "dist"
 EVIDENCE = ROOT / "test-results/preview"
 CONTEXT = EVIDENCE / "context.json"
 RECORD = EVIDENCE / "deployment.json"
 MARKER = "<!-- model-observatory-native-preview -->"
+CLEANED = f"{MARKER}\n此 PR 的临时预览已清理，稳定地址与此前的 Unique Deployment URLs 均已失效。"
 MAX_ZIP = 25_000_000
 # Cloudflare may still list a Preview right after DELETE; wait about 30 s in total.
 DELETE_CONFIRM_DELAYS = (2, 4, 8, 8, 8)
@@ -57,8 +61,8 @@ def save(path, value):
 class PrClosed(ValueError):
     """The PR closed or became a draft before its preview finished.
 
-    Merging right after CI passes routinely wins this race; the close event's cleanup owns the
-    preview from then on, so this run stops without publishing and is not reported as a failure.
+    Merging right after CI passes routinely wins this race; the closed-PR sweep owns the preview
+    from then on, so this run stops without publishing and is not reported as a failure.
     """
 
 
@@ -153,18 +157,27 @@ def resolve():
             "This entry point only runs from trusted main")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
     kind = os.environ["GITHUB_EVENT_NAME"]
+    # GitHub blocks `pull_request_target` on public repositories by default, so closed PRs are
+    # cleaned by a sweep after each main release and on a daily schedule instead.
     if kind == "workflow_run":
         run = event["workflow_run"]
+        if run.get("path") == RELEASE_WORKFLOW:
+            require(run["event"] in {"push", "workflow_dispatch"} and run["head_branch"] == "main" and
+                    run["head_repository"]["full_name"] == REPO, "Unexpected release run")
+            output(mode="sweep", pr="sweep")
+            return
         context = current_context(run["id"], run["run_attempt"])
         output(mode="deploy", pr=context["pr"], run_id=context["run_id"], attempt=context["run_attempt"])
-    elif kind == "pull_request_target":
-        require(event["action"] == "closed", "Unexpected PR target action")
-        output(mode="cleanup", pr=positive(event["number"]))
+    elif kind == "schedule":
+        output(mode="sweep", pr="sweep")
     else:
         require(kind == "workflow_dispatch", "Unexpected workflow event")
         mode = event["inputs"]["operation"]
-        require(mode in {"permission-smoke", "cleanup", "cleanup-smoke", "initialize"}, "Unexpected manual operation")
-        output(mode=mode, pr=positive(event["inputs"]["pr"]) if mode == "cleanup" else "smoke")
+        require(mode in {"permission-smoke", "cleanup", "cleanup-smoke", "initialize", "sweep"}, "Unexpected manual operation")
+        if mode == "cleanup":
+            output(mode=mode, pr=positive(event["inputs"]["pr"]))
+        else:
+            output(mode=mode, pr="sweep" if mode == "sweep" else "smoke")
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -428,6 +441,28 @@ def cleanup(pr_number):
     save(RECORD, record)
 
 
+def sweep(now=None):
+    """Delete the Previews of recently closed PRs; idempotent, so repeated runs are harmless."""
+    now = now or datetime.now(timezone.utc)
+    cutoff = now - timedelta(days=SWEEP_DAYS)
+    pulls = repo_api("/pulls?state=closed&sort=updated&direction=desc&per_page=100")
+    require(isinstance(pulls, list), "Expected a list of closed PRs")
+    record = {"worker": WORKER, "mode": "sweep", "since": cutoff.isoformat(), "checked": [], "status": "sweep-started"}
+    save(RECORD, record)
+    for pr in pulls:
+        closed = pr.get("closed_at")
+        if (pr["state"] != "closed" or not closed or pr["base"]["repo"]["full_name"] != REPO or
+                datetime.fromisoformat(closed.replace("Z", "+00:00")) < cutoff):
+            continue
+        number = positive(pr["number"])
+        result = delete_preview(f"pr-{number}")
+        record["checked"].append({"pr": number, "cleanup": result})
+        save(RECORD, record)
+        announce_cleanup(number, deleted=result == "deleted")
+    record["status"] = "swept"
+    save(RECORD, record)
+
+
 def smoke():
     publish.check(SITE, publish.git("rev-parse", "HEAD"))
     record = {"worker": WORKER, "preview_name": "permission-smoke", "checks": [], "status": "started"}
@@ -468,7 +503,7 @@ def comment(pr_number):
     record = json.loads(RECORD.read_text())
     require(record.get("pr") == number and record["status"] in {"verified", "closed"}, "No confirmed deployment/cleanup to announce")
     if record["status"] == "closed":
-        body = f"{MARKER}\n此 PR 的临时预览已清理，稳定地址与此前的 Unique Deployment URLs 均已失效。"
+        body = CLEANED
     else:
         still_current(record)
         counts = " / ".join(f"{label} {record['previous_counts'][key]} → {record['counts'][key]}" for key, label in
@@ -481,12 +516,29 @@ def comment(pr_number):
                 f"新增/修改/删除模型记录 {record['changed_model_records']} 条。内容日期：{record['reviewed_at']}。\n\n"
                 f"Cloudflare deployment `{record['deployment_id']}`；发布记录见本工作流的 `preview-record` artifact。"
                 "固定地址对应本次部署，但可能因历史配额或 PR 关闭清理而失效。CI 不代表研究结论已复核。")
+    upsert_comment(number, body)
+
+
+def preview_comments(number):
     comments = pages(f"/issues/{number}/comments")
-    matches = [c for c in comments if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARKER)]
+    return [c for c in comments if c["user"]["login"] == "github-actions[bot]" and c["body"].startswith(MARKER)]
+
+
+def upsert_comment(number, body):
+    matches = preview_comments(number)
     if matches:
         repo_api(f"/issues/comments/{positive(matches[0]['id'])}", method="PATCH", data={"body": body})
     else:
         repo_api(f"/issues/{number}/comments", method="POST", data={"body": body})
+
+
+def announce_cleanup(number, deleted):
+    """Mark the PR's preview comment as cleaned; PRs that never had a preview get no comment."""
+    matches = preview_comments(number)
+    if matches and matches[0]["body"] == CLEANED:
+        return
+    if matches or deleted:
+        upsert_comment(number, CLEANED)
 
 
 def run_command(args):
@@ -502,6 +554,8 @@ def run_command(args):
         cleanup(args.pr)
     elif args.command == "smoke":
         smoke()
+    elif args.command == "sweep":
+        sweep()
     elif args.command == "cleanup-smoke":
         save(RECORD, {"worker": WORKER, "preview_name": "permission-smoke", "status": delete_preview("permission-smoke")})
     else:
@@ -510,7 +564,7 @@ def run_command(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["resolve", "prepare", "deploy", "cleanup", "smoke", "cleanup-smoke", "comment", "initialize"])
+    parser.add_argument("command", choices=["resolve", "prepare", "deploy", "cleanup", "sweep", "smoke", "cleanup-smoke", "comment", "initialize"])
     parser.add_argument("--run-id")
     parser.add_argument("--attempt")
     parser.add_argument("--pr")
@@ -522,7 +576,7 @@ def main():
         EVIDENCE.mkdir(parents=True, exist_ok=True)
         (EVIDENCE / "skipped.txt").write_text(f"{args.command}: {error}\n")
         output(skipped="true", mode="skip")
-        print(f"::notice::{args.command}: {error}; preview skipped, the close event's cleanup owns it")
+        print(f"::notice::{args.command}: {error}; preview skipped, the closed-PR sweep owns it")
     except (ValueError, KeyError, OSError, zipfile.BadZipFile, subprocess.TimeoutExpired) as error:
         # No token, raw Cloudflare response, signed URL, PR code or Wrangler log is printed.
         EVIDENCE.mkdir(parents=True, exist_ok=True)
