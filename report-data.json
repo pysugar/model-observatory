@@ -1108,7 +1108,7 @@
       "price_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
       "role": "OpenAI 当前旗舰：长时科研代理与复杂推理；API 单价与 6.2 Astra 相同",
       "price_note": "Standard；prompt >272k 整次输入与缓存 ×2、输出 ×1.5。缓存写入另计：30 分钟 $10、12 小时 $20（>272k 为 $20 / $40）。Batch 半价，Fast ×2；不支持 ultrafast 与 Pro 模式。",
-      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。Codex 每 5 小时用量估算为 18–150 条，是 6.2 Astra（6–50 条）的 3 倍。AA 只公布整数分，逐档成本与档位图表尚未入库。",
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。Codex 每 5 小时用量估算为 18–150 条，是 6.2 Astra（6–50 条）的 3 倍。截至 12-13，AA 仍只公布整数分和 max 档单任务费用，逐档成本与档位图表尚未入库。",
       "added_in": "2026-12-12"
     }
   ],
@@ -2290,6 +2290,69 @@
       "status": "本次已读",
       "note": "Gemini 4 Neon / Carbon / Hydrogen / Argon，Gemini 3.8 / 3.7 / 3.6 Flash、3.1 Pro，Claude Opus 5.5 与 Sonnet 5.5。",
       "accessed": "2026-12-12"
+    },
+    {
+      "id": "DEC13_VALS_INDEX",
+      "type": "第三方评测",
+      "title": "Vals Index v2.3",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "status": "本次已读",
+      "note": "页面标注 12-10 更新、v2.3：GPT-6.3 Astra 71.74%（每测试 $19.70）第 1，Fable 5.2 70.35%、Gemini 4 Neon 69.76%、Sonnet 5.5 69.67%、Opus 5.5 68.60%。",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC13_VALS_ASTRA63",
+      "type": "第三方评测",
+      "title": "Vals：GPT-6.3 Astra 型号页",
+      "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+      "status": "本次已读",
+      "note": "max 档，12-11 更新：Terminal-Bench 4.1 71.72%（1/43）、Terminal-Bench-Science 81.43%（1/52）、Code Migration 91.83%（1/33）、SWE-bench Multimodal 43.13%（14/25）、Tax Agent 31.03%（38/97）。",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC13_AA_ASTRA63_ARTICLE",
+      "type": "第三方评测",
+      "title": "AA：GPT-6.3 Astra 解读文章",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "status": "本次已读",
+      "note": "12-11：max 档分项（整数）Terminal-Bench-Science 83%、HLE-Diamond 74%、CritPt 72%、AutomationBench 76%、FrontierCode 48%、AA-Briefcase 1755；persistent 单任务费用约为 max 的 3 倍。",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC13_AA_ASTRA63_MODEL",
+      "type": "第三方评测",
+      "title": "AA：GPT-6.3 Astra 型号页",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "status": "本次已读",
+      "note": "仍为整数分；逐档输出速度 max 58、xhigh 59、high 56、medium 57、low 55 tok/s，单任务耗时 12.9 / 5.7 / 4.1 / 2.3 / 1.0 分钟。单任务费用只给 max（$6.13）。",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC13_OPENROUTER",
+      "type": "使用统计",
+      "title": "OpenRouter 周用量排行",
+      "url": "https://openrouter.ai/rankings",
+      "status": "本次已读",
+      "note": "数据截至 12-11：GPT-6.3 Astra 未进周用量前十，在本周新上榜模型中排第 3（163 亿 token）。",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC13_ARENA_WEBDEV_NEWS",
+      "type": "新闻转述",
+      "title": "Crypto Briefing：Arena WebDev 榜首",
+      "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/",
+      "status": "本次已读（转述）",
+      "note": "转述 Arena 12-11 的公告：GPT-6.3 Astra (Max) 1829 分居 Code Arena WebDev 第 1，Opus 5.5 1817、Fable 5.2 1815。Arena 原页本次未能打开，置信区间与票数未核。",
+      "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC13_OPENAI_LAUNCH_TABLE",
+      "type": "厂商自报",
+      "title": "OpenAI：GPT-6.3 Astra 发布页对比表",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "status": "本次已读",
+      "note": "9 项对比（GPT-6.3 Astra / Opus 5.5 / Fable 5.2 / Gemini 4 Neon），每项附单任务费用；表内未注明档位。",
+      "accessed": "2026-12-13"
     }
   ],
   "official_metrics": [
@@ -11905,7 +11968,7 @@
         "cuIds": [],
         "provisional": {
           "since": "2026-12-12",
-          "note": "占位档案：12-11 发布，本页数据截至 12-12。AA 只公布整数分，逐档成本未入库，所以下表没有逐档曲线、甜蜜点和避坑计算。下方厂商自报与第三方首测都是发布当天的单一来源，社区反馈只是个别早期报告，评测补齐后会替换。"
+          "note": "占位档案：12-11 发布，本页数据截至 12-13。AA 仍只公布整数分、只有 max 档有单任务费用，所以下表没有逐档曲线、甜蜜点和避坑计算。Vals 已给出逐档 Vals Index，AA 已给出 max 档分项；多数仍是单一来源，社区反馈只是个别早期报告，AA 逐档费用入库后再换成实测曲线。"
         }
       }
     ],
@@ -12730,6 +12793,75 @@
         "url": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732",
         "verification": "source-page",
         "checkedAt": "2026-12-12"
+      },
+      {
+        "id": "astra63-aa-max-evals",
+        "modelIds": [
+          "gpt-6.3-astra",
+          "claude-fable-5-2",
+          "gemini-4-neon"
+        ],
+        "tasks": [
+          "complex",
+          "coding",
+          "automation"
+        ],
+        "kind": "第三方评测原页（早期）",
+        "statement": "AA 12-11 解读文章给出 max 档分项（整数）：Terminal-Bench-Science 83%（6.2 Astra 78%）、HLE-Diamond 74%（Fable 5.2 80%）、CritPt v2 hard 72%（Fable 77%）、AutomationBench 76%（Neon 79%）、FrontierCode 48%（比 Fable 低 1 点）、AA-Briefcase 1755。max 档每个加权任务输出 token 约为 Fable 5.2 的六分之一；persistent 单任务费用约为 max 的 3 倍。",
+        "action": "科研类终端任务可先试 6.3 max；需要最高 HLE / CritPt 成绩的难题仍先对照 Fable 5.2。persistent 只给能自查进度的长任务。",
+        "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+        "verification": "source-page",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "astra63-aa-effort-speed",
+        "modelIds": [
+          "gpt-6.3-astra"
+        ],
+        "tasks": [
+          "ii"
+        ],
+        "kind": "第三方评测原页（早期）",
+        "statement": "AA 型号页（12-13 读取）逐档单任务耗时与输出 token：max 12.9 分钟 / 44.6k、xhigh 5.7 / 20.2k、high 4.1 / 14k、medium 2.3 / 7.9k、low 1.0 / 3.1k；persistent 83.5k token。输出速度各档 55–59 tok/s。综合分仍为整数，费用只给 max。",
+        "action": "high→max 多 3 分，耗时约 3 倍、输出 token 约 3 倍；等 AA 逐档费用入库前，日常任务先从 high 起步。",
+        "efforts": {
+          "start": "high"
+        },
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "verification": "source-page",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "astra63-vals-model-page",
+        "modelIds": [
+          "gpt-6.3-astra"
+        ],
+        "tasks": [
+          "coding",
+          "agentic",
+          "knowledge"
+        ],
+        "kind": "第三方评测原页（早期）",
+        "statement": "Vals 型号页（max 档，12-11 更新）：Terminal-Bench 4.1 71.72%、Terminal-Bench-Science 81.43%、Code Migration 91.83%、SRE Bench 82.06%、Vibe Code 85.22% 均排第 1；SWE-bench Multimodal 43.13%（第 14/25）、Public Benefits 65.36%（23/52）、Tax Agent 31.03%（38/97）、Finance Agent 65.95%（11/52）。",
+        "action": "终端、代码迁移、运维类任务优先试；依赖截图定位问题、税务与金融代理类任务先与 Fable 5.2 / Opus 5.5 对比。",
+        "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+        "verification": "source-page",
+        "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "astra63-arena-webdev",
+        "modelIds": [
+          "gpt-6.3-astra"
+        ],
+        "tasks": [
+          "coding"
+        ],
+        "kind": "新闻转述（早期，未核原页）",
+        "statement": "Crypto Briefing 转述 Arena 12-11 的公告：GPT-6.3 Astra (Max) 在 Code Arena WebDev 以 1829 分排第 1，Opus 5.5 1817、Fable 5.2 1815。Arena 原页本次未能打开，置信区间与票数未核。",
+        "action": "只作前端生成的方向参考；发布当天票数通常偏少，名次可能随投票变化。",
+        "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/",
+        "verification": "search-summary",
+        "checkedAt": "2026-12-13"
       }
     ],
     "marketWatch": [],
@@ -12737,6 +12869,10 @@
       {
         "checkedAt": "2026-12-12",
         "scope": "GPT-6.3 Astra 档案占位：发布次日先汇总已核对的厂商说明、第三方首测与社区早期反馈；AA 逐档成本与档位曲线入库后再补实测曲线。"
+      },
+      {
+        "checkedAt": "2026-12-13",
+        "scope": "GPT-6.3 Astra 档案补充：发布两天后 AA 的 max 档分项与逐档速度、Vals 型号页的分项名次、Arena WebDev 与 OpenRouter 的首周位置。AA 仍无逐档费用，档案保持暂定。"
       }
     ]
   },
@@ -35845,24 +35981,26 @@
             "prev_score": null,
             "change": "旧选录无此档",
             "cost_usd": 6.13,
-            "output_tps": 64,
+            "output_tps": 58,
             "open_weights": false,
             "evals": {
-              "AA-Briefcase (Elo)": null,
-              "AutomationBench-AA": null,
+              "AA-Briefcase (Elo)": 1755,
+              "AutomationBench-AA": 0.76,
               "GDP.pdf": null,
-              "FrontierCode 2.0": null,
-              "Terminal-Bench-Science": null,
-              "CritPt v2 hard": null,
+              "FrontierCode 2.0": 0.48,
+              "Terminal-Bench-Science": 0.83,
+              "CritPt v2 hard": 0.72,
               "AA-Omniscience 准确率": null,
               "AA-Omniscience 不幻觉率": null,
-              "HLE-Diamond": null,
+              "HLE-Diamond": 0.74,
               "Terminal-Bench 4.1": null
             },
             "score_raw": 64,
-            "checked_at": "2026-12-12",
+            "checked_at": "2026-12-13",
             "source_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-            "id": "r2"
+            "id": "r2",
+            "evals_note": "max 档分项取自 AA 解读文章，只有整数百分比。",
+            "evals_source_url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
           },
           {
             "slug": "gpt-6-3-astra-persistent",
@@ -35957,7 +36095,7 @@
             "prev_score": null,
             "change": "旧选录无此档",
             "cost_usd": null,
-            "output_tps": 61,
+            "output_tps": 59,
             "open_weights": false,
             "evals": {
               "AA-Briefcase (Elo)": null,
@@ -35972,7 +36110,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 62,
-            "checked_at": "2026-12-12",
+            "checked_at": "2026-12-13",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r6"
           },
@@ -36067,7 +36205,7 @@
             "prev_score": null,
             "change": "旧选录无此档",
             "cost_usd": null,
-            "output_tps": 59,
+            "output_tps": 56,
             "open_weights": false,
             "evals": {
               "AA-Briefcase (Elo)": null,
@@ -36082,7 +36220,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 61,
-            "checked_at": "2026-12-12",
+            "checked_at": "2026-12-13",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r10"
           },
@@ -36312,7 +36450,7 @@
             "prev_score": null,
             "change": "旧选录无此档",
             "cost_usd": null,
-            "output_tps": 61,
+            "output_tps": 57,
             "open_weights": false,
             "evals": {
               "AA-Briefcase (Elo)": null,
@@ -36327,7 +36465,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 57,
-            "checked_at": "2026-12-12",
+            "checked_at": "2026-12-13",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r19"
           },
@@ -37329,7 +37467,7 @@
             "prev_score": null,
             "change": "旧选录无此档",
             "cost_usd": null,
-            "output_tps": 56,
+            "output_tps": 55,
             "open_weights": false,
             "evals": {
               "AA-Briefcase (Elo)": null,
@@ -37344,7 +37482,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 43,
-            "checked_at": "2026-12-12",
+            "checked_at": "2026-12-13",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r56"
           },
@@ -41580,6 +41718,66 @@
     "changes": [
       {
         "date": "2026-12-11",
+        "title": "Vals Index：GPT-6.3 Astra 71.74% 居首",
+        "body": "Vals Index v2.3 中 GPT-6.3 Astra（max）71.74%、每测试 $19.70，领先 Fable 5.2 的 70.35% 与 Gemini 4 Neon 的 69.76%。型号页上 Terminal-Bench 4.1（71.72%）、Terminal-Bench-Science、Code Migration 等 9 项排第 1；SWE-bench Multimodal 43.13% 排第 14、税务代理 31.03% 排第 38。OpenAI 发布页引用的 Vals 每测试费用是 $15.94，与 Vals 页面的 $19.70 不一致，本站按 Vals 页面记录。",
+        "sources": [
+          {
+            "label": "Vals Index",
+            "url": "https://www.vals.ai/benchmarks/vals_index"
+          },
+          {
+            "label": "Vals 型号页",
+            "url": "https://www.vals.ai/models/openai_gpt-6.3-astra"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "title": "AA：6.3 Astra max 档分项公布，逐档费用仍缺",
+        "body": "AA 解读文章给出 max 档分项（整数）：Terminal-Bench-Science 83%、HLE-Diamond 74%（Fable 5.2 为 80%）、CritPt 72%（Fable 77%）、AutomationBench 76%、FrontierCode 48%、AA-Briefcase 1755。型号页新增逐档速度和单任务耗时，但综合分仍是整数、只有 max 档有费用，所以 6.3 依旧不进能力—成本象限和档位曲线。",
+        "sources": [
+          {
+            "label": "AA 解读文章",
+            "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+          },
+          {
+            "label": "AA 型号页",
+            "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
+        "title": "Arena WebDev 与 OpenRouter：6.3 Astra 首周位置",
+        "body": "据 Crypto Briefing 转述 Arena 的公告，GPT-6.3 Astra (Max) 以 1829 分登上 Code Arena WebDev 第 1（Opus 5.5 1817、Fable 5.2 1815）；Arena 原页本次未能打开，未收入跨榜对照。OpenRouter 截至 12-11 的周用量里，6.3 Astra 未进前十，在新上榜模型中排第 3。",
+        "sources": [
+          {
+            "label": "Crypto Briefing（转述）",
+            "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/"
+          },
+          {
+            "label": "OpenRouter 排行",
+            "url": "https://openrouter.ai/rankings"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "title": "新增：三家旗舰对比图",
+        "body": "在选型概览加入 OpenAI、Anthropic、Google 当前旗舰的对比图：GPT-6.3 Astra、Claude Fable 5.2、Gemini 4 Neon，另附 Claude Opus 5.5。默认显示第三方评测（AA、Vals）；可切换到 OpenAI 发布页的厂商自报对比表。两种口径分开显示，不混算。",
+        "sources": [
+          {
+            "label": "OpenAI 发布页",
+            "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+          },
+          {
+            "label": "Vals Index",
+            "url": "https://www.vals.ai/benchmarks/vals_index"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-11",
         "title": "GPT-6.3 Astra：API 同价，AA v5 max 档 64 分",
         "body": "OpenAI 于 12-11 发布 gpt-6.3-astra，每百万输入 / 缓存 / 输出 $8 / $0.40 / $40，与 6.2 Astra 相同；>272k 整次计价不变，新增缓存写入费（30 分钟 $10）。新增音频输入与 persistent 模式（单任务最长 24 小时）。AA v5.0.2 max 档 64 分、每个加权任务 $6.13，仅次于 Fable 5.2 max（64.77）；6.2 Astra max 为 62.19 分、$3.9979。AA 只公布整数分，逐档成本未入库，档位曲线与能力—成本象限暂不含 6.3。Codex 中 6.3 Astra 每 5 小时用量估算是 6.2 Astra 的 3 倍。",
         "sources": [
@@ -43061,11 +43259,812 @@
         "url": "https://dev.meta.ai/docs/models"
       }
     ],
-    "updates_reviewed_at": "2026-12-12"
+    "updates_reviewed_at": "2026-12-13"
+  },
+  "flagship_compare": {
+    "checked_at": "2026-12-13",
+    "title": "三家旗舰对比",
+    "models": [
+      {
+        "id": "gpt-6.3-astra",
+        "lab": "OpenAI",
+        "role": "旗舰",
+        "aa5": "gpt-6-3-astra",
+        "name": "GPT 6.3 Astra",
+        "color": "#c2306e",
+        "input": 8,
+        "output": 40
+      },
+      {
+        "id": "claude-fable-5-2",
+        "lab": "Anthropic",
+        "role": "旗舰",
+        "aa5": "claude-fable-5-2",
+        "name": "Claude Fable 5.2",
+        "color": "#793919",
+        "input": 8,
+        "output": 40
+      },
+      {
+        "id": "gemini-4-neon",
+        "lab": "Google",
+        "role": "旗舰",
+        "aa5": "gemini-4-neon",
+        "name": "Gemini 4 Neon",
+        "color": "#2867c9",
+        "input": 3,
+        "output": 15
+      },
+      {
+        "id": "claude-opus-5-5",
+        "lab": "Anthropic",
+        "role": "对照 · 主力",
+        "aa5": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "color": "#aa501e",
+        "input": 4,
+        "output": 20
+      }
+    ],
+    "views": [
+      {
+        "id": "independent",
+        "label": "第三方评测",
+        "note": "AA 与 Vals 自己跑的分数，各取每个模型的代表配置（括注档位）。Fable 5.2、Neon、Opus 5.5 的 AA 分项取自 12-02 的 AA v5 逐档序列；6.3 Astra 的 AA 分项取自 12-11 的 AA 解读文章（max 档，只有整数）。AA 未公布 6.3 max 档的 Terminal-Bench 4.1，这一行用 persistent 档的值并标出。",
+        "metrics": [
+          {
+            "id": "aa_ii",
+            "label": "AA 智能指数 v5.0.2",
+            "group": "综合能力",
+            "unit": "分",
+            "cost_label": "每个加权任务",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 64,
+                "cost": 6.13,
+                "config": "max · 整数分",
+                "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+                "checked_at": "2026-12-13",
+                "flag": "整数"
+              },
+              "claude-fable-5-2": {
+                "score": 64.77,
+                "cost": 26.5386,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 61.55,
+                "cost": 6.4448,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 59.12,
+                "cost": 10.0364,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "vals_index",
+            "label": "Vals Index v2.3",
+            "group": "专业工作",
+            "unit": "%",
+            "cost_label": "每测试",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 71.74,
+                "cost": 19.7,
+                "config": "max",
+                "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 70.35,
+                "cost": 17.93,
+                "config": "high（据 Vals 博客）",
+                "url": "https://www.vals.ai/benchmarks/vals_index",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 69.76,
+                "cost": 7.36,
+                "config": "页面未注明档位",
+                "url": "https://www.vals.ai/benchmarks/vals_index",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 68.6,
+                "cost": 24.93,
+                "config": "页面未注明档位",
+                "url": "https://www.vals.ai/benchmarks/vals_index",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "tb41",
+            "label": "Terminal-Bench 4.1（AA）",
+            "group": "代理编程",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 63.6,
+                "cost": null,
+                "config": "persistent（max 未公布）",
+                "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+                "checked_at": "2026-12-13",
+                "flag": "非代表档"
+              },
+              "claude-fable-5-2": {
+                "score": 61.62,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 65.15,
+                "cost": null,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 59.09,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "frontiercode",
+            "label": "FrontierCode-AA 2.0",
+            "group": "代理编程",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 48.0,
+                "cost": null,
+                "config": "max · 整数分",
+                "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                "checked_at": "2026-12-13",
+                "flag": "整数"
+              },
+              "claude-fable-5-2": {
+                "score": 48.76,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 44.41,
+                "cost": null,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 46.9,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "tbsci",
+            "label": "Terminal-Bench-Science（AA）",
+            "group": "科研",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 83.0,
+                "cost": null,
+                "config": "max · 整数分",
+                "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                "checked_at": "2026-12-13",
+                "flag": "整数"
+              },
+              "claude-fable-5-2": {
+                "score": 73.33,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 70.0,
+                "cost": null,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 59.05,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "hle",
+            "label": "HLE-Diamond（AA）",
+            "group": "复杂推理",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 74.0,
+                "cost": null,
+                "config": "max · 整数分",
+                "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                "checked_at": "2026-12-13",
+                "flag": "整数"
+              },
+              "claude-fable-5-2": {
+                "score": 80.2,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 71.3,
+                "cost": null,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 67.9,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "critpt",
+            "label": "CritPt v2 hard（AA）",
+            "group": "复杂推理",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 72.0,
+                "cost": null,
+                "config": "max · 整数分",
+                "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                "checked_at": "2026-12-13",
+                "flag": "整数"
+              },
+              "claude-fable-5-2": {
+                "score": 76.5,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 60.5,
+                "cost": null,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 68.0,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "automation",
+            "label": "AutomationBench-AA",
+            "group": "办公自动化",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 76.0,
+                "cost": null,
+                "config": "max · 整数分",
+                "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+                "checked_at": "2026-12-13",
+                "flag": "整数"
+              },
+              "claude-fable-5-2": {
+                "score": 76.42,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 79.34,
+                "cost": null,
+                "config": "xhigh",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 69.54,
+                "cost": null,
+                "config": "max · 含回退",
+                "url": "https://artificialanalysis.ai/leaderboards/models",
+                "checked_at": "2026-12-03",
+                "flag": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "vendor",
+        "label": "OpenAI 自报",
+        "note": "OpenAI 发布页对比表原样转录，对手分数由 OpenAI 引用或自测；表内未注明档位，正文称 medium 档已在关键评测上拿到最高分与最低单任务成本。部分数字与第三方页面不一致：Vals Index 每测试费用 OpenAI 写 $15.94、Vals 页面为 $19.70；Terminal-Bench 4.1 中 Fable 5.2 写 65.8%，AA 序列为 61.62%。数据科学是 OpenAI 内部评测。",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "checked_at": "2026-12-13",
+        "metrics": [
+          {
+            "id": "v_vals",
+            "label": "Vals Index v2.3",
+            "group": "专业工作",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 71.7,
+                "cost": 15.94,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 68.6,
+                "cost": 24.93,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 70.4,
+                "cost": 17.93,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 69.8,
+                "cost": 7.36,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_aa",
+            "label": "AA 智能指数 v5.0.2",
+            "group": "综合能力",
+            "unit": "分",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 64.0,
+                "cost": 6.13,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 59.1,
+                "cost": 10.04,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 64.8,
+                "cost": 26.54,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 61.5,
+                "cost": 6.44,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_tb41",
+            "label": "Terminal-Bench 4.1",
+            "group": "代理编程",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 67.3,
+                "cost": 4.4,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 65.8,
+                "cost": 14.3,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 65.8,
+                "cost": 49.98,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 61.2,
+                "cost": 5.82,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_frontiercode",
+            "label": "FrontierCode-AA 2.0",
+            "group": "代理编程",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 48.4,
+                "cost": 7.78,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 46.9,
+                "cost": 13.46,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 48.8,
+                "cost": 43.37,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 44.4,
+                "cost": 8.65,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_migration",
+            "label": "Vals Code Migration v1.1",
+            "group": "代理编程",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 89.6,
+                "cost": 46.77,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 80.5,
+                "cost": 72.3,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 85.8,
+                "cost": 68.68,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 75.8,
+                "cost": 18.09,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_tbsci",
+            "label": "Terminal-Bench-Science 0.1",
+            "group": "科研",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 78.9,
+                "cost": 10.28,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 63.3,
+                "cost": 23.21,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 74.6,
+                "cost": null,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 70.5,
+                "cost": null,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_harvey",
+            "label": "Harvey 法律代理（AA）v1.1",
+            "group": "法律",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 17.5,
+                "cost": 13.22,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 4.2,
+                "cost": 17.93,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 7.2,
+                "cost": 39.84,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 5.8,
+                "cost": 7.57,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          },
+          {
+            "id": "v_finance",
+            "label": "Julius DeepFinance",
+            "group": "金融",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 64.7,
+                "cost": 5.99,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 54.8,
+                "cost": 8.63,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 62.0,
+                "cost": 37.77,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": null
+            }
+          },
+          {
+            "id": "v_datasci",
+            "label": "数据科学（OpenAI 内部）",
+            "group": "数据分析",
+            "unit": "%",
+            "values": {
+              "gpt-6.3-astra": {
+                "score": 51.0,
+                "cost": 13.83,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-opus-5-5": {
+                "score": 38.9,
+                "cost": 15.74,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "claude-fable-5-2": {
+                "score": 43.5,
+                "cost": 42.31,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              },
+              "gemini-4-neon": {
+                "score": 45.7,
+                "cost": 5.24,
+                "config": null,
+                "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+                "checked_at": "2026-12-13",
+                "flag": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "tracker": {
+      "model": "gpt-6.3-astra",
+      "title": "GPT-6.3 Astra 发布后各评测站进度",
+      "rows": [
+        {
+          "source": "Artificial Analysis",
+          "status": "部分",
+          "detail": "v5.0.2 整数分：max 64（第 2）、persistent 63、xhigh 62、high 61、medium 57、low 43；只有 max 有单任务费用（$6.13）。新增逐档速度、耗时与 max 档分项。",
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "checked_at": "2026-12-13"
+        },
+        {
+          "source": "Vals AI",
+          "status": "已测",
+          "detail": "Vals Index 71.74% 第 1（max，$19.70 / 测试）；Terminal-Bench 4.1 71.72% 第 1；SWE-bench Multimodal 43.13% 第 14。博客给出逐档 Vals Index：low 56.3%、high 68.0%、max 71.7%。",
+          "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+          "checked_at": "2026-12-13"
+        },
+        {
+          "source": "Arena WebDev",
+          "status": "转述",
+          "detail": "新闻转述 Arena 12-11 公告：1829 分第 1（Opus 5.5 1817、Fable 5.2 1815）。Arena 原页本次未能打开。",
+          "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/",
+          "checked_at": "2026-12-13"
+        },
+        {
+          "source": "Arena 文本 / Agent",
+          "status": "未能读取",
+          "detail": "Arena 排行页本次未能打开，也没找到 6.3 Astra 的文本榜或 Agent 榜结果。",
+          "url": "https://arena.ai/",
+          "checked_at": "2026-12-13"
+        },
+        {
+          "source": "CodeRabbit",
+          "status": "已测",
+          "detail": "12-11 代码审查重放（medium）：召回 68.8%、精确率 31.5%；6.2 Astra 精确率 12.2%。已在 12-12 收入模型档案。",
+          "url": "https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review",
+          "checked_at": "2026-12-12"
+        },
+        {
+          "source": "OpenRouter",
+          "status": "用量",
+          "detail": "截至 12-11 的周用量未进前十；本周新上榜模型第 3（163 亿 token）。",
+          "url": "https://openrouter.ai/rankings",
+          "checked_at": "2026-12-13"
+        },
+        {
+          "source": "Scale SEAL",
+          "status": "未收录",
+          "detail": "HLE Diamond 榜未列出 6.3 Astra；其余五张专项榜本次读到的是较早的页面存档，未能确认。",
+          "url": "https://labs.scale.com/leaderboard/hle-diamond",
+          "checked_at": "2026-12-13"
+        },
+        {
+          "source": "LiveBench",
+          "status": "未能读取",
+          "detail": "页面需要脚本才能显示榜单，本环境读不到；12-03 快照用的是 11-06 版本，不含 6.3。",
+          "url": "https://livebench.ai/",
+          "checked_at": "2026-12-13"
+        }
+      ]
+    }
   },
   "meta": {
     "reviewed_at": "2026-12-03",
-    "updates_reviewed_at": "2026-12-12",
+    "updates_reviewed_at": "2026-12-13",
     "original_rows": 121,
     "tonebench_sha256": "9cb40d5512ca5f338e720edcb12d0fe5368b3812482afa2bd63c225f385b380b",
     "tonebench_fingerprint": {

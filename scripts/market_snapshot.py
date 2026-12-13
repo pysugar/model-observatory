@@ -77,6 +77,26 @@ def add_aa_v5_backfill(snapshot, backfill):
             "cross_source": {**cross, "columns": columns, "models": models, "note": note}}
 
 
+def apply_aa_v5_patch(snapshot, patch):
+    """Update fields of existing v5 board rows from a later dated page read; scores and ranks stay as they were."""
+    allowed = {"output_tps", "evals", "evals_note", "evals_source_url"}
+    boards = [dict(b) for b in snapshot["boards"]]
+    board = next(b for b in boards if b["id"] == "aa5")
+    rows = {r["slug"]: r for r in board["rows"]}
+    if not set(patch["rows"]) <= set(rows):
+        raise ValueError("Patch rows must already be on the v5 board")
+    updated = []
+    for row in board["rows"]:
+        fields = patch["rows"].get(row["slug"])
+        if fields:
+            if not set(fields) <= allowed or ("evals" in fields and set(fields["evals"]) != set(row["evals"])):
+                raise ValueError(f"Patch for {row['slug']} may only change {sorted(allowed)} with the same eval keys")
+            row = {**row, **fields, "checked_at": patch["checked_at"]}
+        updated.append(row)
+    board["rows"] = updated
+    return {**snapshot, "boards": boards}
+
+
 def refresh_panorama(external, snapshot, scale_boards):
     """Refresh only observed fields; each source retains its own date and metric."""
     boards = {board["id"]: board for board in snapshot["boards"]}

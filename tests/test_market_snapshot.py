@@ -10,8 +10,8 @@ from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from build_report import AA_V5_BACKFILL, ADDENDA, ADDENDUM, CURRENT_RESEARCH
-from scripts.market_snapshot import add_aa_v5_backfill, merge_aa_v5  # noqa: E402
+from build_report import AA_V5_BACKFILL, AA_V5_PATCHES, ADDENDA, ADDENDUM, CURRENT_RESEARCH
+from scripts.market_snapshot import add_aa_v5_backfill, apply_aa_v5_patch, merge_aa_v5  # noqa: E402
 
 
 class MarketSnapshotTests(unittest.TestCase):
@@ -25,6 +25,8 @@ class MarketSnapshotTests(unittest.TestCase):
         v5 = json.loads((CURRENT_RESEARCH / "aa-index-v5.json").read_text())
         addenda = [json.loads(path.read_text()) for path in ADDENDA]
         merged = add_aa_v5_backfill(merge_aa_v5(raw, v5), json.loads(AA_V5_BACKFILL.read_text()))
+        for path in AA_V5_PATCHES:
+            merged = apply_aa_v5_patch(merged, json.loads(path.read_text()))
         expected = {**merged, "updates_reviewed_at": addenda[-1]["checked_at"],
                     "changes": [*(c for a in reversed(addenda) for c in a["changes"]), *merged["changes"]]}
         self.assertEqual(self.snapshot, expected)
@@ -293,7 +295,9 @@ class AddendumAndStaticSummaryTests(unittest.TestCase):
         self.assertEqual([r["id"] for r in board["rows"]], [f"r{i}" for i in range(1, len(board["rows"]) + 1)])
         self.assertEqual(len(board["rows"]), 80 + len(backfill["rows"]))
         rows = {r["slug"]: r for r in board["rows"]}
-        self.assertTrue(all(rows[r["slug"]]["checked_at"] == "2026-12-12" for r in backfill["rows"]))
+        patched = {slug for path in AA_V5_PATCHES for slug in json.loads(path.read_text())["rows"]}
+        self.assertTrue(all(rows[r["slug"]]["checked_at"] == "2026-12-12" for r in backfill["rows"] if r["slug"] not in patched))
+        self.assertTrue(all(rows[slug]["checked_at"] == "2026-12-13" for slug in patched))
         astra = rows["gpt-6-astra"]
         self.assertEqual((astra["score_exact"], astra["change"]), (56.85, "+4 · 原 53"))
         self.assertEqual(astra["evals"]["AA-Omniscience 准确率"], 0.6157)

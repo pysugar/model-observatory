@@ -52,6 +52,13 @@
   <section id="latestBenchmarks" class="latest-section" aria-labelledby="latest-heading" data-toc="最新榜单">
     <div class="section-heading latest-heading"><div><span class="eyebrow">01 / THE MODEL LANDSCAPE</span><h2 id="latest-heading">把分数放回它的评测里。</h2><p>综合能力、人类偏好、真实代理会话、长程任务与调用热度，分别看，再对照看。</p></div><span class="snapshot-label"><span class="status-dot"></span> 本期核验 <span id="snapshotDate">{{edition:date}}</span></span></div>
     <section class="vendor-overview" id="vendorOverview" aria-labelledby="vendor-heading" data-toc="五厂速览"><h3 id="vendor-heading">五厂速览 · AA v5 最新已测配置</h3><p class="small muted">OpenAI / Anthropic / Google / xAI / Meta；读取于 {{edition:date}}。Meta 仅主流闭源系列；访问受限与缺价分别标注。</p><div id="vendorCoverage" class="vendor-grid"></div></section>
+    <section class="card flagship-card" id="flagshipCompare" aria-labelledby="flagship-heading" data-toc="三家旗舰">
+      <div class="fc-head"><div><span class="eyebrow">FLAGSHIPS</span><h3 id="flagship-heading">三家旗舰对比 · OpenAI / Anthropic / Google</h3><p id="flagshipIntro" class="small muted"></p></div><div id="flagshipViews" class="fc-switch" role="group" aria-label="选择数据口径"></div></div>
+      <div id="flagshipModels" class="fc-models"></div>
+      <div id="flagshipChart" class="fc-chart"></div>
+      <p id="flagshipNote" class="market-note"></p>
+      <details class="market-method" id="flagshipTrackerBox"><summary id="flagshipTrackerTitle">各评测站进度</summary><div id="flagshipTracker" class="table-scroll"></div></details>
+    </section>
     <div class="latest-layout">
       <div class="card latest-card">
         <div id="boardButtons" class="board-buttons" role="group" aria-label="选择评测来源"></div>
