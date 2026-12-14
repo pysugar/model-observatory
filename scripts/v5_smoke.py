@@ -90,7 +90,7 @@ def check_v5_views(page, data, origin, output):
 
     # Current and historical AA charts remain explicit; low v5 scores stay inside the plot.
     page.locator('[data-panel="explorer"]').click()
-    expect(page.locator("#explorerIntro")).to_contain_text("26 个发布版本、87 个配置")
+    expect(page.locator("#explorerIntro")).to_contain_text("27 个发布版本、92 个配置")
     expect(page.locator("#charttitle")).to_contain_text("AA v4.3.2（历史）")
     current = [r for r in view["aa_release_series"]["releases"] if r["isTrackedFamily"] and r["isCurrent"]]
     selected = sum(len(r["variants"]) for r in current)

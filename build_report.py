@@ -20,9 +20,11 @@ ADDENDUM = ADDENDA[-1]
 AA_V5_BACKFILL = ROOT / "research" / "2026-12-12" / "aa-v5-backfill.json"
 PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in ("2026-12-12", "2026-12-13", "2026-12-14")]
 # Later re-reads of AA pages for rows already on the v5 board, oldest first.
+AA_V5_RELEASE_ADDENDA = [ROOT / "research" / "2026-12-14" / "aa-v5-release-addendum.json"]
 AA_V5_PATCHES = [ROOT / "research" / day / "aa-v5-patch.json" for day in ("2026-12-13", "2026-12-14")]
 FLAGSHIP_COMPARE = ROOT / "research" / "2026-12-14" / "flagship-compare.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
+COMMUNITY_ADDENDA = [ROOT / "research" / "2026-12-14" / "community-addendum.json"]
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
     "Intelligence Index", "AA-Briefcase v1.1", "GDPval-AA v2.1", "AutomationBench-AA",
@@ -79,6 +81,75 @@ def v5_task_scores(m):
         "automation": m["AutomationBench-AA"],
         "knowledge": weighted(("GDP.pdf", 2), ("AA-Omniscience v1.1", 3)),
     }
+
+
+V5_EFFORT_ORDER = {"non-reasoning": 0, "low": 2, "medium": 3, "high": 4, "xhigh": 5, "max": 6}
+
+
+def add_aa_v5_releases(doc, addendum):
+    """Add releases published after the frozen v5 snapshot from AA release pages.
+
+    AA may publish only integer scores for a new release; those stay integers, are marked
+    indexPrecision="integer" and never borrow decimals, capabilities or evals from older releases."""
+    if addendum["checked_at"] < CURRENT_RESEARCH.name:
+        raise ValueError("v5 release addendum must not predate the current research snapshot")
+    series = doc["aa_release_series"]
+    known = {r["releaseSlug"] for r in series["releases"]}
+    evals = doc["aa_effort_evals"]
+    for rel in addendum["releases"]:
+        slug = rel["releaseSlug"]
+        if slug in known:
+            raise ValueError(f"v5 release addendum duplicates {slug}")
+        raw = sorted(rel["variants"], key=lambda v: V5_EFFORT_ORDER[v["effort"]])
+        top = max(raw, key=lambda v: (v["intelligenceIndex"], V5_EFFORT_ORDER[v["effort"]]))
+        variants = []
+        for v in raw:
+            effort = v["effort"]
+            vslug = slug if v is top else f"{slug}-{effort}"
+            score = v["intelligenceIndex"]
+            if not isinstance(score, int):
+                raise ValueError("Release addendum scores are AA's published integers")
+            variants.append({
+                "slug": vslug, "name": f"{rel['aaReleaseName']} ({effort.capitalize()})",
+                "shortName": f"{rel['aaReleaseName']} ({effort})", "effort": effort,
+                "effortOrder": V5_EFFORT_ORDER[effort], "intelligenceIndex": score,
+                "intelligenceIndexRounded": score, "indexPrecision": "integer",
+                "costPerTask": v["costPerTask"], "costBreakdown": None, "costTotalRun": None,
+                "timePerTaskSeconds": round(v["timePerTaskMinutes"] * 60, 1),
+                "timePerTaskMinutes": v["timePerTaskMinutes"], "outputTokensPerTask": v["outputTokensPerTask"],
+                "outputTokensBreakdown": None, "outputSpeed": v["outputSpeed"], "ttfaSeconds": v["ttfaSeconds"],
+                "capabilities": None, "hasFallback": False, "fallbackLabel": None,
+                "isTopVariant": v is top, "intelligenceIndexRaw": score,
+            })
+            if v.get("evals"):
+                if set(v["evals"]) != set(evals["evals"]):
+                    raise ValueError(f"{vslug} evals must list every v5 evaluation")
+                evals["variants"][vslug] = {"slug": vslug, "releaseSlug": slug, "model": rel["name"],
+                                            "vendor": rel["vendor"], "effort": effort,
+                                            "effortOrder": V5_EFFORT_ORDER[effort],
+                                            "source_url": v["evals_source_url"], "metrics": v["evals"],
+                                            "precision": "integer"}
+        costs = [v["costPerTask"] for v in variants if v["costPerTask"] is not None]
+        release = {k: rel[k] for k in ("releaseSlug", "name", "aaReleaseName", "shortName", "vendor", "color",
+                                        "isFourFamily", "isCurrent", "releaseDate", "contextWindowTokens",
+                                        "modelCount", "strengthsGlobalRank", "isTrackedFamily", "availabilityNote")}
+        release.update({"maxIntelligenceIndex": top["intelligenceIndex"], "minCostPerTask": min(costs, default=None),
+                        "maxCostPerTask": max(costs, default=None), "sourceUrl": addendum["source_url"],
+                        "variants": variants, "indexPrecision": "integer", "addedIn": addendum["checked_at"],
+                        "excludedVariants": rel.get("excluded", [])})
+        series["releases"].append(release)
+        for v in variants:
+            doc["aa_capability_indexes"]["entries"].append({
+                "slug": v["slug"], "releaseSlug": slug, "releaseName": rel["name"], "releaseShort": rel["shortName"],
+                "name": f"{rel['name']} ({v['effort']})", "shortLabel": rel["shortName"] if v["isTopVariant"] else f"{rel['shortName']} ({v['effort']})",
+                "variantLabel": f"{rel['shortName']} · {v['effort']}", "vendor": rel["vendor"], "color": rel["color"],
+                "effort": v["effort"], "isTopVariant": v["isTopVariant"], "isFourFamily": rel["isFourFamily"],
+                "isCurrent": rel["isCurrent"], "hasFallback": False, "fallbackLabel": None,
+                "intelligenceIndex": v["intelligenceIndex"], "indexPrecision": "integer", "costPerTask": v["costPerTask"],
+                "timePerTaskMinutes": v["timePerTaskMinutes"], "outputTokensPerTask": v["outputTokensPerTask"],
+                "capabilities": None, "strengthsGlobalRank": {}, "sourceUrl": addendum["source_url"],
+                "isTrackedFamily": rel["isTrackedFamily"]})
+    return doc
 
 
 def build_aa_v5(doc):
@@ -142,7 +213,22 @@ def apply_profile_addendum(doc, addendum):
                 or not patch["provisional"].get("note"):
             raise ValueError(f"Profile patch for {model_id} may only replace an existing provisional note")
         by_id[model_id].update(patch)
-    return {**doc, "tiers": tiers, "models": [*models, *addendum["models"]],
+    models = [*models, *addendum["models"]]
+    by_id = {m["id"]: m for m in models}
+    # A provisional profile graduates once its AA release joins the v5 series; the placeholder note goes.
+    for model_id, grad in addendum.get("graduations", {}).items():
+        m = by_id.get(model_id)
+        if not m or not m.get("provisional") or set(grad) != {"tier", "aaRelease", "note"} \
+                or grad["tier"] not in tier_ids or not grad["aaRelease"] or not grad["note"]:
+            raise ValueError(f"Graduation of {model_id} needs a provisional model, a known tier, an AA release and a note")
+        since = m.pop("provisional")["since"]
+        m.update({"tier": grad["tier"], "aaRelease": grad["aaRelease"],
+                  "dataNote": {"since": since, "measuredAt": addendum["checked_at"], "note": grad["note"]}})
+    for model_id, tier in addendum.get("tier_moves", {}).items():
+        if model_id not in by_id or tier not in tier_ids or by_id[model_id].get("provisional"):
+            raise ValueError(f"Tier move for {model_id} needs a known, measured model and tier")
+        by_id[model_id]["tier"] = tier
+    return {**doc, "tiers": tiers, "models": models,
             "evidence": [*doc["evidence"], *addendum["evidence"]],
             "addenda": [*doc.get("addenda", []), {"checkedAt": addendum["checked_at"], "scope": addendum["scope"]}]}
 
@@ -382,7 +468,10 @@ def build(output_dir=ROOT):
                     "knowledge": round((m["AA-LCR v1.1"] + 2.0 * m["GDP.pdf"] + 3.0 * m["AA-Omniscience"]) / 6.0, 2),
                 }
 
-    aa_v5 = build_aa_v5(read_json(CURRENT_RESEARCH / "aa-v5-series.json"))
+    v5_doc = read_json(CURRENT_RESEARCH / "aa-v5-series.json")
+    for path in AA_V5_RELEASE_ADDENDA:
+        v5_doc = add_aa_v5_releases(v5_doc, read_json(path))
+    aa_v5 = build_aa_v5(v5_doc)
 
     profiles_doc = read_json(CURRENT_RESEARCH / "model-effort-profiles.json")
     for path in PROFILE_ADDENDA:
@@ -390,6 +479,11 @@ def build(output_dir=ROOT):
     check_model_profiles(profiles_doc, catalog, multi,
                          (r["releaseSlug"] for r in aa_v5["aa_release_series"]["releases"]))
     community_doc = read_json(COMMUNITY_RESEARCH / "community-consensus.json")
+    for path in COMMUNITY_ADDENDA:
+        extra = read_json(path)
+        if extra["checked_at"] < CURRENT_RESEARCH.name or {i["id"] for i in extra["items"]} & {i["id"] for i in community_doc["items"]}:
+            raise ValueError(f"Community addendum {path} must be dated after the snapshot and add new ids")
+        community_doc = {**community_doc, "items": [*community_doc["items"], *extra["items"]]}
     check_community(community_doc, profiles_doc)
     market = read_json(CURRENT_RESEARCH / "market-snapshot.json")
     refresh_panorama(multi["external_leaderboards"], market, read_json(CURRENT_RESEARCH / "manual-boards.json"))

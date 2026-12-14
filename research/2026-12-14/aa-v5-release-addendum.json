@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-14",
+  "scope": "把 GPT-6.3 Astra 的 AA v5 发布页数据并入发布版本序列，供四象限、档位曲线、分项能力、成本耗时和模型档案使用。AA 只公布整数分，按整数入库并标 §；不补小数、不借旧版本数值。",
+  "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+  "notes": [
+    "智能指数、每任务耗时、输出 Token、输出速度与 TTFA 取自 AA 发布页（12-14 读）；单任务费用取自 AA 型号页逐档数字（12-14 读，同 aa-v5-patch.json）。",
+    "persistent 档未并入：它是可连续运行数小时的独立模式，AA 给的单任务费用带未解释的星号，放进同一条档位曲线会误导；它的分项成绩仍记在下方 excluded 里，市场榜单照常显示。",
+    "分项成绩只有 max 档有，来自 AA 发布当天的文章，均为整数百分比；GDP.pdf、Terminal-Bench 4.1、AA-Omniscience 的 max 档数字 AA 未公布，留空，所以编程和文档事实两个任务视图对 6.3 留空。",
+    "六个行业能力指数 AA 页面只列名称、没有 6.3 的分数，分项能力页的行业视图对 6.3 显示无数据、不参排。"
+  ],
+  "releases": [
+    {
+      "releaseSlug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "aaReleaseName": "GPT-6.3 Astra",
+      "shortName": "Astra 6.3",
+      "vendor": "OpenAI",
+      "color": "#c0357a",
+      "isFourFamily": true,
+      "isTrackedFamily": true,
+      "isCurrent": true,
+      "releaseDate": "2026-12-11",
+      "contextWindowTokens": 1050000,
+      "modelCount": 6,
+      "strengthsGlobalRank": {},
+      "availabilityNote": "AA 只公布整数分（§），只有 max 档有分项成绩，行业能力指数尚未公布；persistent 档另计，未并入曲线",
+      "variants": [
+        {"effort": "low", "intelligenceIndex": 43, "costPerTask": 0.39, "timePerTaskMinutes": 0.9, "outputTokensPerTask": 3130, "outputSpeed": 57, "ttfaSeconds": 2.43},
+        {"effort": "medium", "intelligenceIndex": 57, "costPerTask": 1.01, "timePerTaskMinutes": 2.2, "outputTokensPerTask": 7940, "outputSpeed": 61, "ttfaSeconds": 3.11},
+        {"effort": "high", "intelligenceIndex": 61, "costPerTask": 1.95, "timePerTaskMinutes": 3.9, "outputTokensPerTask": 14000, "outputSpeed": 60, "ttfaSeconds": 13.3},
+        {"effort": "xhigh", "intelligenceIndex": 62, "costPerTask": 2.74, "timePerTaskMinutes": 5.5, "outputTokensPerTask": 20200, "outputSpeed": 61, "ttfaSeconds": 38.74},
+        {"effort": "max", "intelligenceIndex": 64, "costPerTask": 6.13, "timePerTaskMinutes": 12.0, "outputTokensPerTask": 44600, "outputSpeed": 62, "ttfaSeconds": 137.09,
+         "evals_source_url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+         "evals": {"Intelligence Index": 64, "AA-Briefcase v1.1": 1755, "AutomationBench-AA": 76, "GDP.pdf": null, "FrontierCode 2.0": 48,
+                   "Terminal-Bench 4.1": null, "Terminal-Bench-Science": 83, "CritPt v2 hard": 72, "AA-Omniscience v1.1": null, "HLE-Diamond": 74}}
+      ],
+      "excluded": [
+        {"effort": "persistent", "intelligenceIndex": 63, "costPerTask": 18.53, "costFlag": "AA 原页带星号，未说明含义", "timePerTaskMinutes": 22.1, "outputTokensPerTask": 83500, "outputSpeed": 63, "ttfaSeconds": 247.53,
+         "evals": {"AA-Briefcase v1.1": 1734, "AutomationBench-AA": 74.8, "GDP.pdf": 32.0, "FrontierCode 2.0": 48.1, "Terminal-Bench 4.1": 63.6,
+                   "Terminal-Bench-Science": 79.0, "CritPt v2 hard": 71.5, "AA-Omniscience v1.1 accuracy": 66.23, "AA-Omniscience v1.1 non-hallucination": 33.66, "HLE-Diamond": 74.6}}
+      ]
+    }
+  ]
+}

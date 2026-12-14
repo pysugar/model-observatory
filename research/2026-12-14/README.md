@@ -4,10 +4,12 @@ GPT-6.3 Astra 发布第三天，复查各评测站，并核实 DeepSeek 12-14 �
 
 | 文件 | 内容 |
 | --- | --- |
-| [`addendum.json`](addendum.json) | 6.3 Astra 可用性说明、5 个来源、4 条更新记录（含 DeepSeek V4.1 Flash 1214） |
+| [`addendum.json`](addendum.json) | 6.3 Astra 可用性说明、5 个来源、5 条更新记录（含 DeepSeek V4.1 Flash 1214 与 6.3 并入各页） |
 | [`aa-v5-patch.json`](aa-v5-patch.json) | AA 总榜补丁：6.3 各档单任务费用与 max 档速度；`apply_aa_v5_patch` 现在也允许改 `cost_usd`，分数与名次仍不动 |
 | [`flagship-compare.json`](flagship-compare.json) | 三家旗舰图数据：两种视图沿用 12-13，进度表按 12-14 更新 |
-| [`model-profiles-addendum.json`](model-profiles-addendum.json) | 6.3 Astra 占位档案的说明更新与 3 条新证据 |
+| [`model-profiles-addendum.json`](model-profiles-addendum.json) | 6.3 Astra 档案转正（`graduations`）：改为当前主力、接上 AA 发布版本 `gpt-6-3-astra`，6.2 Astra 改为上一代（`tier_moves`）；3 条新证据 |
+| [`aa-v5-release-addendum.json`](aa-v5-release-addendum.json) | 把 6.3 Astra 的 low 到 max 五档并入 AA v5 发布版本序列（整数分、逐档费用、耗时、Token、速度、TTFA；只有 max 有分项）。persistent 记在 `excluded`，不进曲线 |
+| [`community-addendum.json`](community-addendum.json) | 6.3 Astra 的社区意见一条，来自 12-12 已核对的论坛帖与 CodeRabbit 原页 |
 
 ## 各评测站进度（12-14）
 
