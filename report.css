@@ -700,6 +700,8 @@ main { padding-top:35px; }
 .rail-card h3 { margin:8px 0 21px; font-size:16px; }
 .research-update { display:flex; gap:11px; margin-bottom:19px; }
 .research-update:last-child { margin-bottom:0; }
+/* Long number runs like "$1,145、$1,937" cannot wrap; keep them inside narrow screens. */
+.research-update > div { min-width:0; overflow-wrap:anywhere; }
 .update-index { color:var(--teal); font-size:9px; line-height:21px; font-family:ui-monospace,SFMono-Regular,monospace; }
 .research-update h4 { font-size:11px; font-weight:650; margin:0 0 6px; }
 .update-date { color:var(--teal); font-family:ui-monospace,SFMono-Regular,monospace; font-weight:500; margin-right:4px; }
