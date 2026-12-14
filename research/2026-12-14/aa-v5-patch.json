@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-12-14",
+  "version": "AA 智能指数 v5.0.2",
+  "note": "12-14 再读 AA 型号页：综合分仍为整数，新增逐档单任务费用（Cost per Task 图）。只更新页面直接给出的费用和 max 档输出速度；persistent 的费用在页面上带星号且未说明含义，照录并在说明里标出。",
+  "rows": {
+    "gpt-6-3-astra": {
+      "cost_usd": 6.13,
+      "output_tps": 62
+    },
+    "gpt-6-3-astra-persistent": {
+      "cost_usd": 18.53
+    },
+    "gpt-6-3-astra-xhigh": {
+      "cost_usd": 2.74
+    },
+    "gpt-6-3-astra-high": {
+      "cost_usd": 1.95
+    },
+    "gpt-6-3-astra-medium": {
+      "cost_usd": 1.01
+    },
+    "gpt-6-3-astra-low": {
+      "cost_usd": 0.39
+    }
+  },
+  "source_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "index_total_cost_usd": {
+    "low": 662,
+    "medium": 1145,
+    "high": 1937,
+    "xhigh": 2716,
+    "max": 5800,
+    "persistent": 15264
+  },
+  "flagged": {
+    "persistent": "AA 页面在 persistent 的单任务费用与整套费用旁标星号，未说明含义。"
+  }
+}

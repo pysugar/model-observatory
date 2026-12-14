@@ -297,7 +297,11 @@ class AddendumAndStaticSummaryTests(unittest.TestCase):
         rows = {r["slug"]: r for r in board["rows"]}
         patched = {slug for path in AA_V5_PATCHES for slug in json.loads(path.read_text())["rows"]}
         self.assertTrue(all(rows[r["slug"]]["checked_at"] == "2026-12-12" for r in backfill["rows"] if r["slug"] not in patched))
-        self.assertTrue(all(rows[slug]["checked_at"] == "2026-12-13" for slug in patched))
+        last_patch = {}
+        for path in AA_V5_PATCHES:
+            patch = json.loads(path.read_text())
+            last_patch.update({slug: patch["checked_at"] for slug in patch["rows"]})
+        self.assertTrue(all(rows[slug]["checked_at"] == day for slug, day in last_patch.items()))
         astra = rows["gpt-6-astra"]
         self.assertEqual((astra["score_exact"], astra["change"]), (56.85, "+4 · 原 53"))
         self.assertEqual(astra["evals"]["AA-Omniscience 准确率"], 0.6157)
@@ -310,6 +314,10 @@ class AddendumAndStaticSummaryTests(unittest.TestCase):
             self.assertEqual(rows[slug]["score_raw"], rows[slug]["score"])
             self.assertTrue(rows[slug]["source_url"].startswith("https://artificialanalysis.ai/"))
         self.assertEqual(rows["gpt-6-3-astra"]["cost_usd"], 6.13)
+        # 12-14: AA published per-effort cost per task; the index itself is still whole numbers.
+        self.assertEqual({e: rows["gpt-6-3-astra-" + e]["cost_usd"] for e in ("low", "medium", "high", "xhigh", "persistent")},
+                         {"low": 0.39, "medium": 1.01, "high": 1.95, "xhigh": 2.74, "persistent": 18.53})
+        self.assertEqual(rows["gpt-6-3-astra-high"]["score"], 61)
         self.assertTrue(all(len(r["evals"]) == 10 for r in backfill["rows"]))
         names = {r["model"] for r in board["rows"]}
         for missing in backfill["no_v5_score"]:

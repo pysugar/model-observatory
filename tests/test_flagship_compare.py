@@ -61,7 +61,9 @@ class FlagshipCompareTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_aa_v5_patch(snapshot, bad)
         row = next(r for r in board["rows"] if r["slug"] == "gpt-6-3-astra")
-        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (64, 58, "2026-12-13"))
+        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (64, 62, "2026-12-14"))
+        # The 12-13 max-effort evals survive the later cost-only patch.
+        self.assertEqual(row["evals"]["HLE-Diamond"], 0.74)
         self.assertIsNone(row["evals"]["Terminal-Bench 4.1"])
 
     def test_page_has_the_section(self):

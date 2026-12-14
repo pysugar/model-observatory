@@ -15,13 +15,13 @@ RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
 # Incremental catalog/news check on top of CURRENT_RESEARCH; boards keep their own dates.
 # Incremental checks after the current snapshot, oldest first; each adds catalog entries and dated changes.
-ADDENDA = [ROOT / "research" / day / "addendum.json" for day in ("2026-12-11", "2026-12-12", "2026-12-13")]
+ADDENDA = [ROOT / "research" / day / "addendum.json" for day in ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14")]
 ADDENDUM = ADDENDA[-1]
 AA_V5_BACKFILL = ROOT / "research" / "2026-12-12" / "aa-v5-backfill.json"
-PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in ("2026-12-12", "2026-12-13")]
+PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in ("2026-12-12", "2026-12-13", "2026-12-14")]
 # Later re-reads of AA pages for rows already on the v5 board, oldest first.
-AA_V5_PATCHES = [ROOT / "research" / "2026-12-13" / "aa-v5-patch.json"]
-FLAGSHIP_COMPARE = ROOT / "research" / "2026-12-13" / "flagship-compare.json"
+AA_V5_PATCHES = [ROOT / "research" / day / "aa-v5-patch.json" for day in ("2026-12-13", "2026-12-14")]
+FLAGSHIP_COMPARE = ROOT / "research" / "2026-12-14" / "flagship-compare.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {

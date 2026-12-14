@@ -1,0 +1,66 @@
+{
+ "checked_at": "2026-12-14",
+ "scope": "GPT-6.3 Astra 档案补充：AA 逐档单任务费用、Arena Agent 与 LiveBench 的名次。AA 综合分仍为整数，档案保持暂定。",
+ "models": [],
+ "model_patches": {
+  "gpt-6.3-astra": {
+   "provisional": {
+    "since": "2026-12-12",
+    "note": "占位档案：12-11 发布，本页数据截至 12-14。AA 已给出逐档单任务费用，但综合分仍只有整数，所以下表还没有逐档曲线、甜蜜点和避坑计算。Vals 有逐档 Vals Index，Arena Agent 与 LiveBench 都排第 2；AA 小数分入库后再换成实测曲线。"
+   }
+  }
+ },
+ "evidence": [
+  {
+   "id": "astra63-aa-effort-cost",
+   "modelIds": [
+    "gpt-6.3-astra"
+   ],
+   "tasks": [
+    "ii"
+   ],
+   "kind": "第三方评测原页（早期）",
+   "statement": "AA 型号页（12-14 读取）逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号）。对应整数分 43 / 57 / 61 / 62 / 64 / 63。",
+   "action": "medium→high 多 4 分、费用约 2 倍；high→max 多 3 分、费用约 3 倍；persistent 比 max 贵约 3 倍且分数不高。日常任务从 high 起步，max 留给难题。",
+   "efforts": {
+    "start": "high"
+   },
+   "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+   "verification": "source-page",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "astra63-arena-agent",
+   "modelIds": [
+    "gpt-6.3-astra",
+    "claude-fable-5-2",
+    "claude-opus-5-5"
+   ],
+   "tasks": [
+    "agentic"
+   ],
+   "kind": "第三方评测原页（早期）",
+   "statement": "Arena Agent 榜（页面标注 12-12 更新）：GPT-6.3 Astra (Max) 1385 ±41 第 2/77，Fable 5.2 Max 1431 第 1，Opus 5.5 Max 1361 第 3；6.3 每任务 $4.00，3,449 场。",
+   "action": "长时代理任务里 6.3 max 是比 Fable 5.2 便宜的次选；置信区间较宽，名次仍可能随投票变化。",
+   "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+   "verification": "source-page",
+   "checkedAt": "2026-12-14"
+  },
+  {
+   "id": "astra63-livebench",
+   "modelIds": [
+    "gpt-6.3-astra",
+    "gemini-4-neon"
+   ],
+   "tasks": [
+    "all"
+   ],
+   "kind": "第三方评测原页（早期）",
+   "statement": "LiveBench 2.0（11-06 题集）：GPT-6.3 Astra 总分 85.0 第 2，Gemini 4 Neon 87.4 第 1；6.3 浏览器操作 96.6、推理 90.1、编程 89.1，每成功任务 $2.757。档位未注明。",
+   "action": "综合题集上与 6.2 Astra（84.9）接近，换代收益主要在代理与终端类任务。",
+   "url": "https://livebench.ai/",
+   "verification": "source-page",
+   "checkedAt": "2026-12-14"
+  }
+ ]
+}
