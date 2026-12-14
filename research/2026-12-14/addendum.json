@@ -5,7 +5,7 @@
   "catalog_models": [],
   "catalog_patches": {
     "gpt-6.3-astra": {
-      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。截至 12-14，AA 已公布逐档单任务费用，但综合分仍只有整数，所以能力—成本象限和档位曲线暂不收录。"
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。截至 12-14，AA 已公布逐档单任务费用，综合分仍只有整数；能力—成本象限和档位曲线按整数分收录 low 到 max 五档，标 §。"
     }
   },
   "sources": [
@@ -58,8 +58,23 @@
   "changes": [
     {
       "date": "2026-12-14",
+      "title": "GPT-6.3 Astra 进入象限、档位曲线、分项能力和模型档案",
+      "body": "按 AA 发布页的整数分、逐档费用、耗时与 Token 用量，6.3 的 low 到 max 五档进入能力—成本象限、档位曲线、成本耗时、推理档位和分项能力页，分数标 §。分项成绩只有 max 档；GDP.pdf、Terminal-Bench 4.1 与 Omniscience 未公布，所以编程和文档事实两个视图对 6.3 留空，行业能力指数 AA 也尚未公布。persistent 档另计，不进曲线。模型档案转为当前主力，6.2 Astra 改为上一代。",
+      "sources": [
+        {
+          "label": "AA 发布版本页",
+          "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+        },
+        {
+          "label": "AA 型号页",
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
       "title": "AA：GPT-6.3 Astra 逐档费用公布，综合分仍为整数",
-      "body": "AA 型号页新增逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号，未说明含义）。跑完整套指数分别约 $662 / $1,145 / $1,937 / $2,716 / $5,800 / $15,264。综合分仍只有整数，所以 6.3 还不进能力—成本象限和档位曲线；AA v5 榜单的费用列已补上各档。high→max 多 3 分，单任务费用约 3 倍。",
+      "body": "AA 型号页新增逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号，未说明含义）。跑完整套指数分别约 $662 / $1,145 / $1,937 / $2,716 / $5,800 / $15,264。综合分仍只有整数，本期按整数分并入能力—成本象限和档位曲线（标 §）；AA v5 榜单的费用列已补上各档。high→max 多 3 分，单任务费用约 3 倍。",
       "sources": [
         {
           "label": "AA 型号页",

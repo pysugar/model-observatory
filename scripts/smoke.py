@@ -150,9 +150,10 @@ def check_profile_ui(page, data, output):
     page.select_option("#profileModel", "gpt-6.1-sol")
     expect(page.locator("#profileHeader .mp-voice-box")).to_contain_text("社区主流声音")
     expect(page.locator("#profileAltCoverage")).to_contain_text("这张表看不到的")
-    # Provisional profiles show their warning and are reachable from the quick buttons.
+    # A late model that graduated from its placeholder is a main quick button with a data note and no warning.
     page.locator('#profileQuick [data-mp-quick="gpt-6.3-astra"]').click()
-    expect(page.locator("#profileHeader [data-mp-provisional]")).to_contain_text("占位档案")
+    expect(page.locator("#profileHeader [data-mp-provisional]")).to_have_count(0)
+    expect(page.locator("#profileHeader [data-mp-datanote]")).to_contain_text("整数")
     expect(page.locator("#profileModel")).to_have_value("gpt-6.3-astra")
     for m in models:
         if m["tier"] == "main" and any(m["id"] in item["modelIds"] for item in data["community_consensus"]["items"]):

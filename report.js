@@ -25,6 +25,8 @@
   const fmt = (value, digits = 2) => finite(value) ? value.toLocaleString("en-US", {maximumFractionDigits:digits}) : "未提供";
   // Fixed decimals for scores read side by side at small magnitudes (0.140 vs 0.139).
   const fixedNum = (value, digits) => finite(value) ? value.toLocaleString("en-US", {minimumFractionDigits:digits, maximumFractionDigits:digits}) : "未提供";
+  // AA publishes integer-only scores for some new releases; show them as integers with the § mark.
+  const iiFmt = (v, digits = 1) => v?.indexPrecision === "integer" ? fmt(v.intelligenceIndex, 0) + "§" : fmt(v?.intelligenceIndex, digits);
   const money = value => finite(value) ? "$" + fmt(value, value < 1 ? 4 : 2) : "未提供";
   const medianOf = arr => { const a = arr.filter(finite).sort((p,q) => p-q), m = Math.floor(a.length/2); return a.length ? (a.length % 2 ? a[m] : (a[m-1]+a[m])/2) : NaN; };
   const link = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
@@ -1185,7 +1187,7 @@
         title: "能力上限冠军（Peak Capability）",
         main: `${bestOverall.rel.shortName || bestOverall.rel.name} (${bestOverall.v.effort})`,
         stat: `${fmt(bestOverall.score, taskDef.digits)}${taskDef.unit} · ${money(bestOverall.v.costPerTask)}/任务`,
-        desc: `耗时 ${fmt(bestOverall.v.timePerTaskMinutes, 2)} 分钟 · AA 智能指数 ${fmt(bestOverall.v.intelligenceIndex, 1)}`
+        desc: `耗时 ${fmt(bestOverall.v.timePerTaskMinutes, 2)} 分钟 · AA 智能指数 ${iiFmt(bestOverall.v)}`
       },
       {
         title: `优选象限冠军（Most Attractive ≤ ${money(quad.x)}）`,
@@ -1220,9 +1222,9 @@
       const prevSc = idx > 0 ? taskDef.getScore(rel.variants[idx - 1]) : null;
       const delta = finite(sc) && finite(prevSc) ? sc - prevSc : null;
       const em = vr.evalMetrics || {};
-      return `<tr class="${vr.slug === v.slug ? "recommended-controller" : ""}"><th>${esc(vr.effort)} ${vr === best ? '<span class="badge">当前任务最佳档</span>' : ""}</th><td class="metric-value"><strong>${fmt(sc, taskDef.digits)}${taskDef.unit}</strong>${delta !== null ? `<span class="spec-detail ${delta < 0 ? "delta-negative" : "delta-positive"}">${delta > 0 ? "+" : ""}${fmt(delta, taskDef.digits)}</span>` : ""}</td><td class="metric-value">${fmt(vr.intelligenceIndex, 1)}</td>${detailEvalCells(em)}<td class="metric-value">${money(vr.costPerTask)}<span class="task-detail">${finite(vr.timePerTaskMinutes) ? fmt(vr.timePerTaskMinutes, 2)+"m" : "未提供耗时"} · ${finite(vr.outputTokensPerTask) ? fmt(vr.outputTokensPerTask, 0)+" tok" : "未提供用量"}</span></td></tr>`;
+      return `<tr class="${vr.slug === v.slug ? "recommended-controller" : ""}"><th>${esc(vr.effort)} ${vr === best ? '<span class="badge">当前任务最佳档</span>' : ""}</th><td class="metric-value"><strong>${fmt(sc, taskDef.digits)}${taskDef.unit}</strong>${delta !== null ? `<span class="spec-detail ${delta < 0 ? "delta-negative" : "delta-positive"}">${delta > 0 ? "+" : ""}${fmt(delta, taskDef.digits)}</span>` : ""}</td><td class="metric-value">${iiFmt(vr)}</td>${detailEvalCells(em)}<td class="metric-value">${money(vr.costPerTask)}<span class="task-detail">${finite(vr.timePerTaskMinutes) ? fmt(vr.timePerTaskMinutes, 2)+"m" : "未提供耗时"} · ${finite(vr.outputTokensPerTask) ? fmt(vr.outputTokensPerTask, 0)+" tok" : "未提供用量"}</span></td></tr>`;
     }).join("");
-    el.innerHTML = `<div class="topline"><h3><span class="swatch" style="display:inline-block;background:${rel.color};margin-right:7px"></span>${esc(rel.name)} · 全推理档位 × 主流任务实测明细（当前档位：${esc(v.effort)}）</h3><span class="tag">${esc(rel.vendor)} · ${rel.variants.length} 个已测档位 · ${v.evalSourceUrl ? link(v.evalSourceUrl, aaVersion === "v5" ? "AA 发布版本页来源" : "AA 比较页来源") : AAV.short}</span></div><div class="numbers"><div><b>${fmt(score, taskDef.digits)}${taskDef.unit}</b><span>当前维度：${esc(taskDef.shortLabel)}</span></div><div><b>${fmt(v.intelligenceIndex, 1)}</b><span>AA 智能指数</span></div><div><b>${money(v.costPerTask)}</b><span>单任务加权成本</span></div><div><b>${finite(v.timePerTaskMinutes) ? fmt(v.timePerTaskMinutes, 2)+" 分钟" : "未提供"}</b><span>每任务推算耗时（${finite(v.outputTokensPerTask) ? fmt(v.outputTokensPerTask, 0)+" tok" : "未提供用量"}）</span></div></div><div class="table-scroll" style="margin-top:10px">${table(["推理档位","当前维度得分 / 升档差分","AA 智能指数",...DETAIL_EVAL_HEADS,"单任务成本 / 耗时 / 输出 Token"], rowsHtml)}</div>`;
+    el.innerHTML = `<div class="topline"><h3><span class="swatch" style="display:inline-block;background:${rel.color};margin-right:7px"></span>${esc(rel.name)} · 全推理档位 × 主流任务实测明细（当前档位：${esc(v.effort)}）</h3><span class="tag">${esc(rel.vendor)} · ${rel.variants.length} 个已测档位 · ${v.evalSourceUrl ? link(v.evalSourceUrl, aaVersion === "v5" ? "AA 发布版本页来源" : "AA 比较页来源") : AAV.short}</span></div><div class="numbers"><div><b>${fmt(score, taskDef.digits)}${taskDef.unit}</b><span>当前维度：${esc(taskDef.shortLabel)}</span></div><div><b>${iiFmt(v)}</b><span>AA 智能指数</span></div><div><b>${money(v.costPerTask)}</b><span>单任务加权成本</span></div><div><b>${finite(v.timePerTaskMinutes) ? fmt(v.timePerTaskMinutes, 2)+" 分钟" : "未提供"}</b><span>每任务推算耗时（${finite(v.outputTokensPerTask) ? fmt(v.outputTokensPerTask, 0)+" tok" : "未提供用量"}）</span></div></div><div class="table-scroll" style="margin-top:10px">${table(["推理档位","当前维度得分 / 升档差分","AA 智能指数",...DETAIL_EVAL_HEADS,"单任务成本 / 耗时 / 输出 Token"], rowsHtml)}</div>`;
   }
 
   function renderTaskEffortChart() {
@@ -1345,7 +1347,7 @@
           parts.push(`<polyline points="${pts.map(v => `${x(v.costPerTask)},${y(v.intelligenceIndex)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.2" opacity="0.28"/>`);
         }
         pts.forEach(v => {
-          parts.push(`<circle cx="${x(v.costPerTask)}" cy="${y(v.intelligenceIndex)}" r="3.6" fill="${col}" opacity="0.42"><title>${esc(v.name + " · " + fmt(v.intelligenceIndex, 1) + " · " + money(v.costPerTask))}</title></circle>`);
+          parts.push(`<circle cx="${x(v.costPerTask)}" cy="${y(v.intelligenceIndex)}" r="3.6" fill="${col}" opacity="0.42"><title>${esc(v.name + " · " + iiFmt(v) + " · " + money(v.costPerTask))}</title></circle>`);
         });
       });
     } else if (showBackdrop && focusEffort !== "all") {
@@ -1642,16 +1644,16 @@
       ["思考输出 (Reasoning)", cb.reasoning || 0, "#c87d28"],
       ["答案输出 (Answer)", cb.answer || 0, "#165e54"]
     ];
-    const stackBar = totalCost > 0
+    const stackBar = totalCost > 0 && segs.some(([, val]) => val > 0)
       ? `<div class="cost-stack">${segs.map(([label, val, col]) => val > 0 ? `<span style="width:${Math.max(1.5, (val/totalCost)*100).toFixed(1)}%;background:${col}" title="${esc(label + ": " + money(val))}"></span>` : "").join("")}</div><div class="cost-legend">${segs.map(([label, val, col]) => `<span><i style="background:${col}"></i>${esc(label)}：${money(val)}</span>`).join("")}</div>`
       : "";
     const tb = v.outputTokensBreakdown || {};
     const rowsHtml = rel.variants.map(vr => {
       const c = vr.costBreakdown || {};
       const t = vr.outputTokensBreakdown || {};
-      return `<tr class="${vr.slug === v.slug ? "recommended-controller" : ""}"><th>${esc(vr.shortName)} ${vr.isTopVariant ? '<span class="badge">最高分代表点</span>' : ""}</th><td class="metric-value"><strong>${fmt(vr.intelligenceIndex,1)}</strong></td><td class="metric-value">${money(vr.costPerTask)}</td><td class="metric-value">${money(c.nonCacheInput)} / ${money(c.cacheRead)} / ${money(c.cacheWrite)}</td><td class="metric-value">${money(c.reasoning)} / ${money(c.answer)}</td><td class="metric-value">${fmt(vr.outputTokensPerTask,0)}<span class="task-detail">思考 ${fmt(t.reasoning,0)} · 答案 ${fmt(t.answer,0)}</span></td><td class="metric-value">${finite(vr.timePerTaskMinutes)?fmt(vr.timePerTaskMinutes,2)+" 分":"未提供"}<span class="task-detail">吞吐 ${finite(vr.outputSpeed)?fmt(vr.outputSpeed,0)+" tok/s":"未提供"} · TTFA ${finite(vr.ttfaSeconds)?fmt(vr.ttfaSeconds,1)+"s":"未提供"}</span></td></tr>`;
+      return `<tr class="${vr.slug === v.slug ? "recommended-controller" : ""}"><th>${esc(vr.shortName)} ${vr.isTopVariant ? '<span class="badge">最高分代表点</span>' : ""}</th><td class="metric-value"><strong>${iiFmt(vr)}</strong></td><td class="metric-value">${money(vr.costPerTask)}</td><td class="metric-value">${money(c.nonCacheInput)} / ${money(c.cacheRead)} / ${money(c.cacheWrite)}</td><td class="metric-value">${money(c.reasoning)} / ${money(c.answer)}</td><td class="metric-value">${fmt(vr.outputTokensPerTask,0)}<span class="task-detail">思考 ${fmt(t.reasoning,0)} · 答案 ${fmt(t.answer,0)}</span></td><td class="metric-value">${finite(vr.timePerTaskMinutes)?fmt(vr.timePerTaskMinutes,2)+" 分":"未提供"}<span class="task-detail">吞吐 ${finite(vr.outputSpeed)?fmt(vr.outputSpeed,0)+" tok/s":"未提供"} · TTFA ${finite(vr.ttfaSeconds)?fmt(vr.ttfaSeconds,1)+"s":"未提供"}</span></td></tr>`;
     }).join("");
-    $("releaseDetail").innerHTML = `<div class="topline"><h3><span class="swatch" style="display:inline-block;background:${rel.color};margin-right:7px"></span>${esc(rel.name)}（当前选中档位：${esc(v.effort)}）</h3><span class="tag">${esc(rel.vendor)} · 共 ${rel.variants.length} 个档位点 · 发布 ${esc(rel.releaseDate || "2026")}</span></div>${rel.availabilityNote?`<p class="callout release-availability">${esc(rel.availabilityNote)}；本页成绩只作评测观察。</p>`:""}<p class="small muted">${AAV.short} · 单任务成本是 AA 按该版评测用量估算的加权费用，含思考输出；不是官方 token 单价或订阅扣额。${link(rel.sourceUrl,"AA 数据来源")}</p><div class="numbers"><div><b>${fmt(v.intelligenceIndex,1)}</b><span>${AAV.short} 智能指数</span></div><div><b>${money(v.costPerTask)}</b><span>加权单任务成本</span></div><div><b>${finite(v.timePerTaskMinutes)?fmt(v.timePerTaskMinutes,2)+" 分钟":"未提供"}</b><span>每任务平均耗时</span></div><div><b>${fmt(v.outputTokensPerTask,0)}</b><span>每任务输出 Token（思考 ${fmt(tb.reasoning,0)}）</span></div></div>${stackBar}<div class="table-scroll" style="margin-top:10px">${table(["同版本已测档位","AA 智能指数","加权单任务成本","输入拆分：非缓存 / 缓存读 / 缓存写","输出拆分：思考 / 答案","每任务输出 Token","每任务耗时 / 吞吐"], rowsHtml)}</div>`;
+    $("releaseDetail").innerHTML = `<div class="topline"><h3><span class="swatch" style="display:inline-block;background:${rel.color};margin-right:7px"></span>${esc(rel.name)}（当前选中档位：${esc(v.effort)}）</h3><span class="tag">${esc(rel.vendor)} · 共 ${rel.variants.length} 个档位点 · 发布 ${esc(rel.releaseDate || "2026")}</span></div>${rel.availabilityNote?`<p class="callout release-availability">${esc(rel.availabilityNote)}；本页成绩只作评测观察。</p>`:""}<p class="small muted">${AAV.short} · 单任务成本是 AA 按该版评测用量估算的加权费用，含思考输出；不是官方 token 单价或订阅扣额。${link(rel.sourceUrl,"AA 数据来源")}</p><div class="numbers"><div><b>${iiFmt(v)}</b><span>${AAV.short} 智能指数</span></div><div><b>${money(v.costPerTask)}</b><span>加权单任务成本</span></div><div><b>${finite(v.timePerTaskMinutes)?fmt(v.timePerTaskMinutes,2)+" 分钟":"未提供"}</b><span>每任务平均耗时</span></div><div><b>${fmt(v.outputTokensPerTask,0)}</b><span>每任务输出 Token（思考 ${fmt(tb.reasoning,0)}）</span></div></div>${stackBar}<div class="table-scroll" style="margin-top:10px">${table(["同版本已测档位","AA 智能指数","加权单任务成本","输入拆分：非缓存 / 缓存读 / 缓存写","输出拆分：思考 / 答案","每任务输出 Token","每任务耗时 / 吞吐"], rowsHtml)}</div>`;
   }
   function renderReleaseChart() {
     const ser = DATA.aa_release_series;
@@ -1760,7 +1762,7 @@
         parts.push(`<polyline points="${pts.map(v => `${x(v[xKey])},${y(v.intelligenceIndex)}`).join(" ")}" fill="none" stroke="${col}" stroke-width="1.3" opacity="0.28"/>`);
       }
       pts.forEach(v => {
-        parts.push(`<circle cx="${x(v[xKey])}" cy="${y(v.intelligenceIndex)}" r="3.6" fill="${col}" opacity="0.42"><title>${esc(v.name + " · AA 智能指数 " + fmt(v.intelligenceIndex,1) + " · " + fmt(v[xKey],3))}</title></circle>`);
+        parts.push(`<circle cx="${x(v[xKey])}" cy="${y(v.intelligenceIndex)}" r="3.6" fill="${col}" opacity="0.42"><title>${esc(v.name + " · AA 智能指数 " + iiFmt(v) + " · " + fmt(v[xKey],3))}</title></circle>`);
       });
     });
 
@@ -1781,7 +1783,7 @@
       const dots = pts.map(v => {
         const cx = x(v[xKey]), cy = y(v.intelligenceIndex);
         const r = v.isTopVariant ? (isSel ? 6.8 : 5.6) : (isSel ? 5.0 : 4.2);
-        return `<g class="release-dot" tabindex="0" role="button" data-rel-id="${esc(rel.releaseSlug)}" data-var-id="${esc(v.slug)}" aria-label="${esc(v.name + "，AA 智能指数 " + fmt(v.intelligenceIndex,1))}"><title>${esc(v.name + " · AA 智能指数 " + fmt(v.intelligenceIndex,1) + " · 单任务 " + money(v.costPerTask) + " · 耗时 " + (finite(v.timePerTaskMinutes)?fmt(v.timePerTaskMinutes,2)+"m":"未提供"))}</title><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v.isTopVariant ? col : "#ffffff"}" stroke="${col}" stroke-width="${v.isTopVariant ? 2.2 : 1.8}"/></g>`;
+        return `<g class="release-dot" tabindex="0" role="button" data-rel-id="${esc(rel.releaseSlug)}" data-var-id="${esc(v.slug)}" aria-label="${esc(v.name + "，AA 智能指数 " + iiFmt(v))}"><title>${esc(v.name + " · AA 智能指数 " + iiFmt(v) + " · 单任务 " + money(v.costPerTask) + " · 耗时 " + (finite(v.timePerTaskMinutes)?fmt(v.timePerTaskMinutes,2)+"m":"未提供"))}</title><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v.isTopVariant ? col : "#ffffff"}" stroke="${col}" stroke-width="${v.isTopVariant ? 2.2 : 1.8}"/></g>`;
       }).join("");
       parts.push(`<g class="release-series ${isSel ? "is-highlighted" : ""}">${poly}${dots}</g>`);
       const topV = pts.find(v => v.isTopVariant) || pts[pts.length - 1];
@@ -2346,7 +2348,7 @@
       <dl class="mp-facts"><div><dt>原生档位</dt><dd>${a.efforts.listed.length?a.efforts.listed.map(e=>`<span class="mp-chip e-${esc(e)}">${esc(e)}</span>`).join(""):esc(cat.efforts)}${a.efforts.pending.map(e=>`<span class="mp-chip pending" title="待核验">${esc(e)}?</span>`).join("")}</dd></div>
       <div><dt>官方默认</dt><dd>${esc(cat.default_effort||"未提供")}</dd></div><div><dt>Standard 单价</dt><dd>${price}</dd></div><div><dt>上下文</dt><dd>${finite(cat.context)?fmt(cat.context,0)+" tokens":"未提供"}</dd></div>
       <div><dt>证据覆盖</dt><dd>${tasksCovered.size} / ${(MP.taskAxis||[]).length} 类任务有实测 · ${multi} 条逐档曲线 · ${single} 个单点</dd></div></dl></div>
-      ${entry.provisional?`<p class="mp-note warn" data-mp-provisional><b>暂定</b> ${esc(entry.provisional.note)}</p>`:""}
+      ${entry.provisional?`<p class="mp-note warn" data-mp-provisional><b>暂定</b> ${esc(entry.provisional.note)}</p>`:""}${entry.dataNote?`<p class="mp-note" data-mp-datanote><b>数据说明</b> ${esc(entry.dataNote.note)}</p>`:""}
       ${entry.effortDiscrepancy?`<p class="mp-note warn">档位待核验：${esc(entry.effortDiscrepancy.note)} ${entry.effortDiscrepancy.sources.map((u,i)=>link(u,"来源"+(i+1))).join(" · ")}</p>`:""}
       ${fallback?`<p class="mp-note">AA 逐档记录标有 Default Fallback 或回退配置，回退比例未披露；分差是点估计。</p>`:""}
       ${!multi?`<p class="mp-note warn">这款模型没有任何一项逐档曲线，下表只能显示单点或空白；选档主要依赖官方默认与经验证据，不补造曲线。</p>`:""}

@@ -1108,7 +1108,7 @@
       "price_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
       "role": "OpenAI 当前旗舰：长时科研代理与复杂推理；API 单价与 6.2 Astra 相同",
       "price_note": "Standard；prompt >272k 整次输入与缓存 ×2、输出 ×1.5。缓存写入另计：30 分钟 $10、12 小时 $20（>272k 为 $20 / $40）。Batch 半价，Fast ×2；不支持 ultrafast 与 Pro 模式。",
-      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。截至 12-14，AA 已公布逐档单任务费用，但综合分仍只有整数，所以能力—成本象限和档位曲线暂不收录。",
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。截至 12-14，AA 已公布逐档单任务费用，综合分仍只有整数；能力—成本象限和档位曲线按整数分收录 low 到 max 五档，标 §。",
       "added_in": "2026-12-12"
     }
   ],
@@ -11850,7 +11850,7 @@
       },
       {
         "id": "gpt-6.2-astra",
-        "tier": "main",
+        "tier": "previous",
         "line": "astra",
         "aaRelease": "gpt-6-2-astra",
         "guidanceId": null,
@@ -12006,14 +12006,15 @@
       },
       {
         "id": "gpt-6.3-astra",
-        "tier": "new",
+        "tier": "main",
         "line": "astra",
-        "aaRelease": null,
+        "aaRelease": "gpt-6-3-astra",
         "guidanceId": null,
         "cuIds": [],
-        "provisional": {
+        "dataNote": {
           "since": "2026-12-12",
-          "note": "占位档案：12-11 发布，本页数据截至 12-14。AA 已给出逐档单任务费用，但综合分仍只有整数，所以下表还没有逐档曲线、甜蜜点和避坑计算。Vals 有逐档 Vals Index，Arena Agent 与 LiveBench 都排第 2；AA 小数分入库后再换成实测曲线。"
+          "measuredAt": "2026-12-14",
+          "note": "AA 只公布整数分，逐档曲线、甜蜜点和避坑按整数计算，同分时按更便宜的档位处理；分项成绩只有 max 档，行业能力指数 AA 尚未公布；persistent 档另计，未并入曲线。"
         }
       }
     ],
@@ -12972,7 +12973,7 @@
       },
       {
         "checkedAt": "2026-12-14",
-        "scope": "GPT-6.3 Astra 档案补充：AA 逐档单任务费用、Arena Agent 与 LiveBench 的名次。AA 综合分仍为整数，档案保持暂定。"
+        "scope": "GPT-6.3 Astra 档案转正：AA 逐档单任务费用、耗时与整数分已齐，档案改用 AA v5 实测曲线；Arena Agent 与 LiveBench 名次一并补入。AA 综合分仍为整数，按整数计算并标注。"
       }
     ]
   },
@@ -13980,6 +13981,32 @@
         ],
         "verification": "source-checked",
         "checkedAt": "2026-11-19"
+      },
+      {
+        "id": "astra63-early-reports",
+        "modelIds": [
+          "gpt-6.3-astra"
+        ],
+        "tasks": [
+          "coding",
+          "all"
+        ],
+        "stance": "实际体验",
+        "statement": "发布后头两天的社区与第三方早期报告：OpenAI 开发者论坛有人称速度快，也有多名用户在 Codex 里传音频失败，拆分或改走 API 可用；CodeRabbit 用 medium 档重放 69 个已知问题，召回与 6.2 Astra 相近、误报明显更少，但两边不是同一批 PR、同一配置。",
+        "action": "写代码和代码审查可从 medium 或 high 试起；依赖音视频输入前先用自己的文件试一次。",
+        "agreement": "早期个别报告，未经复现；评测补齐后会更新",
+        "sources": [
+          {
+            "label": "OpenAI 开发者论坛发布帖",
+            "url": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732"
+          },
+          {
+            "label": "CodeRabbit 审查对比",
+            "url": "https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review"
+          }
+        ],
+        "verification": "source-checked",
+        "checkedAt": "2026-12-12"
       }
     ],
     "maxEffortScenariosNote": "不差钱时也不该默认最高档的常见场景。来源混合：本页冻结实测（AA 耗时与首字等待、逐档分数）、官方建议、社区经验与配对实验；能用本页数据计算的场景会对当前模型显示实测信号，其余只作提醒，不参与计算。",
@@ -30845,6 +30872,195 @@
           ],
           "isTrackedFamily": true,
           "availabilityNote": "11-18 开放付费 Gemini API（$3 / $0.15 / $15，无免费层）"
+        },
+        {
+          "releaseSlug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra",
+          "aaReleaseName": "GPT-6.3 Astra",
+          "shortName": "Astra 6.3",
+          "vendor": "OpenAI",
+          "color": "#c0357a",
+          "isFourFamily": true,
+          "isCurrent": true,
+          "releaseDate": "2026-12-11",
+          "contextWindowTokens": 1050000,
+          "modelCount": 6,
+          "strengthsGlobalRank": {},
+          "isTrackedFamily": true,
+          "availabilityNote": "AA 只公布整数分（§），只有 max 档有分项成绩，行业能力指数尚未公布；persistent 档另计，未并入曲线",
+          "maxIntelligenceIndex": 64,
+          "minCostPerTask": 0.39,
+          "maxCostPerTask": 6.13,
+          "sourceUrl": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+          "variants": [
+            {
+              "slug": "gpt-6-3-astra-low",
+              "name": "GPT-6.3 Astra (Low)",
+              "shortName": "GPT-6.3 Astra (low)",
+              "effort": "low",
+              "effortOrder": 2,
+              "intelligenceIndex": 43,
+              "intelligenceIndexRounded": 43,
+              "indexPrecision": "integer",
+              "costPerTask": 0.39,
+              "costBreakdown": null,
+              "costTotalRun": null,
+              "timePerTaskSeconds": 54.0,
+              "timePerTaskMinutes": 0.9,
+              "outputTokensPerTask": 3130,
+              "outputTokensBreakdown": null,
+              "outputSpeed": 57,
+              "ttfaSeconds": 2.43,
+              "capabilities": null,
+              "hasFallback": false,
+              "fallbackLabel": null,
+              "isTopVariant": false,
+              "intelligenceIndexRaw": 43
+            },
+            {
+              "slug": "gpt-6-3-astra-medium",
+              "name": "GPT-6.3 Astra (Medium)",
+              "shortName": "GPT-6.3 Astra (medium)",
+              "effort": "medium",
+              "effortOrder": 3,
+              "intelligenceIndex": 57,
+              "intelligenceIndexRounded": 57,
+              "indexPrecision": "integer",
+              "costPerTask": 1.01,
+              "costBreakdown": null,
+              "costTotalRun": null,
+              "timePerTaskSeconds": 132.0,
+              "timePerTaskMinutes": 2.2,
+              "outputTokensPerTask": 7940,
+              "outputTokensBreakdown": null,
+              "outputSpeed": 61,
+              "ttfaSeconds": 3.11,
+              "capabilities": null,
+              "hasFallback": false,
+              "fallbackLabel": null,
+              "isTopVariant": false,
+              "intelligenceIndexRaw": 57
+            },
+            {
+              "slug": "gpt-6-3-astra-high",
+              "name": "GPT-6.3 Astra (High)",
+              "shortName": "GPT-6.3 Astra (high)",
+              "effort": "high",
+              "effortOrder": 4,
+              "intelligenceIndex": 61,
+              "intelligenceIndexRounded": 61,
+              "indexPrecision": "integer",
+              "costPerTask": 1.95,
+              "costBreakdown": null,
+              "costTotalRun": null,
+              "timePerTaskSeconds": 234.0,
+              "timePerTaskMinutes": 3.9,
+              "outputTokensPerTask": 14000,
+              "outputTokensBreakdown": null,
+              "outputSpeed": 60,
+              "ttfaSeconds": 13.3,
+              "capabilities": null,
+              "hasFallback": false,
+              "fallbackLabel": null,
+              "isTopVariant": false,
+              "intelligenceIndexRaw": 61
+            },
+            {
+              "slug": "gpt-6-3-astra-xhigh",
+              "name": "GPT-6.3 Astra (Xhigh)",
+              "shortName": "GPT-6.3 Astra (xhigh)",
+              "effort": "xhigh",
+              "effortOrder": 5,
+              "intelligenceIndex": 62,
+              "intelligenceIndexRounded": 62,
+              "indexPrecision": "integer",
+              "costPerTask": 2.74,
+              "costBreakdown": null,
+              "costTotalRun": null,
+              "timePerTaskSeconds": 330.0,
+              "timePerTaskMinutes": 5.5,
+              "outputTokensPerTask": 20200,
+              "outputTokensBreakdown": null,
+              "outputSpeed": 61,
+              "ttfaSeconds": 38.74,
+              "capabilities": null,
+              "hasFallback": false,
+              "fallbackLabel": null,
+              "isTopVariant": false,
+              "intelligenceIndexRaw": 62
+            },
+            {
+              "slug": "gpt-6-3-astra",
+              "name": "GPT-6.3 Astra (Max)",
+              "shortName": "GPT-6.3 Astra (max)",
+              "effort": "max",
+              "effortOrder": 6,
+              "intelligenceIndex": 64,
+              "intelligenceIndexRounded": 64,
+              "indexPrecision": "integer",
+              "costPerTask": 6.13,
+              "costBreakdown": null,
+              "costTotalRun": null,
+              "timePerTaskSeconds": 720.0,
+              "timePerTaskMinutes": 12.0,
+              "outputTokensPerTask": 44600,
+              "outputTokensBreakdown": null,
+              "outputSpeed": 62,
+              "ttfaSeconds": 137.09,
+              "capabilities": null,
+              "hasFallback": false,
+              "fallbackLabel": null,
+              "isTopVariant": true,
+              "intelligenceIndexRaw": 64,
+              "evalMetrics": {
+                "Intelligence Index": 64,
+                "AA-Briefcase v1.1": 1755,
+                "AutomationBench-AA": 76,
+                "GDP.pdf": null,
+                "FrontierCode 2.0": 48,
+                "Terminal-Bench 4.1": null,
+                "Terminal-Bench-Science": 83,
+                "CritPt v2 hard": 72,
+                "AA-Omniscience v1.1": null,
+                "HLE-Diamond": 74
+              },
+              "evalSourceUrl": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+              "taskScores": {
+                "complex": 73.0,
+                "coding": null,
+                "planning": 1755,
+                "agentic": 83,
+                "automation": 76,
+                "knowledge": null
+              }
+            }
+          ],
+          "indexPrecision": "integer",
+          "addedIn": "2026-12-14",
+          "excludedVariants": [
+            {
+              "effort": "persistent",
+              "intelligenceIndex": 63,
+              "costPerTask": 18.53,
+              "costFlag": "AA 原页带星号，未说明含义",
+              "timePerTaskMinutes": 22.1,
+              "outputTokensPerTask": 83500,
+              "outputSpeed": 63,
+              "ttfaSeconds": 247.53,
+              "evals": {
+                "AA-Briefcase v1.1": 1734,
+                "AutomationBench-AA": 74.8,
+                "GDP.pdf": 32.0,
+                "FrontierCode 2.0": 48.1,
+                "Terminal-Bench 4.1": 63.6,
+                "Terminal-Bench-Science": 79.0,
+                "CritPt v2 hard": 71.5,
+                "AA-Omniscience v1.1 accuracy": 66.23,
+                "AA-Omniscience v1.1 non-hallucination": 33.66,
+                "HLE-Diamond": 74.6
+              }
+            }
+          ]
         }
       ]
     },
@@ -33736,6 +33952,136 @@
           "sourceUrl": "https://artificialanalysis.ai/zh/models/releases/gemini-4-neon",
           "isTrackedFamily": true,
           "availabilityNote": "11-18 开放付费 Gemini API（$3 / $0.15 / $15，无免费层）"
+        },
+        {
+          "slug": "gpt-6-3-astra-low",
+          "releaseSlug": "gpt-6-3-astra",
+          "releaseName": "GPT-6.3 Astra",
+          "releaseShort": "Astra 6.3",
+          "name": "GPT-6.3 Astra (low)",
+          "shortLabel": "Astra 6.3 (low)",
+          "variantLabel": "Astra 6.3 · low",
+          "vendor": "OpenAI",
+          "color": "#c0357a",
+          "effort": "low",
+          "isTopVariant": false,
+          "isFourFamily": true,
+          "isCurrent": true,
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndex": 43,
+          "indexPrecision": "integer",
+          "costPerTask": 0.39,
+          "timePerTaskMinutes": 0.9,
+          "outputTokensPerTask": 3130,
+          "capabilities": null,
+          "strengthsGlobalRank": {},
+          "sourceUrl": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+          "isTrackedFamily": true
+        },
+        {
+          "slug": "gpt-6-3-astra-medium",
+          "releaseSlug": "gpt-6-3-astra",
+          "releaseName": "GPT-6.3 Astra",
+          "releaseShort": "Astra 6.3",
+          "name": "GPT-6.3 Astra (medium)",
+          "shortLabel": "Astra 6.3 (medium)",
+          "variantLabel": "Astra 6.3 · medium",
+          "vendor": "OpenAI",
+          "color": "#c0357a",
+          "effort": "medium",
+          "isTopVariant": false,
+          "isFourFamily": true,
+          "isCurrent": true,
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndex": 57,
+          "indexPrecision": "integer",
+          "costPerTask": 1.01,
+          "timePerTaskMinutes": 2.2,
+          "outputTokensPerTask": 7940,
+          "capabilities": null,
+          "strengthsGlobalRank": {},
+          "sourceUrl": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+          "isTrackedFamily": true
+        },
+        {
+          "slug": "gpt-6-3-astra-high",
+          "releaseSlug": "gpt-6-3-astra",
+          "releaseName": "GPT-6.3 Astra",
+          "releaseShort": "Astra 6.3",
+          "name": "GPT-6.3 Astra (high)",
+          "shortLabel": "Astra 6.3 (high)",
+          "variantLabel": "Astra 6.3 · high",
+          "vendor": "OpenAI",
+          "color": "#c0357a",
+          "effort": "high",
+          "isTopVariant": false,
+          "isFourFamily": true,
+          "isCurrent": true,
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndex": 61,
+          "indexPrecision": "integer",
+          "costPerTask": 1.95,
+          "timePerTaskMinutes": 3.9,
+          "outputTokensPerTask": 14000,
+          "capabilities": null,
+          "strengthsGlobalRank": {},
+          "sourceUrl": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+          "isTrackedFamily": true
+        },
+        {
+          "slug": "gpt-6-3-astra-xhigh",
+          "releaseSlug": "gpt-6-3-astra",
+          "releaseName": "GPT-6.3 Astra",
+          "releaseShort": "Astra 6.3",
+          "name": "GPT-6.3 Astra (xhigh)",
+          "shortLabel": "Astra 6.3 (xhigh)",
+          "variantLabel": "Astra 6.3 · xhigh",
+          "vendor": "OpenAI",
+          "color": "#c0357a",
+          "effort": "xhigh",
+          "isTopVariant": false,
+          "isFourFamily": true,
+          "isCurrent": true,
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndex": 62,
+          "indexPrecision": "integer",
+          "costPerTask": 2.74,
+          "timePerTaskMinutes": 5.5,
+          "outputTokensPerTask": 20200,
+          "capabilities": null,
+          "strengthsGlobalRank": {},
+          "sourceUrl": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+          "isTrackedFamily": true
+        },
+        {
+          "slug": "gpt-6-3-astra",
+          "releaseSlug": "gpt-6-3-astra",
+          "releaseName": "GPT-6.3 Astra",
+          "releaseShort": "Astra 6.3",
+          "name": "GPT-6.3 Astra (max)",
+          "shortLabel": "Astra 6.3",
+          "variantLabel": "Astra 6.3 · max",
+          "vendor": "OpenAI",
+          "color": "#c0357a",
+          "effort": "max",
+          "isTopVariant": true,
+          "isFourFamily": true,
+          "isCurrent": true,
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndex": 64,
+          "indexPrecision": "integer",
+          "costPerTask": 6.13,
+          "timePerTaskMinutes": 12.0,
+          "outputTokensPerTask": 44600,
+          "capabilities": null,
+          "strengthsGlobalRank": {},
+          "sourceUrl": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
+          "isTrackedFamily": true
         }
       ]
     },
@@ -35581,6 +35927,28 @@
             "AA-Omniscience v1.1": 48.5,
             "HLE-Diamond": 54.2
           }
+        },
+        "gpt-6-3-astra": {
+          "slug": "gpt-6-3-astra",
+          "releaseSlug": "gpt-6-3-astra",
+          "model": "GPT-6.3 Astra",
+          "vendor": "OpenAI",
+          "effort": "max",
+          "effortOrder": 6,
+          "source_url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+          "metrics": {
+            "Intelligence Index": 64,
+            "AA-Briefcase v1.1": 1755,
+            "AutomationBench-AA": 76,
+            "GDP.pdf": null,
+            "FrontierCode 2.0": 48,
+            "Terminal-Bench 4.1": null,
+            "Terminal-Bench-Science": 83,
+            "CritPt v2 hard": 72,
+            "AA-Omniscience v1.1": null,
+            "HLE-Diamond": 74
+          },
+          "precision": "integer"
         }
       }
     }
@@ -41818,8 +42186,23 @@
     "changes": [
       {
         "date": "2026-12-14",
+        "title": "GPT-6.3 Astra 进入象限、档位曲线、分项能力和模型档案",
+        "body": "按 AA 发布页的整数分、逐档费用、耗时与 Token 用量，6.3 的 low 到 max 五档进入能力—成本象限、档位曲线、成本耗时、推理档位和分项能力页，分数标 §。分项成绩只有 max 档；GDP.pdf、Terminal-Bench 4.1 与 Omniscience 未公布，所以编程和文档事实两个视图对 6.3 留空，行业能力指数 AA 也尚未公布。persistent 档另计，不进曲线。模型档案转为当前主力，6.2 Astra 改为上一代。",
+        "sources": [
+          {
+            "label": "AA 发布版本页",
+            "url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra"
+          },
+          {
+            "label": "AA 型号页",
+            "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
         "title": "AA：GPT-6.3 Astra 逐档费用公布，综合分仍为整数",
-        "body": "AA 型号页新增逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号，未说明含义）。跑完整套指数分别约 $662 / $1,145 / $1,937 / $2,716 / $5,800 / $15,264。综合分仍只有整数，所以 6.3 还不进能力—成本象限和档位曲线；AA v5 榜单的费用列已补上各档。high→max 多 3 分，单任务费用约 3 倍。",
+        "body": "AA 型号页新增逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号，未说明含义）。跑完整套指数分别约 $662 / $1,145 / $1,937 / $2,716 / $5,800 / $15,264。综合分仍只有整数，本期按整数分并入能力—成本象限和档位曲线（标 §）；AA v5 榜单的费用列已补上各档。high→max 多 3 分，单任务费用约 3 倍。",
         "sources": [
           {
             "label": "AA 型号页",
@@ -44154,7 +44537,7 @@
         {
           "source": "Artificial Analysis",
           "status": "部分",
-          "detail": "v5.0.2 仍为整数分：max 64（第 2）、persistent 63、xhigh 62、high 61、medium 57、low 43。12-14 起有逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（带星号）。缺小数分，暂不进象限和档位曲线。",
+          "detail": "v5.0.2 仍为整数分：max 64（第 2）、persistent 63、xhigh 62、high 61、medium 57、low 43。12-14 起有逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（带星号）。象限和档位曲线按整数分收录 low 到 max 五档。",
           "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
           "checked_at": "2026-12-14"
         },

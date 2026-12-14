@@ -44,7 +44,8 @@ class AaV5Tests(unittest.TestCase):
         self.assertEqual(self.data["aa_release_series"]["version"], "v4.3.2")
         self.assertEqual(len(self.data["aa_release_series"]["releases"]), 30)
         self.assertEqual(self.v5["aa_release_series"]["version"], "v5.0.2")
-        self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 26)
+        # 26 frozen 12-03 releases plus GPT-6.3 Astra from the 12-14 release-page addendum.
+        self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 27)
 
     def test_unmeasured_models_are_listed_not_filled(self):
         unmeasured = {u["releaseSlug"] for u in self.v5["unmeasured"]}
@@ -52,13 +53,15 @@ class AaV5Tests(unittest.TestCase):
         for rel in self.v5["aa_release_series"]["releases"]:
             self.assertTrue(rel["variants"])
             for v in rel["variants"]:
-                self.assertIsInstance(v["intelligenceIndex"], float)
+                # AA publishes some new releases as integers only; those stay integers and are marked.
+                self.assertIsInstance(v["intelligenceIndex"], int if v.get("indexPrecision") == "integer" else float)
         listed = {s for u in self.v5["unmeasured"] for s in u["variants"]}
         present = {v["slug"] for r in self.v5["aa_release_series"]["releases"] for v in r["variants"]}
         self.assertFalse(listed & present)
 
     def test_five_families_have_every_v5_evaluation(self):
-        current = [r for r in self.v5["aa_release_series"]["releases"] if r["isTrackedFamily"] and r["isCurrent"]]
+        current = [r for r in self.v5["aa_release_series"]["releases"]
+                   if r["isTrackedFamily"] and r["isCurrent"] and r.get("indexPrecision") != "integer"]
         self.assertEqual(len(current), 22)
         variants = [v for r in current for v in r["variants"]]
         self.assertEqual(len(variants), 83)
@@ -144,13 +147,36 @@ class AaV5Tests(unittest.TestCase):
                 self.assertEqual(row["score_raw"], variant["intelligenceIndexRaw"])
                 terminal = row["evals"]["Terminal-Bench 4.1"]
                 self.assertEqual(round(terminal * 100, 2) if terminal is not None else None,
-                                 variant["evalMetrics"]["Terminal-Bench 4.1"])
+                                 (variant.get("evalMetrics") or {}).get("Terminal-Bench 4.1"))
 
     def test_v5_narrative_references(self):
         self.assertEqual(render_claims("{{aa5:claude-opus-5-5:max:intelligenceIndex:1}}", self.data), "59.1")
         self.assertEqual(render_claims("{{aa:claude-opus-5-5:max:intelligenceIndex:1}}", self.data), "57.6")
         with self.assertRaises(ValueError):
             render_claims("{{aa5:claude-opus-5:max:intelligenceIndex:1}}", self.data)
+
+
+    def test_integer_only_release_is_added_without_borrowed_values(self):
+        rel = next(r for r in self.v5["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-3-astra")
+        self.assertEqual(rel["indexPrecision"], "integer")
+        self.assertEqual([v["effort"] for v in rel["variants"]], ["low", "medium", "high", "xhigh", "max"])
+        self.assertEqual([v["intelligenceIndex"] for v in rel["variants"]], [43, 57, 61, 62, 64])
+        self.assertEqual([v["costPerTask"] for v in rel["variants"]], [0.39, 1.01, 1.95, 2.74, 6.13])
+        self.assertEqual([v["timePerTaskMinutes"] for v in rel["variants"]], [0.9, 2.2, 3.9, 5.5, 12.0])
+        self.assertEqual([v["slug"] for v in rel["variants"] if v["isTopVariant"]], ["gpt-6-3-astra"])
+        self.assertTrue(all(v["capabilities"] is None and v["costBreakdown"] is None for v in rel["variants"]))
+        # Only max has per-eval scores; evaluations AA did not publish stay empty, so two task views stay empty.
+        measured = [v for v in rel["variants"] if v.get("evalMetrics")]
+        self.assertEqual([v["slug"] for v in measured], ["gpt-6-3-astra"])
+        scores = measured[0]["taskScores"]
+        self.assertEqual((scores["complex"], scores["planning"], scores["automation"], scores["agentic"]), (73.0, 1755, 76, 83))
+        self.assertIsNone(scores["coding"])
+        self.assertIsNone(scores["knowledge"])
+        # Persistent is recorded but kept off the curve.
+        self.assertEqual([x["effort"] for x in rel["excludedVariants"]], ["persistent"])
+        self.assertNotIn("gpt-6-3-astra-persistent", {v["slug"] for v in rel["variants"]})
+        entries = [e for e in self.v5["aa_capability_indexes"]["entries"] if e["releaseSlug"] == "gpt-6-3-astra"]
+        self.assertEqual(len(entries), 5)
 
 
 if __name__ == "__main__":

@@ -27,24 +27,23 @@ class ModelProfileTests(unittest.TestCase):
         # The frozen research file itself stays untouched; later models only arrive through dated addenda.
         self.assertNotIn("gpt-6.3-astra", {m["id"] for m in self.source["models"]})
 
-    def test_provisional_profiles_are_marked_and_invent_no_curves(self):
-        provisional = [m for m in self.doc["models"] if m.get("provisional")]
-        self.assertEqual([m["id"] for m in provisional], ["gpt-6.3-astra"])
-        for m in provisional:
-            self.assertEqual(m["tier"], "new")
-            self.assertIsNone(m["aaRelease"])
-            self.assertEqual((m["guidanceId"], m["cuIds"]), (None, []))
-            self.assertIn("占位", m["provisional"]["note"])
-            self.assertEqual(profile_series(self.data, m["id"], PRESETS["balanced"]), {})
-            self.assertEqual(profile_pitfalls(self.data, m["id"]), set())
-            evidence = [e for e in self.doc["evidence"] if m["id"] in e["modelIds"]]
-            self.assertGreaterEqual(len(evidence), 5)
-            for e in evidence:
-                # Evidence dates start with the placeholder and may follow in later dated addenda.
-                self.assertGreaterEqual(e["checkedAt"], m["provisional"]["since"])
-                # Every early claim says what kind of source it is: vendor, official guide, early test or community.
-                self.assertTrue(any(k in e["kind"] for k in ("厂商自报", "官方指南", "早期", "社区")), e["id"])
-        self.assertEqual(next(t["label"] for t in self.doc["tiers"] if t["id"] == "new"), "新发布 · 档案占位")
+    def test_late_profiles_graduate_to_measured_curves(self):
+        # GPT-6.3 Astra started as a placeholder on 12-12 and graduated on 12-14 once AA's per-effort data was complete.
+        self.assertEqual([m["id"] for m in self.doc["models"] if m.get("provisional")], [])
+        m = next(m for m in self.doc["models"] if m["id"] == "gpt-6.3-astra")
+        self.assertEqual((m["tier"], m["aaRelease"]), ("main", "gpt-6-3-astra"))
+        self.assertEqual((m["dataNote"]["since"], m["dataNote"]["measuredAt"]), ("2026-12-12", "2026-12-14"))
+        self.assertIn("整数", m["dataNote"]["note"])
+        self.assertEqual(next(x for x in self.doc["models"] if x["id"] == "gpt-6.2-astra")["tier"], "previous")
+        v5 = {**self.data, "aa_release_series": self.data["aa_v5"]["aa_release_series"]}
+        series = profile_series(v5, m["id"], PRESETS["balanced"])
+        # The page loads v5: the overall curve and the four task views AA published for max are computed.
+        self.assertTrue({"aa-ii", "aa-complex", "aa-planning", "aa-automation", "aa-agentic"} <= set(series), series)
+        self.assertNotIn("aa-coding", series)
+        evidence = [e for e in self.doc["evidence"] if m["id"] in e["modelIds"]]
+        self.assertGreaterEqual(len(evidence), 5)
+        for e in evidence:
+            self.assertGreaterEqual(e["checkedAt"], m["dataNote"]["since"])
 
     def test_every_active_catalog_model_has_a_profile(self):
         catalog = {m["id"]: m for m in self.data["models"]}
@@ -52,9 +51,9 @@ class ModelProfileTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
         # Models added by a later addendum have no frozen per-effort AA data yet.
         late = {m["id"] for path in ADDENDA for m in json.loads(path.read_text())["catalog_models"]}
-        provisional = {m["id"] for m in self.doc["models"] if m.get("provisional")}
-        self.assertFalse((late - provisional) & set(ids))
-        self.assertEqual(set(ids), set(catalog) - (late - provisional))
+        profiled = {m["id"] for m in self.doc["models"] if m.get("provisional") or m.get("dataNote")}
+        self.assertFalse((late - profiled) & set(ids))
+        self.assertEqual(set(ids), set(catalog) - (late - profiled))
         for vendor in ("Anthropic", "OpenAI", "Google", "Meta", "xAI"):
             self.assertTrue(any(catalog[m["id"]]["vendor"] == vendor and m["tier"] == "main" for m in self.doc["models"]), vendor)
         # The user asked for the GPT-5.6 generation as well.
@@ -165,7 +164,8 @@ class ModelProfileTests(unittest.TestCase):
             self.assertTrue(set(item["modelIds"]) <= ids, item["id"])
             self.assertTrue(item["sources"] and all(s["url"].startswith("https://") for s in item["sources"]), item["id"])
             self.assertEqual(item["verification"], "source-checked", item["id"])
-            self.assertIn(item["checkedAt"], {"2026-10-29", "2026-11-18", "2026-11-19"})
+            # Frozen 11-19 voices, plus a dated addendum for a model that became a main profile later.
+            self.assertIn(item["checkedAt"], {"2026-10-29", "2026-11-18", "2026-11-19", "2026-12-12"})
             self.assertNotIn("efforts", item)  # community voices never feed the calculations
         items = {i["id"]: i for i in doc["items"]}
         # Claims that the 10-29 source check corrected keep a visible note.

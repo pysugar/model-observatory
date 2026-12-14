@@ -90,7 +90,7 @@ def check_v5_views(page, data, origin, output):
 
     # Current and historical AA charts remain explicit; low v5 scores stay inside the plot.
     page.locator('[data-panel="explorer"]').click()
-    expect(page.locator("#explorerIntro")).to_contain_text("26 个发布版本、87 个配置")
+    expect(page.locator("#explorerIntro")).to_contain_text("27 个发布版本、92 个配置")
     expect(page.locator("#charttitle")).to_contain_text("AA v4.3.2（历史）")
     current = [r for r in view["aa_release_series"]["releases"] if r["isTrackedFamily"] and r["isCurrent"]]
     selected = sum(len(r["variants"]) for r in current)
@@ -248,7 +248,11 @@ def check_v5_views(page, data, origin, output):
     page.locator('[data-panel="capabilities"]').click()
     expect(page.locator("#capBumpChart")).to_contain_text("AA 智能指数 " + data["aa_v5"]["version"])
     check_cap_benchmarks(page, view)
-    n_measured = sum(len(r["variants"]) for r in view["aa_release_series"]["releases"] if any(v.get("taskScores") for v in r["variants"]))
+    # The chart opens on the complex-problem view and plots only measured points; an integer-only
+    # release such as GPT-6.3 Astra has per-eval scores for max alone, so its other efforts are not drawn.
+    n_measured = sum((v.get("taskScores") or {}).get("complex") is not None
+                     for r in view["aa_release_series"]["releases"] if any(v.get("taskScores") for v in r["variants"])
+                     for v in r["variants"])
     expect(page.locator("#effortScalingChart .scaling-dot")).to_have_count(n_measured)
     for task in tasks:
         page.select_option("#effortScalingTask", task)

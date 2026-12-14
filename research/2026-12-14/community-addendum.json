@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-14",
+  "scope": "GPT-6.3 Astra 转为当前主力档案后补的社区意见；内容来自 12-12 已核对的两处原页。",
+  "items": [
+    {
+      "id": "astra63-early-reports",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "coding",
+        "all"
+      ],
+      "stance": "实际体验",
+      "statement": "发布后头两天的社区与第三方早期报告：OpenAI 开发者论坛有人称速度快，也有多名用户在 Codex 里传音频失败，拆分或改走 API 可用；CodeRabbit 用 medium 档重放 69 个已知问题，召回与 6.2 Astra 相近、误报明显更少，但两边不是同一批 PR、同一配置。",
+      "action": "写代码和代码审查可从 medium 或 high 试起；依赖音视频输入前先用自己的文件试一次。",
+      "agreement": "早期个别报告，未经复现；评测补齐后会更新",
+      "sources": [
+        {
+          "label": "OpenAI 开发者论坛发布帖",
+          "url": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732"
+        },
+        {
+          "label": "CodeRabbit 审查对比",
+          "url": "https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review"
+        }
+      ],
+      "verification": "source-checked",
+      "checkedAt": "2026-12-12"
+    }
+  ]
+}
