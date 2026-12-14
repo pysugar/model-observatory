@@ -1108,7 +1108,7 @@
       "price_source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
       "role": "OpenAI 当前旗舰：长时科研代理与复杂推理；API 单价与 6.2 Astra 相同",
       "price_note": "Standard；prompt >272k 整次输入与缓存 ×2、输出 ×1.5。缓存写入另计：30 分钟 $10、12 小时 $20（>272k 为 $20 / $40）。Batch 半价，Fast ×2；不支持 ultrafast 与 Pro 模式。",
-      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。Codex 每 5 小时用量估算为 18–150 条，是 6.2 Astra（6–50 条）的 3 倍。截至 12-13，AA 仍只公布整数分和 max 档单任务费用，逐档成本与档位图表尚未入库。",
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。截至 12-14，AA 已公布逐档单任务费用，但综合分仍只有整数，所以能力—成本象限和档位曲线暂不收录。",
       "added_in": "2026-12-12"
     }
   ],
@@ -2353,6 +2353,51 @@
       "status": "本次已读",
       "note": "9 项对比（GPT-6.3 Astra / Opus 5.5 / Fable 5.2 / Gemini 4 Neon），每项附单任务费用；表内未注明档位。",
       "accessed": "2026-12-13"
+    },
+    {
+      "id": "DEC14_AA_ASTRA63_MODEL",
+      "type": "第三方评测",
+      "title": "AA：GPT-6.3 Astra 型号页",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "status": "本次已读",
+      "note": "12-14 读取：综合分仍为整数（max 64 第 2/111）；新增逐档单任务费用 low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（带星号，未说明）。max 输出速度 62 tok/s。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_ARENA_AGENT",
+      "type": "第三方评测",
+      "title": "Arena Agent：GPT-6.3 Astra (Max)",
+      "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+      "status": "本次已读",
+      "note": "页面标注 12-12 更新：1385 ±41 第 2/77，Fable 5.2 Max 1431 第 1、Opus 5.5 Max 1361 第 3；每任务 $4.00，3,449 场对战。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_LIVEBENCH",
+      "type": "第三方评测",
+      "title": "LiveBench 2.0",
+      "url": "https://livebench.ai/",
+      "status": "本次已读",
+      "note": "11-06 题集：GPT-6.3 Astra 总分 85.0 第 2（Gemini 4 Neon 87.4 第 1），每成功任务 $2.757。页面抬头仍写 11-11 更新，收录日期未注明。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_OPENROUTER",
+      "type": "使用统计",
+      "title": "OpenRouter 周用量排行",
+      "url": "https://openrouter.ai/rankings",
+      "status": "本次已读",
+      "note": "数据截至 12-13：6.3 Astra 仍未进周用量前十，新上榜与上升榜第 2（2290 亿 token）；前十第 1 仍是 DeepSeek V4.1 Flash 1017。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_DEEPSEEK_1214",
+      "type": "厂商自报",
+      "title": "DeepSeek API 更新日志：V4.1 Flash 1214",
+      "url": "https://api-docs.deepseek.com/updates",
+      "status": "本次已读",
+      "note": "12-14 发布 DeepSeek-V4.1-Flash-1214，API 名 deepseek-flash 指向新版，价格不变；新增并行工具调用和长任务的电脑操作。自报成绩：Terminal Bench 4.1 39.2→61.1、TB Science 11.3→46.5、OSWorld V2.1 74.9→83.3。",
+      "accessed": "2026-12-14"
     }
   ],
   "official_metrics": [
@@ -11968,7 +12013,7 @@
         "cuIds": [],
         "provisional": {
           "since": "2026-12-12",
-          "note": "占位档案：12-11 发布，本页数据截至 12-13。AA 仍只公布整数分、只有 max 档有单任务费用，所以下表没有逐档曲线、甜蜜点和避坑计算。Vals 已给出逐档 Vals Index，AA 已给出 max 档分项；多数仍是单一来源，社区反馈只是个别早期报告，AA 逐档费用入库后再换成实测曲线。"
+          "note": "占位档案：12-11 发布，本页数据截至 12-14。AA 已给出逐档单任务费用，但综合分仍只有整数，所以下表还没有逐档曲线、甜蜜点和避坑计算。Vals 有逐档 Vals Index，Arena Agent 与 LiveBench 都排第 2；AA 小数分入库后再换成实测曲线。"
         }
       }
     ],
@@ -12862,6 +12907,57 @@
         "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/",
         "verification": "search-summary",
         "checkedAt": "2026-12-13"
+      },
+      {
+        "id": "astra63-aa-effort-cost",
+        "modelIds": [
+          "gpt-6.3-astra"
+        ],
+        "tasks": [
+          "ii"
+        ],
+        "kind": "第三方评测原页（早期）",
+        "statement": "AA 型号页（12-14 读取）逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号）。对应整数分 43 / 57 / 61 / 62 / 64 / 63。",
+        "action": "medium→high 多 4 分、费用约 2 倍；high→max 多 3 分、费用约 3 倍；persistent 比 max 贵约 3 倍且分数不高。日常任务从 high 起步，max 留给难题。",
+        "efforts": {
+          "start": "high"
+        },
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "verification": "source-page",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "astra63-arena-agent",
+        "modelIds": [
+          "gpt-6.3-astra",
+          "claude-fable-5-2",
+          "claude-opus-5-5"
+        ],
+        "tasks": [
+          "agentic"
+        ],
+        "kind": "第三方评测原页（早期）",
+        "statement": "Arena Agent 榜（页面标注 12-12 更新）：GPT-6.3 Astra (Max) 1385 ±41 第 2/77，Fable 5.2 Max 1431 第 1，Opus 5.5 Max 1361 第 3；6.3 每任务 $4.00，3,449 场。",
+        "action": "长时代理任务里 6.3 max 是比 Fable 5.2 便宜的次选；置信区间较宽，名次仍可能随投票变化。",
+        "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+        "verification": "source-page",
+        "checkedAt": "2026-12-14"
+      },
+      {
+        "id": "astra63-livebench",
+        "modelIds": [
+          "gpt-6.3-astra",
+          "gemini-4-neon"
+        ],
+        "tasks": [
+          "all"
+        ],
+        "kind": "第三方评测原页（早期）",
+        "statement": "LiveBench 2.0（11-06 题集）：GPT-6.3 Astra 总分 85.0 第 2，Gemini 4 Neon 87.4 第 1；6.3 浏览器操作 96.6、推理 90.1、编程 89.1，每成功任务 $2.757。档位未注明。",
+        "action": "综合题集上与 6.2 Astra（84.9）接近，换代收益主要在代理与终端类任务。",
+        "url": "https://livebench.ai/",
+        "verification": "source-page",
+        "checkedAt": "2026-12-14"
       }
     ],
     "marketWatch": [],
@@ -12873,6 +12969,10 @@
       {
         "checkedAt": "2026-12-13",
         "scope": "GPT-6.3 Astra 档案补充：发布两天后 AA 的 max 档分项与逐档速度、Vals 型号页的分项名次、Arena WebDev 与 OpenRouter 的首周位置。AA 仍无逐档费用，档案保持暂定。"
+      },
+      {
+        "checkedAt": "2026-12-14",
+        "scope": "GPT-6.3 Astra 档案补充：AA 逐档单任务费用、Arena Agent 与 LiveBench 的名次。AA 综合分仍为整数，档案保持暂定。"
       }
     ]
   },
@@ -35981,7 +36081,7 @@
             "prev_score": null,
             "change": "旧选录无此档",
             "cost_usd": 6.13,
-            "output_tps": 58,
+            "output_tps": 62,
             "open_weights": false,
             "evals": {
               "AA-Briefcase (Elo)": 1755,
@@ -35996,7 +36096,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 64,
-            "checked_at": "2026-12-13",
+            "checked_at": "2026-12-14",
             "source_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
             "id": "r2",
             "evals_note": "max 档分项取自 AA 解读文章，只有整数百分比。",
@@ -36011,7 +36111,7 @@
             "score_exact": 63,
             "prev_score": null,
             "change": "旧选录无此档",
-            "cost_usd": null,
+            "cost_usd": 18.53,
             "output_tps": null,
             "open_weights": false,
             "evals": {
@@ -36027,7 +36127,7 @@
               "Terminal-Bench 4.1": 0.636
             },
             "score_raw": 63,
-            "checked_at": "2026-12-12",
+            "checked_at": "2026-12-14",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r3"
           },
@@ -36094,7 +36194,7 @@
             "score_exact": 62,
             "prev_score": null,
             "change": "旧选录无此档",
-            "cost_usd": null,
+            "cost_usd": 2.74,
             "output_tps": 59,
             "open_weights": false,
             "evals": {
@@ -36110,7 +36210,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 62,
-            "checked_at": "2026-12-13",
+            "checked_at": "2026-12-14",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r6"
           },
@@ -36204,7 +36304,7 @@
             "score_exact": 61,
             "prev_score": null,
             "change": "旧选录无此档",
-            "cost_usd": null,
+            "cost_usd": 1.95,
             "output_tps": 56,
             "open_weights": false,
             "evals": {
@@ -36220,7 +36320,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 61,
-            "checked_at": "2026-12-13",
+            "checked_at": "2026-12-14",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r10"
           },
@@ -36449,7 +36549,7 @@
             "score_exact": 57,
             "prev_score": null,
             "change": "旧选录无此档",
-            "cost_usd": null,
+            "cost_usd": 1.01,
             "output_tps": 57,
             "open_weights": false,
             "evals": {
@@ -36465,7 +36565,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 57,
-            "checked_at": "2026-12-13",
+            "checked_at": "2026-12-14",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r19"
           },
@@ -37466,7 +37566,7 @@
             "score_exact": 43,
             "prev_score": null,
             "change": "旧选录无此档",
-            "cost_usd": null,
+            "cost_usd": 0.39,
             "output_tps": 55,
             "open_weights": false,
             "evals": {
@@ -37482,7 +37582,7 @@
               "Terminal-Bench 4.1": null
             },
             "score_raw": 43,
-            "checked_at": "2026-12-13",
+            "checked_at": "2026-12-14",
             "source_url": "https://artificialanalysis.ai/models/releases/gpt-6-3-astra",
             "id": "r56"
           },
@@ -41717,6 +41817,54 @@
     ],
     "changes": [
       {
+        "date": "2026-12-14",
+        "title": "AA：GPT-6.3 Astra 逐档费用公布，综合分仍为整数",
+        "body": "AA 型号页新增逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号，未说明含义）。跑完整套指数分别约 $662 / $1,145 / $1,937 / $2,716 / $5,800 / $15,264。综合分仍只有整数，所以 6.3 还不进能力—成本象限和档位曲线；AA v5 榜单的费用列已补上各档。high→max 多 3 分，单任务费用约 3 倍。",
+        "sources": [
+          {
+            "label": "AA 型号页",
+            "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-12",
+        "title": "Arena Agent 与 LiveBench：6.3 Astra 均排第 2",
+        "body": "Arena Agent 榜（页面标注 12-12 更新）上 GPT-6.3 Astra (Max) 1385 ±41 排第 2/77，落后 Fable 5.2 Max 的 1431，领先 Opus 5.5 Max 的 1361；每任务 $4.00。LiveBench 2.0（11-06 题集）收录 6.3 Astra，总分 85.0 第 2，Gemini 4 Neon 87.4 第 1；页面抬头仍写 11-11 更新，收录日期未注明。两项都还没并入跨榜对照，等榜单整体刷新时一起换。",
+        "sources": [
+          {
+            "label": "Arena Agent",
+            "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj"
+          },
+          {
+            "label": "LiveBench",
+            "url": "https://livebench.ai/"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-13",
+        "title": "OpenRouter：6.3 Astra 首周用量",
+        "body": "截至 12-13 的周用量里，6.3 Astra 仍未进前十，在新上榜与上升榜排第 2（2290 亿 token；12-11 时为第 3、163 亿）。前十第 1 仍是 DeepSeek V4.1 Flash 1017。",
+        "sources": [
+          {
+            "label": "OpenRouter 排行",
+            "url": "https://openrouter.ai/rankings"
+          }
+        ]
+      },
+      {
+        "date": "2026-12-14",
+        "title": "DeepSeek 发布 V4.1 Flash 1214（只有厂商自报成绩）",
+        "body": "DeepSeek 12-14 发布 V4.1-Flash-1214，API 名 deepseek-flash 改指新版，价格不变，新增并行工具调用和长任务的电脑操作。DeepSeek 自报（代码类在 Claude Code 框架里跑）：Terminal Bench 4.1 从 1017 的 39.2 升到 61.1，TB Science 11.3→46.5，OSWorld V2.1 74.9→83.3。截至 12-14，AA、Vals、Terminal-Bench 榜和 LiveBench 都还没有 1214 的第三方成绩；作为对照，1017 在 Terminal-Bench 官方榜是 38.48%、Vals 30.30%。DeepSeek 属开放权重系列，不在本站目录范围，只在第三方榜单里出现，等评测站收录后随榜单更新。",
+        "sources": [
+          {
+            "label": "DeepSeek 更新日志",
+            "url": "https://api-docs.deepseek.com/updates"
+          }
+        ]
+      },
+      {
         "date": "2026-12-11",
         "title": "Vals Index：GPT-6.3 Astra 71.74% 居首",
         "body": "Vals Index v2.3 中 GPT-6.3 Astra（max）71.74%、每测试 $19.70，领先 Fable 5.2 的 70.35% 与 Gemini 4 Neon 的 69.76%。型号页上 Terminal-Bench 4.1（71.72%）、Terminal-Bench-Science、Code Migration 等 9 项排第 1；SWE-bench Multimodal 43.13% 排第 14、税务代理 31.03% 排第 38。OpenAI 发布页引用的 Vals 每测试费用是 $15.94，与 Vals 页面的 $19.70 不一致，本站按 Vals 页面记录。",
@@ -43259,10 +43407,10 @@
         "url": "https://dev.meta.ai/docs/models"
       }
     ],
-    "updates_reviewed_at": "2026-12-13"
+    "updates_reviewed_at": "2026-12-14"
   },
   "flagship_compare": {
-    "checked_at": "2026-12-13",
+    "checked_at": "2026-12-14",
     "title": "三家旗舰对比",
     "models": [
       {
@@ -43324,7 +43472,7 @@
                 "cost": 6.13,
                 "config": "max · 整数分",
                 "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-                "checked_at": "2026-12-13",
+                "checked_at": "2026-12-14",
                 "flag": "整数"
               },
               "claude-fable-5-2": {
@@ -43445,7 +43593,7 @@
                 "cost": null,
                 "config": "max · 整数分",
                 "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-                "checked_at": "2026-12-13",
+                "checked_at": "2026-12-14",
                 "flag": "整数"
               },
               "claude-fable-5-2": {
@@ -43485,7 +43633,7 @@
                 "cost": null,
                 "config": "max · 整数分",
                 "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-                "checked_at": "2026-12-13",
+                "checked_at": "2026-12-14",
                 "flag": "整数"
               },
               "claude-fable-5-2": {
@@ -43525,7 +43673,7 @@
                 "cost": null,
                 "config": "max · 整数分",
                 "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-                "checked_at": "2026-12-13",
+                "checked_at": "2026-12-14",
                 "flag": "整数"
               },
               "claude-fable-5-2": {
@@ -43565,7 +43713,7 @@
                 "cost": null,
                 "config": "max · 整数分",
                 "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-                "checked_at": "2026-12-13",
+                "checked_at": "2026-12-14",
                 "flag": "整数"
               },
               "claude-fable-5-2": {
@@ -43605,7 +43753,7 @@
                 "cost": null,
                 "config": "max · 整数分",
                 "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-                "checked_at": "2026-12-13",
+                "checked_at": "2026-12-14",
                 "flag": "整数"
               },
               "claude-fable-5-2": {
@@ -44006,30 +44154,37 @@
         {
           "source": "Artificial Analysis",
           "status": "部分",
-          "detail": "v5.0.2 整数分：max 64（第 2）、persistent 63、xhigh 62、high 61、medium 57、low 43；只有 max 有单任务费用（$6.13）。新增逐档速度、耗时与 max 档分项。",
+          "detail": "v5.0.2 仍为整数分：max 64（第 2）、persistent 63、xhigh 62、high 61、medium 57、low 43。12-14 起有逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（带星号）。缺小数分，暂不进象限和档位曲线。",
           "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-          "checked_at": "2026-12-13"
+          "checked_at": "2026-12-14"
         },
         {
           "source": "Vals AI",
           "status": "已测",
-          "detail": "Vals Index 71.74% 第 1（max，$19.70 / 测试）；Terminal-Bench 4.1 71.72% 第 1；SWE-bench Multimodal 43.13% 第 14。博客给出逐档 Vals Index：low 56.3%、high 68.0%、max 71.7%。",
+          "detail": "12-14 复查无变化：Vals Index 71.74% 第 1（max，$19.70 / 测试）；Terminal-Bench 4.1 71.72% 第 1；SWE-bench Multimodal 43.13% 第 14。博客给出逐档 Vals Index：low 56.3%、high 68.0%、max 71.7%。",
           "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
-          "checked_at": "2026-12-13"
+          "checked_at": "2026-12-14"
+        },
+        {
+          "source": "Arena Agent",
+          "status": "已测",
+          "detail": "页面标注 12-12 更新：GPT-6.3 Astra (Max) 1385 ±41 第 2/77（Fable 5.2 Max 1431、Opus 5.5 Max 1361），每任务 $4.00，3,449 场。",
+          "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+          "checked_at": "2026-12-14"
         },
         {
           "source": "Arena WebDev",
           "status": "转述",
-          "detail": "新闻转述 Arena 12-11 公告：1829 分第 1（Opus 5.5 1817、Fable 5.2 1815）。Arena 原页本次未能打开。",
+          "detail": "新闻转述 Arena 12-11 公告：1829 分第 1（Opus 5.5 1817、Fable 5.2 1815）。WebDev 原页本环境打不开，置信区间与票数未核。",
           "url": "https://cryptobriefing.com/openai-gpt-6-3-astra-tops-code-arena-webdev/",
-          "checked_at": "2026-12-13"
+          "checked_at": "2026-12-14"
         },
         {
-          "source": "Arena 文本 / Agent",
-          "status": "未能读取",
-          "detail": "Arena 排行页本次未能打开，也没找到 6.3 Astra 的文本榜或 Agent 榜结果。",
-          "url": "https://arena.ai/",
-          "checked_at": "2026-12-13"
+          "source": "LiveBench",
+          "status": "已测",
+          "detail": "LiveBench 2.0（11-06 题集）：总分 85.0 第 2（Gemini 4 Neon 87.4 第 1），每成功任务 $2.757。页面抬头仍写 11-11 更新，收录日期未注明。",
+          "url": "https://livebench.ai/",
+          "checked_at": "2026-12-14"
         },
         {
           "source": "CodeRabbit",
@@ -44041,30 +44196,30 @@
         {
           "source": "OpenRouter",
           "status": "用量",
-          "detail": "截至 12-11 的周用量未进前十；本周新上榜模型第 3（163 亿 token）。",
+          "detail": "截至 12-13 的周用量仍未进前十；新上榜与上升榜第 2（2290 亿 token）。",
           "url": "https://openrouter.ai/rankings",
-          "checked_at": "2026-12-13"
+          "checked_at": "2026-12-14"
         },
         {
           "source": "Scale SEAL",
           "status": "未收录",
-          "detail": "HLE Diamond 榜未列出 6.3 Astra；其余五张专项榜本次读到的是较早的页面存档，未能确认。",
-          "url": "https://labs.scale.com/leaderboard/hle-diamond",
-          "checked_at": "2026-12-13"
+          "detail": "12-14 复查：专项榜仍未列出 6.3 Astra，OpenAI 最新一款仍是 6.2 Astra。",
+          "url": "https://labs.scale.com/leaderboard",
+          "checked_at": "2026-12-14"
         },
         {
-          "source": "LiveBench",
-          "status": "未能读取",
-          "detail": "页面需要脚本才能显示榜单，本环境读不到；12-03 快照用的是 11-06 版本，不含 6.3。",
-          "url": "https://livebench.ai/",
-          "checked_at": "2026-12-13"
+          "source": "Epoch AI",
+          "status": "未收录",
+          "detail": "Benchmarking Hub 本次读到的页面存档未列 6.3 Astra。",
+          "url": "https://epoch.ai/benchmarks",
+          "checked_at": "2026-12-14"
         }
       ]
     }
   },
   "meta": {
     "reviewed_at": "2026-12-03",
-    "updates_reviewed_at": "2026-12-13",
+    "updates_reviewed_at": "2026-12-14",
     "original_rows": 121,
     "tonebench_sha256": "9cb40d5512ca5f338e720edcb12d0fe5368b3812482afa2bd63c225f385b380b",
     "tonebench_fingerprint": {

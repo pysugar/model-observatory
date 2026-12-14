@@ -1,0 +1,108 @@
+{
+  "checked_at": "2026-12-14",
+  "based_on": "2026-12-03",
+  "scope": "增量核查：GPT-6.3 Astra 发布三天后各评测站的新数据（AA 逐档费用、Arena Agent、LiveBench、OpenRouter），以及 DeepSeek 12-14 的新版本。其余榜单数据与日期沿用 12-03 快照。",
+  "catalog_models": [],
+  "catalog_patches": {
+    "gpt-6.3-astra": {
+      "availability_note": "12-11 发布；ChatGPT（Plus / Pro / Business / Enterprise / Edu）、Codex 与 API 同步提供，另见 Google Cloud。截至 12-14，AA 已公布逐档单任务费用，但综合分仍只有整数，所以能力—成本象限和档位曲线暂不收录。"
+    }
+  },
+  "sources": [
+    {
+      "id": "DEC14_AA_ASTRA63_MODEL",
+      "type": "第三方评测",
+      "title": "AA：GPT-6.3 Astra 型号页",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "status": "本次已读",
+      "note": "12-14 读取：综合分仍为整数（max 64 第 2/111）；新增逐档单任务费用 low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（带星号，未说明）。max 输出速度 62 tok/s。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_ARENA_AGENT",
+      "type": "第三方评测",
+      "title": "Arena Agent：GPT-6.3 Astra (Max)",
+      "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+      "status": "本次已读",
+      "note": "页面标注 12-12 更新：1385 ±41 第 2/77，Fable 5.2 Max 1431 第 1、Opus 5.5 Max 1361 第 3；每任务 $4.00，3,449 场对战。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_LIVEBENCH",
+      "type": "第三方评测",
+      "title": "LiveBench 2.0",
+      "url": "https://livebench.ai/",
+      "status": "本次已读",
+      "note": "11-06 题集：GPT-6.3 Astra 总分 85.0 第 2（Gemini 4 Neon 87.4 第 1），每成功任务 $2.757。页面抬头仍写 11-11 更新，收录日期未注明。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_OPENROUTER",
+      "type": "使用统计",
+      "title": "OpenRouter 周用量排行",
+      "url": "https://openrouter.ai/rankings",
+      "status": "本次已读",
+      "note": "数据截至 12-13：6.3 Astra 仍未进周用量前十，新上榜与上升榜第 2（2290 亿 token）；前十第 1 仍是 DeepSeek V4.1 Flash 1017。",
+      "accessed": "2026-12-14"
+    },
+    {
+      "id": "DEC14_DEEPSEEK_1214",
+      "type": "厂商自报",
+      "title": "DeepSeek API 更新日志：V4.1 Flash 1214",
+      "url": "https://api-docs.deepseek.com/updates",
+      "status": "本次已读",
+      "note": "12-14 发布 DeepSeek-V4.1-Flash-1214，API 名 deepseek-flash 指向新版，价格不变；新增并行工具调用和长任务的电脑操作。自报成绩：Terminal Bench 4.1 39.2→61.1、TB Science 11.3→46.5、OSWorld V2.1 74.9→83.3。",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-12-14",
+      "title": "AA：GPT-6.3 Astra 逐档费用公布，综合分仍为整数",
+      "body": "AA 型号页新增逐档单任务费用：low $0.39、medium $1.01、high $1.95、xhigh $2.74、max $6.13、persistent $18.53（页面带星号，未说明含义）。跑完整套指数分别约 $662 / $1,145 / $1,937 / $2,716 / $5,800 / $15,264。综合分仍只有整数，所以 6.3 还不进能力—成本象限和档位曲线；AA v5 榜单的费用列已补上各档。high→max 多 3 分，单任务费用约 3 倍。",
+      "sources": [
+        {
+          "label": "AA 型号页",
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Arena Agent 与 LiveBench：6.3 Astra 均排第 2",
+      "body": "Arena Agent 榜（页面标注 12-12 更新）上 GPT-6.3 Astra (Max) 1385 ±41 排第 2/77，落后 Fable 5.2 Max 的 1431，领先 Opus 5.5 Max 的 1361；每任务 $4.00。LiveBench 2.0（11-06 题集）收录 6.3 Astra，总分 85.0 第 2，Gemini 4 Neon 87.4 第 1；页面抬头仍写 11-11 更新，收录日期未注明。两项都还没并入跨榜对照，等榜单整体刷新时一起换。",
+      "sources": [
+        {
+          "label": "Arena Agent",
+          "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj"
+        },
+        {
+          "label": "LiveBench",
+          "url": "https://livebench.ai/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "title": "OpenRouter：6.3 Astra 首周用量",
+      "body": "截至 12-13 的周用量里，6.3 Astra 仍未进前十，在新上榜与上升榜排第 2（2290 亿 token；12-11 时为第 3、163 亿）。前十第 1 仍是 DeepSeek V4.1 Flash 1017。",
+      "sources": [
+        {
+          "label": "OpenRouter 排行",
+          "url": "https://openrouter.ai/rankings"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "title": "DeepSeek 发布 V4.1 Flash 1214（只有厂商自报成绩）",
+      "body": "DeepSeek 12-14 发布 V4.1-Flash-1214，API 名 deepseek-flash 改指新版，价格不变，新增并行工具调用和长任务的电脑操作。DeepSeek 自报（代码类在 Claude Code 框架里跑）：Terminal Bench 4.1 从 1017 的 39.2 升到 61.1，TB Science 11.3→46.5，OSWorld V2.1 74.9→83.3。截至 12-14，AA、Vals、Terminal-Bench 榜和 LiveBench 都还没有 1214 的第三方成绩；作为对照，1017 在 Terminal-Bench 官方榜是 38.48%、Vals 30.30%。DeepSeek 属开放权重系列，不在本站目录范围，只在第三方榜单里出现，等评测站收录后随榜单更新。",
+      "sources": [
+        {
+          "label": "DeepSeek 更新日志",
+          "url": "https://api-docs.deepseek.com/updates"
+        }
+      ]
+    }
+  ]
+}

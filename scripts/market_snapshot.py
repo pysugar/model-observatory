@@ -79,7 +79,7 @@ def add_aa_v5_backfill(snapshot, backfill):
 
 def apply_aa_v5_patch(snapshot, patch):
     """Update fields of existing v5 board rows from a later dated page read; scores and ranks stay as they were."""
-    allowed = {"output_tps", "evals", "evals_note", "evals_source_url"}
+    allowed = {"output_tps", "cost_usd", "evals", "evals_note", "evals_source_url"}
     boards = [dict(b) for b in snapshot["boards"]]
     board = next(b for b in boards if b["id"] == "aa5")
     rows = {r["slug"]: r for r in board["rows"]}
