@@ -44,7 +44,7 @@ class AaV5Tests(unittest.TestCase):
         self.assertEqual(self.data["aa_release_series"]["version"], "v4.3.2")
         self.assertEqual(len(self.data["aa_release_series"]["releases"]), 30)
         self.assertEqual(self.v5["aa_release_series"]["version"], "v5.0.2")
-        # 26 frozen 12-03 releases plus GPT-6.3 Astra from the 12-14 release-page addendum.
+        # 26 frozen 12-03 releases plus GPT-6.3 Astra from the 12-15 release-page addendum.
         self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 27)
 
     def test_unmeasured_models_are_listed_not_filled(self):
@@ -62,9 +62,9 @@ class AaV5Tests(unittest.TestCase):
     def test_five_families_have_every_v5_evaluation(self):
         current = [r for r in self.v5["aa_release_series"]["releases"]
                    if r["isTrackedFamily"] and r["isCurrent"] and r.get("indexPrecision") != "integer"]
-        self.assertEqual(len(current), 22)
+        self.assertEqual(len(current), 23)
         variants = [v for r in current for v in r["variants"]]
-        self.assertEqual(len(variants), 83)
+        self.assertEqual(len(variants), 88)
         # Gemini 4 Neon (2026-11-18) joined AA v5 with all four effort levels and measured costs.
         neon = next(r for r in current if r["releaseSlug"] == "gemini-4-neon")
         self.assertEqual([v["effort"] for v in neon["variants"]], ["low", "medium", "high", "xhigh"])
@@ -156,8 +156,22 @@ class AaV5Tests(unittest.TestCase):
             render_claims("{{aa5:claude-opus-5:max:intelligenceIndex:1}}", self.data)
 
 
-    def test_integer_only_release_is_added_without_borrowed_values(self):
+    def test_new_decimal_release_has_exact_ids_evals_and_missing_industry_scores(self):
         rel = next(r for r in self.v5["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-3-astra")
+        self.assertEqual(rel["indexPrecision"], "decimal")
+        self.assertEqual([r["intelligenceIndex"] for r in rel["variants"]], [43.24, 57.24, 61.05, 62.17, 64.03])
+        self.assertEqual([len(r["capabilities"]) for r in rel["variants"]], [5, 5, 5, 5, 6])
+        self.assertTrue(all("healthcareAndMedical" not in r["capabilities"] for r in rel["variants"][:-1]))
+        self.assertEqual(rel["variants"][-1]["taskScores"], dict(complex=72.95, coding=57.26, planning=1752.5,
+                         agentic=82.86, automation=76.17, knowledge=38.56))
+        self.assertEqual([r["intelligenceIndex"] for r in rel["excludedVariants"]], [62.96])
+        self.assertNotIn("gpt-6-3-astra-persistent", self.v5["aa_effort_evals"]["variants"])
+
+    def test_integer_only_release_is_added_without_borrowed_values(self):
+        from build_report import add_aa_v5_releases, build_aa_v5
+        old = json.loads((ROOT / "research/2026-12-14/aa-v5-release-addendum.json").read_text())
+        frozen = build_aa_v5(add_aa_v5_releases(json.loads(json.dumps(self.raw)), old))
+        rel = next(r for r in frozen["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-3-astra")
         self.assertEqual(rel["indexPrecision"], "integer")
         self.assertEqual([v["effort"] for v in rel["variants"]], ["low", "medium", "high", "xhigh", "max"])
         self.assertEqual([v["intelligenceIndex"] for v in rel["variants"]], [43, 57, 61, 62, 64])
@@ -175,7 +189,7 @@ class AaV5Tests(unittest.TestCase):
         # Persistent is recorded but kept off the curve.
         self.assertEqual([x["effort"] for x in rel["excludedVariants"]], ["persistent"])
         self.assertNotIn("gpt-6-3-astra-persistent", {v["slug"] for v in rel["variants"]})
-        entries = [e for e in self.v5["aa_capability_indexes"]["entries"] if e["releaseSlug"] == "gpt-6-3-astra"]
+        entries = [e for e in frozen["aa_capability_indexes"]["entries"] if e["releaseSlug"] == "gpt-6-3-astra"]
         self.assertEqual(len(entries), 5)
 
 

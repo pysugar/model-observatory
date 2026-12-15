@@ -19,6 +19,7 @@ from urllib.request import urlopen
 from playwright.sync_api import sync_playwright, expect
 from publish import ROOT, check, probe, require
 from capability_smoke import check_capabilities
+from evidence_smoke import check_dated_evidence
 from selection_smoke import check_selection
 from scaling_smoke import check_scaling
 from sweet_spot import PRESETS, picks, profile_alternatives, profile_series, profile_pitfalls
@@ -94,11 +95,15 @@ def check_overview_ui(page, data):
     expect(page.locator("#sweetDetail tr.is-pick th")).to_have_text("high")
     expect(page.locator("#sweetDetail .ss-refs-detail")).to_be_visible()
     expect(page.locator("#taskQuadHint")).to_contain_text("中位数")
+    page.locator("#taskEffortPills [data-compare-reset]").click()
+    expect(page.locator("#taskEffortChart .release-series")).to_have_count(3)
     page.locator('[data-task-pill="claude-fable-5-1"]').click()
+    expect(page.locator("#taskEffortChart .release-series.is-focused")).to_have_count(4)
+    page.locator('#taskEffortPills [data-compare-all]').click()
     active = sum(any(v.get("taskScores") for v in r["variants"]) for r in data["aa_release_series"]["releases"])
-    expect(page.locator("#taskEffortChart .release-series.is-dimmed")).to_have_count(active - 1)
+    expect(page.locator("#taskEffortChart .release-series.is-dimmed")).to_have_count(active - 4)
     page.locator('[data-task-pill="claude-fable-5-1"]').click()
-    expect(page.locator("#taskEffortChart .release-series.is-dimmed")).to_have_count(0)
+    expect(page.locator("#taskEffortChart .release-series.is-focused")).to_have_count(3)
     hash_before = page.evaluate("location.hash")
     require(page.locator("#pageToc button").count() >= 8, "Overview page TOC is missing sections")
     page.locator("#pageToc button").nth(3).click()
@@ -153,7 +158,7 @@ def check_profile_ui(page, data, output):
     # A late model that graduated from its placeholder is a main quick button with a data note and no warning.
     page.locator('#profileQuick [data-mp-quick="gpt-6.3-astra"]').click()
     expect(page.locator("#profileHeader [data-mp-provisional]")).to_have_count(0)
-    expect(page.locator("#profileHeader [data-mp-datanote]")).to_contain_text("整数")
+    expect(page.locator("#profileHeader [data-mp-datanote]")).to_contain_text("ToneBench")
     expect(page.locator("#profileModel")).to_have_value("gpt-6.3-astra")
     for m in models:
         if m["tier"] == "main" and any(m["id"] in item["modelIds"] for item in data["community_consensus"]["items"]):
@@ -230,12 +235,12 @@ def check_market_ui(page, data, output):
     expect(page.locator("#overview")).not_to_contain_text("仍处于服务期的 Opus 4.5 与 Sonnet 4.5")
     page.fill("#marketSearch", "Grok 4.7")
     expect(page.locator("#marketTable")).to_contain_text("67.9")
-    expect(page.locator("#marketTable")).to_contain_text("$4.18")
+    expect(page.locator("#marketTable")).to_contain_text("$4.175")
     with page.expect_download() as download:
         page.locator("#exportMarket").click()
     rows = list(csv.DictReader(io.StringIO(Path(download.value.path()).read_text(encoding="utf-8-sig"))))
     require(len(rows) == 1 and rows[0]["cost_usd"] == "4.175", "Market export lost source precision")
-    require(rows[0]["source_updated_at"] == "2026-11-06" and rows[0]["checked_at"] == data["market_snapshot"]["reviewed_at"], "Source and verification dates conflated")
+    require(rows[0]["task_release"] == "2026-11-06" and not rows[0]["source_updated_at"] and rows[0]["checked_at"] == data["market_snapshot"]["boards_checked_at"], "Source and verification dates conflated")
     page.fill("#marketSearch", "no-such-model")
     expect(page.locator("#marketTable")).to_contain_text("没有匹配的模型")
     expect(page.locator("#exportMarket")).to_be_disabled()
@@ -245,18 +250,20 @@ def check_market_ui(page, data, output):
         page.locator("#exportMarket").click()
     rows = list(csv.DictReader(io.StringIO(Path(download.value.path()).read_text(encoding="utf-8-sig"))))
     require(all(r["cost_usd"] == "" and r["source_updated_at"] == "" for r in rows), "Unknown source values fabricated")
-    # Arena boards read from Arena's dataset: no costs, Agent Arena shows the praise/complaint signal.
+    # Verify the index and IPS independently on the same agent row.
     page.locator('[data-board="arena_agent"]').click()
     expect(page.locator("#marketTable tbody tr").first).to_contain_text("Claude Fable 5.2")
-    expect(page.locator("#marketTable tbody tr").first).to_contain_text("0.274")
-    # Fixed three decimals so 0.687 and 0.445 read as the same precision.
-    expect(page.locator("#marketTable tbody tr").nth(1)).to_contain_text("0.191")
-    expect(page.locator("#marketTable tbody tr").nth(2)).to_contain_text("Gemini 4 Neon")
-    expect(page.locator("#marketTable tbody tr").nth(2)).to_contain_text("0.183")
-    expect(page.locator("#marketTable tbody tr").first).to_contain_text("0.687")
-    require(page.locator("#marketSort option[value=cost]").evaluate("o => o.disabled"), "Agent Arena has no cost")
+    page.fill("#marketSearch", "6.3")
+    expect(page.locator("#marketTable tbody tr")).to_have_count(1)
+    expect(page.locator("#marketTable")).to_contain_text("1,385")
+    expect(page.locator("#marketTable")).to_contain_text("3,449")
+    page.locator("#marketTable summary").click()
+    expect(page.locator("#marketTable")).to_contain_text("0.28394")
+    require(not page.locator("#marketSort option[value=cost]").evaluate("o => o.disabled"), "P50 cost sorting disabled")
     page.locator('[data-board="arena_webdev"]').click()
-    expect(page.locator("#boardMeta")).to_contain_text("2026-11-23")
+    expect(page.locator("#boardMeta")).to_contain_text("2026-12-13")
+    expect(page.locator("#marketTable")).to_contain_text("1,951")
+    page.locator("#marketReset").click()
     # Cross-source table: same focus models, ranks within each source, column buttons switch boards.
     cs = data["market_snapshot"]["cross_source"]
     expect(page.locator("#crossTable tbody tr")).to_have_count(len(cs["models"]))
@@ -272,7 +279,7 @@ def check_market_ui(page, data, output):
     page.locator('[data-board="aa5"]').click()
     expect(page.locator("#boardMethod")).to_be_visible()
     expect(page.locator("#marketTable tbody tr").first).to_contain_text("Claude Fable 5.2")
-    # GPT-6.3 Astra (12-12, whole-number index) now ranks second, pushing Neon below the first eight rows.
+    # GPT-6.3 Astra (12-15, precise index) now ranks second, pushing Neon below the first eight rows.
     expect(page.locator("#marketTable tbody tr").nth(1)).to_contain_text("GPT-6.3 Astra")
     page.locator("#marketMore").click()
     expect(page.locator("#marketTable")).to_contain_text("Gemini 4 Neon")
@@ -352,6 +359,7 @@ def smoke(site, origin, output, channel=None, cloudflare=False):
                     request_route.continue_()
             page.route("**/*", route)
             page.goto(origin + "/", wait_until="networkidle")
+            check_dated_evidence(browser, origin, output, route, errors)
             check_market_ui(page, data, output)
             # The default view is AA v5; the checks below pin v4.3.2 numbers, so run them on ?aa=v4.
             require(page.evaluate("document.documentElement.dataset.aa") == "v5", "AA v5 is not the default view")
@@ -366,6 +374,7 @@ def smoke(site, origin, output, channel=None, cloudflare=False):
             page.select_option("#claudeScope", "all")
             # Exercise task-specific representatives, including declining scores at higher effort.
             active = [r for r in data["aa_release_series"]["releases"] if any(v.get("taskScores") for v in r["variants"])]
+            page.locator("#taskEffortPills [data-compare-all]").click()
             expect(page.locator("#taskEffortChart .task-dot")).to_have_count(43)
             page.select_option("#taskEffortMode", "top_variants")
             for task in ("complex", "coding", "planning", "agentic", "automation", "knowledge", "intelligenceIndex"):
@@ -394,6 +403,7 @@ def smoke(site, origin, output, channel=None, cloudflare=False):
             expect(page.locator("#taskEffortChart .task-dot")).to_have_count(high_count)
             page.select_option("#taskEffortFocus", "all")
             page.locator('[data-panel="capabilities"]').click()
+            page.locator("#allScalingModels").click()
             expect(page.locator("#effortScalingChart .scaling-dot")).to_have_count(44)
             for task in ("complex", "coding", "planning", "agentic", "automation", "knowledge", "intelligenceIndex"):
                 page.select_option("#effortScalingTask", task)
@@ -470,7 +480,8 @@ def smoke(site, origin, output, channel=None, cloudflare=False):
     probe(origin, site, attempts=1, require_headers=cloudflare)
     result = {"status": "PASS", "browser_version": browser_version, "browser_channel": channel or "bundled-chromium",
               "viewports": [1440, 390, 320], "rows": len(data["rows"]),
-              "checks": ["fresh five-source search, filters, missing-cost export, dates, theme persistence and touch", "Grok 200k inclusive price boundary", "task-specific best variants in seven dimensions", "dataset-backed knowledge narrative and Elo differences", "effort filters and scaling charts", "pinned vs temporary highlight, missing gaps and singleton", "separate Computer Use protocols and scope-limited raw-precision alternatives", "three verified workflow cards, source boundaries and native disclosures on keyboard/touch",
+              "checks": ["dated Astra and Flash scores, export, snapshots, focus, multi-select, notices and budget boundaries at 1440/390/320",
+                         "fresh five-source search, filters, missing-cost export, dates, theme persistence and touch", "Grok 200k inclusive price boundary", "task-specific best variants in seven dimensions", "dataset-backed knowledge narrative and Elo differences", "effort filters and scaling charts", "pinned vs temporary highlight, missing gaps and singleton", "separate Computer Use protocols and scope-limited raw-precision alternatives", "three verified workflow cards, source boundaries and native disclosures on keyboard/touch",
                "capability missingness, tie ranks, per-domain denominators and CSV consistency",
                "reasoning charts, effort selection, nonmonotonic scores and keyboard access", "seven panels", "Claude filter", "CSV missing values", "budget boundaries", "four Opus evidence views",
                          "28 version-specific task priors, unknown-version state, native keyboard and true touch", "AA terminology across seven panels and thirteen CSV downloads", "Arena preference, causal signals and factuality boundaries", "source index", "sweet-spot matrix equals the Python reference for three presets", "median quadrant, series focus and page TOC", "AA v5 default view: sweet spots, profiles and pitfalls equal the reference on v5 data, v5 prose and labels, version switch", "model profile sweet spots, pitfalls (incl. overthinking) and three better alternatives equal the Python reference for every model, effort, preset and scope; max-effort scenarios with measured signals; work-phase mainstream efforts mapped to native levels; community voices for every main model stay text-only; deep link and cross-links", "no page overflow", "no JS errors or external requests", "source paths return 404", "version and asset hashes"],

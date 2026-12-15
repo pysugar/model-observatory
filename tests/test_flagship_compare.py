@@ -45,12 +45,13 @@ class FlagshipCompareTests(unittest.TestCase):
         independent = next(v for v in self.fc["views"] if v["id"] == "independent")
         aa = next(m for m in independent["metrics"] if m["id"] == "aa_ii")
         self.assertEqual(aa["values"]["claude-fable-5-2"]["score"], rows["claude-fable-5-2"]["score_exact"])
-        self.assertEqual(aa["values"]["gpt-6.3-astra"]["flag"], "整数")
+        self.assertIsNone(aa["values"]["gpt-6.3-astra"]["flag"])
         hle = next(m for m in independent["metrics"] if m["id"] == "hle")
         self.assertEqual(hle["values"]["gemini-4-neon"]["score"], round(rows["gemini-4-neon"]["evals"]["HLE-Diamond"] * 100, 2))
-        # 6.3 Astra's max Terminal-Bench 4.1 is not published; the persistent value is shown and flagged.
+        # The verified max value replaces the provisional persistent comparison.
         tb = next(m for m in independent["metrics"] if m["id"] == "tb41")
-        self.assertEqual(tb["values"]["gpt-6.3-astra"]["flag"], "非代表档")
+        self.assertEqual(tb["values"]["gpt-6.3-astra"]["config"], "max")
+        self.assertEqual(tb["values"]["gpt-6.3-astra"]["score"], 66.16)
 
     def test_patch_changes_only_allowed_fields(self):
         board = next(b for b in self.data["market_snapshot"]["boards"] if b["id"] == "aa5")
@@ -61,10 +62,10 @@ class FlagshipCompareTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_aa_v5_patch(snapshot, bad)
         row = next(r for r in board["rows"] if r["slug"] == "gpt-6-3-astra")
-        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (64, 62, "2026-12-14"))
-        # The 12-13 max-effort evals survive the later cost-only patch.
-        self.assertEqual(row["evals"]["HLE-Diamond"], 0.74)
-        self.assertIsNone(row["evals"]["Terminal-Bench 4.1"])
+        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (64, 61.8, "2026-12-15"))
+        # The dated release now supplies both of these values.
+        self.assertEqual(row["evals"]["HLE-Diamond"], 0.739)
+        self.assertEqual(row["evals"]["Terminal-Bench 4.1"], 0.6616)
 
     def test_page_has_the_section(self):
         html = (ROOT / "model-capability-cost.html").read_text()

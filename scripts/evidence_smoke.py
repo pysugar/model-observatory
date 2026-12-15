@@ -1,0 +1,168 @@
+"""Exercise the dated public evidence and price boundaries on desktop and touch."""
+from math import isclose
+
+from playwright.sync_api import expect
+
+from capability_smoke import csv_download
+
+
+ASTRA = "gpt-6.3-astra"
+FLASH = "deepseek-v4.1-flash-1214"
+HIDE_NAV = ".nav-shell{visibility:hidden!important}"
+
+
+def check_search(page, output, width):
+    table = page.locator("#marketTable")
+    page.fill("#marketSearch", "6.3")
+    expect(table.locator("tbody tr")).to_have_count(6)
+    expect(table.locator("tbody tr").first).to_contain_text("64.03")
+    page.locator('[data-board="livebench"]').click()
+    expect(table.locator("tbody tr")).to_have_count(1)
+    expect(table).to_contain_text("85.0 分")
+    expect(table).to_contain_text("$2.757")
+    table.locator("summary").click()
+    assert table.locator("dd").all_text_contents() == ["74.4", "90.1", "89.1", "96.6", "82.9", "86.8", "84.3"]
+    table.screenshot(path=str(output / f"livebench-{width}.png"), style=HIDE_NAV)
+    row, = csv_download(page, "#exportMarket")
+    assert (row["slug"], row["configuration"], row["checked_at"], row["task_release"]) == (
+        ASTRA, "max", "2026-12-15", "2026-11-06")
+    page.select_option("#marketVendor", "Anthropic")
+    expect(table).to_contain_text("其他厂商")
+    page.select_option("#marketVendor", "all")
+    page.locator('[data-board="arena"]').click()
+    for text in ("2026-11-22", "2026-12-15", "未收录该版本"):
+        expect(table).to_contain_text(text)
+    expect(table.locator("a")).to_have_attribute("href", "https://arena.ai/leaderboard/chat/text")
+    expect(page.locator("#exportMarket")).to_be_disabled()
+    table.screenshot(path=str(output / f"missing-{width}.png"), style=HIDE_NAV)
+    table.locator('[data-note="astra-arena"]').click()
+    note = page.locator("#note-astra-arena")
+    expect(note).to_be_focused()
+    expect(note).to_be_in_viewport()
+    assert note.evaluate("n=>n.classList.contains('jump-target') && n.getBoundingClientRect().top >= document.querySelector('.nav-shell').offsetHeight")
+    page.locator('[data-board="scale"]').click()
+    expect(table).to_contain_text("六张 Scale 专项榜")
+    page.locator('[data-board="aa5"]').click()
+    page.fill("#marketSearch", "1214")
+    expect(table).to_contain_text("不能沿用 1017")
+    expect(table.locator('[data-note="flash-1214"]')).to_be_visible()
+    page.locator('[data-board="livebench"]').click()
+    for version, total in (("1214", "72.6"), ("1017", "70.3")):
+        page.fill("#marketSearch", version)
+        expect(table.locator("tbody tr")).to_have_count(1)
+        expect(table).to_contain_text("Flash " + version)
+        expect(table).to_contain_text(total + " 分")
+    page.locator("#marketReset").click()
+    expect(page.locator("#marketSearch")).to_have_value("")
+
+
+def check_comparison(page):
+    def toggle(host, key):
+        chosen = page.locator(f'{host} [aria-pressed="true"][{key}]')
+        expect(chosen).to_have_count(3)
+        before = chosen.evaluate_all("(els, k)=>els.map(e=>e.getAttribute(k))", key)
+        extra = page.locator(f'{host} [aria-pressed="false"][{key}]').first.get_attribute(key)
+        button = page.locator(f'{host} [{key}="{extra}"]')
+        button.click()
+        expect(chosen).to_have_count(4)
+        assert set(chosen.evaluate_all("(els,k)=>els.map(e=>e.getAttribute(k))", key)) == set(before + [extra])
+        button.click()
+        expect(chosen).to_have_count(3)
+        assert chosen.evaluate_all("(els,k)=>els.map(e=>e.getAttribute(k))", key) == before
+    toggle("#taskEffortPills", "data-task-pill")
+    page.locator("#tab-capabilities").click()
+    toggle("#capModelPills", "data-cap-model")
+    toggle("#effortScalingLegend", "data-scale-model")
+    labels = page.locator("#effortScalingChart [data-scale-label] text")
+    expect(labels).to_have_count(3)
+    boxes = sorted(labels.evaluate_all("els=>els.map(e=>[e.getBoundingClientRect().top,e.getBoundingClientRect().bottom])"))
+    assert all(a[1] <= b[0] for a, b in zip(boxes, boxes[1:])), boxes
+
+
+def check_profiles(page, output, width):
+    page.locator("#tab-profiles").click()
+    page.select_option("#profileModel", ASTRA)
+    expect(page.locator("#profileHeader")).to_contain_text("8 / 9 类任务有实测")
+    writing = page.locator('[data-mp-series="tonebench-2026-12-14"]')
+    expect(writing).to_have_attribute("data-mp-pick", "medium")
+    expect(writing.locator("td.has")).to_have_count(2)
+    rows = csv_download(page, "#exportProfile")
+    assert len(rows) == 37
+    assert all(r["checked_at"] == "2026-12-15" for r in rows)
+    assert len([r for r in rows if r["aa_version"] == "v5.0.2"]) == 35
+    assert {r["effort"]: r["score"] for r in rows if r["generated_at"] == "2026-12-14 23:14 UTC"} == {
+        "medium": "85.26", "max": "85.62"}
+    page.select_option("#profileModel", FLASH)
+    report = page.locator("#profileHeader .independent-results")
+    expect(report).to_contain_text("72.6 分")
+    expect(report).to_contain_text("厂商自测")
+    expect(report).to_contain_text("effort 未披露")
+    expect(report.locator("tbody tr")).to_have_count(5)
+    assert report.locator(".table-scroll").evaluate("el=>el.scrollWidth <= el.clientWidth"), width
+    expect(report.locator("dd")).to_have_count(7)
+    expect(page.locator("#profilePhaseCard")).to_be_hidden()
+    expect(page.locator("#profileGrid td.has")).to_have_count(0)
+    page.locator("#profileHeader").screenshot(path=str(output / f"flash-{width}.png"), style=HIDE_NAV)
+    live, *vendor = csv_download(page, "#exportProfile")
+    assert (live["model_id"], live["effort"], live["basis"], live["score"]) == (FLASH, "max", "独立评测", "72.6")
+    assert [r["score"] for r in vendor] == ["61.1", "46.5", "13.1", "83.3", "65.7"]
+    assert all(r["model_id"] == FLASH and r["effort"] == "" and r["basis"] == "厂商自测" for r in vendor)
+    page.select_option("#profileModel", ASTRA)
+    expect(page.locator("#profilePhaseCard")).to_be_visible()
+
+
+def check_notices(page):
+    page.locator("#tab-reasoning").click()
+    for model, notice in (("adviceModel", "adviceNotice"), ("reasoningRelease", "reasoningNotice")):
+        selector, message = page.locator("#" + model), page.locator("#" + notice)
+        selector.select_option("gpt-6-3-astra")
+        expect(selector).to_have_attribute("aria-describedby", notice)
+        expect(message).to_be_visible()
+        expect(message).to_contain_text("暂无版本级档位建议")
+        a, b = selector.bounding_box(), message.bounding_box()
+        assert max(b["y"] - a["y"] - a["height"], a["y"] - b["y"] - b["height"]) < 128, (model, a, b)
+        selector.select_option("claude-opus-5-5")
+        expect(message).to_be_hidden()
+
+
+def check_prices(page):
+    page.locator("#tab-specs").click()
+    for field, value in (("cachePercent", 25), ("answerTokens", 800), ("reasonTokens", 1200), ("requestCount", 11)):
+        page.fill("#" + field, str(value))
+
+    def price(model, tokens, rates):
+        row = page.locator(f'[data-cost-model="{model}"]')
+        unit = (tokens * (.75 * rates[0] + .25 * rates[1]) + 2000 * rates[2]) / 1e6
+        for field, expected in (("data-per", unit), ("data-total", unit * 11)):
+            assert isclose(float(row.get_attribute(field)), expected, rel_tol=1e-12), (model, tokens, rates)
+
+    for tokens, rates in ((272000, (8, .4, 40)), (272001, (16, .8, 60))):
+        page.fill("#inputTokens", str(tokens))
+        price(ASTRA, tokens, rates)
+    expect(page.locator("#deepseekRate")).to_have_value("peak")
+    price(FLASH, 272001, (.30, .006, 1.2))
+    page.select_option("#deepseekRate", "offPeak")
+    price(FLASH, 272001, (.15, .003, .6))
+    price(ASTRA, 272001, (16, .8, 60))
+    page.fill("#inputTokens", "922001")
+    over = page.locator(f'[data-cost-model="{ASTRA}"]')
+    expect(over).to_have_attribute("data-total", "")
+    expect(over).to_contain_text("超出最大输入上限")
+    page.fill("#inputTokens", "998001")
+    expect(page.locator(f'[data-cost-model="{FLASH}"]')).to_contain_text("超出上下文窗口")
+
+
+def check_dated_evidence(browser, origin, output, route, errors):
+    for width in (1440, 390, 320):
+        context = browser.new_context(viewport={"width": width, "height": 900}, has_touch=width < 500)
+        try:
+            page = context.new_page()
+            page.route("**/*", route)
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.goto(origin + "/?aa=v5", wait_until="networkidle")
+            for check, args in ((check_search, (output, width)), (check_comparison, ()), (check_profiles, (output, width)),
+                                (check_notices, ()), (check_prices, ())):
+                check(page, *args)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (check.__name__, width)
+        finally:
+            context.close()

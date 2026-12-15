@@ -97,6 +97,77 @@ def apply_aa_v5_patch(snapshot, patch):
     return {**snapshot, "boards": boards}
 
 
+def apply_board_refresh(snapshot, updates, aa_release):
+    """Replace complete external selections and refresh only the AA configurations verified by id."""
+    boards = {b["id"]: {**b, **updates.get(b["id"], {})} for b in snapshot["boards"]}
+    day = aa_release["checked_at"]
+    if not set(updates) <= boards.keys() or any(b["checked_at"] != day for b in updates.values()):
+        raise ValueError("Unknown or inconsistently dated board update")
+    aa = boards["aa5"]
+    observed = {v["slug"]: v for rel in aa_release["releases"] for v in rel["variants"] + rel["excluded"]}
+    if set(observed) != {r["slug"] for r in aa["rows"] if r["model"] in {m["name"] for m in aa_release["releases"]}}:
+        raise ValueError("AA refresh must match every configuration of the release")
+    rows = []
+    for old in aa["rows"]:
+        row = dict(old)
+        v = observed.get(row["slug"])
+        if v:
+            if v["effort"] != row["configuration"].split(" · ")[0] or set(v["boardEvals"]) != set(row["evals"]):
+                raise ValueError(f"AA effort or protocol mismatch: {row['slug']}")
+            row.pop("evals_note", None)
+            row.update(configuration=v["effort"], score=v["intelligenceIndexRounded"],
+                       score_raw=v["intelligenceIndexRaw"], score_exact=v["intelligenceIndex"],
+                       cost_usd=v["costPerTask"], output_tps=v["outputSpeed"], checked_at=day,
+                       evals=v["boardEvals"], evals_source_url=aa_release["leaderboard_url"],
+                       source_url=aa_release["source_url"])
+        rows.append(row)
+    rows.sort(key=lambda r: (-r["score_raw"], r["slug"]))
+    aa.update(rows=[dict(r, id=f"r{i}") for i, r in enumerate(rows, 1)], refreshed_at=day,
+              selection="12-03 基线，12-12 补入旧型号，12-15 仅更新 GPT-6.3 Astra。选录序号按保留精度重排。"
+                        "五个固定档位进入曲线，persistent 独立列示。",
+              pending=[*aa["pending"][:-1], "Claude Opus 5 和 Haiku 4.5 的整数记录仍待补充。"])
+    vendors = [dict(v) for v in snapshot["vendor_updates"]]
+    next(v for v in vendors if v["vendor"] == "OpenAI")["note"] = (
+        "12-15 核对 Astra 6.3 五档和独立 persistent 模式。max 为 64.03 分、$6.1309/任务，"
+        "xhigh 为 62.17 分、$2.7371/任务。与 6.2 的标准 API 单价相同。")
+    cross = snapshot["cross_source"]
+    columns = [dict(c) for c in cross["columns"]]
+    models = {m["model"]: {**m, "cells": dict(m["cells"])} for m in cross["models"]}
+    for name in updates["livebench"].get("new_open_models", []):
+        models[name] = dict(model=name, open_weights=True, cells={})
+    aliases = {"MiMo-V2.6-Pro": "MiMo V2.6 Pro", "Hy4": "Tencent Hy4", "Qwen4 Max": "Qwen4-Max",
+               "Amazon Ergo": "Amazon Ergo 1.0", "Muse Wonder 1.0": "Muse Wonder",
+               "DeepSeek-V4.1-Flash-20261017": "DeepSeek V4.1 Flash 1017"}
+    for col in columns:
+        key = col["id"]
+        if key != "aa5" and "rows" not in updates.get(key, {}):
+            continue
+        if key == "arena_agent":
+            col.update(unit="Index", label="Agent Arena")
+        for m in models.values():
+            m["cells"].pop(key, None)
+        best = {}
+        for row in boards[key]["rows"]:
+            name = aliases.get(row["model"], row["model"])
+            raw = row.get("score_raw", row.get("score_exact", row["score"]))
+            if name in models and (name not in best or raw > best[name][0]):
+                best[name] = (raw, row)
+        col["covered"] = len(best)
+        previous = None
+        for i, (name, (raw, row)) in enumerate(sorted(best.items(), key=lambda item: -item[1][0]), 1):
+            if raw != previous:
+                rank = i
+            models[name]["cells"][key] = dict(rank=rank, value=row["score_exact"] if key == "aa5" else row["score"],
+                                               config=row["configuration"])
+            previous = raw
+    for m in models.values():
+        ranks = [c["rank"] for k, c in m["cells"].items() if k != "openrouter"]
+        m["spread"] = max(ranks) - min(ranks) if len(ranks) > 1 else None
+    note = cross["note"].replace(f"这 {len(cross['models'])} 款", f"这 {len(models)} 款")
+    return {**snapshot, "boards": list(boards.values()), "vendor_updates": vendors, "boards_checked_at": day,
+            "cross_source": {**cross, "columns": columns, "models": list(models.values()), "note": note}}
+
+
 def refresh_panorama(external, snapshot, scale_boards):
     """Refresh only observed fields; each source retains its own date and metric."""
     boards = {board["id"]: board for board in snapshot["boards"]}
@@ -126,7 +197,7 @@ def refresh_panorama(external, snapshot, scale_boards):
             f'Overall {live["score"]:.1f} · ${live["cost_usd"]:.3f}/成功任务'
             if live else "本次选录未收录；不代表来源未测"
         )
-        row["livebench_snapshot"] = boards["livebench"]["source_updated_at"]
+        row["livebench_snapshot"] = boards["livebench"].get("release", boards["livebench"]["source_updated_at"])
         row["arena"] = "Agent Code 历史快照 2026-10-14：" + row["arena"].split(" · Text")[0]
         # Text results are kept separate from historical Agent Code observations.
         text_rows = [r for r in boards["arena"]["rows"]

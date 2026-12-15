@@ -23,6 +23,7 @@ class ModelProfileTests(unittest.TestCase):
         expected = self.source
         for path in PROFILE_ADDENDA:
             expected = apply_profile_addendum(expected, json.loads(path.read_text()))
+        expected["writingUpdate"] = json.loads((PROFILE_ADDENDA[-1].parent / "writing.json").read_text())
         self.assertEqual(self.doc, expected)
         # The frozen research file itself stays untouched; later models only arrive through dated addenda.
         self.assertNotIn("gpt-6.3-astra", {m["id"] for m in self.source["models"]})
@@ -33,13 +34,13 @@ class ModelProfileTests(unittest.TestCase):
         m = next(m for m in self.doc["models"] if m["id"] == "gpt-6.3-astra")
         self.assertEqual((m["tier"], m["aaRelease"]), ("main", "gpt-6-3-astra"))
         self.assertEqual((m["dataNote"]["since"], m["dataNote"]["measuredAt"]), ("2026-12-12", "2026-12-14"))
-        self.assertIn("整数", m["dataNote"]["note"])
+        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-15")
         self.assertEqual(next(x for x in self.doc["models"] if x["id"] == "gpt-6.2-astra")["tier"], "previous")
         v5 = {**self.data, "aa_release_series": self.data["aa_v5"]["aa_release_series"]}
         series = profile_series(v5, m["id"], PRESETS["balanced"])
-        # The page loads v5: the overall curve and the four task views AA published for max are computed.
+        # The five measured efforts now support all six AA task views.
         self.assertTrue({"aa-ii", "aa-complex", "aa-planning", "aa-automation", "aa-agentic"} <= set(series), series)
-        self.assertNotIn("aa-coding", series)
+        self.assertTrue({"aa-coding", "aa-knowledge"} <= set(series))
         evidence = [e for e in self.doc["evidence"] if m["id"] in e["modelIds"]]
         self.assertGreaterEqual(len(evidence), 5)
         for e in evidence:

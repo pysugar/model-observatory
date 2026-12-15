@@ -89,6 +89,25 @@
   $("restrictedClaude").innerHTML = table(["受限型号","官方状态","访问与证据限制"],DATA.claude_scope.restricted_models.map(m => `<tr><th>${link(m.source,m.model)}</th><td>${esc(m.status)}</td><td>${esc(m.access)}</td></tr>`).join(""));
 
   // Tabs retain independent filter state and expose keyboard navigation.
+  function locate(el) {
+    if (!el) return;
+    if(el.parentElement?.id==="marketUpdates") {
+      const rail=el.parentElement;
+      rail.scrollTop+=el.getBoundingClientRect().top-rail.getBoundingClientRect().top-6;
+    }
+    const offset=document.querySelector(".nav-shell").offsetHeight + 14;
+    const top=window.scrollY + el.getBoundingClientRect().top - offset;
+    const short=Math.abs(top-window.scrollY)<Math.min(innerHeight*.65,480);
+    const smooth=short && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!el.hasAttribute("tabindex")) el.tabIndex=-1;
+    el.focus({preventScroll:true});
+    window.scrollTo({top:Math.max(0,top),behavior:smooth?"smooth":"instant"});
+    document.querySelector(".jump-target")?.classList.remove("jump-target");
+    el.classList.add("jump-target");
+    clearTimeout(locate.timer);
+    locate.timer=setTimeout(()=>el.classList.remove("jump-target"),1600);
+  }
+
   // Sticky in-page TOC for the visible panel. Buttons (not #anchors) keep the panel hash intact.
   let tocObserver=null;
   function buildPageToc(name){
@@ -101,9 +120,9 @@
       const label=el.dataset.toc||el.querySelector("h2")?.textContent||"";
       return `<button type="button" data-toc-target="${esc(el.id)}">${esc(label)}</button>`;
     }).join("");
-    toc.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>$(b.dataset.tocTarget)?.scrollIntoView({behavior:"smooth",block:"start"})));
+    toc.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>locate($(b.dataset.tocTarget))));
     if(!("IntersectionObserver" in window)) return;
-    const mark=id=>toc.querySelectorAll("button").forEach(b=>{const on=b.dataset.tocTarget===id;b.classList.toggle("active",on);if(on)b.scrollIntoView({block:"nearest",inline:"nearest"});});
+    const mark=id=>toc.querySelectorAll("button").forEach(b=>{const on=b.dataset.tocTarget===id;b.classList.toggle("active",on);if(on)toc.scrollLeft=b.offsetLeft-(toc.clientWidth-b.offsetWidth)/2;});
     tocObserver=new IntersectionObserver(entries=>{const hit=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top)[0];if(hit)mark(hit.target.id);},{rootMargin:"-110px 0px -65% 0px"});
     targets.forEach(el=>tocObserver.observe(el));
   }
@@ -140,7 +159,7 @@
   document.querySelectorAll("[data-jump]").forEach(button => button.addEventListener("click", () => {
     if (button.dataset.benchmark) changeGroup(button.dataset.benchmark);
     showPanel(button.dataset.jump);
-    $("report-nav").scrollIntoView({block:"start"});
+    locate($("report-nav"));
   }));
   window.addEventListener("hashchange", () => showPanel(location.hash.slice(1), false));
   $("printReport").addEventListener("click", () => window.print());
@@ -192,7 +211,7 @@
     writing:{title:"ToneBench · 英文脚本质量与投入", y:"Writing Score（0–100）", yrange:[60,89], axes:[["cost_usd","每篇稿费用 USD"],["time_s","每篇稿秒数"]], unit:"同一 2026-10-13 20:08 UTC 快照；10个英文脚本 brief ×5稿；公开原始JSON的SHA256与原附件一致。", caveat:"自动评审与特定编辑风格，不代表中文写作。费用含思考输出，但全部失败重试的费用覆盖未确认；耗时含重试。default、Ultra、Fable 5 回退与待核验配置单独标记。", method:"四位自动评审按该项目的编辑标准打分，每个配置50篇稿。overall_std 是稿件间离散度，不是均值95%置信区间，因此没有伪造误差棒。provider_default 不等同显式 effort；Ultra 为编排变体。Argon no thinking 与当前官方支持档位冲突，原始观测保留但不进入标准比较。"},
     arena:{title:"Agent Arena · 真实用户代码任务", y:"Net Improvement（百分点）", yrange:[-2,26], axes:[["cost_usd","平台 Cost/Task P50 USD"]], unit:"2026-10-14榜单；本报告12个配置。误差棒为来源95% CI；10-12版当前信号口径。", caveat:"随机路由、相对平台平均基线的变化，不是绝对成功率。Cost/Task 为平台P50估计，部分单价与官方Standard不同；不能与Vulcan或其他基准直接换算。", method:"Arena 随机分配模型并以真实用户会话及工具行为估计相对效果。当前五项信号为确认成功、赞扬/抱怨、可引导性、Bash Reliability、工具幻觉，按平台当前方法等权。置信区间和样本量原样保留；前沿只看点估计，未进行模型之间的显著性检验。"}
   };
-  const state = {group:"general", models:new Set(DATA.models.filter(m => m.current).map(m => m.name)), efforts:new Set(order), selected:null};
+  const state = {group:"general", models:new Set(["Claude Opus 5.5","GPT 6 Astra","Gemini 4 Argon"]), efforts:new Set(order), selected:null};
   const pureVariant = row => !["mixed_fallback","provider_default","ultra_harness","unverified","unspecified","estimated"].includes(row.variant) && !row.score_estimated;
   function eligible(row, xkey = $("xmetric").value) {
     if (!pureVariant(row) || !finite(row.score) || !finite(row[xkey]) || row[xkey] <= 0) return false;
@@ -364,7 +383,11 @@
       const rate = historical && m.previous_price ? m.previous_price : m;
       let prices={input:rate.input,cached:rate.cached,output:rate.output};
       let note=historical && m.previous_price ? `历史优惠价 · 截至 ${rate.valid_until}` : "核验日 Standard";
-      if (afterPromo && m.promo_end) {
+      if(m.off_peak){
+        const off=$("deepseekRate").value==="offPeak";
+        if(off) prices=m.off_peak;
+        note=off?"DeepSeek 非峰时 · 手动选择":"DeepSeek 峰时 · 保守估算";
+      } else if (afterPromo && m.promo_end) {
         prices={input:m.future_input,cached:m.future_cached,output:m.future_output};
         note=`优惠 ${m.promo_end} 结束后`;
       } else if (usesLongContextPrice(m,input)) {
@@ -383,6 +406,7 @@
   $("exportSpecs").addEventListener("click",() => exportCSV(shownModels(),`官方规格-${DATA.meta.reviewed_at}.csv`));
   ["inputTokens","cachePercent","answerTokens","reasonTokens","requestCount"].forEach(id => $(id).addEventListener("input",renderCalculator));
   $("priceScenario").addEventListener("change",renderCalculator);
+  $("deepseekRate").addEventListener("change",renderCalculator);
 
   $("deltaModel").innerHTML=DATA.models.map(m => `<option>${esc(m.name)}</option>`).join("");
   $("deltaModel").value="Claude Opus 5.5";
@@ -492,7 +516,7 @@
       const row = {model:e.name, release:e.releaseName, vendor:e.vendor, effort:e.effort,
         fallback:e.fallbackLabel || "", intelligence_index:e.intelligenceIndex, cost_per_task_usd:e.costPerTask,
         representative_by_overall_ii:!!e.isTopVariant, comparison_n:entries.length,
-        rank_rule:"competition ranks at published 2-decimal precision", source_url:e.sourceUrl};
+        rank_rule:"competition ranks at published 2-decimal precision", source_url:e.sourceUrl, checked_at:e.checkedAt};
       domains.forEach(d => {
         const ranking = rankings.get(d.key), score = capScore(e,d.key);
         row[d.key+"_score"] = score;
@@ -525,7 +549,7 @@
         representative_by_overall_ii:!!e.isTopVariant,
         best_for_metric:finite(score) && capPrecision(score) === capPrecision(best),
         fallback:e.fallbackLabel || "", source_url:key.startsWith("eval:") ? (finite(score) ? e.evalSourceUrl || null : null) : e.sourceUrl || null, evidence_type:key==="eval:Terminal-Bench 4.1" ? "model + agent; exact AA configuration; harness not archived" : "exact model + effort", version:capVersionLabel, evaluation_date:null, harness:null, budget:null, confidence_interval:null,
-        raw_unit:key.startsWith("eval:") ? "%" : "index points", collected_at:"2026-10-19", attempts:null, snapshot:"2026-10-19", cost_scope:"AA 智能指数加权单任务成本；非子评测专属费用"};
+        raw_unit:key.startsWith("eval:") ? "%" : "index points", collected_at:e.checkedAt, attempts:null, snapshot:e.checkedAt, cost_scope:"AA 智能指数加权单任务成本；非子评测专属费用"};
     });
   }
   // END CAPABILITY_MATH
@@ -542,7 +566,7 @@
   const capEntries = DATA.aa_capability_indexes.entries.map(e => {
     const ev = DATA.aa_effort_evals.variants[e.slug];
     const measured = ev && ev.releaseSlug === e.releaseSlug && ev.effort === e.effort;
-    return {...e, evalMetrics:measured ? ev.metrics : null, evalSourceUrl:measured ? ev.source_url : null};
+    return {...e, checkedAt:ev?.checked_at||DATA.aa_capability_indexes.snapshot, evalMetrics:measured ? ev.metrics : null, evalSourceUrl:measured ? ev.source_url : null};
   });
   const capMetrics = () => capState.view === "benchmarks" ? capBenchmarks : DATA.aa_capability_indexes.domains;
   const getCapEntries = () => capScopeEntries(capEntries, $("capIndexScope").value);
@@ -586,9 +610,18 @@
     const cap = DATA.aa_capability_indexes, svg = $("capBumpChart");
     if (!cap || !svg) return;
     const entries = getCapEntries();
+    const comparison=capState.comparison ||= {};
+    const pool=entries.map(e=>({releaseSlug:e.slug}));
+    const visible=new Set(comparisonModels(comparison,pool).map(r=>r.releaseSlug));
+    const chosen=comparison.chosen;
+    if(!visible.has(capState.selectedId)) capState.selectedId=[...visible][0];
+    const controls=$("capCompare");
+    controls.replaceChildren();
+    comparisonButtons(controls,comparison,renderCapIndexChart);
+    controls.hidden=capState.tab!=="all";
     $("capPointTip").classList.remove("is-visible");
     if (!entries.some(e => e.slug === capState.selectedId)) capState.selectedId = entries[0]?.slug;
-    $("capModelPills").innerHTML = entries.map(e => `<button type="button" class="pill-btn ${e.slug === capState.selectedId ? "is-active" : ""}" aria-pressed="${e.slug === capState.selectedId}" data-cap-model="${esc(e.slug)}"><span class="swatch" style="background:${e.color}"></span>${esc(capLabel(e))}</button>`).join("");
+    $("capModelPills").innerHTML = entries.map(e => `<button type="button" class="pill-btn ${chosen.has(e.slug) ? "is-active" : ""}" aria-pressed="${chosen.has(e.slug)}" data-cap-model="${esc(e.slug)}"><span class="swatch" style="background:${e.color}"></span>${esc(capLabel(e))}</button>`).join("");
     const width = Math.max(1180,Math.round(svg.getBoundingClientRect().width || 1180));
     const showII = $("capShowII").checked, domains = capMetrics();
     const allCols = [...(showII ? [{key:"__ii__",shortLabel:"AA 智能指数 "+AAV.label}] : []),...domains];
@@ -606,7 +639,7 @@
       capScoreText(score,d), "名次 #"+rank, "有效配置 "+n, "候选 "+entries.length, "范围 "+scopeLabel
     ].join(" · ");
     const summary = cols.map(c => `${c.shortLabel} ${rankings.get(c.key).n}/${entries.length}`).join("；");
-    $("capIndexCount").textContent = `候选 ${entries.length} 个配置，完整展示。有效数/候选数：${summary}。同分并列（1、1、3），按来源两位小数；无数据不参排。`;
+    $("capIndexCount").textContent = `候选 ${entries.length} 个配置，${all?"绘制 "+visible.size+" 条轨迹":"完整展示"}。名次和导出按全部候选计算。有效数/候选数：${summary}。同分并列（1、1、3），按来源两位小数；无数据不参排。`;
     if (all) {
       const colX = i => margin.left+i*(width-margin.left-margin.right)/Math.max(1,cols.length-1);
       for(let r=1;r<=maxN;r++) parts.push(`<line x1="${margin.left}" x2="${width-margin.right}" y1="${rankY(r)}" y2="${rankY(r)}" stroke="#e3e9e1" stroke-dasharray="3 3"/><text x="12" y="${rankY(r)+4}" class="tick">#${r}</text>`);
@@ -620,8 +653,8 @@
         rankings.get(c.key).valid.forEach(e=>{const rank=rankings.get(c.key).ranks.get(e.slug);if(!groups.has(rank))groups.set(rank,[]);groups.get(rank).push(e);});
         groups.forEach((group,rank)=>group.forEach((e,i)=>endPositions.set(c.key+e.slug,rankY(rank)+(i-(group.length-1)/2)*14)));
       });
-      [...entries].sort((a,b) => Number(a.slug===capState.selectedId)-Number(b.slug===capState.selectedId)).forEach(e => {
-        const selected=e.slug===capState.selectedId;
+      entries.filter(e=>visible.has(e.slug)).sort((a,b) => Number(a.slug===capState.selectedId)-Number(b.slug===capState.selectedId)).forEach(e => {
+        const selected=chosen.has(e.slug);
         let path="", previous=false;
         const nodes=cols.map((c,i) => {
           const rank=rankings.get(c.key).ranks.get(e.slug), score=capScore(e,c.key);
@@ -651,8 +684,12 @@
     svg.innerHTML=parts.join("");
     const missing=domains.map(d=>({d,entries:entries.filter(e=>!finite(capScore(e,d.key)))})).filter(x=>x.entries.length);
     $("capMissingNote").textContent=missing.length ? missing.map(x=>`${x.d.label}缺测 ${x.entries.length} 个：${x.entries.map(capLabel).join("、")}`).join("；")+"。无节点、断开连线、不补值，CSV 分数与排名留空。" : "当前范围内各项成绩均已收录。";
-    const select=id=>{capState.selectedId=id;renderCapIndexChart();[...$("capModelPills").querySelectorAll("button")].find(b=>b.dataset.capModel===id)?.focus();};
-    $("capModelPills").querySelectorAll("[data-cap-model]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.capModel)));
+    const select=(id,toggle=false)=>{
+      if(toggle && chosen.has(id)) chosen.delete(id);
+      else chosen.add(id);
+      if(!chosen.size) comparison.showAll=true;
+      capState.selectedId=id;renderCapIndexChart();[...$("capModelPills").querySelectorAll("button")].find(b=>b.dataset.capModel===id)?.focus();};
+    $("capModelPills").querySelectorAll("[data-cap-model]").forEach(b=>b.addEventListener("click",()=>select(b.dataset.capModel,true)));
     svg.querySelectorAll("[data-cap-id]").forEach(node=>{
       node.addEventListener("click",()=>select(node.dataset.capId));
       node.addEventListener("keydown",event=>{if(node.getAttribute("role")==="button" && (event.key==="Enter"||event.key===" ")){event.preventDefault();select(node.dataset.capId);}});
@@ -668,7 +705,7 @@
       point.addEventListener("pointerleave",hide);point.addEventListener("blur",hide);
       const selectPoint=()=>{
         const id=point.closest("[data-cap-id]").dataset.capId, domain=point.dataset.domain;
-        capState.selectedId=id;renderCapIndexChart();
+        chosen.add(id);capState.selectedId=id;renderCapIndexChart();
         svg.querySelector(`[data-cap-id="${id}"] .cap-node[data-domain="${domain}"]`)?.focus();
       };
       point.addEventListener("pointerenter",show); point.addEventListener("focus",show);
@@ -699,7 +736,15 @@
   // Same-release, same-snapshot official effort evidence in the reasoning tab.
   const reasoningEvals = aaVersion === "v5" ? ["HLE-Diamond", "CritPt v2 hard", "Terminal-Bench 4.1", "FrontierCode 2.0", "Terminal-Bench-Science"] : ["Humanity's Last Exam", "CritPt", "Terminal-Bench 4.0", "SciCode"];
   const effortView = {selectedSlug:null};
+  function guidanceNotice(id, model, missing) {
+    const box=$(id);
+    box.hidden=!missing;
+    box.textContent=missing ? `${model} 暂无版本级档位建议。可查看已测分数和成本，其他版本的推荐不适用于此处。` : "";
+  }
   function renderReasoningCharts() {
+    const release=$("reasoningRelease");
+    guidanceNotice("reasoningNotice",release.selectedOptions[0]?.textContent,
+      !DATA.task_effort_guidance.recommendations.some(r=>r.modelId===release.value));
     const cap=DATA.aa_capability_indexes;
     if (!cap || !$("reasoningCurve")) return;
     const entries=capEntries.filter(e=>e.releaseSlug===$("reasoningRelease").value);
@@ -754,7 +799,7 @@
     $("reasoningMetric").innerHTML=`<option value="__ii__">AA 智能指数</option>`+reasoningEvals.map(name=>`<option value="eval:${esc(name)}">${esc(name)}（原始 %）</option>`).join("")+DATA.aa_capability_indexes.domains.map(d=>`<option value="${d.key}">${esc(d.label)}</option>`).join("");
     ["reasoningRelease","reasoningMetric"].forEach(id=>$(id).addEventListener("change",renderReasoningCharts));
     $("reasoningSelected").addEventListener("change",()=>{effortView.selectedSlug=$("reasoningSelected").value;renderReasoningCharts();});
-    $("exportReasoningEvidence").addEventListener("click",()=>exportCSV(effortRows(capEntries.filter(e=>e.releaseSlug===$("reasoningRelease").value),$("reasoningMetric").value,effortView.selectedSlug),"同模型推理档位-官方能力与AA加权成本-2026-10-19.csv"));
+    $("exportReasoningEvidence").addEventListener("click",()=>exportCSV(effortRows(capEntries.filter(e=>e.releaseSlug===$("reasoningRelease").value),$("reasoningMetric").value,effortView.selectedSlug),`同模型推理档位-${AAV.label}-${capEntries.find(e=>e.releaseSlug===$("reasoningRelease").value)?.checkedAt}.csv`));
   }
   if ($("practicalEvidence")) {
     const evidence=DATA.practical_evidence, sources=new Map(evidence.sources.map(s=>[s.id,s]));
@@ -773,8 +818,10 @@
       renderTaskAdvice();
       $("adviceMatrix").querySelector(`[data-advice-model="${b.dataset.adviceModel}"][data-advice-task="${b.dataset.adviceTask}"]`)?.focus();
     }));
+    guidanceNotice("adviceNotice",$("adviceModel").selectedOptions[0]?.textContent,!selected);
+    $("adviceDetail").hidden=!selected;
     if(!selected) {
-      $("adviceDetail").innerHTML='<h4>暂无版本级建议</h4><p>此版本尚无四任务起点记录，不继承厂商或家族先验。未建立任务最优结论。</p>';
+      $("adviceDetail").replaceChildren();
       return;
     }
     const m=guidance.models.find(m=>m.modelId===modelId), task=guidance.tasks.find(t=>t.id===taskType);
@@ -792,7 +839,7 @@
     if(pm){
       const axis={complex:"complex",daily_code:"coding",repository_bug:"coding",design:"planning"}[taskType]||null;
       $("adviceDetail").insertAdjacentHTML("beforeend",`<p><button class="inline-button" data-profile-open="${esc(pm.id)}">在模型档案中看 ${esc(m.name)} 全部任务 →</button></p>`);
-      $("adviceDetail").querySelector("[data-profile-open]").addEventListener("click",()=>{mpView.model=pm.id;mpView.task=axis;showPanel("profiles");$("report-nav").scrollIntoView({block:"start"});});
+      $("adviceDetail").querySelector("[data-profile-open]").addEventListener("click",()=>{mpView.model=pm.id;mpView.task=axis;showPanel("profiles");locate($("report-nav"));});
     }
   }
   if($("adviceModel")) {
@@ -879,22 +926,15 @@
     parts.push(`<g opacity="0.86"><rect x="${wmX}" y="${wmY}" width="${wmW}" height="${wmH}" rx="4" fill="#ffffff" stroke="#d1d5db" stroke-width="0.9"/><text x="${wmX + wmW / 2}" y="${wmY + 14.5}" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">Artificial Analysis</text></g>`);
   }
   function renderSmartLabels(parts, items, {width, height, margin, minGap = 15, xSpan = 135}) {
-    items.forEach(it => {
-      it.lx = Math.min(width - margin.right + 6, it.cx + 9);
-      it.ly = Math.max(margin.top + 10, Math.min(height - margin.bottom - 8, it.cy));
+    // Keep the labels in the right gutter, outside the plotted points.
+    const top=margin.top+8,bottom=height-margin.bottom-6;
+    const limit=Math.floor((bottom-top)/minGap)+1;
+    items.sort((a,b)=>Number(b.isSel)-Number(a.isSel)||a.cy-b.cy);
+    items=items.slice(0,limit).sort((a,b)=>a.cy-b.cy);
+    items.forEach((item,i)=>{
+      item.lx=width-margin.right+9;
+      item.ly=Math.max(i?items[i-1].ly+minGap:top,Math.min(item.cy,bottom-(items.length-1-i)*minGap));
     });
-    for (let pass = 0; pass < 6; pass++) {
-      items.sort((a,b) => a.ly - b.ly || a.lx - b.lx);
-      for (let i = 0; i < items.length; i++) {
-        for (let j = 0; j < i; j++) {
-          if (Math.abs(items[i].lx - items[j].lx) < xSpan && items[i].ly - items[j].ly < minGap) {
-            const mid = (items[i].ly + items[j].ly) / 2;
-            items[j].ly = Math.max(margin.top + 10, mid - minGap / 2);
-            items[i].ly = Math.min(height - margin.bottom - 8, items[j].ly + minGap);
-          }
-        }
-      }
-    }
     items.forEach(item => {
       if (item.scaleModel) parts.push(`<g data-scale-label="${esc(item.scaleModel)}">`);
       if (item.dim) parts.push(`<g opacity="0.18">`);
@@ -1140,6 +1180,30 @@
        `${fmt(em["AA-Briefcase v1.1"], 0)} / ${fmt(em["GDPval-AA v2.1"], 0)} / ${pct(em["AutomationBench-AA"])}`, `${pct(em["AA-LCR v1.1"])} / ${pct(em["GDP.pdf"])} / ${fmt(em["AA-Omniscience"], 0)}`]
   ).map(cell => `<td class="metric-value">${cell}</td>`).join("");
 
+  const comparisonDefaults=["gpt-6-3-astra","claude-fable-5-2","gemini-4-neon","gpt-6-2-astra",
+    "claude-opus-5-5","gpt-6-astra","gemini-4-argon"];
+  function comparisonModels(state, pool) {
+    const valid=new Set(pool.map(r=>r.releaseSlug));
+    if(!state.chosen) {
+      const initial=comparisonDefaults.filter(id=>valid.has(id)).slice(0,3);
+      state.chosen=new Set(initial.length?initial:[...valid].slice(0,3));
+    }
+    const selected=pool.filter(r=>state.chosen.has(r.releaseSlug));
+    return state.showAll || !selected.length ? pool : selected;
+  }
+  function toggleComparison(state,id) {
+    if(state.chosen.has(id)) state.chosen.delete(id);
+    else state.chosen.add(id);
+    if(!state.chosen.size) state.showAll=true;
+    state.selectedReleaseId=state.chosen.has(id)?id:[...state.chosen].at(-1);
+  }
+  function comparisonButtons(host,state,render) {
+    host.insertAdjacentHTML("afterbegin",`<div class="comparison-tools"><span>点选多个模型对比 · 已选 ${state.chosen.size}</span>
+      <button type="button" class="text-button" data-compare-all ${!state.chosen.size?"disabled":""}>${state.showAll?"只看已选":"显示全部"}</button>
+      <button type="button" class="text-button" data-compare-reset>恢复默认</button></div>`);
+    host.querySelector("[data-compare-all]").onclick=()=>{state.showAll=!state.showAll;render();};
+    host.querySelector("[data-compare-reset]").onclick=()=>{state.chosen=null;state.showAll=false;state.selectedReleaseId=null;render();};
+  }
   const taskEffortState = {
     tab: "complex",
     selectedReleaseId: "claude-opus-5-5",
@@ -1240,7 +1304,8 @@
     if ($("taskEffortTitle")) $("taskEffortTitle").textContent = taskDef.title;
     if ($("taskEffortSubnote")) $("taskEffortSubnote").textContent = taskDef.subnote;
 
-    const activeReleases = ser.releases.filter(r => r.variants.some(v => v.taskScores));
+    const available = ser.releases.filter(r => r.variants.some(v => v.taskScores));
+    const activeReleases = comparisonModels(taskEffortState,available);
     const otherReleases = showBackdrop ? ser.releases.filter(r => !r.variants.some(v => v.taskScores)) : [];
     if (!activeReleases.some(r => r.releaseSlug === taskEffortState.selectedReleaseId)) {
       taskEffortState.selectedReleaseId = activeReleases[0]?.releaseSlug || "claude-opus-5-5";
@@ -1252,26 +1317,25 @@
       showPareto: true,
       includeBackdropVendors: showBackdrop && taskDef.key === "intelligenceIndex",
       colorMode,
-      activeReleases
+      activeReleases:available
     });
-    const quad = taskQuadrant(taskDef, activeReleases);
-    renderTaskCategoryCards(taskDef, activeReleases, quad);
+    const quad = taskQuadrant(taskDef, available);
+    renderTaskCategoryCards(taskDef, available, quad);
     if ($("taskQuadHint")) $("taskQuadHint").textContent = `左上浅绿区域为 Most attractive quadrant：分数 ≥ 本任务全部档位的中位数 ${fmt(quad.y, taskDef.digits)}${taskDef.unit}，单任务成本 ≤ ${money(quad.x)}${quad.byBudget ? "（按你的预算）" : "（全部档位成本中位数）"} · 点击圆点或胶囊聚焦该模型`;
 
-    $("taskEffortPills").innerHTML = activeReleases.map(r => {
+    $("taskEffortPills").innerHTML = available.map(r => {
       const col = getReleaseColor(r, colorMode);
       const topV = bestTaskVariant(r, taskDef) || r.variants[r.variants.length - 1];
       const sc = taskDef.getScore(topV);
-      return `<button type="button" class="pill-btn ${r.releaseSlug === taskEffortState.selectedReleaseId ? "is-active" : ""}" data-task-pill="${esc(r.releaseSlug)}"><span class="swatch" style="background:${col}"></span>${esc(r.shortName || r.name)} <span class="small">(${fmt(sc, taskDef.digits)}${taskDef.unit})</span></button>`;
-    }).join("") + (taskEffortState.focus ? `<button type="button" class="pill-btn pill-reset" id="taskFocusReset">显示全部模型</button>` : "");
+      return `<button type="button" class="pill-btn ${taskEffortState.chosen.has(r.releaseSlug) ? "is-active" : ""}" aria-pressed="${taskEffortState.chosen.has(r.releaseSlug)}" data-task-pill="${esc(r.releaseSlug)}"><span class="swatch" style="background:${col}"></span>${esc(r.shortName || r.name)} <span class="small">(${fmt(sc, taskDef.digits)}${taskDef.unit})</span></button>`;
+    }).join("");
+    comparisonButtons($("taskEffortPills"),taskEffortState,renderTaskEffortChart);
     $("taskEffortPills").querySelectorAll("[data-task-pill]").forEach(btn => btn.addEventListener("click", () => {
-      const same = taskEffortState.focus && taskEffortState.selectedReleaseId === btn.dataset.taskPill;
-      taskEffortState.selectedReleaseId = btn.dataset.taskPill;
+      toggleComparison(taskEffortState,btn.dataset.taskPill);
       taskEffortState.selectedVariantSlug = null;
-      taskEffortState.focus = !same;
       renderTaskEffortChart();
+      $("taskEffortPills").querySelector(`[data-task-pill="${btn.dataset.taskPill}"]`)?.focus({preventScroll:true});
     }));
-    $("taskFocusReset")?.addEventListener("click", () => { taskEffortState.focus = false; renderTaskEffortChart(); });
 
     const variantMatchesFocus = (v, rel) => {
       if (focusEffort === "all") return mode === "top_variants" ? v === bestTaskVariant(rel, taskDef) : true;
@@ -1307,8 +1371,8 @@
 
     const allForScale = activeReleases.flatMap(r => r.variants.filter(v => finite(v.costPerTask) && v.costPerTask > 0));
     const xs = [...allForScale, ...backdropMarket.map(p => p.v)].map(v => v.costPerTask);
-    const lo = Math.min(0.0035, Math.min(...xs) * 0.8);
-    const hi = Math.max(12, Math.max(...xs) * 1.25);
+    const lo = xs.length ? Math.min(quad.x, ...xs)*0.75 : 0.0035;
+    const hi = Math.max(12, quad.x, ...xs) * 1.25;
     const x = val => margin.left + (Math.log(val / lo) / Math.log(hi / lo)) * (width - margin.left - margin.right);
     const bounds = taskPlotBounds(taskDef, [...allForScale.map(taskDef.getScore), ...backdropMarket.map(p => p.score)]);
     const [ymin, ymax] = bounds.range;
@@ -1361,7 +1425,7 @@
     }
 
     if (frontier.length > 1) {
-      parts.push(`<polyline points="${frontier.map(p => `${x(p.v.costPerTask)},${y(p.score)}`).join(" ")}" fill="none" stroke="#111827" stroke-width="2.1" stroke-dasharray="2.5 3.5" opacity="${taskEffortState.focus ? 0.35 : 1}"/>`);
+      parts.push(`<polyline points="${frontier.map(p => `${x(p.v.costPerTask)},${y(p.score)}`).join(" ")}" fill="none" stroke="#111827" stroke-width="2.1" stroke-dasharray="2.5 3.5" opacity="${0.55}"/>`);
     }
 
     const topLabels = [];
@@ -1373,7 +1437,7 @@
         .filter(v => variantMatchesFocus(v, rel) && finite(v.costPerTask) && v.costPerTask > 0 && finite(taskDef.getScore(v)))
         .map(v => ({v, score:taskDef.getScore(v)}));
       if (!pts.length) return;
-      const focused = taskEffortState.focus && isSel, dimmed = taskEffortState.focus && !isSel;
+      const focused = taskEffortState.chosen.has(rel.releaseSlug), dimmed = taskEffortState.chosen.size && !focused;
       const linePts = pts.map(p => `${x(p.v.costPerTask)},${y(p.score)}`).join(" ");
       const poly = pts.length > 1
         ? (focused ? `<polyline class="release-halo" points="${linePts}" fill="none" stroke="#fffef9" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>` : "") +
@@ -1384,13 +1448,13 @@
         const cx = x(p.v.costPerTask), cy = y(p.score);
         const isPrimary = p.v === bestTaskVariant(rel, taskDef) || pts.length === 1;
         const r = isPrimary ? (isSel ? 6.8 : 5.6) : (isSel ? 5.2 : 4.3);
-        const effTag = isSel && pts.length > 1 ? `<text class="effort-tag" x="${cx}" y="${focused && idx % 2 ? cy + r + 13 : cy - r - 4}" text-anchor="middle" font-size="${focused ? 11 : 9.5}" font-weight="700" fill="${col}">${esc(EFFORT_SHORT[p.v.effort] || p.v.effort)}${focused ? " · " + fmt(p.score, taskDef.digits) : ""}</text>` : "";
+        const effTag = isSel && pts.length > 1 && activeReleases.length<=2 ? `<text class="effort-tag" x="${cx}" y="${focused && idx % 2 ? cy + r + 13 : cy - r - 4}" text-anchor="middle" font-size="${focused ? 11 : 9.5}" font-weight="700" fill="${col}">${esc(EFFORT_SHORT[p.v.effort] || p.v.effort)}${focused ? " · " + fmt(p.score, taskDef.digits) : ""}</text>` : "";
         return `<g class="task-dot" tabindex="0" role="button" data-task-rel="${esc(rel.releaseSlug)}" data-task-var="${esc(p.v.slug)}" aria-label="${esc(p.v.name + "，" + taskDef.shortLabel + " " + fmt(p.score, taskDef.digits) + taskDef.unit + "，成本 " + money(p.v.costPerTask))}"><title>${esc(p.v.name + " · " + taskDef.shortLabel + " " + fmt(p.score, taskDef.digits) + taskDef.unit + " · 单任务 " + money(p.v.costPerTask) + " · 耗时 " + fmt(p.v.timePerTaskMinutes, 2) + "m")}</title><circle cx="${cx}" cy="${cy}" r="${r}" fill="${isPrimary ? col : "#ffffff"}" stroke="${col}" stroke-width="${isPrimary ? 2.2 : 1.9}"/>${effTag}</g>`;
       }).join("");
       parts.push(`<g class="release-series ${isSel ? "is-highlighted" : ""} ${focused ? "is-focused" : ""} ${dimmed ? "is-dimmed" : ""}" data-series="${esc(rel.releaseSlug)}">${poly}${dots}</g>`);
       const labelPt = [...pts].sort((a,b) => b.score - a.score || a.v.costPerTask - b.v.costPerTask)[0];
       const suffix = focusEffort !== "all" ? ` (${labelPt.v.effort})` : "";
-      topLabels.push({rel, col, v:labelPt.v, score:labelPt.score, text:(rel.shortName || rel.name) + suffix, cx:x(labelPt.v.costPerTask), cy:y(labelPt.score), ly:y(labelPt.score), isSel, dim:dimmed});
+      if(!dimmed) topLabels.push({rel, col, v:labelPt.v, score:labelPt.score, text:(rel.shortName || rel.name) + suffix, cx:x(labelPt.v.costPerTask), cy:y(labelPt.score), ly:y(labelPt.score), isSel, dim:dimmed});
     });
 
     renderSmartLabels(parts, topLabels, {width, height, margin, minGap:15, xSpan:135});
@@ -1400,7 +1464,7 @@
       const select = () => {
         taskEffortState.selectedReleaseId = dot.dataset.taskRel;
         taskEffortState.selectedVariantSlug = dot.dataset.taskVar;
-        taskEffortState.focus = true;
+        taskEffortState.chosen.add(dot.dataset.taskRel);
         renderTaskEffortChart();
       };
       dot.addEventListener("click", select);
@@ -1434,6 +1498,7 @@
         automation_bench_pct: v.taskScores?.automation,
         knowledge_doc_score: v.taskScores?.knowledge,
         aa_index_version: AAV.label,
+        checked_at: r.addedIn || DATA.aa_release_series.snapshot,
         ...Object.fromEntries(Object.entries(v.evalMetrics || {}).filter(([name]) => name !== "Intelligence Index")),
         cost_per_task_usd: v.costPerTask,
         time_per_task_minutes: v.timePerTaskMinutes,
@@ -1507,40 +1572,48 @@
     const {models,efforts,task,isOS}=context, id=scalingState.pinned;
     const model=models.find(r=>r.releaseSlug===id) || DATA.aa_release_series.releases.find(r=>r.releaseSlug===id);
     const points=models.find(r=>r.releaseSlug===id)?.points || [];
-    if(!id) { $("effortScalingDetail").innerHTML='<p>总览：点击模型图例或选择模型可固定高亮，并在此查看原始分数与相邻档位差分。悬停或键盘聚焦只临时强调。</p>';return; }
+    if(!id) { $("effortScalingDetail").innerHTML='<p>点图例可多选，重复点选取消。下拉菜单查看单款详情，表格和导出保留当前范围的全部记录。</p>';return; }
     const valid=points.filter(p=>finite(p.score)), rows=scalingRows(points,efforts);
     const text=valid.length===0 ? "此口径暂无数据；不补零、不推断档位。" : valid.length===1 ? "仅 1 个已测点，不能建立档位曲线或上升结论。" : "只连接相邻且有实测分数的档位；缺档不连线、不计算跨档差分。";
     $("effortScalingDetail").innerHTML=`<h4>${esc(model?.name || id)} · ${esc(task.shortLabel)}</h4><p>${text}</p><div class="table-scroll">${table(["原生档位","原始分数","相邻档位分差","同口径 USD/task","相邻成本变化","该指标来源"],rows.map(r=>`<tr data-effort="${r.effort}"><th>${r.effort}</th><td>${finite(r.score)?fmt(r.score,2)+task.unit:'无数据'}</td><td>${finite(r.deltaScore)?(r.deltaScore>0?'+':'')+fmt(r.deltaScore,2)+(task.unit==='%'?' pp':task.unit):'无可比相邻值'}</td><td>${finite(r.cost)?(isOS?'$'+fmt(r.cost,4):money(r.cost)):'未提供'}</td><td>${finite(r.deltaCostPct)?(r.deltaCostPct>0?'+':'')+fmt(r.deltaCostPct,2)+'%':'未提供'}</td><td>${r.sourceUrl && finite(r.score)?link(r.sourceUrl,'原始来源'):'无该指标来源'}</td></tr>`).join(''))}</div><p class="small">${isOS?'厂商自报（provider-reported）；费用是同次评测的 USD/task，不是每成功任务成本或本机实际账单；重复次数、harness、最大步数和置信区间均未提供。':'AA 原始单位各守口径；任务视图含既有自定义合成项，不能与具名子评测混同。只有 AA 智能指数保留其综合加权成本。'} 分差中性展示，不强制单调，不代表显著性。</p>`;
   }
   function updateScalingEmphasis() {
     const effective=scalingState.focused || scalingState.hover || scalingState.pinned;
+    const highlighted=id=>scalingState.chosen.has(id)||id===effective;
     $("effortScalingChart").dataset.pinned=scalingState.pinned || '';
     $("effortScalingChart").dataset.emphasis=effective || '';
-    $("effortScalingLegend").querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scaleModel===scalingState.pinned)));
+    $("effortScalingLegend").querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(scalingState.chosen.has(b.dataset.scaleModel))));
     $("effortScalingChart").querySelectorAll('[data-scale-series]').forEach(g=>{
-      const active=g.dataset.scaleSeries===effective;
-      g.style.opacity=effective && !active ? '.2' : '1';
+      const active=highlighted(g.dataset.scaleSeries);
+      g.style.opacity=scalingState.chosen.size && !active ? '.2' : '1';
       g.querySelector('path')?.setAttribute('stroke-width',active?'4':'1.8');
       g.querySelectorAll('circle').forEach(c=>{c.setAttribute('r',active?'7':'4.5');c.setAttribute('fill',active?g.dataset.color:'#fffef9');});
-      g.querySelectorAll('.scaling-dot').forEach(d=>d.setAttribute('aria-pressed',String(g.dataset.scaleSeries===scalingState.pinned)));
-      g.querySelectorAll('.scaling-score').forEach(t=>t.setAttribute('opacity',active?'1':'0'));
+      g.querySelectorAll('.scaling-dot').forEach(d=>d.setAttribute('aria-pressed',String(scalingState.chosen.has(g.dataset.scaleSeries))));
+      g.querySelectorAll('.scaling-score').forEach(t=>t.setAttribute('opacity',g.dataset.scaleSeries===effective?'1':'0'));
     });
     $("effortScalingChart").querySelectorAll('[data-scale-label]').forEach(label=>{
-      label.style.opacity=effective && label.dataset.scaleLabel!==effective ? '.2' : '1';
+      label.style.opacity=scalingState.chosen.size&&!highlighted(label.dataset.scaleLabel)?'.2':'1';
     });
-    $("effortScalingTable").querySelectorAll('[data-scaling-row]').forEach(r=>r.classList.toggle('recommended-controller',r.dataset.scalingRow===scalingState.pinned));
+    $("effortScalingTable").querySelectorAll('[data-scaling-row]').forEach(r=>r.classList.toggle('recommended-controller',scalingState.chosen.has(r.dataset.scalingRow)));
     $("effortScalingModel").value=scalingState.pinned || '';
   }
-  function pinScalingModel(id) {
-    scalingState.pinned=id && id!==scalingState.pinned ? id : null;
+  function pinScalingModel(id, toggle=true) {
+    if(id && toggle) toggleComparison(scalingState,id);
+    else if(id) scalingState.chosen.add(id);
+    scalingState.pinned=id && scalingState.chosen.has(id) ? id : null;
+    const target=document.activeElement;
+    const key=target?.dataset.scaleModel?"scale-model":target?.dataset.scaleRel?"scale-rel":null;
+    const effort=target?.dataset.effort;
+    renderEffortScalingChart();
+    if(key) document.querySelector(`[data-${key}="${id}"]${effort?`[data-effort="${effort}"]`:""}`)?.focus({preventScroll:true});
     scalingState.hover=null;scalingState.focused=null;
-    updateScalingEmphasis();renderScalingDetail();
+    updateScalingEmphasis();
   }
   function bindScalingInteractions() {
     const nodes=document.querySelectorAll('#effortScalingLegend [data-scale-model],#effortScalingChart .scaling-dot');
     nodes.forEach(n=>{
       const id=n.dataset.scaleModel || n.dataset.scaleRel;
-      n.addEventListener('pointerenter',()=>{scalingState.hover=id;updateScalingEmphasis();});
+      n.addEventListener('pointermove',()=>{if(scalingState.hover!==id){scalingState.hover=id;updateScalingEmphasis();}});
       n.addEventListener('pointerleave',()=>{scalingState.hover=null;updateScalingEmphasis();});
       n.addEventListener('focus',()=>{scalingState.focused=id;updateScalingEmphasis();});
       n.addEventListener('blur',()=>{scalingState.focused=null;updateScalingEmphasis();});
@@ -1552,13 +1625,18 @@
     const svg=$("effortScalingChart");if(!svg)return;
     const context=scalingContext(),{models,efforts,task,isOS,sweep}=context;
     scalingState.hover=null;scalingState.focused=null;
-    if(scalingState.pinned && !models.some(r=>r.releaseSlug===scalingState.pinned) && $("effortScalingFamily").value!=='all') scalingState.pinned=null;
-    $("effortScalingModel").innerHTML='<option value="">总览 · 不固定高亮</option>'+DATA.aa_release_series.releases.filter(r=>$("effortScalingFamily").value==="all" || r.vendor===$("effortScalingFamily").value).map(r=>`<option value="${r.releaseSlug}">${esc(r.name)}</option>`).join('');
+    const group=[$("effortScalingFamily").value,isOS].join("-");
+    if(scalingState.group!==group) Object.assign(scalingState,{group,chosen:null,showAll:false,pinned:null});
+    const valid=models.filter(r=>r.points.some(p=>finite(p.score)));
+    const visible=comparisonModels(scalingState,valid);
+    $("allScalingModels").textContent=scalingState.showAll?"只看已选":"显示全部";
+    $("allScalingModels").disabled=!scalingState.chosen.size;
+    $("effortScalingModel").innerHTML='<option value="">查看单款详情</option>'+DATA.aa_release_series.releases.filter(r=>$("effortScalingFamily").value==="all" || r.vendor===$("effortScalingFamily").value).map(r=>`<option value="${r.releaseSlug}">${esc(r.name)}</option>`).join('');
     $("effortScalingLegend").innerHTML=models.map(r=>`<button type="button" class="aa-legend-item" data-scale-model="${r.releaseSlug}" aria-pressed="false"><span class="aa-vendor-dot" style="background:${r.color}"></span>${esc(r.shortName || r.name)}${r.points.some(p=>finite(p.score))?'':' · 此口径暂无数据'}</button>`).join('');
-    $("effortScalingScope").innerHTML=`${esc(task.shortLabel)}。原生档位是离散类别，不同模型的同名档位不等预算、不代表连续强度；不假定 non-reasoning 是每款模型的起点。${isOS?'厂商自报（provider-reported）。non-reasoning 未测，不补点。'+link(sweep.source,'发布页来源'):'缺少分数不连线。'}`;
+    $("effortScalingScope").innerHTML=`${esc(task.shortLabel)}。已显示 ${visible.length} / ${valid.length} 款有分数的模型。点图例可多选。不同模型的同名档位不等预算，不假定 non-reasoning 是每款模型的起点。${isOS?'厂商自报（provider-reported）。non-reasoning 未测，不补点。'+link(sweep.source,'发布页来源'):'缺少分数不连线。'}`;
     const width=Math.max(760,Math.round(svg.getBoundingClientRect().width || 1100)), height=440,m={left:68,right:145,top:40,bottom:60};
     const x=i=>m.left+i/Math.max(1,efforts.length-1)*(width-m.left-m.right);
-    const bounds=taskPlotBounds(task,models.flatMap(r=>r.points.map(p=>p.score)));
+    const bounds=taskPlotBounds(task,(visible.length?visible:models).flatMap(r=>r.points.map(p=>p.score)));
     const [min,max]=bounds.range, y=v=>height-m.bottom-(v-min)/(max-min)*(height-m.top-m.bottom);
     svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('height',height);
     const parts=[`<title>各模型在已测推理档位下的成绩 · ${esc(task.shortLabel)}</title>`];
@@ -1566,12 +1644,12 @@
     efforts.forEach((eff,i)=>parts.push(`<text x="${x(i)}" y="${height-35}" text-anchor="middle" class="tick">${eff}</text>`));
     parts.push(`<text x="${m.left}" y="20" class="axis-label">${esc(task.yLabel)}</text><text x="${width/2}" y="${height-10}" text-anchor="middle" class="axis-label">已测原生档位 · 离散类别 · 同名不等预算</text>`);
     const labels=[];
-    models.forEach(r=>{
+    visible.forEach(r=>{
       const points=r.points.filter(p=>finite(p.score)).sort((a,b)=>efforts.indexOf(a.effort)-efforts.indexOf(b.effort));if(!points.length)return;
       const path=scalingPath(r.points,efforts,x,y);
       parts.push(`<g data-scale-series="${r.releaseSlug}" data-color="${r.color}" role="group" aria-label="${esc(r.name)}"><path d="${path}" fill="none" stroke="${r.color}" stroke-width="1.8"/>${points.map(p=>`<g class="scaling-dot" tabindex="0" role="button" aria-pressed="false" data-scale-rel="${r.releaseSlug}" data-effort="${p.effort}" data-score="${p.score}" aria-label="${esc(r.name+' · '+p.effort+' · '+fmt(p.score,2)+task.unit)}"><title>${esc(r.name+' · '+p.effort+' · '+fmt(p.score,2)+task.unit+(finite(p.cost)?' · 同评测 USD/task '+p.cost:''))}</title><circle cx="${x(efforts.indexOf(p.effort))}" cy="${y(p.score)}" r="4.5" fill="#fffef9" stroke="${r.color}" stroke-width="2"/><text class="scaling-score" x="${x(efforts.indexOf(p.effort))}" y="${y(p.score)-12}" text-anchor="middle" font-size="11" fill="${r.color}" opacity="0">${fmt(p.score,2)}</text></g>`).join('')}</g>`);
       const last=points[points.length-1];
-      labels.push({scaleModel:r.releaseSlug,text:r.shortName || r.name,col:r.color,cx:x(efforts.indexOf(last.effort)),cy:y(last.score),isSel:false});
+      if(!scalingState.chosen.size||scalingState.chosen.has(r.releaseSlug)) labels.push({scaleModel:r.releaseSlug,text:r.shortName || r.name,col:r.color,cx:x(efforts.indexOf(last.effort)),cy:y(last.score),isSel:false});
     });
     renderSmartLabels(parts,labels,{width,height,margin:m,minGap:18,xSpan:145});
     svg.innerHTML=parts.join('');
@@ -1580,17 +1658,19 @@
   }
   if($("effortScalingTask")) {
     ['effortScalingTask','effortScalingFamily'].forEach(id=>$(id).addEventListener('change',renderEffortScalingChart));
-    $("effortScalingModel").addEventListener('change',()=>pinScalingModel($("effortScalingModel").value));
-    $("resetScalingHighlight").addEventListener('click',()=>{scalingState.pinned=null;scalingState.hover=null;scalingState.focused=null;updateScalingEmphasis();renderScalingDetail();});
+    $("effortScalingModel").addEventListener('change',()=>pinScalingModel($("effortScalingModel").value,false));
+    $("resetScalingHighlight").addEventListener("click",()=>{scalingState.group=null;renderEffortScalingChart();});
+    $("allScalingModels").addEventListener("click",()=>{scalingState.showAll=!scalingState.showAll;renderEffortScalingChart();});
     $("exportEffortScaling").addEventListener('click',()=>{
       const {models,efforts,task,isOS,sweep}=scalingContext();
       const rows=models.map(r=>{
         const out={model:r.name,task_dimension:task.shortLabel};
+        if(!isOS) Object.assign(out,{checked_at:r.addedIn || DATA.aa_release_series.snapshot,source_url:r.sourceUrl});
         scalingRows(r.points,efforts).forEach(p=>{out[p.effort+'_score']=p.score;out[p.effort+'_cost_usd']=p.cost;});
         if(isOS) Object.assign(out,{benchmark:sweep.benchmark,release:sweep.release,subset:sweep.subset,metric:sweep.metric,score_unit:sweep.scoreUnit,cost_definition:sweep.costDefinition,provenance:r.points.some(p=>finite(p.score))?sweep.provenance:'未测',source_url:r.points.some(p=>finite(p.score))?sweep.source:null,harness:sweep.harness,max_steps:sweep.maxSteps,runs:sweep.runs,ci:sweep.ci,checked_at:sweep.checkedAt});
         return out;
       });
-      exportCSV(rows,'各模型已测档位成绩-2026-10-20.csv');
+      exportCSV(rows,`各模型已测档位成绩-${isOS?sweep.checkedAt:AAV.label}.csv`);
     });
   }
 
@@ -1669,11 +1749,13 @@
     const title = `${AAV.short} · 智能指数与${xMeta.label}`;
     $("releaseChartTitle").textContent = title;
     svg.setAttribute("aria-label", title + "散点轨迹图");
-    $("explorerIntro").textContent = `上图使用 ${AAV.short}：已收录 ${ser.releases.length} 个发布版本、${ser.releases.reduce((n,r) => n + r.variants.length,0)} 个配置，快照 ${ser.snapshot}。下方 ${DATA.rows.length} 条历史实验记录保留各自版本与运行日期，不随页首切换。`;
+    $("explorerIntro").textContent = `上图使用 ${AAV.short}：已收录 ${ser.releases.length} 个发布版本、${ser.releases.reduce((n,r) => n + r.variants.length,0)} 个配置，基线 ${ser.snapshot}${aaVersion==="v5"?"，6.3 于 12-15 更新":""}。下方 ${DATA.rows.length} 条历史实验记录保留各自版本与运行日期，不随页首切换。`;
     $("releaseScope").querySelector('[value="all_releases"]').textContent = `全部 ${ser.releases.length} 个已收录发布版本`;
     $("releaseScope").querySelector('[value="four_family_current"]').textContent = aaVersion === "v5" ? "五厂主力与受限观察" : "四家历史主力与兼容版本";
 
-    const activeReleases = ser.releases.filter(r => releaseInScope(r, scope));
+    const available = ser.releases.filter(r => releaseInScope(r, scope));
+    if(releaseState.scope!==scope) Object.assign(releaseState,{scope,chosen:null,showAll:false});
+    const activeReleases = comparisonModels(releaseState,available);
     const backdropReleases = showBackdrop ? ser.releases.filter(r => !releaseInScope(r, scope)) : [];
     if (!activeReleases.some(r => r.releaseSlug === releaseState.selectedReleaseId)) {
       releaseState.selectedReleaseId = activeReleases[0]?.releaseSlug || ser.releases[0]?.releaseSlug;
@@ -1685,17 +1767,19 @@
       showPareto: showPareto,
       includeBackdropVendors: showBackdrop || scope === "all_releases",
       colorMode,
-      activeReleases
+      activeReleases:available
     });
 
-    $("releasePills").innerHTML = activeReleases.map(r => {
+    $("releasePills").innerHTML = available.map(r => {
       const col = getReleaseColor(r, colorMode);
-      return `<button type="button" class="pill-btn ${r.releaseSlug === releaseState.selectedReleaseId ? "is-active" : ""}" data-rel-pill="${esc(r.releaseSlug)}"><span class="swatch" style="background:${col}"></span>${esc(r.shortName || r.name)} <span class="small">(${r.variants.length}档)</span></button>`;
+      return `<button type="button" class="pill-btn ${releaseState.chosen.has(r.releaseSlug) ? "is-active" : ""}" aria-pressed="${releaseState.chosen.has(r.releaseSlug)}" data-rel-pill="${esc(r.releaseSlug)}"><span class="swatch" style="background:${col}"></span>${esc(r.shortName || r.name)} <span class="small">(${r.variants.length}档)</span></button>`;
     }).join("");
+    comparisonButtons($("releasePills"),releaseState,renderReleaseChart);
     $("releasePills").querySelectorAll("[data-rel-pill]").forEach(btn => btn.addEventListener("click", () => {
-      releaseState.selectedReleaseId = btn.dataset.relPill;
+      toggleComparison(releaseState,btn.dataset.relPill);
       releaseState.selectedVariantId = null;
       renderReleaseChart();
+      $("releasePills").querySelector(`[data-rel-pill="${btn.dataset.relPill}"]`)?.focus({preventScroll:true});
     }));
 
     const selectedVars = rel => rel.variants.filter(v => viewMode !== "top_only" || v.isTopVariant);
@@ -1785,9 +1869,10 @@
         const r = v.isTopVariant ? (isSel ? 6.8 : 5.6) : (isSel ? 5.0 : 4.2);
         return `<g class="release-dot" tabindex="0" role="button" data-rel-id="${esc(rel.releaseSlug)}" data-var-id="${esc(v.slug)}" aria-label="${esc(v.name + "，AA 智能指数 " + iiFmt(v))}"><title>${esc(v.name + " · AA 智能指数 " + iiFmt(v) + " · 单任务 " + money(v.costPerTask) + " · 耗时 " + (finite(v.timePerTaskMinutes)?fmt(v.timePerTaskMinutes,2)+"m":"未提供"))}</title><circle cx="${cx}" cy="${cy}" r="${r}" fill="${v.isTopVariant ? col : "#ffffff"}" stroke="${col}" stroke-width="${v.isTopVariant ? 2.2 : 1.8}"/></g>`;
       }).join("");
-      parts.push(`<g class="release-series ${isSel ? "is-highlighted" : ""}">${poly}${dots}</g>`);
+      const selected=releaseState.chosen.has(rel.releaseSlug);
+      parts.push(`<g class="release-series ${selected ? "is-focused" : releaseState.chosen.size?"is-dimmed":""}">${poly}${dots}</g>`);
       const topV = pts.find(v => v.isTopVariant) || pts[pts.length - 1];
-      topLabels.push({rel, col, v:topV, text:rel.shortName || rel.name, cx:x(topV[xKey]), cy:y(topV.intelligenceIndex), ly:y(topV.intelligenceIndex), isSel});
+      if(selected || !releaseState.chosen.size) topLabels.push({rel, col, v:topV, text:rel.shortName || rel.name, cx:x(topV[xKey]), cy:y(topV.intelligenceIndex), ly:y(topV.intelligenceIndex), isSel});
     });
 
     renderSmartLabels(parts, topLabels, {width, height, margin, minGap:15, xSpan:135});
@@ -1795,6 +1880,7 @@
     svg.innerHTML = parts.join("");
     svg.querySelectorAll(".release-dot").forEach(dot => {
       const select = () => {
+        releaseState.chosen.add(dot.dataset.relId);
         releaseState.selectedReleaseId = dot.dataset.relId;
         releaseState.selectedVariantId = dot.dataset.varId;
         renderReleaseChart();
@@ -1814,7 +1900,7 @@
       const rows = DATA.aa_release_series.releases.filter(r => releaseInScope(r, scope)).flatMap(r => r.variants.map(v => ({
         release_id:r.releaseSlug,
         aa_version:DATA.aa_release_series.version,
-        aa_snapshot:DATA.aa_release_series.snapshot,
+        aa_snapshot:r.addedIn || DATA.aa_release_series.snapshot,
         source_url:v.evalSourceUrl || r.sourceUrl,
         availability_note:r.availabilityNote || "",
         release_name:r.name,
@@ -2014,7 +2100,7 @@
     const pm=(DATA.model_effort_profiles?.models||[]).find(m=>m.aaRelease===r.releaseSlug);
     if(pm){
       box.insertAdjacentHTML("beforeend",`<p><button class="inline-button" data-profile-open="${esc(pm.id)}">在模型档案中看 ${esc(r.shortName||r.name)} 全部任务 →</button></p>`);
-      box.querySelector("[data-profile-open]").addEventListener("click",e=>{mpView.model=e.currentTarget.dataset.profileOpen;mpView.task=t.key;showPanel("profiles");$("report-nav").scrollIntoView({block:"start"});});
+      box.querySelector("[data-profile-open]").addEventListener("click",e=>{mpView.model=e.currentTarget.dataset.profileOpen;mpView.task=t.key;showPanel("profiles");locate($("report-nav"));});
     }
   }
   if($("sweetTolerance")) $("sweetTolerance").addEventListener("change",renderSweetSpot);
@@ -2062,7 +2148,7 @@
         const points=mpSort(rel.variants.filter(v=>finite(t.get(v))).map(v=>({effort:mpNorm(v.effort),score:t.get(v),cost:v.costPerTask,time:finite(v.timePerTaskSeconds)?v.timePerTaskSeconds:null,fallback:v.fallbackLabel||null,url:v.evalSourceUrl||rel.sourceUrl})));
         if(!points.length) return;
         out.push({task:t.key,key:"aa-"+t.key,bench:t.key==="ii"?"AA 智能指数":`AA · ${t.sub}`,unit:t.elo?"Elo":"分",elo:t.elo,digits:t.elo?0:1,costLabel:"AA 单任务成本",
-          url:rel.sourceUrl,points,spread:sweetThreshold(t,{share:1},all),threshold:tol=>sweetThreshold(t,tol,all)});
+          url:rel.sourceUrl,checkedAt:rel.addedIn||DATA.aa_release_series.snapshot,points,spread:sweetThreshold(t,{share:1},all),threshold:tol=>sweetThreshold(t,tol,all)});
       });
     }
     const rowSeries=(bench,task,key,label,costLabel)=>{
@@ -2076,7 +2162,13 @@
         spread,threshold:tol=>tol.share*spread});
     };
     rowSeries("coding","coding","vulcan","Vulcan 编码 23 题","每次尝试费用");
-    rowSeries("writing","writing","tonebench","ToneBench 英文写作","每篇费用");
+    const writing=MP.writingUpdate;
+    if(writing?.modelId===entry.id){
+      const points=mpSort(writing.points.map(p=>({...p,url:writing.url,n:50})));
+      out.push({task:"writing",key:"tonebench-"+writing.generatedAt.slice(0,10),bench:"ToneBench · "+writing.generatedAt.slice(0,10),
+        unit:"分",elo:false,digits:2,costLabel:"每篇费用",url:writing.url,points,spread:writing.spread,
+        threshold:tol=>tol.share*writing.spread});
+    }else rowSeries("writing","writing","tonebench","ToneBench 英文写作","每篇费用");
     const cu=DATA.computer_use_evidence;
     if(cu){
       const sweep=cu.openaiSweep, s=sweep?.series?.find(x=>entry.cuIds.includes(x.modelId));
@@ -2253,6 +2345,7 @@
   const mpPresetKey=()=>$("profileTolerance")?.value||"balanced";
   // Starting effort: task-specific guide record > task-scoped evidence > model-wide evidence > official default.
   function mpStart(a,task){
+    if(a.entry.vendorReport && !a.entry.guidanceId) return null;
     const axis=(MP.taskAxis||[]).find(t=>t.id===task), g=DATA.task_effort_guidance;
     const recs=(g?.recommendations||[]).filter(r=>r.modelId===a.entry.guidanceId&&(axis?.guideTasks||[]).includes(r.taskType));
     if(recs.length){const r=recs.find(x=>x.evidenceType!=="社区实测")||recs[0];
@@ -2287,7 +2380,7 @@
     const aa=sweetTasks.find(t=>t.key===task);
     const fixed=[...(aa?[{key:"aa-"+task,bench:task==="ii"?"AA 智能指数":`AA · ${aa.sub}`,unit:aa.elo?"Elo":"分"}]:[]),
       ...(task==="coding"?[{key:"vulcan",bench:"Vulcan 编码 23 题",unit:"% 通过"}]:[]),
-      ...(task==="writing"?[{key:"tonebench",bench:"ToneBench 英文写作",unit:"分"}]:[])];
+      ...(task==="writing"&&!series.some(s=>s.task==="writing")?[{key:"tonebench",bench:"ToneBench 英文写作",unit:"分"}]:[])];
     const rows=fixed.map(f=>series.find(s=>s.key===f.key)||{...f,placeholder:true,points:[]});
     series.filter(s=>!fixed.some(f=>f.key===s.key)).forEach(s=>rows.push(s));
     if(task==="computer_use"&&!rows.length) rows.push({key:"cu",bench:"OSWorld（各厂商协议不同）",unit:"%",placeholder:true,points:[]});
@@ -2331,6 +2424,30 @@
     return general+`<p><b>以 ${esc(a.cat.name)} 的${esc(mpSeriesName(s))}为例：</b>该评测分差 ${fmt(s.spread,2)}${esc(u)}，成本每翻一倍至少要涨 省钱 ${fmt(s.threshold(sweetTolerance.thrifty),2)} / 均衡 ${fmt(s.threshold(sweetTolerance.balanced),2)} / 性能优先 ${fmt(s.threshold(sweetTolerance.performance),2)}${esc(u)}。当前（${esc(tol.label)}）：</p><ol class="mp-steps">${steps}</ol>
       <p class="small">→ 甜蜜点 <b class="ss-effort e-${esc(pick)}">${esc(pick)}</b>。${skipped.length?`${skipped.map(esc).join("、")} 比某个更便宜的档还差或不划算，不在“上凸包”上，先被跳过。`:""}每行只在同一评测内比较；不同评测的分数、单位与费用口径不混算。</p>`;
   }
+  function independentRows(entry) {
+    if(!entry.livebenchSlug) return [];
+    const board=DATA.market_snapshot.boards.find(b=>b.id==="livebench");
+    const live=board.rows.find(r=>r.slug===entry.livebenchSlug), report=entry.vendorReport;
+    const model=mpCat(entry.id).name;
+    return [
+      {model,model_id:entry.id,benchmark:"LiveBench 2.0",basis:"独立评测",effort:live.configuration,
+        score:live.score,unit:"分",...live.suites,cost_usd:live.cost_usd,cost_definition:"每成功任务",
+        task_release:board.release,checked_at:board.checked_at,source_url:board.data_url},
+      ...report.results.map(r=>({model,model_id:entry.id,basis:"厂商自测",...r,published:report.date,
+        checked_at:report.checkedAt,source_url:report.card}))
+    ];
+  }
+  function independentPanel(entry) {
+    const [live,...vendor]=independentRows(entry);
+    if(!live) return "";
+    const report=entry.vendorReport;
+    return `<section class="independent-results"><h4>${esc(live.benchmark)} · 独立评测 · ${esc(live.effort)}</h4>
+      <p><strong>${fixedNum(live.score,1)} 分</strong> · ${money(live.cost_usd)} / 成功任务 · 题集 ${esc(live.task_release)} · 核对 ${esc(live.checked_at)} · ${link(live.source_url,"数据表")}</p>
+      <dl class="suite-values">${Object.entries(suiteNames).map(([key,label])=>`<div><dt>${esc(label)}</dt><dd>${fixedNum(live[key],1)}</dd></div>`).join("")}</dl>
+      <h4>厂商自测 · ${esc(report.date)} · effort 未披露</h4>
+      <div class="table-scroll">${table(["评测","原表分数","框架或子集"],vendor.map(r=>`<tr><th>${esc(r.benchmark)}</th><td>${fmt(r.score,1)}</td><td>${esc(r.harness || r.subset+" · "+r.n+" 题")}</td></tr>`).join(""))}</div>
+      <p class="small">${link(report.card,"官方模型卡")} · ${link(report.source,"自测说明")} · 结果按原表列示，不参加档位推荐。</p></section>`;
+  }
   function renderModelProfile(){
     const host=$("profileGrid"); if(!host||!MP.models.length) return;
     const entry=mpEntry(mpView.model)||MP.models[0]; mpView.model=entry.id;
@@ -2346,17 +2463,18 @@
     const price=finite(cat.input)?`$${fmt(cat.input)} / $${fmt(cat.output)} 每百万 token（输入 / 输出）`:"未提供";
     $("profileHeader").innerHTML=`<div class="mp-head"><div><span class="eyebrow">${esc(cat.vendor)} · ${esc(tier?.label||"")}</span><h3>${link(cat.source,cat.name)}</h3><p class="small muted">${esc(cat.role||"")}${cat.availability_note ? ` · ${esc(cat.availability_note)}` : ""}${cat.lifecycle==="Retired"?" · <strong>已退役</strong>":cat.lifecycle==="Deprecated"?" · <strong>已弃用</strong>":""}</p></div>
       <dl class="mp-facts"><div><dt>原生档位</dt><dd>${a.efforts.listed.length?a.efforts.listed.map(e=>`<span class="mp-chip e-${esc(e)}">${esc(e)}</span>`).join(""):esc(cat.efforts)}${a.efforts.pending.map(e=>`<span class="mp-chip pending" title="待核验">${esc(e)}?</span>`).join("")}</dd></div>
-      <div><dt>官方默认</dt><dd>${esc(cat.default_effort||"未提供")}</dd></div><div><dt>Standard 单价</dt><dd>${price}</dd></div><div><dt>上下文</dt><dd>${finite(cat.context)?fmt(cat.context,0)+" tokens":"未提供"}</dd></div>
-      <div><dt>证据覆盖</dt><dd>${tasksCovered.size} / ${(MP.taskAxis||[]).length} 类任务有实测 · ${multi} 条逐档曲线 · ${single} 个单点</dd></div></dl></div>
+      <div><dt>官方默认</dt><dd>${esc(cat.default_effort||"未提供")}</dd></div><div><dt>${cat.off_peak?"峰时单价":"Standard 单价"}</dt><dd>${price}</dd></div><div><dt>上下文</dt><dd>${finite(cat.context)?fmt(cat.context,0)+" tokens":"未提供"}</dd></div>
+      <div><dt>档位表覆盖</dt><dd>${entry.vendorReport?"独立榜单与厂商自测单列 · 无同协议逐档曲线":`${tasksCovered.size} / ${(MP.taskAxis||[]).length} 类任务有实测 · ${multi} 条逐档曲线 · ${single} 个单点`}</dd></div></dl></div>
       ${entry.provisional?`<p class="mp-note warn" data-mp-provisional><b>暂定</b> ${esc(entry.provisional.note)}</p>`:""}${entry.dataNote?`<p class="mp-note" data-mp-datanote><b>数据说明</b> ${esc(entry.dataNote.note)}</p>`:""}
+      ${independentPanel(entry)}
       ${entry.effortDiscrepancy?`<p class="mp-note warn">档位待核验：${esc(entry.effortDiscrepancy.note)} ${entry.effortDiscrepancy.sources.map((u,i)=>link(u,"来源"+(i+1))).join(" · ")}</p>`:""}
       ${fallback?`<p class="mp-note">AA 逐档记录标有 Default Fallback 或回退配置，回退比例未披露；分差是点估计。</p>`:""}
-      ${!multi?`<p class="mp-note warn">这款模型没有任何一项逐档曲线，下表只能显示单点或空白；选档主要依赖官方默认与经验证据，不补造曲线。</p>`:""}
+      ${!multi&&!entry.vendorReport?`<p class="mp-note warn">这款模型没有任何一项逐档曲线，下表只能显示单点或空白；选档主要依赖官方默认与经验证据，不补造曲线。</p>`:""}
       ${mpVoices(entry.id,null).length?`<div class="mp-voice-box"><h4>社区主流声音</h4>${mpVoiceList(mpVoices(entry.id,null))}</div>`:""}
       <div class="mp-links">${entry.aaRelease&&sweetReleases().some(r=>r.releaseSlug===entry.aaRelease)?`<button class="inline-button" data-mp-jump="overview">在选档速查矩阵中定位 →</button>`:""}${entry.aaRelease&&$("reasoningRelease")&&[...$("reasoningRelease").options].some(o=>o.value===entry.aaRelease)?`<button class="inline-button" data-mp-jump="reasoning">看同模型档位曲线 →</button>`:""}</div>`;
     $("profileHeader").querySelectorAll("[data-mp-jump]").forEach(b=>b.addEventListener("click",()=>{
-      if(b.dataset.mpJump==="overview"){sweetView.model=entry.aaRelease;sweetView.task="ii";showPanel("overview");renderSweetSpot();$("sweetMatrix")?.scrollIntoView({block:"start"});}
-      else {$("reasoningRelease").value=entry.aaRelease;$("reasoningRelease").dispatchEvent(new Event("change"));showPanel("reasoning");$("reasoningCharts")?.scrollIntoView({block:"start"});}
+      if(b.dataset.mpJump==="overview"){sweetView.model=entry.aaRelease;sweetView.task="ii";showPanel("overview");renderSweetSpot();locate($("sweetMatrix"));}
+      else {$("reasoningRelease").value=entry.aaRelease;$("reasoningRelease").dispatchEvent(new Event("change"));showPanel("reasoning");locate($("reasoningCharts"));}
     }));
     // Grid: task rows × effort columns.
     const head=`<tr><th scope="col">任务 · 评测</th>${a.cols.map(e=>`<th scope="col" class="mp-col"><b class="ss-effort e-${esc(e)}">${esc(mpEffortLabel(e))}</b>${e===cat.default_effort?'<span class="mp-tag def">默认</span>':""}${a.efforts.pending.includes(e)?'<span class="mp-tag pend">待核验</span>':""}${!a.efforts.listed.includes(e)&&!a.efforts.pending.includes(e)?'<span class="mp-tag">目录未列</span>':""}${(()=>{const c=configPit(e);return c?`<span class="mp-pit k-${c.kind}" data-mp-config-pit="${c.kind}" title="${esc(`${mpPitMeta[c.kind].label}：可换 ${mpCat(c.alt.id).name} ${c.f}`)}"${showPits?"":" hidden"}>${esc(mpPitMeta[c.kind].short)}</span>`:"";})()}</th>`).join("")}</tr>`;
@@ -2385,11 +2503,12 @@
     host.querySelectorAll("tr[data-mp-task]").forEach(tr=>tr.addEventListener("click",ev=>{
       const cell=ev.target.closest("td[data-mp-effort]");
       mpView.task=tr.dataset.mpTask;
-      if(cell){mpAltView.effort=cell.dataset.mpEffort;renderModelProfile();$("profileAltCard")?.scrollIntoView({block:"nearest"});return;}
-      renderModelProfile();$("profileCard-"+mpView.task)?.scrollIntoView({block:"nearest"});}));
+      if(cell){mpAltView.effort=cell.dataset.mpEffort;renderModelProfile();locate($("profileAltCard"));return;}
+      renderModelProfile();locate($("profileCard-"+mpView.task));}));
     $("profileRule").innerHTML=mpExplain(a,tol);
     renderProfileScenarios(entry,pits);
-    renderProfilePhases(a);
+    $("profilePhaseCard").hidden=!!entry.vendorReport && !entry.guidanceId;
+    if(!$("profilePhaseCard").hidden) renderProfilePhases(a);
     renderProfileAlternatives(a);
     // Pitfall guide.
     $("profilePitfallsCard").hidden=!showPits;
@@ -2428,17 +2547,19 @@
     $("profileEvidence").innerHTML=wide.length?`<h4>适用于全部任务的证据</h4><ul>${wide.map(x=>`<li><span class="evidence-badge">${esc(x.kind)}</span>${esc(x.statement)} <b>动作：</b>${esc(x.action)} ${link(x.url,"来源")}<span class="task-detail">${x.verification==="search-summary"?"检索摘要，原页未直接打开":""} · ${esc(x.checkedAt)}</span></li>`).join("")}</ul>`:`<p class="small muted">暂无适用于全部任务的补充证据。</p>`;
   }
   function mpExportRows(){
-    const a=mpAnalyse(mpEntry(mpView.model)), out=[], pits=mpPitfalls(a.entry);
+    const a=mpAnalyse(mpEntry(mpView.model)), out=independentRows(a.entry), pits=mpPitfalls(a.entry);
     a.series.forEach(s=>s.points.forEach(p=>out.push({model:a.cat.name,model_id:a.entry.id,task:(MP.taskAxis.find(t=>t.id===s.task)||{}).label,benchmark:s.bench,effort:p.effort,
       native_supported:a.efforts.listed.includes(p.effort)?"是":a.efforts.pending.includes(p.effort)?"待核验":"目录未列",official_default:p.effort===a.cat.default_effort,
       score:p.score,unit:s.unit,cost_usd:p.cost,cost_definition:s.costLabel,fallback:p.fallback,
+      ...(s.checkedAt?{checked_at:s.checkedAt,aa_version:DATA.aa_release_series.version}:{}),
+      ...(s.key.startsWith("tonebench-")?{elo:p.elo,elo_ci:p.eloCI,checked_at:MP.writingUpdate.checkedAt,generated_at:MP.writingUpdate.generatedAt}:{}),
       knee_thrifty:s.res.thrifty?.pick.effort,knee_balanced:s.res.balanced?.pick.effort,knee_performance:s.res.performance?.pick.effort,
       start_effort:mpStart(a,s.task)?.effort,start_basis:mpStart(a,s.task)?.kind,
       pitfalls:pits.filter(x=>x.config?x.effort===p.effort:x.s.key===s.key&&x.p===p).map(x=>mpPitMeta[x.kind].label+(x.config?`→${mpCat(x.alt.id).name} ${x.f}`:"")).join("；"),source_url:p.url||s.url})));
     return out;
   }
   if($("profileModel")){
-    const vendors=["Anthropic","OpenAI","Google","Meta","xAI"];
+    const vendors=["Anthropic","OpenAI","Google","Meta","xAI","DeepSeek"];
     $("profileModel").innerHTML=vendors.map(v=>`<optgroup label="${v}">${MP.models.filter(m=>mpCat(m.id)?.vendor===v).map(m=>{const c=mpCat(m.id),t=(MP.tiers||[]).find(x=>x.id===m.tier);return `<option value="${esc(m.id)}">${esc(c.name)} · ${esc(t?.label||"")}${m.provisional?" · 占位":""}${c.lifecycle==="Retired"?" · 已退役":c.lifecycle==="Deprecated"?" · 已弃用":""}</option>`;}).join("")}</optgroup>`).join("");
     const setModel=id=>{mpView.model=id;mpView.task=null;mpAltView.effort=null;renderModelProfile();if(!$("profiles").hidden)history.replaceState(null,"","#profiles?m="+encodeURIComponent(id));};
     $("profileModel").addEventListener("change",e=>setModel(e.target.value));
@@ -2446,9 +2567,9 @@
     $("profilePitfalls").addEventListener("change",renderModelProfile);
     $("profileAltEffort").addEventListener("change",e=>{mpAltView.effort=e.target.value;renderModelProfile();});
     $("profileAltScope").addEventListener("change",e=>{mpAltView.scope=e.target.value;renderModelProfile();});
-    $("profileQuick").innerHTML=MP.models.filter(m=>m.tier==="main"||m.provisional).map(m=>`<button type="button" class="pill-btn" data-mp-quick="${esc(m.id)}">${esc(mpCat(m.id).short||mpCat(m.id).name)}</button>`).join("");
+    $("profileQuick").innerHTML=MP.models.filter(m=>m.tier==="main"||m.provisional||m.livebenchSlug).map(m=>`<button type="button" class="pill-btn" data-mp-quick="${esc(m.id)}">${esc(mpCat(m.id).short||mpCat(m.id).name)}</button>`).join("");
     $("profileQuick").querySelectorAll("[data-mp-quick]").forEach(b=>b.addEventListener("click",()=>{$("profileModel").value=b.dataset.mpQuick;setModel(b.dataset.mpQuick);}));
-    $("exportProfile").addEventListener("click",()=>exportCSV(mpExportRows(),`模型档案-${mpView.model}-${MP.checkedAt}.csv`));
+    $("exportProfile").addEventListener("click",()=>exportCSV(mpExportRows(),`模型档案-${mpView.model}-${mpEntry(mpView.model).dataNote?.updatedAt||MP.checkedAt}.csv`));
   }
 
   // BEGIN MARKET_MATH
@@ -2456,9 +2577,10 @@
     return finite(model.tier_threshold) && (model.tier_inclusive ? input >= model.tier_threshold : input > model.tier_threshold);
   }
   function marketRows(board, query, vendor, sort) {
-    const needle = query.trim().toLocaleLowerCase();
+    const normalize = s => s.toLocaleLowerCase().replace(/[‐‑–—_\s-]+/g,"");
+    const needle = normalize(query.trim());
     return board.rows.filter(row => (vendor === "all" || row.vendor === vendor) &&
-      `${row.model} ${row.vendor} ${row.configuration}`.toLocaleLowerCase().includes(needle))
+      [row.model,row.vendor,row.configuration,row.slug||"",`${row.model} ${row.configuration}`].some(v=>normalize(v).includes(needle)))
       .slice().sort((a,b) => {
         if (sort === "cost") {
           if (finite(a.cost_usd) !== finite(b.cost_usd)) return finite(a.cost_usd) ? -1 : 1;
@@ -2471,6 +2593,8 @@
   function marketExportRows(board, rows) {
     return rows.map(row => ({...row, source:board.name, metric:board.metric, unit:board.unit,
       version:board.version, cost_basis:board.cost_basis, source_updated_at:board.source_updated_at,
+      ...(board.release?{task_release:board.release,page_date:board.page_date,...row.suites}:{}),
+      ...(board.data_url?{data_url:board.data_url}:{}),
       checked_at:row.checked_at || board.checked_at, source_url:row.source_url || board.source_url}));
   }
   // END MARKET_MATH
@@ -2503,16 +2627,45 @@
   const currentMarketRows = () => marketRows(currentMarketBoard(), $("marketSearch").value, $("marketVendor").value, $("marketSort").value);
   const marketNum = (board, value, digits) => board.fixed_precision ? fixedNum(value, board.precision) : fmt(value, digits);
   const marketScore = (board, row) => `${marketNum(board,row.score,board.precision)}${finite(row.interval) ? ` <small>±${marketNum(board,row.interval,2)}</small>` : ""}<span class="score-unit">${esc(board.unit)}</span>`;
+  const suiteNames={long_agentic:"长程代理",reasoning:"推理",coding:"编程",browser:"浏览器",data_analysis:"数据分析",research:"研究",design:"设计"};
+  function marketDetails(row) {
+    const items=[];
+    if(row.suites) {
+      for(const [k,v] of Object.entries(row.suites)) items.push([suiteNames[k],fixedNum(v,1)]);
+    }
+    for(const [k,v] of Object.entries(row.subsets||{})) items.push([k,`${fmt(v.score)} · #${v.rank} · ${fmt(v.sessions??v.votes,0)}${v.sessions?" 场":" 票"}`]);
+    if(finite(row.ips)) items.push(["旧口径 IPS",fmt(row.ips,5)],["IPS 会话",fmt(row.ips_sessions,0)],["表扬 / 抱怨",fmt(row.praise,4)]);
+    if(row.evals) for(const [k,v] of Object.entries(row.evals))
+      items.push([k,!finite(v)?"未收录":k.includes("Elo")?fmt(v):fmt(v*100,2)+"%"]);
+    if(!items.length) return "";
+    return `<details class="market-breakdown"><summary>${row.suites?"七项得分":row.evals?"评测分项":"分项与样本"}</summary><dl>${items.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></details>`;
+  }
+  function marketEmpty(board) {
+    const query=$("marketSearch").value.trim();
+    const filtered=marketRows(board,query,"all","score").length>0;
+    const astra=/6[.\s-]?3/i.test(query);
+    const flash=/1214/i.test(query);
+    const note=(astra||flash) && market.changes.find(c=>c.boards?.includes(board.id) && (flash?c.id==="flash-1214":c.id!=="flash-1214"));
+    const snapshot=board.source_updated_at?`原榜 ${board.source_updated_at}`:board.release?`题集 ${board.release}`:"原榜更新日未披露";
+    const reason=filtered?"其他厂商有匹配项，请重置厂商筛选。":
+      flash?"当前快照未收录匹配的 DeepSeek 配置。1214 已在 LiveBench 单列，不能沿用 1017 成绩。":
+      astra&&board.id==="arena"?"Text 榜早于 GPT-6.3 Astra 发布，当前快照未收录该版本。":
+      astra&&board.id==="scale"?"本次核验的六张 Scale 专项榜均未收录 GPT-6.3 Astra。":
+      "这份快照的选录中未找到匹配项。原榜可能已更新，缺项不代表零分。";
+    return `<div class="market-empty"><b>没有匹配的模型</b><p>${esc(snapshot)} · 快照核验 ${esc(board.refreshed_at||board.checked_at)}</p><p>${reason}</p>
+      ${note?`<button class="text-button" data-note="${esc(note.id)}">${esc(note.date.slice(5))} 更新 · ${esc(note.title)} ↗</button>`:""}
+      ${link(board.source_url,"查看原榜 ↗")}</div>`;
+  }
   function renderMarket() {
     const board = currentMarketBoard(), rows = currentMarketRows();
     const visible = marketState.expanded ? rows : rows.slice(0,8);
     const maxScore = Math.max(...board.rows.map(row => row.score).filter(finite),1);
     $("boardButtons").querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.board === board.id)));
     $("boardTitle").textContent = board.metric;
-    $("boardMeta").textContent = `${board.version} · 来源更新 ${board.source_updated_at || "未披露"} · 核验 ${board.checked_at}`;
+    $("boardMeta").textContent = `${board.version} · ${board.page_date?"页头 "+board.page_date:"来源更新 "+(board.source_updated_at || "未披露")} · ${board.refreshed_at?"基线 "+board.checked_at+" · 增量 "+board.refreshed_at:"核验 "+board.checked_at}`;
     $("boardSource").href = board.source_url;
     $("boardNote").textContent = board.note;
-    $("boardSelection").textContent = board.selection;
+    $("boardSelection").innerHTML = esc(board.selection)+(board.data_url?" "+link(board.data_url,"原始数据 ↗"):"");
     $("boardCostBasis").textContent = board.cost_basis;
     const method = board.methodology;
     $("boardMethod").hidden = !method;
@@ -2522,8 +2675,9 @@
     const costHeader = board.cost_label ? `${esc(board.cost_label)}<small>USD / ${board.id === "livebench" ? "成功任务" : "任务"}</small>` : "费用<small>本视图未提供</small>";
     $("marketTable").innerHTML = rows.length ? `<table class="market-table"><caption class="sr">${esc(board.name)} · ${esc(board.metric)} · 当前选录，非跨站总榜</caption><thead><tr><th scope="col">序号</th><th scope="col">模型 / 测试配置</th><th scope="col">${esc(board.id === "openrouter" ? "用量" : "得分")}</th><th scope="col">${costHeader}</th><th scope="col">${esc(board.extra_label)}</th></tr></thead><tbody>${visible.map((row,i) => {
       const extra = row[board.extra_key];
-      return `<tr><td class="row-number">${String(i+1).padStart(2,"0")}</td><th scope="row"><span class="market-model">${esc(row.model)}</span><span class="market-config">${esc(row.vendor)} <span aria-hidden="true">/</span> ${esc(row.configuration)}${row.source_rank ? ` · 来源 #${row.source_rank}` : ""}${row.source_url ? ` · ${link(row.source_url,"发布页来源")}` : ""}</span></th><td class="market-score" data-label="${esc(board.id === "openrouter" ? "用量" : "得分")}"><b>${marketScore(board,row)}</b><span class="score-track" aria-hidden="true"><span style="width:${Math.max(0,Math.min(100,100*row.score/maxScore))}%"></span></span></td><td class="market-cost" data-label="${esc(board.cost_label || "费用")}">${finite(row.cost_usd) ? money(row.cost_usd) : '<span class="missing-value">—<span class="sr">未提供</span></span>'}</td><td class="market-extra" data-label="${esc(board.extra_label)}">${typeof extra === "string" ? esc(extra) : finite(extra) ? marketNum(board,extra,2) : "—"}${extra != null && board.extra_unit ? `<small>${esc(board.extra_unit)}</small>` : ""}</td></tr>`;
-    }).join("")}</tbody></table>` : '<div class="market-empty"><b>没有匹配的模型</b><p>试试模型简称，或重置筛选查看本次选录。</p></div>';
+      return `<tr><td class="row-number">${String(i+1).padStart(2,"0")}</td><th scope="row"><span class="market-model">${esc(row.model)}</span><span class="market-config">${esc(row.vendor)} <span aria-hidden="true">/</span> ${esc(row.configuration)}${row.source_rank ? ` · 来源 #${row.source_rank}` : ""}${row.source_order?` · 原表 #${row.source_order}`:""}${row.checked_at?` · ${esc(row.checked_at)}`:""}${row.source_url ? ` · ${link(row.source_url,"发布页来源")}` : ""}</span>${marketDetails(row)}</th><td class="market-score" data-label="${esc(board.id === "openrouter" ? "用量" : "得分")}"><b>${board.id==="livebench"?fixedNum(row.score,1)+" 分":marketScore(board,row)}</b>${board.id==="aa5"&&row.score_exact!==row.score?`<small class="market-config">原值 ${fixedNum(row.score_exact,2)}</small>`:""}<span class="score-track" aria-hidden="true"><span style="width:${Math.max(0,Math.min(100,100*row.score/maxScore))}%"></span></span></td><td class="market-cost" data-label="${esc(board.cost_label || "费用")}">${finite(row.cost_usd) ? board.id==="livebench"?"$"+fixedNum(row.cost_usd,3):money(row.cost_usd) : '<span class="missing-value">—<span class="sr">未提供</span></span>'}</td><td class="market-extra" data-label="${esc(board.extra_label)}">${typeof extra === "string" ? esc(extra) : finite(extra) ? marketNum(board,extra,2) : "—"}${extra != null && board.extra_unit ? `<small>${esc(board.extra_unit)}</small>` : ""}</td></tr>`;
+    }).join("")}</tbody></table>` : marketEmpty(board);
+    $("marketTable").querySelector("[data-note]")?.addEventListener("click",e=>locate($("note-"+e.currentTarget.dataset.note)));
     $("marketCount").textContent = `显示 ${visible.length} / ${rows.length} 项 · 本榜选录 ${board.rows.length} 项`;
     $("marketMore").hidden = rows.length <= 8;
     $("marketMore").textContent = marketState.expanded ? "收起列表 ↑" : `显示全部 ${rows.length} 项 ↓`;
@@ -2534,7 +2688,7 @@
   function renderCrossSource() {
     const cs = market.cross_source;
     if (!cs) { $("crossSource").hidden = true; return; }
-    const unit = (col, v) => col.id === "arena_agent" ? fixedNum(v,3) : col.id === "openrouter" ? `${fmt(v,2)}T` : col.id === "aa5" ? fmt(v,1) : fmt(v, v < 100 ? 1 : 0);
+    const unit = (col, v) => col.id === "arena_agent" ? fmt(v,0) : col.id === "openrouter" ? `${fmt(v,2)}T` : col.id === "aa5" ? fmt(v,1) : fmt(v, v < 100 ? 1 : 0);
     const tier = r => r <= 3 ? "top" : r <= 7 ? "mid" : "low";
     const head = `<tr><th scope="col">模型</th>${cs.columns.map(c => `<th scope="col"><button type="button" class="cross-col" data-cross-board="${esc(c.id)}">${esc(c.label)}<small>${esc(c.group)} · ${c.covered} 款</small></button></th>`).join("")}<th scope="col">名次跨度</th></tr>`;
     const body = cs.models.map(m => `<tr><th scope="row"><span class="market-model">${esc(m.model)}</span>${m.open_weights ? '<span class="market-config">开放权重</span>' : ""}</th>${cs.columns.map(c => {
@@ -2545,7 +2699,7 @@
     $("crossTable").innerHTML = `<table class="cross-table"><caption class="sr">同一批模型在各来源中的名次</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
     $("crossNote").textContent = cs.note;
     $("crossTable").querySelectorAll("[data-cross-board]").forEach(b => b.addEventListener("click", () => {
-      selectMarketBoard(b.dataset.crossBoard); $("latestBenchmarks").scrollIntoView({block:"start"});
+      selectMarketBoard(b.dataset.crossBoard); locate($("boardExplorer"));
     }));
   }
   function selectMarketBoard(id) {
@@ -2560,8 +2714,8 @@
     renderMarket();
   }
   function renderMarketIntro() {
-    $("snapshotDate").textContent = market.reviewed_at;
-    $("reviewDate").textContent = `${market.reviewed_at} 核验`;
+    $("snapshotDate").textContent = market.boards_checked_at || market.reviewed_at;
+    $("reviewDate").textContent = `${market.boards_checked_at || market.reviewed_at} 核验`;
     const updatedAt = market.updates_reviewed_at || market.reviewed_at;
     $("footerDate").textContent = updatedAt;
     $("heroNewsText").textContent = market.changes[0]?.title || "查看本期更新";
@@ -2573,14 +2727,14 @@
     }).join("");
     $("heroSignals").querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
       showPanel("overview"); $("marketSearch").value=""; $("marketVendor").value="all"; $("marketSort").value="score";
-      selectMarketBoard(button.dataset.marketBoard); $("latestBenchmarks").scrollIntoView({block:"start"});
+      selectMarketBoard(button.dataset.marketBoard); locate($("boardExplorer"));
     }));
     $("boardButtons").innerHTML = market.boards.map(board => `<button data-board="${esc(board.id)}" aria-pressed="false">${esc(board.short)}</button>`).join("");
     $("boardButtons").querySelectorAll("button").forEach(button => button.addEventListener("click", () => selectMarketBoard(button.dataset.board)));
     $("marketUpdates").innerHTML = market.changes.map((change,i) => {
       const sources = (change.sources || []).map(s => link(s.url, s.label)).join(" · ");
       const dated = change.date ? `<time class="update-date" datetime="${esc(change.date)}">${esc(change.date.slice(5))}</time> ` : "";
-      return `<div class="research-update"><span class="update-index">${String(i+1).padStart(2,"0")}</span><div><h4>${dated}${esc(change.title)}</h4><p>${esc(change.body)}</p>${sources ? `<p class="small">${sources}</p>` : ""}</div></div>`;
+      return `<div class="research-update" id="note-${esc(change.id||i)}"><span class="update-index">${String(i+1).padStart(2,"0")}</span><div><h4>${dated}${esc(change.title)}</h4><p>${esc(change.body)}</p>${sources ? `<p class="small">${sources}</p>` : ""}</div></div>`;
     }).join("");
     const events = DATA.models.flatMap(model => {
       const items=[];
@@ -2605,8 +2759,8 @@
   ["marketVendor","marketSort"].forEach(id => $(id).addEventListener("change", () => {marketState.expanded=false;renderMarket();}));
   $("marketMore").addEventListener("click", () => {marketState.expanded=!marketState.expanded;renderMarket();});
   $("marketReset").addEventListener("click", () => {$("marketSearch").value="";$("marketVendor").value="all";$("marketSort").value="score";marketState.expanded=false;renderMarket();});
-  $("exportMarket").addEventListener("click", () => exportCSV(marketExportRows(currentMarketBoard(),currentMarketRows()),`模型观测-${marketState.board}-${market.reviewed_at}.csv`));
-  document.querySelectorAll("[data-scroll]").forEach(button => button.addEventListener("click", () => {showPanel("overview");$(button.dataset.scroll)?.scrollIntoView({block:"start"});}));
+  $("exportMarket").addEventListener("click", () => exportCSV(marketExportRows(currentMarketBoard(),currentMarketRows()),`模型观测-${marketState.board}-${market.boards_checked_at || market.reviewed_at}.csv`));
+  document.querySelectorAll("[data-scroll]").forEach(button => button.addEventListener("click", () => {showPanel("overview");locate($(button.dataset.scroll==="latestBenchmarks"?"boardExplorer":button.dataset.scroll));}));
   // Three-lab flagship comparison. Third-party and vendor-reported numbers are separate views and never mixed.
   function renderFlagship() {
     const fc = DATA.flagship_compare;
@@ -2647,7 +2801,7 @@
     const releases=DATA.aa_v5.aa_release_series.releases;
     const variants=releases.flatMap(r=>r.variants.map(v=>({...v, release:r})));
     const top=Math.max(...board.rows.map(r=>r.score_exact).filter(finite));
-    const reviewed=Date.parse(market.reviewed_at);
+    const reviewed=Date.parse(market.updates_reviewed_at || market.reviewed_at);
     // "New" means released within the week before this edition's review date.
     const freshDate=date=>{const t=Date.parse(date||"");return finite(t)&&reviewed-t>=0&&reviewed-t<=7*864e5?date.slice(5):null;};
     const taskCost=v=>!finite(v)?"费用未公布":"$"+(v>=1?v.toFixed(2):v.toPrecision(3));
