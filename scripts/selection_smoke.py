@@ -52,7 +52,7 @@ def check_selection(page, data, output):
     page.select_option('#adviceModel','gpt-6-astra')
     expect(page.locator('#adviceDetail')).to_contain_text('未核验官方默认或最佳档位')
     page.select_option('#adviceModel','claude-opus-5')
-    expect(page.locator('#adviceDetail')).to_contain_text('暂无版本级建议')
+    expect(page.locator('#adviceNotice')).to_contain_text('暂无版本级档位建议')
     expect(page.locator('#adviceDetail a')).to_have_count(0)
     expect(page.locator('#adviceMatrix [aria-pressed="true"]')).to_have_count(0)
     page.select_option('#adviceModel','gpt-6-1-sol')

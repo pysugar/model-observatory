@@ -43,7 +43,9 @@ class ReleaseTests(unittest.TestCase):
         publish.build(other)
         self.assertEqual({p.name: p.read_bytes() for p in self.base.iterdir()}, {p.name: p.read_bytes() for p in other.iterdir()})
         result = publish.check(other)
-        self.assertEqual((result["rows"], result["models"]), (169, 37))
+        self.assertEqual((result["rows"], result["models"]), (169, 38))
+        models = json.loads((other / "report-data.json").read_text())["models"]
+        self.assertEqual([m["id"] for m in models if m["vendor"] == "DeepSeek"], ["deepseek-v4.1-flash-1214"])
 
     def test_unknown_files_and_symlinks_are_rejected(self):
         (self.site / "secret.txt").write_text("not for publication")

@@ -1,0 +1,251 @@
+{
+  "checked_at": "2026-12-15",
+  "scope": "按原始数据替换旧整数、转述与档位待核记录。 新增 Flash 1214 独立版本，外部单榜和厂商结果分开。",
+  "models": [
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "tier": "open",
+      "line": "deepseek-flash",
+      "aaRelease": null,
+      "guidanceId": null,
+      "cuIds": [],
+      "dataNote": {
+        "since": "2026-12-15",
+        "updatedAt": "2026-12-15",
+        "note": "LiveBench 仅 max 有本期独立成绩。厂商自测未指定 effort。尚无本版本同协议逐档数据，未沿用 1017 的 AA 指数、行业分项或档位建议。"
+      },
+      "livebenchSlug": "deepseek-v4.1-flash-1214",
+      "vendorReport": {
+        "source": "https://api-docs.deepseek.com/updates",
+        "card": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+        "date": "2026-12-14",
+        "checkedAt": "2026-12-15",
+        "version": "1214",
+        "results": [
+          {
+            "benchmark": "Terminal-Bench 4.1",
+            "score": 61.1,
+            "effort": null,
+            "harness": "Claude Code",
+            "subset": null,
+            "n": null
+          },
+          {
+            "benchmark": "Terminal-Bench Science 0.1",
+            "score": 46.5,
+            "effort": null,
+            "harness": "Claude Code",
+            "subset": null,
+            "n": null
+          },
+          {
+            "benchmark": "SWE-sweep",
+            "score": 13.1,
+            "effort": null,
+            "harness": "Claude Code",
+            "subset": null,
+            "n": null
+          },
+          {
+            "benchmark": "OSWorld V2.1",
+            "score": 83.3,
+            "effort": null,
+            "harness": null,
+            "subset": "官方离线子集",
+            "n": 82
+          },
+          {
+            "benchmark": "THU-ResearchMath",
+            "score": 65.7,
+            "effort": null,
+            "harness": null,
+            "subset": "清华大学私有题集",
+            "n": 65
+          }
+        ]
+      }
+    }
+  ],
+  "supersedes": [
+    "astra63-aa-integer",
+    "astra63-aa-max-evals",
+    "astra63-aa-effort-speed",
+    "astra63-aa-effort-cost",
+    "astra63-arena-agent",
+    "astra63-arena-webdev",
+    "astra63-livebench",
+    "astra63-vals-model-page"
+  ],
+  "data_notes": {
+    "gpt-6.3-astra": "12-15 核验。AA v5 五档覆盖七类任务，12-14 ToneBench 补充写作的 medium 和 max。电脑操作缺少同协议成绩。医疗行业指数仅 max 已公布。"
+  },
+  "evidence": [
+    {
+      "id": "astra63-aa-precise",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "ii",
+        "complex",
+        "coding",
+        "knowledge"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.0.2 五档均有九项分数。high 61.05 / $1.951，xhigh 62.17 / $2.7371，max 64.03 / $6.1309。",
+      "action": "先比较同一任务的分差、成本和等待时间。persistent 没有固定 effort。",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "astra63-agent-index",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "agentic"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "12-12 的 Agent Arena Index 排第 2，max 1385 ±41，共 3,449 场，P50 为 $4.00/任务。",
+      "action": "区间重叠时谨慎判断领先幅度。IPS 使用另一组会话。",
+      "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "astra63-webdev-index",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "12-13 WebDev 原榜，max 1951.28 ±21.81，1,576 票，第 1。HTML 与 React 子榜也排第 1。",
+      "action": "只反映网页偏好，暂缺同榜其他档位。",
+      "url": "https://arena.ai/leaderboard/code/webdev",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "astra63-live-max",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 2.0（11-06 题集）max 第 2，85.0 分，$2.757/成功任务。长程代理 74.4、推理 90.1、编程 89.1、浏览 96.6、数据分析 82.9、研究 86.8、设计 84.3。",
+      "action": "浏览器分项不可替代 OSWorld 离线成绩。",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "astra63-writing",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "writing"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "12-14 ToneBench 只测 medium 和 max，Writing Score 分别为 85.26 与 85.62。Writing Elo 为 2230.5 与 2216.8，两者区间重叠。",
+      "action": "以原始 JSON 的同一批次比较。每篇约 $0.231 与 $0.705，未测中间档。",
+      "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "astra63-tb41",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Terminal-Bench 4.1 原榜 12-11 条目，Codex + max 第 2，225/330 次通过，68.18% ±2.1 个百分点。",
+      "action": "评测框架和样本可能不同，保留 AA、Vals、厂商发布表各自的结果。",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15",
+      "result": {
+        "date": "2026-12-11",
+        "harness": "Codex",
+        "effort": "max",
+        "rank": 2,
+        "score_pct": 68.18,
+        "ci95_pp": 2.1,
+        "successes": 225,
+        "trials": 330
+      }
+    },
+    {
+      "id": "astra63-vals-current",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals Index 71.74% ±1.13（第 1/32），Science 73.83%（第 1/33），Finance 62.32%（第 10/52），Legal 75.46%（第 8/41）。",
+      "action": "模型页默认 max，具体基准可另设配置。不同分榜分别比较。",
+      "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15",
+      "result": {
+        "default_effort": "max",
+        "index": 71.74,
+        "science": 73.83,
+        "finance": 62.32,
+        "legal": 75.46,
+        "terminal_bench_41": 71.72,
+        "terminal_bench_science": 81.43,
+        "swe_multimodal": 43.13
+      }
+    },
+    {
+      "id": "flash-1214-dslog",
+      "modelIds": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "tasks": [
+        "coding",
+        "computer_use",
+        "complex"
+      ],
+      "kind": "厂商自测",
+      "statement": "12-14 发布表中，三项编码代理测试使用 Claude Code。OSWorld V2.1 采用官方离线 82 题。",
+      "action": "未披露 effort，不能将这些成绩放入 max 一列。",
+      "url": "https://api-docs.deepseek.com/updates",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    },
+    {
+      "id": "flash-1214-table",
+      "modelIds": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 2.0 的 1214 独立行已标注 max。题集日期为 11-06。",
+      "action": "仅在同协议内查看分数。厂商自测与 LiveBench 的任务和费用分开。",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "open",
+      "label": "开放权重 · 版本观察",
+      "after": "main"
+    }
+  ]
+}

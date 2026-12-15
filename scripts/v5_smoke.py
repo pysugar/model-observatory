@@ -30,10 +30,14 @@ def check_plot_y_bounds(page, selector, top, bottom):
 
 
 def check_cap_benchmarks(page, view):
+    expect(page.locator("#capBumpChart .bump-group")).to_have_count(3)
+    expect(page.locator('#capModelPills [aria-pressed="true"]')).to_have_count(3)
+    page.locator("#capCompare [data-compare-all]").click()
     scope = page.locator("#capIndexScope")
     scope.select_option("all_top")
     selected = "gpt-6-2-astra"
     page.locator(f'[data-cap-model="{selected}"]').click()
+    expect(page.locator('#capModelPills [aria-pressed="true"]')).to_have_count(4)
     page.get_by_role("button", name="基础测试 · 科学与编程").click()
     entries = [e for e in view["aa_capability_indexes"]["entries"] if e["isTopVariant"]]
     measured = view["aa_effort_evals"]["variants"]
@@ -93,6 +97,8 @@ def check_v5_views(page, data, origin, output):
     expect(page.locator("#explorerIntro")).to_contain_text("27 个发布版本、92 个配置")
     expect(page.locator("#charttitle")).to_contain_text("AA v4.3.2（历史）")
     current = [r for r in view["aa_release_series"]["releases"] if r["isTrackedFamily"] and r["isCurrent"]]
+    expect(page.locator("#releaseChart .release-series")).to_have_count(3)
+    page.locator("#releasePills [data-compare-all]").click()
     selected = sum(len(r["variants"]) for r in current)
     for axis, label in (("costPerTask","加权单任务成本"), ("timePerTaskMinutes","每任务耗时"),
                         ("outputTokensPerTask","每任务输出 Token 数")):
@@ -114,7 +120,7 @@ def check_v5_views(page, data, origin, output):
     with page.expect_download() as download:
         page.locator("#exportReleases").click()
     rows = list(csv.DictReader(io.StringIO(Path(download.value.path()).read_text(encoding="utf-8-sig"))))
-    require(all(r["aa_version"] == data["aa_v5"]["version"] and r["aa_snapshot"] == view["aa_release_series"]["snapshot"] and r["source_url"].startswith("https://") for r in rows), "Release export lost version, date or source")
+    require(all(r["aa_version"] == data["aa_v5"]["version"] and r["aa_snapshot"] == ("2026-12-15" if r["release_id"] == "gpt-6-3-astra" else view["aa_release_series"]["snapshot"]) and r["source_url"].startswith("https://") for r in rows), "Release export lost version, date or source")
     full = next(r for r in rows if r["variant_id"] == "muse-wonder-full")
     require(full["cost_per_task_usd"] == "" and "Muse Code" in full["availability_note"], "Missing-cost release export lost availability")
     page.locator('[data-panel="specs"]').click()
@@ -248,8 +254,8 @@ def check_v5_views(page, data, origin, output):
     page.locator('[data-panel="capabilities"]').click()
     expect(page.locator("#capBumpChart")).to_contain_text("AA 智能指数 " + data["aa_v5"]["version"])
     check_cap_benchmarks(page, view)
-    # The chart opens on the complex-problem view and plots only measured points; an integer-only
-    # release such as GPT-6.3 Astra has per-eval scores for max alone, so its other efforts are not drawn.
+    expect(page.locator("#effortScalingChart [data-scale-series]")).to_have_count(3)
+    page.locator("#allScalingModels").click()
     n_measured = sum((v.get("taskScores") or {}).get("complex") is not None
                      for r in view["aa_release_series"]["releases"] if any(v.get("taskScores") for v in r["variants"])
                      for v in r["variants"])
@@ -258,6 +264,7 @@ def check_v5_views(page, data, origin, output):
         page.select_option("#effortScalingTask", task)
         check_plot_y_bounds(page, "#effortScalingChart", 40, 60)
     page.select_option("#effortScalingTask", "complex")
+    page.locator("#resetScalingHighlight").click()
     page.locator("#effortScalingChart").screenshot(path=str(output / "v5-effort-chart.png"))
 
     # Model profiles: AA rows equal the reference; models without v5 data show no AA picks.

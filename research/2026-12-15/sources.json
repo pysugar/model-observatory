@@ -1,0 +1,270 @@
+{
+  "aab": {
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "stamp": "2026-12-15T06:10:36+00:00",
+    "sha256": "9a145412100fbafb4f1424224e2a953a8f3a77b679bd3a0364ef86aae59e0d75"
+  },
+  "agent.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:58+00:00",
+    "sha256": "9b9634efd4186d02b6d6757aae18a86be4b2fa74156ed342c6e9e0d0572161f3"
+  },
+  "agent_bash_recovery_steps.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_bash_recovery_steps/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:58+00:00",
+    "sha256": "07fa4c2c648f685e4f8bf93a54b34fff4cbdacfc12c2d34f77abd9cde3c0191d"
+  },
+  "agent_bash_reliability.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_bash_reliability/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:57+00:00",
+    "sha256": "c436eb7f9bf4bdc608b36706f09500822c47b456dc9a11b7fbb744a120a005b1"
+  },
+  "agent_capability.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_capability/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:58+00:00",
+    "sha256": "8510b73000cea5978457fd8ace5dcee411346692d1bb58d619a6af7d01f60158"
+  },
+  "agent_praise_complaint.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_praise_complaint/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:59+00:00",
+    "sha256": "a7ccaee2996572e0bb1777f96bfff6752cb67402d4f56a07e0f411483d070998"
+  },
+  "agent_steerability.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_steerability/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:59+00:00",
+    "sha256": "b808b7a9d64b451a3d04dc72c10dda8c3d6814790b81720a0d2a683a540526e5"
+  },
+  "agent_task_outcome.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_task_outcome/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:59+00:00",
+    "sha256": "e7ee401ba3f608527f918886082b6f0a03f4671209dad0c6b0f5edbb2ea5449b"
+  },
+  "agent_task_outcome_explicit.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_task_outcome_explicit/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:10:59+00:00",
+    "sha256": "89283e09c7603fac2f40b3733863066ba8883f52557ae68b71c748cf86f78092"
+  },
+  "agent_tool_efficiency.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_tool_efficiency/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:11:00+00:00",
+    "sha256": "f1888ce598f81551aec59f18e4053b77a2eb05b71df13d9574a8ffc4174f539c"
+  },
+  "agent_tool_hallucination.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/agent_tool_hallucination/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:11:01+00:00",
+    "sha256": "340e94935b1d7fdbb62812fea04d120bb06683f4f7d4379b8042e7c8dbca6eb6"
+  },
+  "categories.json": {
+    "url": "https://livebench.ai/data/20261106/categories.json",
+    "stamp": "2026-12-15T06:10:34+00:00",
+    "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+    "modified": "Mon, 14 Dec 2026 20:05:00 GMT"
+  },
+  "cost.csv": {
+    "url": "https://livebench.ai/data/20261106/cost.csv",
+    "stamp": "2026-12-15T06:10:34+00:00",
+    "sha256": "ce532edfec8643d4714ef1b707fd5821be6bc52ee74bf4a76f1e4cb410a236f8",
+    "modified": "Mon, 14 Dec 2026 20:05:00 GMT"
+  },
+  "deepseek": {
+    "url": "https://api-docs.deepseek.com/news/news261214/",
+    "stamp": "2026-12-15T06:29:10+00:00",
+    "sha256": "1a5a4cc06299cd35ee3cfdc415d49e1b2faec909aa2008ce9b3ee71267f9eac7",
+    "modified": "Mon, 14 Dec 2026 16:51:03 GMT"
+  },
+  "dscn": {
+    "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+    "stamp": "2026-12-15T06:29:10+00:00",
+    "sha256": "279734ac6e461227e2ee4c0a4131c864a134cc9367ebd5e8aaedecf89eeec49e",
+    "modified": "Mon, 14 Dec 2026 16:51:22 GMT"
+  },
+  "dseffort": {
+    "url": "https://api-docs.deepseek.com/guides/thinking_mode",
+    "stamp": "2026-12-15T06:29:10+00:00",
+    "sha256": "b6c8a240db942b6bb904bf147c7ef9f5cd0ad88a949c4fbf3cfaa72a6f5355f9",
+    "modified": "Mon, 14 Dec 2026 16:51:10 GMT"
+  },
+  "dslog": {
+    "url": "https://api-docs.deepseek.com/updates",
+    "stamp": "2026-12-15T06:29:10+00:00",
+    "sha256": "41f563e3d6fb8204db7056ccaca70e3984c694d5b555618b93ee38a96549f37a",
+    "modified": "Mon, 14 Dec 2026 16:51:11 GMT"
+  },
+  "dsmodel": {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+    "stamp": "2026-12-15T06:29:11+00:00",
+    "sha256": "7bbd2351cfab0b658fa449b00d7a8c6b776484cf4dcd7cafc08924a972945263"
+  },
+  "dspricing": {
+    "url": "https://api-docs.deepseek.com/quick_start/pricing",
+    "stamp": "2026-12-15T06:29:10+00:00",
+    "sha256": "08489e909c61b5e491a1345644d25ae098ad692e1065df3d407efc2dea6f0856",
+    "modified": "Mon, 14 Dec 2026 16:51:20 GMT"
+  },
+  "ep": {
+    "url": "https://epoch.ai/benchmarks",
+    "stamp": "2026-12-15T06:11:52+00:00",
+    "sha256": "db614f31d3baf2470e3661e99828db788fbdd9669be1f4122926290b0abdaf6a"
+  },
+  "hf": {
+    "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset",
+    "stamp": "2026-12-15T06:10:35+00:00",
+    "sha256": "bf0e909a247c8a1f5f2ad14baf840da02290a698722200c321bd00ffee98444d"
+  },
+  "hfdoc": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/README.md",
+    "stamp": "2026-12-15T06:11:53+00:00",
+    "sha256": "b443346530e294b07f1dfd5c4987dee4dcd4bbfc533d9f5d6b886f00f1aab534"
+  },
+  "live": {
+    "url": "https://livebench.ai/",
+    "stamp": "2026-12-15T06:10:34+00:00",
+    "sha256": "8964da9b3eac8865182d4ae08ff6a539697c9392597404186a7e921133f1e826",
+    "modified": "Mon, 14 Dec 2026 20:05:00 GMT"
+  },
+  "livejs": {
+    "url": "https://livebench.ai/static/js/main.e1431949.js",
+    "stamp": "2026-12-15T06:10:57+00:00",
+    "sha256": "dcc7c5b7341475983d7025f00ae1726685fa4f9fa0ff06d78dace05df747b572",
+    "modified": "Mon, 14 Dec 2026 20:05:00 GMT"
+  },
+  "method": {
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "stamp": "2026-12-15T06:11:53+00:00",
+    "sha256": "4edac99e12775191624ea924b131bb7f784beaa2530e9ecf4e359b06679cb958"
+  },
+  "model": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "stamp": "2026-12-15T06:10:36+00:00",
+    "sha256": "1775e55604fb3f6b0536c89e30c437569be17d1139ba4609c796293ece3084d8"
+  },
+  "oa": {
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "stamp": "2026-12-15T06:10:39+00:00",
+    "sha256": "3008a843d6aeb08d998a75743ca480719592300c4056c45aa05e79e785e7096f"
+  },
+  "openai": {
+    "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "stamp": "2026-12-15T06:10:39+00:00",
+    "sha256": "14b8debec15f54e8fe32cea9445d9551e9e3e9366256b1e266ca3184be88e27d"
+  },
+  "or": {
+    "url": "https://openrouter.ai/rankings",
+    "stamp": "2026-12-15T06:10:39+00:00",
+    "sha256": "ca24a5747194772ad773f12c9d16502936f1d260eed46ac059821bd24477a890"
+  },
+  "osold": {
+    "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
+    "stamp": "2026-12-15T06:18:44+00:00",
+    "sha256": "c8079098592e4deb6b74cfe7badf1540a8f83d230576f84e905483cc5c8a2048"
+  },
+  "scale0": {
+    "url": "https://labs.scale.com/leaderboard/hle-diamond",
+    "stamp": "2026-12-15T06:10:37+00:00",
+    "sha256": "9fd7008b16db63594ba34d1de5092eb13af69ae02e4fa8d7c2ba700ffa7c4a8e"
+  },
+  "scale1": {
+    "url": "https://labs.scale.com/leaderboard/hss",
+    "stamp": "2026-12-15T06:10:37+00:00",
+    "sha256": "d8ae8beb557b8187e640be2707cd20931c46c3fb3408e85143029b220dc71a83"
+  },
+  "scale2": {
+    "url": "https://labs.scale.com/leaderboard/multichallenge?tab=large",
+    "stamp": "2026-12-15T06:10:37+00:00",
+    "sha256": "1f26c60186a9ae02aa86035392a47808939c1a81465763679c901ccfbea43385"
+  },
+  "scale3": {
+    "url": "https://labs.scale.com/leaderboard/rli",
+    "stamp": "2026-12-15T06:10:37+00:00",
+    "sha256": "c7af05c64ceac20e19faf878a149403cd215db98cde9b16c8044f8dfa3ce7416"
+  },
+  "scale4": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+    "stamp": "2026-12-15T06:10:37+00:00",
+    "sha256": "27c1ab947c91c2d793a9f3103595d0f0e4314f1a3a7283c92606d8b8d81b816d"
+  },
+  "scale5": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+    "stamp": "2026-12-15T06:10:38+00:00",
+    "sha256": "ef4800bf985607a94e936ffa52f5fd630c9cffeb8befd5d33cc605e6ea599db7"
+  },
+  "table.csv": {
+    "url": "https://livebench.ai/data/20261106/table.csv",
+    "stamp": "2026-12-15T06:10:34+00:00",
+    "sha256": "fac59a6e40afb43e0b3d42ece648547bdb7ff4e64b415399dba159a7415f4434",
+    "modified": "Mon, 14 Dec 2026 20:05:00 GMT"
+  },
+  "tb": {
+    "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+    "stamp": "2026-12-15T06:11:54+00:00",
+    "sha256": "e1d672c70a804093d6dd4a87d5147e2098131f8c911b22a73a8a8f49ef888446"
+  },
+  "text.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/text/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:11:02+00:00",
+    "sha256": "2d9e2e5c4b9a3a1530d980d6a7cd867fe2409a984eacada50976d5d4b1b59dc6"
+  },
+  "text_factuality.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/text_factuality/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:11:02+00:00",
+    "sha256": "adf7d0ee8a593f34ce07f4d57db71536cbdf6b331fd51d49284b1a0fb6a60274"
+  },
+  "text_style_control.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/text_style_control/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:11:02+00:00",
+    "sha256": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b"
+  },
+  "tone": {
+    "url": "https://benchmark.towardsai.com/compare/family-openai.html",
+    "stamp": "2026-12-15T06:18:30+00:00",
+    "sha256": "267fcf703b553c5f9ed6078cae00d813ca3c42ac348e20e68681a6e9c49e0ff7",
+    "modified": "Tue, 15 Dec 2026 04:18:23 GMT"
+  },
+  "toneindex": {
+    "url": "https://benchmark.towardsai.com/",
+    "stamp": "2026-12-15T06:18:30+00:00",
+    "sha256": "d7910c78132dff4533cdaae74f2c130d852baeb5654eb1124600cbb6f74b2b52",
+    "modified": "Tue, 15 Dec 2026 04:18:27 GMT"
+  },
+  "tonejson": {
+    "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+    "stamp": "2026-12-15T06:18:45+00:00",
+    "sha256": "d7dd599125f3afa49c67869b2c10ce347d56e281c8e403f255f8d683c03774ba",
+    "modified": "Tue, 15 Dec 2026 04:17:27 GMT"
+  },
+  "vals2": {
+    "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+    "stamp": "2026-12-15T06:11:53+00:00",
+    "sha256": "6cb4d259cb8161fdddd0735c754ae60033c95523651305f5b67995d5bf5b3b73",
+    "modified": "Tue, 15 Dec 2026 05:48:47 GMT"
+  },
+  "valsblog": {
+    "url": "https://www.vals.ai/blogs/gpt-6-3-astra-evaluation",
+    "stamp": "2026-12-15T06:18:44+00:00",
+    "sha256": "436e99d766f408bf997b30fe270dc29f35782dcfa61990c72161420191b6ad05",
+    "modified": "Tue, 15 Dec 2026 05:47:18 GMT"
+  },
+  "valsidx": {
+    "url": "https://www.vals.ai/benchmarks/vals_index",
+    "stamp": "2026-12-15T06:18:30+00:00",
+    "sha256": "7a316d3b6a4a69df2edbb1fa87522d9f427e3f4b41f1008b92172658e9f07771",
+    "modified": "Tue, 15 Dec 2026 05:59:19 GMT"
+  },
+  "vold": {
+    "url": "https://vulcanbench.com/benchmarks/swe-v4-opus55-v315.html",
+    "stamp": "2026-12-15T06:18:43+00:00",
+    "sha256": "de433f6f471a748326a3aea6dda657b10f246768241add8de98ce0cdfa00cd8b",
+    "modified": "Tue, 15 Dec 2026 06:18:43 GMT"
+  },
+  "vulcan": {
+    "url": "https://vulcanbench.com/",
+    "stamp": "2026-12-15T06:18:43+00:00",
+    "sha256": "6947e1eea94ba07f79dc567bb40f56fe523596551882bbd72f3002e8b12ea731",
+    "modified": "Mon, 14 Dec 2026 15:07:12 GMT"
+  },
+  "webdev.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/8e9e86d276a5d1c4cce4e28798bf0d486053e2af/webdev/latest-00000-of-00001.parquet",
+    "stamp": "2026-12-15T06:11:01+00:00",
+    "sha256": "9d9be14bc6a982568de640abf48ee749fc5ca863c0e4ff83713185e7a92b8780"
+  }
+}

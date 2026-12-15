@@ -32,7 +32,7 @@
         <p class="lead">从能力到成本，从公开榜单到推理档位。<br>用有来源的数据，找到适合你的模型与配置。</p>
         <div class="hero-ctas"><button class="primary-action" data-scroll="latestBenchmarks">探索最新榜单 <span aria-hidden="true">↗</span></button><button class="secondary-action" data-jump="profiles">按模型查档位 <span aria-hidden="true">→</span></button><button class="secondary-action" data-jump="specs">估算调用预算 <span aria-hidden="true">→</span></button></div>
       </div>
-      <aside class="signal-panel" aria-label="本期榜单观察"><div class="signal-head"><span>本期观察</span><span class="mono" id="reviewDate">{{edition:date}} 核验</span></div><div id="heroSignals"></div><p class="signal-footnote">每个榜单回答不同的问题。分数仅在同一评测内比较。</p></aside>
+      <aside class="signal-panel" aria-label="本期榜单观察"><div class="signal-head"><span>本期观察</span><span class="mono" id="reviewDate">{{edition:updates}} 核验</span></div><div id="heroSignals"></div><p class="signal-footnote">每个榜单回答不同的问题。分数仅在同一评测内比较。</p></aside>
     </div>
     <div class="hero-bottom"><div class="hero-stats" id="heroStats"></div><span class="hero-actions"><button id="toggleNotes" class="text-button" aria-pressed="false">展开口径说明</button><button id="printReport" class="text-button">打印报告 ↗</button></span></div>
   </header>
@@ -50,8 +50,8 @@
 {{static:summary}}
 <section class="panel" id="overview" role="tabpanel" aria-labelledby="tab-overview">
   <section id="latestBenchmarks" class="latest-section" aria-labelledby="latest-heading" data-toc="最新榜单">
-    <div class="section-heading latest-heading"><div><span class="eyebrow">01 / THE MODEL LANDSCAPE</span><h2 id="latest-heading">把分数放回它的评测里。</h2><p>综合能力、人类偏好、真实代理会话、长程任务与调用热度，分别看，再对照看。</p></div><span class="snapshot-label"><span class="status-dot"></span> 本期核验 <span id="snapshotDate">{{edition:date}}</span></span></div>
-    <section class="vendor-overview" id="vendorOverview" aria-labelledby="vendor-heading" data-toc="五厂速览"><h3 id="vendor-heading">五厂速览 · AA v5 最新已测配置</h3><p class="small muted">OpenAI / Anthropic / Google / xAI / Meta；读取于 {{edition:date}}。Meta 仅主流闭源系列；访问受限与缺价分别标注。</p><div id="vendorCoverage" class="vendor-grid"></div></section>
+    <div class="section-heading latest-heading"><div><span class="eyebrow">01 / THE MODEL LANDSCAPE</span><h2 id="latest-heading">把分数放回它的评测里。</h2><p>综合能力、人类偏好、真实代理会话、长程任务与调用热度，分别看，再对照看。</p></div><span class="snapshot-label"><span class="status-dot"></span> 最近核验 <span id="snapshotDate">{{edition:updates}}</span></span></div>
+    <section class="vendor-overview" id="vendorOverview" aria-labelledby="vendor-heading" data-toc="五厂速览"><h3 id="vendor-heading">五厂速览 · AA v5 最新已测配置</h3><p class="small muted">OpenAI / Anthropic / Google / xAI / Meta；{{edition:date}} 基线，6.3 于 12-15 更新。Meta 仅主流闭源系列；访问受限与缺价分别标注。</p><div id="vendorCoverage" class="vendor-grid"></div></section>
     <section class="card flagship-card" id="flagshipCompare" aria-labelledby="flagship-heading" data-toc="三家旗舰">
       <div class="fc-head"><div><span class="eyebrow">FLAGSHIPS</span><h3 id="flagship-heading">三家旗舰对比 · OpenAI / Anthropic / Google</h3><p id="flagshipIntro" class="small muted"></p></div><div id="flagshipViews" class="fc-switch" role="group" aria-label="选择数据口径"></div></div>
       <div id="flagshipModels" class="fc-models"></div>
@@ -60,7 +60,7 @@
       <details class="market-method" id="flagshipTrackerBox"><summary id="flagshipTrackerTitle">各评测站进度</summary><div id="flagshipTracker" class="table-scroll"></div></details>
     </section>
     <div class="latest-layout">
-      <div class="card latest-card">
+      <div class="card latest-card" id="boardExplorer" data-toc="榜单查询">
         <div id="boardButtons" class="board-buttons" role="group" aria-label="选择评测来源"></div>
         <div class="board-description"><div><h3 id="boardTitle"></h3><p id="boardMeta" class="small"></p></div><a id="boardSource" target="_blank" rel="noopener">原始榜单 ↗</a></div>
         <div class="market-toolbar">
@@ -75,7 +75,7 @@
         <details id="boardMethod" class="market-method" hidden><summary>新版计算方式</summary><div id="boardMethodBody"></div></details>
       </div>
       <aside class="research-rail" aria-label="本期更新与价格日历">
-        <article class="rail-card" id="editionUpdates" data-toc="本期更新"><span class="eyebrow">RESEARCH NOTES</span><h3>本期更新</h3><p class="small muted">发布与价格动态核查至 {{edition:updates}}；八张榜单沿用 {{edition:date}} 快照，各自保留来源日期。</p><div id="marketUpdates"></div></article>
+        <article class="rail-card" id="editionUpdates" data-toc="本期更新"><span class="eyebrow">RESEARCH NOTES</span><h3>本期更新</h3><p class="small muted">发布与价格动态核查至 {{edition:updates}}；以 {{edition:date}} 为基线，后续按榜单和型号更新。早期记录保留当日信息。</p><div id="marketUpdates"></div></article>
         <article class="rail-card price-calendar"><span class="eyebrow">PRICE & AVAILABILITY</span><h3>价格与可用性</h3><div id="priceCalendar"></div><button data-jump="specs" class="inline-button">按当前价格估算预算 →</button></article>
       </aside>
     </div>
@@ -121,13 +121,13 @@
     <article><span class="summary-number">03</span><h3>复杂问题解决与前沿推理：升档收益因模型与任务而异</h3><p>在 <strong>Humanity's Last Exam + CritPt</strong> 复杂数理与跨学科推理中：<strong>Opus 5.5（low {{aa:claude-opus-5-5:low:complex:1}}% → medium {{aa:claude-opus-5-5:medium:complex:1}}% → max {{aa:claude-opus-5-5:max:complex:1}}%）</strong>与 <strong>Fable 5.1 xhigh（{{aa:claude-fable-5-1:xhigh:complex:1}}%）</strong>居首；<strong>Sol 6.1 xhigh（{{aa:gpt-6-1-sol:xhigh:complex:1}}% / ${{aa:gpt-6-1-sol:xhigh:costPerTask:2}}）</strong>与 <strong>Astra xhigh（{{aa:gpt-6-astra:xhigh:complex:1}}% / ${{aa:gpt-6-astra:xhigh:costPerTask:2}}）</strong>以更低成本逼近顶尖水平。</p><p class="citation"><a href="https://artificialanalysis.ai/models/comparisons/claude-opus-5-5-vs-gpt-6-1-sol" target="_blank" rel="noopener">AA HLE / CritPt 比较页</a> · <button data-jump="reasoning" class="inline-button">查看同模型升档差分 →</button></p></article>
   </div>
   <div class="summary-grid" data-aa-version="v5">
-    <article><span class="summary-number">01</span><h3>编程与编码代理：Astra 6.2 / Fable 5.2 领跑上限，Neon 与 Sol 6.2 拉开性价比</h3><p>AA 编程均值（Terminal-Bench 4.1 + FrontierCode 2.0）：<strong>GPT-6.2 Astra xhigh（{{aa5:gpt-6-2-astra:xhigh:coding:1}}% / ${{aa5:gpt-6-2-astra:xhigh:costPerTask:2}}）</strong>与 <strong>Fable 5.2 max（{{aa5:claude-fable-5-2:max:coding:1}}% / ${{aa5:claude-fable-5-2:max:costPerTask:2}}）</strong>在本期选录中居前两位。<strong>Gemini 4 Neon</strong> 在 AA Coding Agent Index（Antigravity CLI）达 59（$6.86/任务），Arena Agent 排第 3（紧咬 Opus 5.5 max）；预算敏感日常编码优先比较 <strong>Sol 6.2 medium / high（{{aa5:gpt-6-2-sol:medium:coding:1}}%–{{aa5:gpt-6-2-sol:high:coding:1}}% / ${{aa5:gpt-6-2-sol:medium:costPerTask:2}}–${{aa5:gpt-6-2-sol:high:costPerTask:2}}）</strong>与 <strong>Hydrogen high</strong>。</p><p class="citation"><a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain" target="_blank" rel="noopener">AA Neon 评测分析</a> · <button data-jump="profiles" class="inline-button">查看模型档案 →</button></p></article>
-    <article><span class="summary-number">02</span><h3>知识工作与长程代理：Fable 5.2 领跑 Vals 与 Arena Agent</h3><p>知识与长程交付上限看 <strong>Fable 5.2</strong>（Briefcase max {{aa5:claude-fable-5-2:max:planning:0}} Elo、Arena Agent #1、Scale RLI 41.25%、Vals Index #1 70.06%）。Vals Index 中 Sonnet 5.5 得 69.45%，列第二。Neon 以 69.23% 列第三，每测试 $7.40，低于 Fable 的 $17.94。<strong>Neon xhigh</strong> 在 Briefcase 得 {{aa5:gemini-4-neon:xhigh:planning:0}} Elo。科研代理 Terminal-Bench-Science 由 <strong>Astra 6.2 xhigh（{{aa5:gpt-6-2-astra:xhigh:agentic:1}}%）</strong>领先；高吞吐子代理与路由看 <strong>Muse Ember max（{{aa5:muse-ember:max:intelligenceIndex:1}} 分 / ${{aa5:muse-ember:max:costPerTask:2}}）</strong>。</p><p class="citation"><a href="https://www.vals.ai/benchmarks/vals_index" target="_blank" rel="noopener">Vals Index v2.2</a> · <button data-jump="capabilities" class="inline-button">查看分项能力 →</button></p></article>
-    <article><span class="summary-number">03</span><h3>复杂推理与多模态长文：Neon 的费用与耗时更低，Carbon 已恢复常规价</h3><p>HLE-Diamond 与 CritPt v2 hard 均值：<strong>Fable 5.2 max（{{aa5:claude-fable-5-2:max:complex:1}}%）</strong>、<strong>Astra 6.2 max（{{aa5:gpt-6-2-astra:max:complex:1}}%）</strong>、<strong>Neon xhigh（{{aa5:gemini-4-neon:xhigh:complex:1}}%）</strong>与 <strong>Carbon high（{{aa5:gemini-4-carbon:high:complex:1}}%）</strong>居第一梯队。<strong>Neon high</strong> 的 AA 智能指数 {{aa5:gemini-4-neon:high:intelligenceIndex:1}}、GDP.pdf {{aa5:gemini-4-neon:high:eval/GDP.pdf:1}}%（全窗口平价 $3/$15），每个 AA 加权任务用时 {{aa5:gemini-4-neon:high:timePerTaskMinutes:1}} 分钟，Carbon high 为 {{aa5:gemini-4-carbon:high:timePerTaskMinutes:1}} 分钟。Carbon / Argon 已于 12-01 恢复 $4/$20，预算采用当前常规价。</p><p class="citation"><a href="https://artificialanalysis.ai/zh/models/releases/gemini-4-neon" target="_blank" rel="noopener">AA Neon 逐档来源</a> · <button data-jump="reasoning" class="inline-button">查看升档曲线 →</button></p></article>
+    <article><span class="summary-number">01</span><h3>编码代理要分开看任务得分与每次费用</h3><p>AA 编程均值取 Terminal-Bench 4.1 与 FrontierCode 2.0 两项。<strong>GPT-6.3 Astra max（{{aa5:gpt-6-3-astra:max:coding:1}}% / ${{aa5:gpt-6-3-astra:max:costPerTask:2}}）</strong>、<strong>GPT-6.2 Astra xhigh（{{aa5:gpt-6-2-astra:xhigh:coding:1}}% / ${{aa5:gpt-6-2-astra:xhigh:costPerTask:2}}）</strong>与 <strong>Fable 5.2 max（{{aa5:claude-fable-5-2:max:coding:1}}% / ${{aa5:claude-fable-5-2:max:costPerTask:2}}）</strong>的费用均按 AA 综合任务加权。日常编码也可比较 <strong>Sol 6.2 medium / high（{{aa5:gpt-6-2-sol:medium:coding:1}}%–{{aa5:gpt-6-2-sol:high:coding:1}}% / ${{aa5:gpt-6-2-sol:medium:costPerTask:2}}–${{aa5:gpt-6-2-sol:high:costPerTask:2}}）</strong>与 <strong>Hydrogen high</strong>。</p><p class="citation"><a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain" target="_blank" rel="noopener">AA Neon 评测分析</a> · <button data-jump="profiles" class="inline-button">查看模型档案 →</button></p></article>
+    <article><span class="summary-number">02</span><h3>知识工作与长程代理的榜首各有不同</h3><p>12 月 15 日核对的 Vals Index 中，<strong>GPT-6.3 Astra</strong> 以 71.74% 位列 32 款模型之首。12 月 12 日的 Agent Arena 则由 <strong>Fable 5.2</strong> 领先，Astra 6.3 max 排第二。两者在 AA Briefcase 的 max 档分别为 {{aa5:claude-fable-5-2:max:planning:0}} 和 {{aa5:gpt-6-3-astra:max:planning:0}} Elo。高吞吐子代理与路由看 <strong>Muse Ember max（{{aa5:muse-ember:max:intelligenceIndex:1}} 分 / ${{aa5:muse-ember:max:costPerTask:2}}）</strong>。</p><p class="citation"><a href="https://www.vals.ai/models/openai_gpt-6.3-astra" target="_blank" rel="noopener">Vals 模型页</a> · <button data-jump="capabilities" class="inline-button">查看分项能力 →</button></p></article>
+    <article><span class="summary-number">03</span><h3>复杂推理与多模态长文：Neon 的费用与耗时更低，Carbon 已恢复常规价</h3><p>HLE-Diamond 与 CritPt v2 hard 均值中，<strong>Astra 6.3 max（{{aa5:gpt-6-3-astra:max:complex:1}}%）</strong>、<strong>Fable 5.2 max（{{aa5:claude-fable-5-2:max:complex:1}}%）</strong>、<strong>Astra 6.2 max（{{aa5:gpt-6-2-astra:max:complex:1}}%）</strong>、<strong>Neon xhigh（{{aa5:gemini-4-neon:xhigh:complex:1}}%）</strong>与 <strong>Carbon high（{{aa5:gemini-4-carbon:high:complex:1}}%）</strong>居第一梯队。<strong>Neon high</strong> 的 AA 智能指数 {{aa5:gemini-4-neon:high:intelligenceIndex:1}}、GDP.pdf {{aa5:gemini-4-neon:high:eval/GDP.pdf:1}}%（全窗口平价 $3/$15），每个 AA 加权任务用时 {{aa5:gemini-4-neon:high:timePerTaskMinutes:1}} 分钟，Carbon high 为 {{aa5:gemini-4-carbon:high:timePerTaskMinutes:1}} 分钟。Carbon / Argon 已于 12-01 恢复 $4/$20，预算采用当前常规价。</p><p class="citation"><a href="https://artificialanalysis.ai/zh/models/releases/gemini-4-neon" target="_blank" rel="noopener">AA Neon 逐档来源</a> · <button data-jump="reasoning" class="inline-button">查看升档曲线 →</button></p></article>
   </div>
   <p class="callout">以下数据均来自公开基准快照与官方文档，保留原始指标单位与独立成本口径，不跨站硬折算总分，也不将 API 美元单价换算为各产品的订阅配额。</p>
 
-  <div class="section-heading" id="task-effort-heading"><h2>能力—成本象限：模型 × 档位 × 任务</h2><p><span data-aa-version="v4">2026-10-20 核验：基于 Artificial Analysis v4.3.2 的 10 项底层评测，按本报告任务视图组织，将 Grok、GPT、Gemini、Claude 当前活跃的 11 个模型系列（44 个推理档位配置）置于统一「高能力·低成本优选象限（Most attractive quadrant）」与帕累托前沿坐标系中。</span><span data-aa-version="v5">{{edition:date}} 读取：基于 Artificial Analysis 智能指数 v5 的 9 项评测，按本报告任务视图组织，将五家厂商的 23 个主力与对照模型系列（88 个已测配置，含 12-14 补入的 GPT-6.3 Astra 五档整数分）置于统一「高能力·低成本优选象限（Most attractive quadrant）」与帕累托前沿坐标系中。v5 移除了 SciCode、GDPval-AA 与 AA-LCR，编程、长程代理与文档三个视图已改用 v5 评测，与 v4.3.2 视图不可直接比较。</span></p></div>
+  <div class="section-heading" id="task-effort-heading"><h2>能力—成本象限：模型 × 档位 × 任务</h2><p><span data-aa-version="v4">2026-10-20 核验：基于 Artificial Analysis v4.3.2 的 10 项底层评测，按本报告任务视图组织，将 Grok、GPT、Gemini、Claude 当前活跃的 11 个模型系列（44 个推理档位配置）置于统一「高能力·低成本优选象限（Most attractive quadrant）」与帕累托前沿坐标系中。</span><span data-aa-version="v5">{{edition:date}} 基线，12-15 更新 6.3。基于 Artificial Analysis 智能指数 v5 的 9 项评测，按本报告任务视图组织，将五家厂商的 23 个主力与对照模型系列（88 个已测配置，含 GPT-6.3 Astra 五档原始分数）置于统一「高能力·低成本优选象限（Most attractive quadrant）」与帕累托前沿坐标系中。v5 移除了 SciCode、GDPval-AA 与 AA-LCR，编程、长程代理与文档三个视图已改用 v5 评测，与 v4.3.2 视图不可直接比较。</span></p></div>
 
   <div class="card chart-card aa-style-card" id="taskEffortCard">
     <div class="chart-header">
@@ -167,7 +167,7 @@
             <option value="5">我的预算 ≤ $5 / 任务</option>
           </select>
         </label>
-        <label class="check"><input type="checkbox" id="taskEffortBackdrop" checked>显示其他市场参考模型</label>
+        <label class="check"><input type="checkbox" id="taskEffortBackdrop">显示其他市场参考模型</label>
         <button id="exportTaskEffort">导出当前任务×档位 CSV</button>
       </div>
     </div>
@@ -190,7 +190,7 @@
     <div id="taskEffortDetail" class="detail" aria-live="polite"></div>
   </div>
 
-  <div class="section-heading" id="multi-benchmark-heading"><h2>五大评测网站全景对照</h2><p>11 款型号沿用历史 <a href="https://artificialanalysis.ai/zh" target="_blank" rel="noopener">AA v4.3.2</a> 基线。另外四个平台的数据于 {{edition:date}} 核对，各有自己的榜单日期、档位和单位。<a href="https://labs.scale.com/leaderboard" target="_blank" rel="noopener">Scale SEAL</a> · <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter</a> · <a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench</a> · <a href="https://arena.ai/" target="_blank" rel="noopener">Arena</a></p></div>
+  <div class="section-heading" id="multi-benchmark-heading"><h2>五大评测网站全景对照</h2><p>11 款型号沿用历史 <a href="https://artificialanalysis.ai/zh" target="_blank" rel="noopener">AA v4.3.2</a> 基线。其他平台按榜单注明日期、档位和单位，12-15 增量见榜单查询。<a href="https://labs.scale.com/leaderboard" target="_blank" rel="noopener">Scale SEAL</a> · <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener">OpenRouter</a> · <a href="https://livebench.ai/" target="_blank" rel="noopener">LiveBench</a> · <a href="https://arena.ai/" target="_blank" rel="noopener">Arena</a></p></div>
   <p><button data-jump="evidence" class="inline-button">如何参考评测：偏好、agent、正确性与成本 →</button></p><div id="platformCards" class="platform-grid"></div>
   <div class="toolbar"><label>模型家族筛选<select id="panoramaFamily"><option value="all">全部四家（11 款历史对照型号）</option><option value="Claude (Anthropic)">Claude (Anthropic)</option><option value="ChatGPT / OpenAI">ChatGPT / OpenAI</option><option value="Gemini (Google)">Gemini (Google)</option><option value="Grok (xAI / SpaceXAI)">Grok (xAI / SpaceXAI)</option></select></label><button id="exportPanorama">导出五站全景对照 CSV</button><span id="panoramaCount" class="small"></span><button data-jump="capabilities" class="inline-button">跳至「分项能力与升档斜率」 →</button><button data-jump="explorer" class="inline-button">跳至「按发布版本成本图」 →</button></div>
   <div id="panoramaTable" class="table-scroll"></div>
@@ -205,7 +205,7 @@
   <details class="note-box"><summary>可用性边界：退役周期、usage credits 与 Mythos 受限访问</summary><p>不同 API 与云厂商渠道的模型开放范围不同。Fable 5 在部分客户端标注 <code>Requires usage credits</code>，API 美元单价不能直接折算为订阅配额。<a href="https://platform.claude.com/docs/en/about-claude/model-deprecations" target="_blank" rel="noopener">Claude API 生命周期文档</a>确认 Sonnet 4.5 已于 2026-11-30 退役，Opus 4.5 已弃用并计划于 2027-01-22 退役；Haiku 4.5 当前仍为 Active。</p><div id="restrictedClaude" class="table-scroll"></div><p>Mythos 仅面向特定安全合作机构开放且未纳入同口径公开实测，不用 Fable 分数代填。已 Retired 的历史型号不作为候选；AWS Bedrock 与 Google Cloud Vertex AI 的退役时间表以各云平台公告为准。</p></details>
 
   <div data-aa-version="v5">
-  <div class="section-heading" id="task-routing-heading-v5"><h2>按任务类型选型</h2><p>复杂问题解决 · 编程工程 · 方案设计 · 长文档研究。{{edition:date}} 整合更新：结合 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA v5.0.2（9 项评测）</a>、<a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain" target="_blank" rel="noopener">AA Coding Agent Index</a>、Arena（Text {{edition:arena}}、WebDev {{edition:arena_webdev}}、Agent {{edition:arena_agent}}）、LiveBench 2.0、Vals Index v2.2、Scale SEAL 与五厂最新工程指南整理。“甜蜜点”综合考量质量、端到端总费用、墙钟耗时与脚手架约束。</p></div>
+  <div class="section-heading" id="task-routing-heading-v5"><h2>按任务类型选型</h2><p>复杂问题解决 · 编程工程 · 方案设计 · 长文档研究。{{edition:date}} 选型基线：结合 <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA v5.0.2（9 项评测）</a>、<a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain" target="_blank" rel="noopener">AA Coding Agent Index</a>、Arena（Text {{edition:arena}}、WebDev {{edition:arena_webdev}}、Agent {{edition:arena_agent}}）、LiveBench 2.0、Vals Index v2.2、Scale SEAL 与五厂最新工程指南整理。“甜蜜点”综合考量质量、端到端总费用、墙钟耗时与脚手架约束。</p></div>
   <p class="task-guide-intro"><strong>2026-11 跨家族选型主线：</strong>高性价比日常编程与多步代理优先 <strong>GPT 6.2 Sol <code>medium / high</code></strong>（升级前与 6.1 Sol 对照代码问答与易引导性）或 <strong>Gemini 4 Hydrogen <code>high</code></strong>；中高端编码代理、长 PDF 与速度均衡主力首选 <strong>Gemini 4 Neon <code>high / xhigh</code></strong>（AA Coding Agent 59、Arena Agent #3）与 <strong>Claude Opus 5.5 <code>medium / high</code></strong>；极限架构规划、最难排障与长程交付上限看 <strong>Claude Fable 5.2 <code>high / xhigh</code></strong>（Claude Code 从 <code>medium</code> 起步）与 <strong>GPT 6.2 Astra <code>high / xhigh</code></strong>；高吞吐轻量路由与提取优先 <strong>Muse Ember <code>xhigh / max</code></strong>（1.0 注意 &gt;200k 三倍价；12-08 发布的 1.1 单价低 30% 且无此阶梯，逐档成绩待入库）、<strong>Haiku 5.5 <code>low</code></strong> 或 <strong>Luna 6 <code>low</code></strong>。</p>
   <p class="evidence-legend"><span class="evidence-badge basis-measured">公开实测</span> 有 AA v5 / 多机构同口径评测支持；<span class="evidence-badge basis-official">官方起点</span> 来自厂商最新文档建议；<span class="evidence-badge basis-inferred">工程最佳实践</span> 结合社区轨迹实测与脚手架经验。</p>
   <div class="table-scroll task-table-wrap"><table class="task-table" id="engineering-guide-v5" aria-describedby="engineering-guide-note-v5"><caption>软件工程、方案设计与复杂问题求解 · 9 类核心任务（2026-11 v5 视图）</caption><thead><tr><th scope="col">任务类型</th><th scope="col">默认主力 / reasoning 甜蜜点</th><th scope="col">跨家族主力与兼容替代</th><th scope="col">升档、换模型与脚手架条件</th><th scope="col">依据与限制</th></tr></thead><tbody>
@@ -219,7 +219,7 @@
     <tr><th scope="row">跨模块重构、依赖升级与架构迁移<span class="task-detail">Multi-File Refactoring &amp; Migration</span></th><td data-label="默认主力 / reasoning 甜蜜点"><strong>只读规划 + 快速执行分工</strong><span class="task-detail">Fable 5.2 / Neon <code>high</code> 规划 → Sol 6.2 / Hydrogen 落地。</span></td><td data-label="跨家族主力与兼容替代">Claude Opus 5.5 <code>high</code> · Gemini 4 Neon <code>high</code> · GPT 6.2 Astra <code>high</code></td><td data-label="升档、换模型与脚手架条件">先在只读阶段输出变更清单、回滚策略与重规划触发条件；执行阶段保持系统提示与静态前缀不可变以命中 90%–95% 缓存折扣（GPT-6.2 须把可复用提示放首条 <code>developer</code> 消息）。</td><td data-label="依据与限制"><span class="evidence-badge basis-official">多厂 Orchestrator 实践</span><span class="task-detail">参考 Claude Code opusplan、Google Antigravity Orchestrator 与 OpenAI GPT-6.2 前缀缓存指南。</span></td></tr>
     <tr><th scope="row">复杂方案设计、技术选型与战略推演<span class="task-detail">Architecture, Planning &amp; Strategy</span></th><td data-label="默认主力 / reasoning 甜蜜点"><strong>Claude Fable 5.2 <code>high / xhigh</code></strong><br><strong>Gemini 4 Neon <code>xhigh</code></strong></td><td data-label="跨家族主力与兼容替代"><strong>Claude Opus 5.5 <code>high / xhigh</code></strong> · <strong>GPT 6.2 Astra <code>high / xhigh</code></strong> · <strong>Gemini 4 Carbon <code>high</code></strong></td><td data-label="升档、换模型与脚手架条件">AA-Briefcase 总分以 Sonnet 5.5 max 的 {{aa5:claude-sonnet-5-5:max:planning:0}} Elo 最高。Fable 5.2 xhigh 得 {{aa5:claude-fable-5-2:xhigh:planning:0}} Elo，Neon xhigh 得 {{aa5:gemini-4-neon:xhigh:planning:0}} Elo。Vals Index 上两者分别列第一（70.06%）和第三（69.23%）。高风险不可逆决策再用另一家族模型做反证复核。</td><td data-label="依据与限制"><span class="evidence-badge basis-measured">AA-Briefcase＋Vals Index</span><span class="task-detail">暂无直接可比公开架构设计成绩；Briefcase 与 Vals 为知识与经济代理任务，落地需结合业务约束评审。</span></td></tr>
   </tbody></table></div>
-  <p id="engineering-guide-note-v5" class="method-note"><strong>阅读提示（2026-11 v5 视图）：</strong>表中单任务费用与分数引用 AA v5（{{edition:date}} 读取），并交叉参考 Arena（Text {{edition:arena}}、WebDev {{edition:arena_webdev}}、Agent {{edition:arena_agent}}）、LiveBench 2.0、Vals 行业指数（11-21）与 Scale SEAL。历史 AA v4.3.2 视图可在页首切换查看。</p>
+  <p id="engineering-guide-note-v5" class="method-note"><strong>本表保留 {{edition:date}} 的选型建议。</strong>本次增量未给 6.3 或 1214 设定推荐档位。最新实测见模型档案与榜单查询，Arena 各榜更新日分别为 Text {{edition:arena}}、WebDev {{edition:arena_webdev}}、Agent {{edition:arena_agent}}。历史 AA v4.3.2 视图可在页首切换查看。</p>
 
   <div class="section-heading" id="agent-division-heading-v5" data-toc="多 Agent 与脚手架"><h2>多 Agent 分工与脚手架工程：规划 · 执行 · 复核 · 轻量</h2><p>2026 下半年社区已形成共识：<code>Agent = 模型（CPU）+ 上下文（RAM）+ 脚手架（OS）</code>。单靠堆高同一模型的推理档位往往带来步数膨胀与账单失控；以下按业界主流的四层代理分工与缓存/验证纪律给出跨家族配置。</p></div>
   <p class="task-guide-intro"><strong>2026-11 黄金组合：</strong>只读规划与架构拆解用 <strong>Claude Fable 5.2 <code>high</code></strong>（或高性价比 <strong>Gemini 4 Neon <code>high / xhigh</code></strong>）；日常并行编码与工具执行用 <strong>Neon <code>high</code></strong>、<strong>GPT 6.2 Sol <code>medium / high</code></strong>、<strong>Opus 5.5 <code>medium / high</code></strong> 或 <strong>Hydrogen <code>high</code></strong>；干净上下文异构复核用跨家族模型；高频路由、分类与提取交给 <strong>Muse Ember <code>xhigh / max</code></strong> 或 <strong>Haiku 5.5 / Luna 6 <code>low</code></strong>。</p>
@@ -297,7 +297,7 @@
 </section>
 
 <section class="panel" id="capabilities" role="tabpanel" aria-labelledby="tab-capabilities" hidden>
-  <div class="section-heading"><span class="eyebrow">02 / CAPABILITY PROFILE</span><h2>同一个 AA 智能指数，会掩盖不同的任务长处与升档弹性。</h2><p><span data-aa-version="v4">AA v4.3.2：涵盖 6 大行业能力指数（90 个配置）、四大家族 11 款活跃模型的全推理档位 10 项底层子评测（44 个配置）及 21 个核心代表配置的速度响应矩阵。* 为来源估计值；缺测不是零。AA 已于 2026-10-27 发布 v5，可在页首切换到 v5 视图；两版分数不可直接比较。</span><span data-aa-version="v5">AA v5（{{edition:date}} 读取）：本期共覆盖 27 个发布版本、92 个配置，其中 87 个配置有 9 项底层评测和 6 大行业指数（含 Gemini 4 Neon 四档）。12-14 补入的 GPT-6.3 Astra 五档只有整数综合分（标 §）、逐档费用与耗时，分项成绩只有 max 档，行业指数 AA 尚未公布。Wonder Full 仍无公开 API 费用，缺测不补值。AA 没有用 v5 重测旧型号，旧型号见页首切换的 v4.3.2 视图；21 个核心代表配置的速度响应矩阵仍是 v4.3.2 快照。</span></p></div>
+  <div class="section-heading"><span class="eyebrow">02 / CAPABILITY PROFILE</span><h2>同一个 AA 智能指数，会掩盖不同的任务长处与升档弹性。</h2><p><span data-aa-version="v4">AA v4.3.2：涵盖 6 大行业能力指数（90 个配置）、四大家族 11 款活跃模型的全推理档位 10 项底层子评测（44 个配置）及 21 个核心代表配置的速度响应矩阵。* 为来源估计值；缺测不是零。AA 已于 2026-10-27 发布 v5，可在页首切换到 v5 视图；两版分数不可直接比较。</span><span data-aa-version="v5">AA v5 以 {{edition:date}} 为基线，覆盖 27 个发布版本、92 个配置。12-15 更新 GPT-6.3 Astra 的五档分项，六个行业指数中，医疗仅 max 已测。Wonder Full 仍无公开 API 费用，缺测不补值。AA 没有用 v5 重测旧型号，旧型号见页首切换的 v4.3.2 视图；21 个核心代表配置的速度响应矩阵仍是 v4.3.2 快照。</span></p></div>
 
   <div class="card chart-card aa-style-card" id="effortScalingCard" data-toc="档位曲线">
     <div class="chart-header">
@@ -328,7 +328,7 @@
             <option value="xAI">Grok (Grok 4.7)</option>
           </select>
         </label>
-        <label>固定高亮模型<select id="effortScalingModel"></select></label><button id="resetScalingHighlight">重置高亮</button><button id="exportEffortScaling">导出当前口径 CSV</button>
+        <label>查看模型<select id="effortScalingModel"></select></label><button id="resetScalingHighlight">恢复默认</button><button id="allScalingModels">显示全部</button><button id="exportEffortScaling">导出当前口径 CSV</button>
       </div>
     </div>
     <p id="effortScalingScope" class="small"></p>
@@ -370,6 +370,7 @@
     <div class="svg-scroll"><svg id="capBumpChart" role="group" aria-label="能力指数排名与得分对比图"></svg></div>
     <p id="capPointTip" class="method-note" role="status" aria-live="polite">聚焦或点选任一指标点，查看分数、名次、有效配置与候选范围。</p>
     <p id="capMissingNote" class="method-note" aria-live="polite"></p>
+    <div id="capCompare"></div>
     <div id="capModelPills" class="release-pills" aria-label="快速高亮模型"></div>
     <div id="capIndexDetail" class="detail" aria-live="polite"></div>
   </div>
@@ -420,7 +421,7 @@
           </select>
         </label>
         <label class="check"><input id="releasePareto" type="checkbox" checked>Most attractive quadrant &amp; Pareto line</label>
-        <label class="check"><input id="releaseBackdrop" type="checkbox" checked>显示背景参照点</label>
+        <label class="check"><input id="releaseBackdrop" type="checkbox">显示背景参照点</label>
         <button id="exportReleases">导出发布版本轨迹 CSV</button>
       </div>
     </div>
@@ -452,6 +453,7 @@
     <label>每次可见输出 token<input type="number" id="answerTokens" value="2000" min="0" step="1"></label>
     <label>每次推理 token<input type="number" id="reasonTokens" value="8000" min="0" step="1"></label>
     <label>请求次数<input type="number" id="requestCount" value="1000" min="1" step="1"></label>
+    <label>DeepSeek 时段<select id="deepseekRate"><option value="peak">峰时（保守）</option><option value="offPeak">非峰时（半价）</option></select></label>
     <label>价格情景<select id="priceScenario"><option value="current">核验日 Standard</option><option value="afterPromo">尚有效的优惠结束后</option><option value="beforeChange">上次调价前（历史对照）</option></select></label>
   </div><p id="calcSummary" aria-live="polite"></p><div id="costTable" class="table-scroll"></div><p class="small">费用＝[输入×(1−缓存占比)×输入价＋输入×缓存占比×缓存读取价＋(可见输出＋推理)×输出价]÷1,000,000×请求数。缓存比例表示已有命中，不包含建立缓存的写入/存储成本。工具、检索、区域加价、税费、失败重试与人工复核另计。超出窗口或同步输出上限时不估价。</p></div>
   <p class="callout">Carbon / Argon 自 12 月 1 日起为 $4 / $20；GPT-5.6 Sol 本次核实为 $5 / $30。Flash 3.8 的优惠仍至 12 月 31 日，可切换结束后情景。历史对照仅还原前三款的 11 月优惠价，其余沿用核验价。Haiku 5.5 >100k、GPT >272k 的整次请求阶梯价会自动应用；Argon long decode 属于单独模式。Argon 已弃用，12 月 15 日起 API 自动转向 Carbon；相同单价不保证同任务 token 用量与延迟相同。已退役的 Claude API 型号保留历史成绩，预算留空。</p>
@@ -463,17 +465,19 @@
   <section class="card effort-advice" id="taskEffortAdvice" aria-labelledby="taskEffortAdviceTitle" data-toc="档位建议">
     <span class="eyebrow">建议起点 · 与下方实测曲线分开</span><h3 id="taskEffortAdviceTitle">按任务选择档位</h3>
     <p>原生档位只在同一模型内有顺序意义，不同厂商的 high 不等预算。下表是建议起点 / 甜点候选，<strong>未建立任务最优结论</strong>。四任务映射含经验先验，官方默认与社区小样本在展开证据中分别标记。</p>
-    <div class="toolbar"><label>建议模型<select id="adviceModel"></select></label><label>任务<select id="adviceTask"></select></label><button id="exportAdvice">导出建议与证据 CSV</button></div>
+    <div class="toolbar"><label>建议模型<select id="adviceModel" aria-describedby="adviceNotice"></select></label><label>任务<select id="adviceTask"></select></label><button id="exportAdvice">导出建议与证据 CSV</button></div>
+    <p class="mp-note warn" id="adviceNotice" role="status" hidden></p>
     <div id="adviceMatrix" class="table-scroll" tabindex="0" aria-label="七模型四任务原生档位建议，可横向滚动"></div>
     <div id="adviceDetail" class="detail" aria-live="polite"></div>
     <details class="note-box"><summary>统一调整规则 · 经验先验</summary><ul id="adviceRules"></ul><p>费用比较验收后的完整成功交付，包含失败重试与返工；延迟比较任务完成时间，不用 tokens/s 代替。未知模型不沿用厂商先验，不制造置信百分比。</p></details>
   </section>
   <div class="card" id="reasoningCharts" data-toc="同模型档位曲线">
     <h3>第一层：同模型 · 推理档位</h3>
-    <div class="toolbar"><label>发布版本<select id="reasoningRelease"></select></label><label>官方指标<select id="reasoningMetric"></select></label><label>选中档位<select id="reasoningSelected"></select></label><button id="exportReasoningEvidence">导出当前模型档位 CSV</button></div>
+    <p class="mp-note warn" id="reasoningNotice" role="status" hidden></p>
+    <div class="toolbar"><label>发布版本<select id="reasoningRelease" aria-describedby="reasoningNotice"></select></label><label>官方指标<select id="reasoningMetric"></select></label><label>选中档位<select id="reasoningSelected"></select></label><button id="exportReasoningEvidence">导出当前模型档位 CSV</button></div>
     <p id="reasoningChartNote" class="method-note" aria-live="polite"></p>
     <div class="reasoning-chart-grid"><div><h3>能力随档位的变化</h3><div class="svg-scroll"><svg id="reasoningCurve" role="group" aria-label="同一模型各已测推理档位官方能力曲线"></svg></div></div><div id="reasoningCostPanel"><h3>能力—成本散点</h3><div class="svg-scroll"><svg id="reasoningCost" role="group" aria-label="同一模型官方能力与AA加权单任务成本散点图"></svg></div></div></div>
-    <p class="small"><span data-aa-version="v4">2026-10-19 / AA v4.3.2 冻结记录。</span><span data-aa-version="v5">{{edition:date}} / AA v5.0.2 冻结记录。</span>费用为来源提供的<strong>AA 智能指数 加权单任务成本</strong>；仅 AA 智能指数显示此成本散点；子评测与领域没有同口径费用时隐藏成本图和费用值，不估算。HLE / CritPt 为具名推理评测。<span data-aa-version="v4">Terminal-Bench 4.0 / SciCode</span><span data-aa-version="v5">Terminal-Bench 4.1 / FrontierCode 2.0</span> 为具名编程评测，不合成通用任务分。Terminal-Bench 是模型+agent 成绩，harness 未存档，不视为裸模型能力。曲线只连接相邻且有实测分数的档位，未测档不补点并断线；缺少分数断线，缺少成本不画散点。分差是点估计，不代表显著性；未提供置信区间。Default Fallback 按来源标记，回退比例未知。<a href="https://artificialanalysis.ai/methodology/capability-indices" target="_blank" rel="noopener">领域方法</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA 智能指数与加权成本口径</a>。可点击图中点，或使用选中档位菜单与键盘查看。</p>
+    <p class="small"><span data-aa-version="v4">2026-10-19 / AA v4.3.2 冻结记录。</span><span data-aa-version="v5">AA v5.0.2 基线 {{edition:date}}，6.3 更新于 12-15。</span>费用为来源提供的<strong>AA 智能指数 加权单任务成本</strong>；仅 AA 智能指数显示此成本散点；子评测与领域没有同口径费用时隐藏成本图和费用值，不估算。HLE / CritPt 为具名推理评测。<span data-aa-version="v4">Terminal-Bench 4.0 / SciCode</span><span data-aa-version="v5">Terminal-Bench 4.1 / FrontierCode 2.0</span> 为具名编程评测，不合成通用任务分。Terminal-Bench 是模型+agent 成绩，harness 未存档，不视为裸模型能力。曲线只连接相邻且有实测分数的档位，未测档不补点并断线；缺少分数断线，缺少成本不画散点。分差是点估计，不代表显著性；未提供置信区间。Default Fallback 按来源标记，回退比例未知。<a href="https://artificialanalysis.ai/methodology/capability-indices" target="_blank" rel="noopener">领域方法</a> · <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">AA 智能指数与加权成本口径</a>。可点击图中点，或使用选中档位菜单与键盘查看。</p>
     <div id="reasoningEvidenceTable" class="table-scroll" aria-live="polite"></div>
   </div>
   <div id="practicalEvidence"></div>
@@ -545,7 +549,7 @@
   </section>
   <section class="card" data-toc="补充证据" aria-label="补充证据">
     <div id="profileEvidence"></div>
-    <details class="note-box"><summary>这些证据从哪里来</summary><p><span data-aa-version="v4">逐档分数与成本全部来自既有冻结输入：AA v4.3.2 逐档与子评测（2026-10-19/20）</span><span data-aa-version="v5">逐档分数与成本来自 AA v5 发布版本页（{{edition:date}} 读取，含 Gemini 4 Neon 与 GPT-6.2，旧型号无 v5 成绩，显示为未测）</span>、Vulcan 编码（2026-10-16）、ToneBench 写作、OSWorld 分协议记录（2026-10-20）。2026-10-24 新增的证据条目保留“检索摘要”标记；独立研究条目保留原文与核验日，包括 Vals 的行业和财务建模评测、Epoch 的研究工作样本、METR 的时间跨度报告，以及区分测试框架的 ARC Prize 成绩。档位升降的通用规则见“推理档位”页。</p></details>
+    <details class="note-box"><summary>这些证据从哪里来</summary><p><span data-aa-version="v4">逐档分数与成本全部来自既有冻结输入：AA v4.3.2 逐档与子评测（2026-10-19/20）</span><span data-aa-version="v5">逐档分数与成本来自 AA v5 发布版本页（{{edition:date}} 基线，12-15 更新 GPT-6.3 Astra，缺测留空）</span>、Vulcan 编码（2026-10-16）、ToneBench 写作（10-13，6.3 另用 12-14）及 OSWorld 分协议记录（2026-10-20）。Flash 1214 的 LiveBench 与厂商自测另列。2026-10-24 新增的证据条目保留“检索摘要”标记；独立研究条目保留原文与核验日，包括 Vals 的行业和财务建模评测、Epoch 的研究工作样本、METR 的时间跨度报告，以及区分测试框架的 ARC Prize 成绩。档位升降的通用规则见“推理档位”页。</p></details>
   </section>
 </section>
 
@@ -572,18 +576,18 @@
   <div class="table-scroll"><table class="decision-table"><thead><tr><th>数据层</th><th>时间与覆盖</th><th>可回答</th><th>不能推出</th></tr></thead><tbody>
     <tr><th>官方规格 / Standard 价格</th><td>35 款通用模型分别标注价格核验日。价格日历区分已生效费率、计划退役和已退役；历史价格只作对照。</td><td>模型身份、输入能力、上下文、支持档位、已公布的单价、缓存规则和优惠期</td><td>特定渠道配额、订阅扣额、同任务总 token、真实生产延迟</td></tr>
     <tr><th>AA v4.3.2 全档位与能力指数（页首可切换）</th><td>30 个发布版本（94 个配置）、6 大能力指数、四大家族 11 款活跃模型 44 个档位的 10 项底层子评测（10-20 核验）</td><td>复杂问题解决、编程、方案规划、长文档抗幻觉在各推理档位下的同口径表现与单任务成本</td><td>中文写作、无回退纯模型排名、微小分差的统计显著性</td></tr>
-    <tr><th>AA 智能指数 v5（默认视图）</th><td>{{edition:date}} 选录 {{edition:aa_count}} 个榜单配置。发布页覆盖 26 版、87 档，其中五厂 83 档有 9 项底层评测。AA 已按 12-01 常规价计算 Argon 与 Carbon 任务费用。</td><td>新口径下的排序、升档收益、任务耗时与成本；约 60% 权重为私有或答案不公开的评测，降低刷题与数据污染的影响</td><td>与 v4.3.2 分数相减得到的“真实能力变化”、开放权重模型刷榜的定论、旧型号的 v5 成绩</td></tr>
+    <tr><th>AA 智能指数 v5（默认视图）</th><td>{{edition:date}} 基线及后续增量，共 {{edition:aa_count}} 个榜单配置。发布页覆盖 27 版、92 档，12-15 补齐 6.3 五档的九项评测。AA 已按 12-01 常规价计算 Argon 与 Carbon 任务费用。</td><td>新口径下的排序、升档收益、任务耗时与成本；约 60% 权重为私有或答案不公开的评测，降低刷题与数据污染的影响</td><td>与 v4.3.2 分数相减得到的“真实能力变化”、开放权重模型刷榜的定论、旧型号的 v5 成绩</td></tr>
     <tr><th>Vulcan SWE v4</th><td>9 型号 × 5 档 × 23 题；运行日期与 CLI 不同</td><td>仓库级重建任务完整隐藏测试通过率、费用和墙钟时间</td><td>全领域编程排名、Gemini/Fable 的相同题集成绩、通用代码审美</td></tr>
-    <tr><th>ToneBench</th><td>10-13 20:08 UTC；共 50 条；补充 19 条与原 31 条使用的原始 SHA256 一致</td><td>同一编辑风格的英文脚本评分与费用、耗时</td><td>中文内容质量、人类普遍偏好、已确认的全部重试费用</td></tr>
-    <tr><th>本期多源榜单</th><td>{{edition:date}} 核验。Arena Text / WebDev / Agent 的来源日期依次为 {{edition:arena}}、{{edition:arena_webdev}}、{{edition:arena_agent}}。LiveBench 使用 11-06 题集。OpenRouter 七日用量截至 {{edition:openrouter}}。Scale HLE Diamond 选录 {{edition:hle_count}} 项，来源未标注全榜发布日期。</td><td>各来源内部的表现、置信区间、每成功任务费用或平台调用热度</td><td>跨来源总分、跨 LiveBench 题集的能力涨跌、未披露的原生档位</td></tr>
-    <tr><th>扩展多机构参照与社区实测（文字证据）</th><td>METR 季报（11-20）、Vals Index（11-21）、Excel Modeling / Terminal-Bench 4.0（11-19）、Epoch 工作样本（11-17）与 ARC Prize 的 Astra 和 Neon 结果，以及按原核验日保留的 AA Coding Agent、Kernel.dev 与社区讨论。</td><td>行业经济代理（金融/法律/税务）、真实脚手架编码、抽象泛化、多轮引导与长轨迹耗时等补充维度</td><td>与主表自动混算排名、未披露档位的逐档曲线、小样本实测的统计显著性</td></tr>
+    <tr><th>ToneBench</th><td>10-13 20:08 UTC 归档 50 条，补充 19 条与原 31 条使用同一原始文件。6.3 写作另用 12-14 23:14 UTC 的 medium、max 两档，独立计算。</td><td>同一编辑风格的英文脚本评分与费用、耗时</td><td>中文内容质量、人类普遍偏好、已确认的全部重试费用</td></tr>
+    <tr><th>本期多源榜单</th><td>{{edition:date}} 基线，{{edition:updates}} 增量。Arena Text / WebDev / Agent 的来源日期依次为 {{edition:arena}}、{{edition:arena_webdev}}、{{edition:arena_agent}}。LiveBench 使用 11-06 题集。OpenRouter 七日用量截至 {{edition:openrouter}}。Scale HLE Diamond 选录 {{edition:hle_count}} 项，来源未标注全榜发布日期。</td><td>各来源内部的表现、置信区间、每成功任务费用或平台调用热度</td><td>跨来源总分、跨 LiveBench 题集的能力涨跌、未披露的原生档位</td></tr>
+    <tr><th>扩展多机构参照与社区实测（文字证据）</th><td>6.3 的 Vals 与 Terminal-Bench 4.1 于 12-15 复核。历史记录包括 METR 季报（11-20）、Vals Index（11-21）、Excel Modeling / Terminal-Bench 4.0（11-19）、Epoch 工作样本（11-17）与 ARC Prize 的 Astra 和 Neon 结果，以及按原核验日保留的 AA Coding Agent、Kernel.dev 与社区讨论。</td><td>行业经济代理（金融/法律/税务）、真实脚手架编码、抽象泛化、多轮引导与长轨迹耗时等补充维度</td><td>与主表自动混算排名、未披露档位的逐档曲线、小样本实测的统计显著性</td></tr>
     <tr><th>历史跨平台与专项快照</th><td>收录 10 月独立实验与当时的模型、协议及费用</td><td>当时的专家专项、人类偏好、调用统计与独立费用口径</td><td>当前榜单排名，以及不同平台成本与分数的直接换算</td></tr>
   </tbody></table></div>
   <div class="section-heading"><h2>本次解决的口径问题</h2></div><ul class="method-list"><li>聚焦公共基准与通用选型：移除个人工作流与特定题材描述，按本报告的任务分类（复杂问题解决、编程与软件工程、方案规划与代理交付、长文档与知识抗幻觉）组织证据。</li><li>补齐四大家族 11 款当前活跃模型在全部 44 个已测推理档位下的 10 项 AA v4.3.2 底层子评测，支持按任务类型与推理档位查看能力—成本象限与升档斜率。</li><li>Claude 涵盖 15 款通用型号（含 Fable 5.2、5.5/5.1 系列、5.0/4.x 常见兼容集及仍可调用旧版），三款旧 Opus 的 AA 估计值、Fable 5 回退与缺测分别标记。</li><li>不伪造缺失的推理档位曲线，也不把缺失测量画成零；Vulcan 未覆盖的模型不强行外推同题通过率。</li><li>费用分成：官方单价、假设用量预算、AA 单任务加权成本与整套指数成本、Vulcan 每次尝试、ToneBench 每篇稿、Arena 平台 P50、OpenRouter 每请求花费；各口径严格独立。</li></ul>
   <div class="section-heading"><h2>可追溯来源</h2><p>以下列出图表、规格和主要结论的原始来源。解读厂商对测试条件和适用范围的说明，可参阅 <a href="https://www.modelfactbook.com/how-to-read-a-model-card/?utm_source=model-observatory&amp;utm_medium=referral&amp;utm_content=evidence" target="_blank" rel="noopener">Model Factbook 的模型卡阅读指南</a>。</p></div><div id="sourceList"></div>
   <details class="note-box"><summary>复算与文件说明</summary><p>主 HTML 含全部数据、样式与脚本，可单独离线打开。旁边的 <code>report-data.json</code> 与 <code>report-data.csv</code> 保存完整数据；<code>report-content.json</code> 保存官方规格与说明；<code>build_report.py</code> 负责从原始快照重建。原 121 条字段和值未改写。</p><p>前沿定义：在当前基准、横轴和筛选中，如果另一个可参与配置的成本/时间不高于本点、分数不低于本点，且至少一项严格更好，则本点受支配。这个点估计前沿不检验显著性，也不代表所有未测配置。</p><p id="integrityNote" class="mono"></p></details>
 </section>
-<footer><p>报告更新：<span id="footerDate">{{edition:updates}}</span>（Asia/Taipei）；榜单数据核验：{{edition:date}}；覆盖 Google、Meta、xAI、OpenAI、Anthropic 公开评测；Meta 仅主流闭源系列。各基准使用各自明确标注的快照，所有筛选与计算在本地完成。候选与建议仅供公共工程与研究选型参考，落地前请结合真实业务样本与中文盲评验收。</p><p><a href="https://www.modelfactbook.com/" target="_blank" rel="noopener">Model Factbook · 查阅 AI 模型资料与出处</a></p><!-- BUILD_INFO --></footer>
+<footer><p>报告更新：<span id="footerDate">{{edition:updates}}</span>（Asia/Taipei）；榜单基线 {{edition:date}}，各榜分别注明更新日期；覆盖 Google、Meta、xAI、OpenAI、Anthropic 与 DeepSeek 1214 公开评测；Meta 仅主流闭源系列。各基准使用各自明确标注的快照，所有筛选与计算在本地完成。候选与建议仅供公共工程与研究选型参考，落地前请结合真实业务样本与中文盲评验收。</p><p><a href="https://www.modelfactbook.com/" target="_blank" rel="noopener">Model Factbook · 查阅 AI 模型资料与出处</a></p><!-- BUILD_INFO --></footer>
 </main>
 <noscript>请启用 JavaScript 查看交互图表、完整规格和数据表；静态结论仍可阅读。</noscript>
 <script id="report-data" type="application/json">REPORT_DATA_JSON</script>

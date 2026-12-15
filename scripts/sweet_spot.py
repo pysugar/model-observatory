@@ -119,6 +119,9 @@ def profile_series(data, model_id, share):
         if mine:
             items = [{"effort": _norm(r["effort"]), "score": r["score"], "cost": r.get("cost_usd")} for r in mine]
             out[key] = _pick(items, share * _spread([r["score"] for r in pool]))
+    writing = profiles.get("writingUpdate")
+    if writing and writing["modelId"] == model_id:
+        out["tonebench-" + writing["generatedAt"][:10]] = _pick(writing["points"], share * writing["spread"])
     cu = data["computer_use_evidence"]
     sweep = cu["openaiSweep"]
     series = next((s for s in sweep["series"] if s["modelId"] in entry["cuIds"]), None)
@@ -162,6 +165,9 @@ def _profile_points(data, model_id):
         if mine:
             out[key] = (order([{"effort": _norm(r["effort"]), "score": r["score"], "cost": r.get("cost_usd"), "time": _row_seconds(r)} for r in mine]),
                         False, _spread([r["score"] for r in pool]))
+    writing = profiles.get("writingUpdate")
+    if writing and writing["modelId"] == model_id:
+        out["tonebench-" + writing["generatedAt"][:10]] = (order(writing["points"]), False, writing["spread"])
     sweep = data["computer_use_evidence"]["openaiSweep"]
     series = next((s for s in sweep["series"] if s["modelId"] in entry["cuIds"]), None)
     if series:

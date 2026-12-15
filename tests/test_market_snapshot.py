@@ -10,8 +10,8 @@ from decimal import Decimal, ROUND_HALF_UP
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from build_report import AA_V5_BACKFILL, AA_V5_PATCHES, ADDENDA, ADDENDUM, CURRENT_RESEARCH
-from scripts.market_snapshot import add_aa_v5_backfill, apply_aa_v5_patch, merge_aa_v5  # noqa: E402
+from build_report import BOARD_REFRESH, AA_V5_BACKFILL, AA_V5_PATCHES, ADDENDA, ADDENDUM, CURRENT_RESEARCH
+from scripts.market_snapshot import apply_board_refresh, add_aa_v5_backfill, apply_aa_v5_patch, merge_aa_v5  # noqa: E402
 
 
 class MarketSnapshotTests(unittest.TestCase):
@@ -27,6 +27,8 @@ class MarketSnapshotTests(unittest.TestCase):
         merged = add_aa_v5_backfill(merge_aa_v5(raw, v5), json.loads(AA_V5_BACKFILL.read_text()))
         for path in AA_V5_PATCHES:
             merged = apply_aa_v5_patch(merged, json.loads(path.read_text()))
+        merged = apply_board_refresh(merged, json.loads((BOARD_REFRESH / "boards.json").read_text()),
+                                    json.loads((BOARD_REFRESH / "aa-v5-release-addendum.json").read_text()))
         expected = {**merged, "updates_reviewed_at": addenda[-1]["checked_at"],
                     "changes": [*(c for a in reversed(addenda) for c in a["changes"]), *merged["changes"]]}
         self.assertEqual(self.snapshot, expected)
@@ -98,7 +100,7 @@ class MarketSnapshotTests(unittest.TestCase):
         cs = self.snapshot["cross_source"]
         board_ids = {b["id"] for b in self.snapshot["boards"]}
         self.assertTrue({c["id"] for c in cs["columns"]} <= board_ids)
-        self.assertEqual(len(cs["models"]), 34)
+        self.assertEqual(len(cs["models"]), 35)
         for col in cs["columns"]:
             ranks = sorted(m["cells"][col["id"]]["rank"] for m in cs["models"] if col["id"] in m["cells"])
             self.assertEqual(len(ranks), col["covered"])
@@ -109,7 +111,7 @@ class MarketSnapshotTests(unittest.TestCase):
         for name in ("Claude Opus 5.5", "Gemini 4 Argon", "Gemini 4 Hydrogen"):
             self.assertEqual(by[name]["cells"]["scale"]["rank"], 8)
         self.assertEqual(by["Claude Fable 5.1"]["cells"]["scale"]["rank"], 11)
-        self.assertEqual([by[m]["cells"]["livebench"]["rank"] for m in ("Claude Fable 5.2", "GPT-6.2 Astra")], [2, 3])
+        self.assertEqual([by[m]["cells"]["livebench"]["rank"] for m in ("Claude Fable 5.2", "GPT-6.2 Astra")], [3, 4])
         self.assertNotIn("openrouter", by["Tencent Hy4"]["cells"])
         self.assertEqual(set(by["Hy4 flash"]["cells"]), {"openrouter"})
         self.assertEqual(by["Claude Fable 5.2"]["cells"]["arena_agent"]["rank"], 1)
@@ -125,15 +127,19 @@ class MarketSnapshotTests(unittest.TestCase):
         # Still selectable in Codex / Antigravity, so the 12-12 backfill puts them back on the v5 board.
         self.assertEqual(by["GPT-6 Astra"]["cells"]["aa5"], {"rank": 8, "value": 56.85, "config": "max"})
         self.assertEqual(by["Gemini 3.8 Flash"]["cells"]["aa5"]["config"], "high")
-        self.assertEqual(by["GPT-6.3 Astra"]["cells"], {"aa5": {"rank": 2, "value": 64, "config": "max · 整数分"}})
+        self.assertEqual({k: (c["rank"], c["value"], c["config"]) for k, c in by["GPT-6.3 Astra"]["cells"].items()},
+                         {"aa5": (2, 64.03, "max"), "arena_webdev": (1, 1951.28, "max"),
+                          "arena_agent": (2, 1385.47, "max"), "livebench": (2, 85.0, "max")})
         for m in cs["models"]:
             ranks = [c["rank"] for k, c in m["cells"].items() if k != "openrouter"]
             self.assertEqual(m["spread"], max(ranks) - min(ranks) if len(ranks) > 1 else None)
 
     def test_new_releases_keep_identity_and_missing_evidence(self):
         cross = {m["model"]: m for m in self.snapshot["cross_source"]["models"]}
-        self.assertEqual(cross["GLM-5.4"]["cells"], {})
-        self.assertIsNone(cross["GLM-5.4"]["spread"])
+        self.assertEqual(set(cross["GLM-5.4"]["cells"]), {"arena_webdev", "arena_agent", "livebench"})
+        self.assertEqual({k: v["rank"] for k, v in cross["GLM-5.4"]["cells"].items()},
+                         {"arena_webdev": 15, "arena_agent": 23, "livebench": 22})
+        self.assertEqual(cross["GLM-5.4"]["spread"], 8)
         self.assertEqual(set(cross["Step 5"]["cells"]), {"aa5"})
         self.assertFalse(cross["Step 5"]["open_weights"])
         self.assertEqual(set(cross["Amazon Ergo 1.0"]["cells"]), {"aa5", "livebench"})
@@ -247,9 +253,10 @@ const zero={...boards.aa,rows:[{model:'A',vendor:'X',configuration:'low',score:0
 assert.equal(marketRows(zero,'','all','score')[0].score,0);
 assert.equal(marketExportRows(boards.scale,boards.scale.rows)[0].cost_usd,null);
 assert.equal(marketExportRows(boards.scale,boards.scale.rows)[0].source_updated_at,null);
-assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].source_updated_at,'2026-11-06');
-assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].checked_at,data.market_snapshot.reviewed_at);
-assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].configuration,'页面未注明档位');
+assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].source_updated_at,null);
+assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].task_release,'2026-11-06');
+assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].checked_at,'2026-12-15');
+assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].configuration,'xhigh');
 const grok=data.models.find(m=>m.id==='grok-4-7'),haiku=data.models.find(m=>m.id==='claude-haiku-5-5');
 assert(!usesLongContextPrice(grok,199999));
 assert(usesLongContextPrice(grok,200000));
@@ -301,6 +308,7 @@ class AddendumAndStaticSummaryTests(unittest.TestCase):
         for path in AA_V5_PATCHES:
             patch = json.loads(path.read_text())
             last_patch.update({slug: patch["checked_at"] for slug in patch["rows"]})
+        last_patch.update({s: BOARD_REFRESH.name for s in rows if s.startswith("gpt-6-3-astra")})
         self.assertTrue(all(rows[slug]["checked_at"] == day for slug, day in last_patch.items()))
         astra = rows["gpt-6-astra"]
         self.assertEqual((astra["score_exact"], astra["change"]), (56.85, "+4 · 原 53"))
@@ -309,14 +317,14 @@ class AddendumAndStaticSummaryTests(unittest.TestCase):
         self.assertEqual(rows["claude-fable-5-1"]["configuration"], "max · 含回退")
         self.assertEqual(rows["gemini-3-8-flash"]["change"], "−10 · 原 41")
         # Page-only rows keep AA's whole-number index and say so in the configuration.
-        for slug in ("gpt-6-3-astra", "claude-opus-5", "claude-4-5-haiku-reasoning"):
+        for slug in ("claude-opus-5", "claude-4-5-haiku-reasoning"):
             self.assertTrue(rows[slug]["configuration"].endswith("整数分"))
             self.assertEqual(rows[slug]["score_raw"], rows[slug]["score"])
             self.assertTrue(rows[slug]["source_url"].startswith("https://artificialanalysis.ai/"))
-        self.assertEqual(rows["gpt-6-3-astra"]["cost_usd"], 6.13)
-        # 12-14: AA published per-effort cost per task; the index itself is still whole numbers.
+        self.assertEqual(rows["gpt-6-3-astra"]["cost_usd"], 6.1309)
+        # 12-15: use the precise cost from the same UUID as the score.
         self.assertEqual({e: rows["gpt-6-3-astra-" + e]["cost_usd"] for e in ("low", "medium", "high", "xhigh", "persistent")},
-                         {"low": 0.39, "medium": 1.01, "high": 1.95, "xhigh": 2.74, "persistent": 18.53})
+                         {"low": 0.3854, "medium": 1.0136, "high": 1.951, "xhigh": 2.7371, "persistent": 18.534})
         self.assertEqual(rows["gpt-6-3-astra-high"]["score"], 61)
         self.assertTrue(all(len(r["evals"]) == 10 for r in backfill["rows"]))
         names = {r["model"] for r in board["rows"]}

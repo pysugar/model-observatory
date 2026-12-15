@@ -1,0 +1,417 @@
+{
+  "checked_at": "2026-12-15",
+  "source_url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+  "leaderboard_url": "https://artificialanalysis.ai/leaderboards/models",
+  "releases": [
+    {
+      "releaseSlug": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "aaReleaseName": "GPT-6.3 Astra",
+      "shortName": "Astra 6.3",
+      "vendor": "OpenAI",
+      "color": "#c0357a",
+      "isFourFamily": true,
+      "isTrackedFamily": true,
+      "isCurrent": true,
+      "releaseDate": "2026-12-11",
+      "contextWindowTokens": 1050000,
+      "modelCount": 6,
+      "strengthsGlobalRank": {},
+      "availabilityNote": "12-15 核对 AA 原始小数及九项评测。医疗行业指数仅 max 有值。persistent 单列。",
+      "variants": [
+        {
+          "slug": "gpt-6-3-astra-low",
+          "name": "GPT-6.3 Astra (Low)",
+          "shortName": "GPT-6.3 Astra (low)",
+          "effort": "low",
+          "effortOrder": 2,
+          "intelligenceIndex": 43.24,
+          "intelligenceIndexRounded": 43,
+          "costPerTask": 0.3854,
+          "costBreakdown": {
+            "total": 0.3854,
+            "input": 0.2603,
+            "nonCacheInput": 0.0652,
+            "cacheRead": 0.0623,
+            "cacheWrite": 0.1328,
+            "output": 0.1251,
+            "reasoning": 0.0076,
+            "answer": 0.1175
+          },
+          "costTotalRun": null,
+          "timePerTaskSeconds": 55.1,
+          "timePerTaskMinutes": 0.92,
+          "outputTokensPerTask": 3128,
+          "outputTokensBreakdown": {
+            "output": 3128,
+            "reasoning": 191,
+            "answer": 2937
+          },
+          "outputSpeed": 56.8,
+          "ttfaSeconds": 2.42,
+          "capabilities": {
+            "financeAndAccounting": 46.87,
+            "strategyAndOps": 50.03,
+            "legal": 46.25,
+            "engineering": 48.84,
+            "economics": 46.19
+          },
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndexRaw": 43.2449427404596,
+          "evals": {
+            "Intelligence Index": 43.24,
+            "AA-Briefcase v1.1": 1168.4,
+            "AutomationBench-AA": 64.79,
+            "GDP.pdf": 33.4,
+            "FrontierCode 2.0": 23.25,
+            "Terminal-Bench-Science": 41.9,
+            "CritPt v2 hard": 58.0,
+            "AA-Omniscience v1.1": 37.5,
+            "HLE-Diamond": 45.9,
+            "Terminal-Bench 4.1": 48.48
+          },
+          "boardEvals": {
+            "AA-Briefcase (Elo)": 1168.4,
+            "AutomationBench-AA": 0.6479,
+            "GDP.pdf": 0.334,
+            "FrontierCode 2.0": 0.2325,
+            "Terminal-Bench-Science": 0.419,
+            "CritPt v2 hard": 0.58,
+            "AA-Omniscience 准确率": 0.5867,
+            "AA-Omniscience 不幻觉率": 0.4879,
+            "HLE-Diamond": 0.459,
+            "Terminal-Bench 4.1": 0.4848
+          }
+        },
+        {
+          "slug": "gpt-6-3-astra-medium",
+          "name": "GPT-6.3 Astra (Medium)",
+          "shortName": "GPT-6.3 Astra (medium)",
+          "effort": "medium",
+          "effortOrder": 3,
+          "intelligenceIndex": 57.24,
+          "intelligenceIndexRounded": 57,
+          "costPerTask": 1.0136,
+          "costBreakdown": {
+            "total": 1.0136,
+            "input": 0.696,
+            "nonCacheInput": 0.0652,
+            "cacheRead": 0.2734,
+            "cacheWrite": 0.3574,
+            "output": 0.3176,
+            "reasoning": 0.0466,
+            "answer": 0.271
+          },
+          "costTotalRun": null,
+          "timePerTaskSeconds": 132.1,
+          "timePerTaskMinutes": 2.2,
+          "outputTokensPerTask": 7939,
+          "outputTokensBreakdown": {
+            "output": 7939,
+            "reasoning": 1164,
+            "answer": 6775
+          },
+          "outputSpeed": 60.1,
+          "ttfaSeconds": 3.16,
+          "capabilities": {
+            "financeAndAccounting": 54.8,
+            "strategyAndOps": 58.04,
+            "legal": 53.27,
+            "engineering": 59.67,
+            "economics": 54.01
+          },
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndexRaw": 57.2415063948594,
+          "evals": {
+            "Intelligence Index": 57.24,
+            "AA-Briefcase v1.1": 1485.57,
+            "AutomationBench-AA": 72.32,
+            "GDP.pdf": 32.4,
+            "FrontierCode 2.0": 44.78,
+            "Terminal-Bench-Science": 73.33,
+            "CritPt v2 hard": 66.5,
+            "AA-Omniscience v1.1": 40.63,
+            "HLE-Diamond": 56.2,
+            "Terminal-Bench 4.1": 60.61
+          },
+          "boardEvals": {
+            "AA-Briefcase (Elo)": 1485.57,
+            "AutomationBench-AA": 0.7232,
+            "GDP.pdf": 0.324,
+            "FrontierCode 2.0": 0.4478,
+            "Terminal-Bench-Science": 0.7333,
+            "CritPt v2 hard": 0.665,
+            "AA-Omniscience 准确率": 0.6043,
+            "AA-Omniscience 不幻觉率": 0.4996,
+            "HLE-Diamond": 0.562,
+            "Terminal-Bench 4.1": 0.6061
+          }
+        },
+        {
+          "slug": "gpt-6-3-astra-high",
+          "name": "GPT-6.3 Astra (High)",
+          "shortName": "GPT-6.3 Astra (high)",
+          "effort": "high",
+          "effortOrder": 4,
+          "intelligenceIndex": 61.05,
+          "intelligenceIndexRounded": 61,
+          "costPerTask": 1.951,
+          "costBreakdown": {
+            "total": 1.951,
+            "input": 1.3913,
+            "nonCacheInput": 0.0652,
+            "cacheRead": 0.6579,
+            "cacheWrite": 0.6682,
+            "output": 0.5597,
+            "reasoning": 0.1462,
+            "answer": 0.4135
+          },
+          "costTotalRun": null,
+          "timePerTaskSeconds": 237.0,
+          "timePerTaskMinutes": 3.95,
+          "outputTokensPerTask": 13992,
+          "outputTokensBreakdown": {
+            "output": 13992,
+            "reasoning": 3654,
+            "answer": 10338
+          },
+          "outputSpeed": 59.0,
+          "ttfaSeconds": 13.49,
+          "capabilities": {
+            "financeAndAccounting": 59.6,
+            "strategyAndOps": 61.72,
+            "legal": 56.86,
+            "engineering": 64.86,
+            "economics": 59.39
+          },
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndexRaw": 61.0519718589323,
+          "evals": {
+            "Intelligence Index": 61.05,
+            "AA-Briefcase v1.1": 1643.49,
+            "AutomationBench-AA": 74.07,
+            "GDP.pdf": 32.0,
+            "FrontierCode 2.0": 44.95,
+            "Terminal-Bench-Science": 78.1,
+            "CritPt v2 hard": 70.5,
+            "AA-Omniscience v1.1": 43.1,
+            "HLE-Diamond": 66.0,
+            "Terminal-Bench 4.1": 64.14
+          },
+          "boardEvals": {
+            "AA-Briefcase (Elo)": 1643.49,
+            "AutomationBench-AA": 0.7407,
+            "GDP.pdf": 0.32,
+            "FrontierCode 2.0": 0.4495,
+            "Terminal-Bench-Science": 0.781,
+            "CritPt v2 hard": 0.705,
+            "AA-Omniscience 准确率": 0.628,
+            "AA-Omniscience 不幻觉率": 0.4704,
+            "HLE-Diamond": 0.66,
+            "Terminal-Bench 4.1": 0.6414
+          }
+        },
+        {
+          "slug": "gpt-6-3-astra-xhigh",
+          "name": "GPT-6.3 Astra (Xhigh)",
+          "shortName": "GPT-6.3 Astra (xhigh)",
+          "effort": "xhigh",
+          "effortOrder": 5,
+          "intelligenceIndex": 62.17,
+          "intelligenceIndexRounded": 62,
+          "costPerTask": 2.7371,
+          "costBreakdown": {
+            "total": 2.7371,
+            "input": 1.9306,
+            "nonCacheInput": 0.0652,
+            "cacheRead": 0.9747,
+            "cacheWrite": 0.8906,
+            "output": 0.8065,
+            "reasoning": 0.2921,
+            "answer": 0.5144
+          },
+          "costTotalRun": null,
+          "timePerTaskSeconds": 329.8,
+          "timePerTaskMinutes": 5.5,
+          "outputTokensPerTask": 20164,
+          "outputTokensBreakdown": {
+            "output": 20164,
+            "reasoning": 7303,
+            "answer": 12861
+          },
+          "outputSpeed": 61.1,
+          "ttfaSeconds": 38.96,
+          "capabilities": {
+            "financeAndAccounting": 60.21,
+            "strategyAndOps": 62.57,
+            "legal": 57.79,
+            "engineering": 65.83,
+            "economics": 60.82
+          },
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndexRaw": 62.1655488842943,
+          "evals": {
+            "Intelligence Index": 62.17,
+            "AA-Briefcase v1.1": 1689.62,
+            "AutomationBench-AA": 74.71,
+            "GDP.pdf": 33.2,
+            "FrontierCode 2.0": 44.65,
+            "Terminal-Bench-Science": 79.05,
+            "CritPt v2 hard": 71.0,
+            "AA-Omniscience v1.1": 44.9,
+            "HLE-Diamond": 69.1,
+            "Terminal-Bench 4.1": 66.67
+          },
+          "boardEvals": {
+            "AA-Briefcase (Elo)": 1689.62,
+            "AutomationBench-AA": 0.7471,
+            "GDP.pdf": 0.332,
+            "FrontierCode 2.0": 0.4465,
+            "Terminal-Bench-Science": 0.7905,
+            "CritPt v2 hard": 0.71,
+            "AA-Omniscience 准确率": 0.6517,
+            "AA-Omniscience 不幻觉率": 0.4182,
+            "HLE-Diamond": 0.691,
+            "Terminal-Bench 4.1": 0.6667
+          }
+        },
+        {
+          "slug": "gpt-6-3-astra",
+          "name": "GPT-6.3 Astra (Max)",
+          "shortName": "GPT-6.3 Astra (max)",
+          "effort": "max",
+          "effortOrder": 6,
+          "intelligenceIndex": 64.03,
+          "intelligenceIndexRounded": 64,
+          "costPerTask": 6.1309,
+          "costBreakdown": {
+            "total": 6.1309,
+            "input": 4.3456,
+            "nonCacheInput": 0.0652,
+            "cacheRead": 2.6091,
+            "cacheWrite": 1.6713,
+            "output": 1.7853,
+            "reasoning": 0.9852,
+            "answer": 0.8001
+          },
+          "costTotalRun": null,
+          "timePerTaskSeconds": 721.9,
+          "timePerTaskMinutes": 12.03,
+          "outputTokensPerTask": 44633,
+          "outputTokensBreakdown": {
+            "output": 44633,
+            "reasoning": 24631,
+            "answer": 20002
+          },
+          "outputSpeed": 61.8,
+          "ttfaSeconds": 138.61,
+          "capabilities": {
+            "financeAndAccounting": 60.74,
+            "strategyAndOps": 63.42,
+            "legal": 58.09,
+            "healthcareAndMedical": 57.66,
+            "engineering": 68.3,
+            "economics": 62.11
+          },
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndexRaw": 64.0301395661311,
+          "evals": {
+            "Intelligence Index": 64.03,
+            "AA-Briefcase v1.1": 1752.5,
+            "AutomationBench-AA": 76.17,
+            "GDP.pdf": 31.6,
+            "FrontierCode 2.0": 48.36,
+            "Terminal-Bench-Science": 82.86,
+            "CritPt v2 hard": 72.0,
+            "AA-Omniscience v1.1": 43.2,
+            "HLE-Diamond": 73.9,
+            "Terminal-Bench 4.1": 66.16
+          },
+          "boardEvals": {
+            "AA-Briefcase (Elo)": 1752.5,
+            "AutomationBench-AA": 0.7617,
+            "GDP.pdf": 0.316,
+            "FrontierCode 2.0": 0.4836,
+            "Terminal-Bench-Science": 0.8286,
+            "CritPt v2 hard": 0.72,
+            "AA-Omniscience 准确率": 0.6537,
+            "AA-Omniscience 不幻觉率": 0.36,
+            "HLE-Diamond": 0.739,
+            "Terminal-Bench 4.1": 0.6616
+          }
+        }
+      ],
+      "excluded": [
+        {
+          "slug": "gpt-6-3-astra-persistent",
+          "name": "GPT-6.3 Astra (Persistent)",
+          "shortName": "GPT-6.3 Astra (persistent)",
+          "effort": "persistent",
+          "intelligenceIndex": 62.96,
+          "intelligenceIndexRounded": 63,
+          "costPerTask": 18.534,
+          "costBreakdown": {
+            "total": 18.534,
+            "input": 15.1952,
+            "nonCacheInput": 0.3661,
+            "cacheRead": 10.2854,
+            "cacheWrite": 4.5437,
+            "output": 3.3388,
+            "reasoning": 1.89,
+            "answer": 1.4487
+          },
+          "costTotalRun": null,
+          "timePerTaskSeconds": 1379.1,
+          "timePerTaskMinutes": 22.99,
+          "outputTokensPerTask": 83469,
+          "outputTokensBreakdown": {
+            "output": 83469,
+            "reasoning": 47251,
+            "answer": 36218
+          },
+          "outputSpeed": 60.5,
+          "ttfaSeconds": 238.51,
+          "capabilities": {
+            "financeAndAccounting": 60.4,
+            "strategyAndOps": 62.88,
+            "legal": 59.35,
+            "engineering": 66.8,
+            "economics": 62.24
+          },
+          "hasFallback": false,
+          "fallbackLabel": null,
+          "intelligenceIndexRaw": 62.9643205480681,
+          "evals": {
+            "Intelligence Index": 62.96,
+            "AA-Briefcase v1.1": 1734.44,
+            "AutomationBench-AA": 74.84,
+            "GDP.pdf": 32.0,
+            "FrontierCode 2.0": 48.05,
+            "Terminal-Bench-Science": 79.05,
+            "CritPt v2 hard": 71.5,
+            "AA-Omniscience v1.1": 43.83,
+            "HLE-Diamond": 74.6,
+            "Terminal-Bench 4.1": 63.64
+          },
+          "boardEvals": {
+            "AA-Briefcase (Elo)": 1734.44,
+            "AutomationBench-AA": 0.7484,
+            "GDP.pdf": 0.32,
+            "FrontierCode 2.0": 0.4805,
+            "Terminal-Bench-Science": 0.7905,
+            "CritPt v2 hard": 0.715,
+            "AA-Omniscience 准确率": 0.6623,
+            "AA-Omniscience 不幻觉率": 0.3366,
+            "HLE-Diamond": 0.746,
+            "Terminal-Bench 4.1": 0.6364
+          }
+        }
+      ]
+    }
+  ]
+}

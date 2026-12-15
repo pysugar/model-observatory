@@ -32,6 +32,9 @@ def check_capabilities(page, data, output):
     cap = data['aa_capability_indexes']
     check_panorama(page, data)
     page.locator('[data-panel="capabilities"]').click()
+    expect(page.locator('#capBumpChart .bump-group')).to_have_count(3)
+    expect(page.locator('#capModelPills [aria-pressed="true"]')).to_have_count(3)
+    page.locator('#capCompare [data-compare-all]').click()
     for scope, entries in (
         ('four_family_top', [e for e in cap['entries'] if e['isTopVariant'] and e['isFourFamily'] and e['isCurrent']]),
         ('four_family_all', [e for e in cap['entries'] if e['isFourFamily'] and e['isCurrent']]),

@@ -30,7 +30,7 @@ def static_summary(data):
     return (
         '<noscript><section class="static-summary" aria-labelledby="static-summary-heading">'
         '<h2 id="static-summary-heading">本页要点（无需 JavaScript）</h2>'
-        f'<p>发布与价格核查至 {escape(updated)}；榜单数据沿用 {escape(market["reviewed_at"])} 快照，各榜单保留来源日期。'
+        f'<p>发布与价格核查至 {escape(updated)}；榜单以 {escape(market["reviewed_at"])} 快照为基线，各项保留独立核验日期。'
         '交互图表、档位曲线与预算工具需要启用 JavaScript；完整数据见 '
         '<a href="report-data.json">JSON</a> 与 <a href="report-data.csv">CSV</a>。</p>'
         f'<h3>本期更新</h3><ul>{"".join(_summary_change(c) for c in market["changes"][:8])}</ul>'
