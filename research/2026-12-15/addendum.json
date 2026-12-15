@@ -1,0 +1,458 @@
+{
+  "checked_at": "2026-12-15",
+  "based_on": "2026-12-03",
+  "scope": "GPT-6.3 Astra 原始评测与分榜复核，新增 DeepSeek V4.1 Flash 1214 版本观察",
+  "catalog_models": [
+    {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "short": "Flash 1214",
+      "color": "#435eb6",
+      "vendor": "DeepSeek",
+      "current": true,
+      "open_weights": true,
+      "api_id": "deepseek-flash",
+      "version": "1214",
+      "release_date": "2026-12-14",
+      "context": 1000000,
+      "max_input": null,
+      "max_output": 384000,
+      "context_kind": "shared",
+      "context_note": "官方标注 1M 上下文、384K 最大输出。按十进制保守估算，未另列最大输入。",
+      "input_modalities": "文本、图像",
+      "output_modalities": "文本",
+      "efforts": "none / low / high / max",
+      "default_effort": "high",
+      "price_checked": "2026-12-15",
+      "input": 0.3,
+      "cached": 0.006,
+      "output": 1.2,
+      "off_peak": {
+        "input": 0.15,
+        "cached": 0.003,
+        "output": 0.6
+      },
+      "price_source": "https://api-docs.deepseek.com/quick_start/pricing",
+      "source": "https://api-docs.deepseek.com/news/news261214/",
+      "role": "开放权重 · 12-14 发布 · API 别名 deepseek-flash",
+      "price_note": "表列峰时。周一至五 UTC 01–04、06–10 为峰时（中国法定节假日除外），其余时段半价。可在预算中选择。",
+      "availability_note": "API 别名已指向 1214。默认开启推理，high 为 API 默认值，厂商自测的 effort 未披露。"
+    }
+  ],
+  "catalog_patches": {
+    "gpt-6.3-astra": {
+      "price_checked": "2026-12-15",
+      "availability_note": "12-11 发布，ChatGPT、Codex 和 API 可用。五个固定档位与 persistent 模式分开，后者不设置 effort。"
+    }
+  },
+  "sources": [
+    {
+      "id": "DEC15_OPENAI",
+      "type": "厂商文档",
+      "title": "OpenAI · GPT-6.3 Astra API",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "status": "本次已读",
+      "note": "固定档位 low 至 max。persistent 请求省略 effort。输入超过 272,000 tokens 后整次按长上下文定价。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_MODEL",
+      "type": "第三方评测",
+      "title": "AA · GPT-6.3 Astra 原始配置",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "status": "本次已读",
+      "note": "按模型 ID 关联榜单和发布页的 initialModels，核对六种配置的小数分、成本、速度、九项评测和已公布的行业指数。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_AAB",
+      "type": "第三方评测",
+      "title": "AA · v5.0.2 模型榜",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "status": "本次已读",
+      "note": "Omniscience 准确率与不幻觉率分列。发布页的净分用于文档与事实视图。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_METHOD",
+      "type": "第三方评测",
+      "title": "AA · 智能指数方法",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "status": "本次已读",
+      "note": "v5.0.2 共九项，Terminal-Bench 采用 4.1。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_TEXT",
+      "type": "第三方评测",
+      "title": "Arena · Text",
+      "url": "https://arena.ai/leaderboard/chat/text",
+      "status": "本次已读",
+      "note": "普通和 Style Control 导出均未列 6.3。",
+      "accessed": "2026-12-15",
+      "source_updated_at": "2026-11-22"
+    },
+    {
+      "id": "DEC15_WEBDEV",
+      "type": "第三方评测",
+      "title": "Arena · WebDev",
+      "url": "https://arena.ai/leaderboard/code/webdev",
+      "status": "本次已读",
+      "note": "max 排第 1，1951.28 分，1,576 票。子榜 HTML、React 均排第 1。",
+      "accessed": "2026-12-15",
+      "source_updated_at": "2026-12-13"
+    },
+    {
+      "id": "DEC15_AGENT",
+      "type": "第三方评测",
+      "title": "Agent Arena · 6.3 max",
+      "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj",
+      "status": "本次已读",
+      "note": "Index 1385 ±41，第 2，3,449 场。P50 每任务 $4.00。与 IPS 样本分开。",
+      "accessed": "2026-12-15",
+      "source_updated_at": "2026-12-12"
+    },
+    {
+      "id": "DEC15_ARENA",
+      "type": "第三方评测",
+      "title": "Arena · 官方数据集 8e9e86d",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/8e9e86d276a5d1c4cce4e28798bf0d486053e2af",
+      "status": "本次已读",
+      "note": "固定 12-14 提交，读取各表自己的 leaderboard_publish_date。Index 取 agent_capability，旧 IPS 取 agent。",
+      "accessed": "2026-12-15",
+      "source_updated_at": "2026-12-14"
+    },
+    {
+      "id": "DEC15_TABLE_CSV",
+      "type": "第三方评测",
+      "title": "LiveBench 2.0 · 七项分数",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "status": "本次已读",
+      "note": "11-06 题集，页头 11-11。12-15 取表时已有 6.3，不能据此推定其上榜日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_CATEGORIES_JSON",
+      "type": "第三方评测",
+      "title": "LiveBench · 题集权重",
+      "url": "https://livebench.ai/data/20261106/categories.json",
+      "status": "本次已读",
+      "note": "Long Agentic ×2，Coding 和 Design 各 ×1.5，其他 ×1。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_COST_CSV",
+      "type": "第三方评测",
+      "title": "LiveBench · 费用与任务数",
+      "url": "https://livebench.ai/data/20261106/cost.csv",
+      "status": "本次已读",
+      "note": "以未舍入的 Overall 和各项费用、题数复算每成功任务美元。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_LIVEJS",
+      "type": "第三方评测",
+      "title": "LiveBench · 原站型号配置",
+      "url": "https://livebench.ai/static/js/main.e1431949.js",
+      "status": "本次已读",
+      "note": "从模型 slug 映射读取 effort，6.3 Astra 为 max，未从费用或模型名推断。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_VALS2",
+      "type": "第三方评测",
+      "title": "Vals · GPT-6.3 Astra",
+      "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+      "status": "本次已读",
+      "note": "12-11 发布。Index 71.74% ±1.13，第 1/32，默认 max。单项设置以对应榜为准。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_VALSIDX",
+      "type": "第三方评测",
+      "title": "Vals · Index",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "status": "本次已读",
+      "note": "max 71.74%，$19.70/测试，56 分 38 秒。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_TB",
+      "type": "第三方评测",
+      "title": "Terminal-Bench · 4.1",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "status": "本次已读",
+      "note": "12-11 条目，Codex + GPT-6.3 Astra max，225/330，68.18% ±2.1 个百分点，第 2。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_TONEJSON",
+      "type": "第三方评测",
+      "title": "ToneBench · 12-14 原始榜",
+      "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+      "status": "本次已读",
+      "note": "10 篇参考稿，每篇 5 次，四评委。medium 和 max 的 Writing Score、Elo、区间和费用分列。",
+      "accessed": "2026-12-15",
+      "source_updated_at": "2026-12-14"
+    },
+    {
+      "id": "DEC15_SCALE0",
+      "type": "第三方评测",
+      "title": "Scale · HLE Diamond",
+      "url": "https://labs.scale.com/leaderboard/hle-diamond",
+      "status": "本次已读",
+      "note": "12-15 对照当前标签的可见行与内嵌数据，未列 6.3。未披露整榜更新日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_SCALE1",
+      "type": "第三方评测",
+      "title": "Scale · HSS",
+      "url": "https://labs.scale.com/leaderboard/hss",
+      "status": "本次已读",
+      "note": "12-15 对照当前标签的可见行与内嵌数据，未列 6.3。未披露整榜更新日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_SCALE2",
+      "type": "第三方评测",
+      "title": "Scale · MultiChallenge Large",
+      "url": "https://labs.scale.com/leaderboard/multichallenge?tab=large",
+      "status": "本次已读",
+      "note": "12-15 对照当前标签的可见行与内嵌数据，未列 6.3。未披露整榜更新日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_SCALE3",
+      "type": "第三方评测",
+      "title": "Scale · RLI",
+      "url": "https://labs.scale.com/leaderboard/rli",
+      "status": "本次已读",
+      "note": "12-15 对照当前标签的可见行与内嵌数据，未列 6.3。未披露整榜更新日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_SCALE4",
+      "type": "第三方评测",
+      "title": "Scale · SWE-Bench Pro Public v2 Full",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+      "status": "本次已读",
+      "note": "12-15 对照当前标签的可见行与内嵌数据，未列 6.3。未披露整榜更新日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_SCALE5",
+      "type": "第三方评测",
+      "title": "Scale · SWE-Bench Pro Public v2 Hard",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+      "status": "本次已读",
+      "note": "12-15 对照当前标签的可见行与内嵌数据，未列 6.3。未披露整榜更新日。",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_DEEPSEEK",
+      "url": "https://api-docs.deepseek.com/news/news261214/",
+      "title": "DeepSeek · 1214 官方发布",
+      "note": "12-14 发布新版权重与 API。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_DSLOG",
+      "url": "https://api-docs.deepseek.com/updates",
+      "title": "DeepSeek · 版本与自测",
+      "note": "编码代理采用 Claude Code，OSWorld V2.1 使用离线 82 题，THU-ResearchMath 为私有测试。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_DSMODEL",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+      "title": "DeepSeek · 1214 权重模型卡",
+      "note": "单独核对 1214 列和脚注，未把 1017 结果移到新版本。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_DSPRICING",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "title": "DeepSeek · API 计费",
+      "note": "核对当前 deepseek-flash 路由和峰谷时段、缓存价。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-15"
+    },
+    {
+      "id": "DEC15_DSEFFORT",
+      "url": "https://api-docs.deepseek.com/guides/thinking_mode",
+      "title": "DeepSeek · 推理档位",
+      "note": "默认 high，支持关闭推理和 low、high、max。请求 medium 或 xhigh 均映射至 high。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "changes": [
+    {
+      "id": "astra-aa",
+      "date": "2026-12-15",
+      "title": "GPT-6.3 Astra 补齐 AA 五档分项与写作实测",
+      "body": "12-15 按 AA v5.0.2 公开原值更新，low 至 max 分别为 43.24、57.24、61.05、62.17、64.03。五档都有九项评测，persistent 62.96 单列。补入 12-14 ToneBench 的两档写作，档案覆盖 8/9 类。电脑操作缺同协议数据。",
+      "sources": [
+        {
+          "label": "AA 原页",
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+        },
+        {
+          "label": "AA 榜单",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "label": "ToneBench 数据",
+          "url": "https://benchmark.towardsai.com/data/leaderboard.json"
+        },
+        {
+          "label": "官方规格",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        }
+      ],
+      "boards": [
+        "aa5",
+        "aa"
+      ]
+    },
+    {
+      "id": "flash-1214",
+      "date": "2026-12-15",
+      "title": "DeepSeek V4.1 Flash 1214 有了独立 LiveBench 成绩",
+      "body": "12-14 发布的新版本在本次读取的 LiveBench 2.0 原表中标为 max，七项加权 72.6 分。厂商自测另列，未披露 effort。AA 及旧榜的 1017 记录仍归旧版本。",
+      "sources": [
+        {
+          "label": "发布页",
+          "url": "https://api-docs.deepseek.com/news/news261214/"
+        },
+        {
+          "label": "自测口径",
+          "url": "https://api-docs.deepseek.com/updates"
+        },
+        {
+          "label": "模型卡",
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md"
+        },
+        {
+          "label": "LiveBench 分项",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "label": "版本与档位",
+          "url": "https://livebench.ai/static/js/main.e1431949.js"
+        }
+      ],
+      "boards": [
+        "aa",
+        "aa5",
+        "arena",
+        "arena_webdev",
+        "arena_agent",
+        "livebench",
+        "scale",
+        "openrouter"
+      ]
+    },
+    {
+      "id": "astra-arena",
+      "date": "2026-12-15",
+      "title": "6.3 max 登上 WebDev 榜首，Agent Arena 排第二",
+      "body": "12-13 WebDev 原榜 1951 分，替代发布初期的 1829 分转述。12-12 Agent Arena Index 1385 分，IPS 另列。Text 榜截至 11-22，早于模型发布。Scale 六个专项榜本次也未列 6.3。",
+      "sources": [
+        {
+          "label": "WebDev",
+          "url": "https://arena.ai/leaderboard/code/webdev"
+        },
+        {
+          "label": "Agent",
+          "url": "https://arena.ai/leaderboard/agent/models/gpt-6.3-astra-max-uaqj"
+        },
+        {
+          "label": "Text",
+          "url": "https://arena.ai/leaderboard/chat/text"
+        },
+        {
+          "label": "Arena 数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/8e9e86d276a5d1c4cce4e28798bf0d486053e2af"
+        },
+        {
+          "label": "Scale HLE",
+          "url": "https://labs.scale.com/leaderboard/hle-diamond"
+        }
+      ],
+      "boards": [
+        "arena",
+        "arena_webdev",
+        "arena_agent",
+        "scale"
+      ]
+    },
+    {
+      "id": "astra-live",
+      "date": "2026-12-15",
+      "title": "LiveBench 原表已收录 6.3 max，七项可查",
+      "body": "12-12 笔记记录的名次晚于站内 12-03 快照。按 11-06 题集与 12-15 读取的原始表复算，6.3 max 得 85.0 分，排第 2，每成功任务 $2.757。原站未标逐行收录日期。",
+      "sources": [
+        {
+          "label": "原榜",
+          "url": "https://livebench.ai/"
+        },
+        {
+          "label": "分项",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "label": "权重",
+          "url": "https://livebench.ai/data/20261106/categories.json"
+        },
+        {
+          "label": "费用",
+          "url": "https://livebench.ai/data/20261106/cost.csv"
+        },
+        {
+          "label": "档位",
+          "url": "https://livebench.ai/static/js/main.e1431949.js"
+        }
+      ],
+      "boards": [
+        "livebench"
+      ]
+    },
+    {
+      "id": "astra-tb",
+      "date": "2026-12-15",
+      "title": "同名 Terminal-Bench 4.1 保留各自记录",
+      "body": "AA max 66.16%，独立原榜 Codex + max 68.18%，Vals 71.72%，OpenAI 发布表 67.3%。执行框架与评测方式不同，分别引用。OpenRouter 截至 12-14 的新上榜与上升榜排第 3，408B tokens，和 12-01 周榜分开。",
+      "sources": [
+        {
+          "label": "Terminal-Bench",
+          "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+        },
+        {
+          "label": "Vals",
+          "url": "https://www.vals.ai/models/openai_gpt-6.3-astra"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "label": "OpenRouter",
+          "url": "https://openrouter.ai/rankings"
+        }
+      ],
+      "boards": [
+        "openrouter"
+      ]
+    }
+  ]
+}

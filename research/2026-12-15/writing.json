@@ -1,0 +1,59 @@
+{
+  "modelId": "gpt-6.3-astra",
+  "generatedAt": "2026-12-14 23:14 UTC",
+  "checkedAt": "2026-12-15",
+  "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+  "spread": 51.82,
+  "points": [
+    {
+      "effort": "medium",
+      "score": 85.26,
+      "cost": 0.231433,
+      "time": 109.06,
+      "elo": 2230.5,
+      "eloCI": [
+        2180.8,
+        2276.0
+      ],
+      "rank": 1,
+      "metrics": {
+        "anti_slop_numbers": 77.87,
+        "continuity_emotion": 82.02,
+        "cue_quality": 88.29,
+        "hook_strength": 81.36,
+        "length_adherence": 95.6,
+        "slop": 87.96,
+        "slop_score": 98.05,
+        "substance_accuracy": 90.87,
+        "tone_voice": 82.72,
+        "writing_quality": 83.09,
+        "youtube_best_practices": 82.59
+      }
+    },
+    {
+      "effort": "max",
+      "score": 85.62,
+      "cost": 0.704862,
+      "time": 414.06,
+      "elo": 2216.8,
+      "eloCI": [
+        2160.0,
+        2272.4
+      ],
+      "rank": 2,
+      "metrics": {
+        "anti_slop_numbers": 77.19,
+        "continuity_emotion": 81.71,
+        "cue_quality": 89.03,
+        "hook_strength": 81.76,
+        "length_adherence": 99.67,
+        "slop": 87.24,
+        "slop_score": 97.28,
+        "substance_accuracy": 90.76,
+        "tone_voice": 82.39,
+        "writing_quality": 82.73,
+        "youtube_best_practices": 84.08
+      }
+    }
+  ]
+}
