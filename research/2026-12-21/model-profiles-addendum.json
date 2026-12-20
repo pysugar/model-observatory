@@ -1,0 +1,232 @@
+{
+  "checked_at": "2026-12-21",
+  "scope": "AA v5.1 分档、Arena 12-18 与 LiveBench 12-16。",
+  "models": [
+    {
+      "id": "gemini-helium",
+      "aaRelease": "gemini-helium",
+      "tier": "main",
+      "line": "helium",
+      "guidanceId": null,
+      "cuIds": [],
+      "dataNote": {
+        "since": "2026-12-21",
+        "measuredAt": "2026-12-21",
+        "note": "默认 high，minimal 仅限 API。AA v5.1 五档均有综合成绩，医疗指数缺测。"
+      }
+    },
+    {
+      "id": "muse-ember-1.1",
+      "aaRelease": "muse-ember-1-1",
+      "tier": "main",
+      "line": "ember",
+      "guidanceId": null,
+      "cuIds": [],
+      "dataNote": {
+        "since": "2026-12-21",
+        "measuredAt": "2026-12-21",
+        "note": "仅 max 有 AA v5.1 综合成绩。1.0 的档位和价格单独保留。"
+      }
+    }
+  ],
+  "aa_links": {
+    "deepseek-v4.1-flash-1214": "deepseek-v4-1-flash"
+  },
+  "data_notes": {
+    "gpt-6.3-astra": "AA v5.1 五档覆盖七类任务。医疗指数仅 max 已测。写作沿用 12-14 ToneBench 两档，电脑操作缺同协议数据。",
+    "deepseek-v4.1-flash-1214": "AA v5.1 的 high 和 max 分开记录。LiveBench 仅测 max，厂商自测未指定 effort。两档之间缺测的点不补值。"
+  },
+  "supersedes": [
+    "astra63-aa-precise",
+    "astra63-agent-index",
+    "astra63-webdev-index",
+    "astra63-live-max",
+    "flash-1214-table",
+    "neon-livebench",
+    "scale-seal-rli-hss"
+  ],
+  "evidence": [
+    {
+      "id": "astra63-aa51",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "ii",
+        "complex",
+        "coding",
+        "knowledge"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1 的 high、xhigh、max 分别为 57.64、58.93、61.46 分，每任务 $2.3916、$3.3667、$8.0647。",
+      "action": "比较相邻档的任务分差和额外成本，persistent 在本版缺测。",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "astra63-arena-dec18",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Arena 12-18 的文本风格控制与 WebDev 均由 Astra 6.3 max 领跑。Agent Arena 指数 max 1395.80（第 2），medium 1313.48（第 6）。",
+      "action": "区分文本偏好、网页生成和真实代理会话。",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/89fca2b172af5547b5a42d9bf00dbd719fc05545",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "astra63-live1216",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 12-16 题集 max 第三，85.0 分，编程 88.6，每成功任务 $3.208。",
+      "action": "与同题集、同费用定义的配置比较。",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "flash-1214-aa51",
+      "modelIds": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1 的 high、max 分别为 35.59、37.67 分。",
+      "action": "仅比较 1214 的实测点，厂商结果的档位未披露。",
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "flash-1214-live1216",
+      "modelIds": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "tasks": [
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 12-16 题集 max 为 70.2 分，编程 67.3，每成功任务 $0.161。",
+      "action": "1017 与 1214 分列。",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "helium-aa51",
+      "modelIds": [
+        "gemini-helium"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1 从 minimal 到 xhigh 有五档成绩。high 49.81 分，xhigh 54.76 分。",
+      "action": "从默认 high 起步，按任务比较 xhigh 的收益。",
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "helium-live1216",
+      "modelIds": [
+        "gemini-helium"
+      ],
+      "tasks": [
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 12-16 题集 xhigh 得 80.9 分，浏览 96.1，编程 73.8。",
+      "action": "每成功任务 $1.094，只在相同题集中比较。",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "ember11-aa51",
+      "modelIds": [
+        "muse-ember-1.1"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1 仅 max 有综合分，37.09 分，每任务 $0.0882。",
+      "action": "单点不足以判断升档收益。",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "neon-live1216",
+      "modelIds": [
+        "gemini-4-neon",
+        "claude-fable-5-2"
+      ],
+      "tasks": [
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "12-16 的 LiveBench 题集中，Neon xhigh 得 85.7 分，每成功任务 $2.870。Fable 5.2 xhigh 得 85.1 分，每成功任务 $10.377。",
+      "action": "先看任务对应的分项，再按成功交付核算成本。",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "scale-rli-dec21",
+      "modelIds": [
+        "claude-fable-5-2",
+        "gemini-4-neon",
+        "claude-opus-5-5",
+        "gpt-6-astra"
+      ],
+      "tasks": [
+        "agentic"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Scale Remote Labor Index 的远程项目自动化率依次为 Fable 5.2 41.25%、Neon 23.33%、Opus 5.5 21.25% 和 GPT-6 Astra 20.83%。",
+      "action": "用项目交付标准评估长程任务，同时检查成果能否验收。",
+      "url": "https://labs.scale.com/leaderboard/rli",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "vals-index-v23",
+      "modelIds": [
+        "gpt-6.3-astra",
+        "claude-fable-5-2",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "tasks": [
+        "planning",
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals Index v2.3 的 Astra 6.3、Fable 5.2、Neon 与 Opus 5.5 分别为 71.74%、70.35%、69.76% 和 68.60%。",
+      "action": "先对照行业子项和每测试成本。不同站点采用的档位可能不同。",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "verification": "source-page",
+      "checkedAt": "2026-12-21"
+    }
+  ],
+  "method": "AA v5.1 逐档分数与费用取自 12-21 核对的公开总榜及模型页。编程视图采用 Terminal-Bench 4.1 与 FrontierCode 2.0，复杂推理视图取 HLE-Diamond 和 FrontierPhysics 的等权均值。v4.3.2、Vulcan、ToneBench 和 OSWorld 各自保留测量日期。厂商说明和社区经验仅作参考。"
+}

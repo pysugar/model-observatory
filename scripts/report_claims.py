@@ -30,7 +30,7 @@ def static_summary(data):
     return (
         '<noscript><section class="static-summary" aria-labelledby="static-summary-heading">'
         '<h2 id="static-summary-heading">本页要点（无需 JavaScript）</h2>'
-        f'<p>发布与价格核查至 {escape(updated)}；榜单以 {escape(market["reviewed_at"])} 快照为基线，各项保留独立核验日期。'
+        f'<p>评测核查至 {escape(updated)}。各榜单独标注来源日期，价格以各型号核验日为准。'
         '交互图表、档位曲线与预算工具需要启用 JavaScript；完整数据见 '
         '<a href="report-data.json">JSON</a> 与 <a href="report-data.csv">CSV</a>。</p>'
         f'<h3>本期更新</h3><ul>{"".join(_summary_change(c) for c in market["changes"][:8])}</ul>'
@@ -50,7 +50,9 @@ def render_claims(text, data):
         boards = {b["id"]: b for b in market["boards"]}
         reviewed = market["reviewed_at"]
         updated = market.get("updates_reviewed_at", reviewed)
-        edition = {"date": reviewed, "updates": updated, "issue": updated[5:].replace("-", " / "), "headline": market["changes"][0]["title"],
+        releases = data["aa_v5"]["aa_release_series"]["releases"]
+        edition = {"releases": len(releases), "variants": sum(len(r["variants"]) for r in releases),
+                   "livebench": boards["livebench"]["release"][5:], "date": reviewed, "updates": updated, "issue": updated[5:].replace("-", " / "), "headline": market["changes"][0]["title"],
                    "aa_count": len(boards["aa5"]["rows"]), "hle_count": len(boards["scale"]["rows"])}
         for key in ("arena", "arena_webdev", "arena_agent", "openrouter"):
             edition[key] = boards[key]["source_updated_at"][5:]

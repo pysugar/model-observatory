@@ -35,13 +35,13 @@ def check_cap_benchmarks(page, view):
     page.locator("#capCompare [data-compare-all]").click()
     scope = page.locator("#capIndexScope")
     scope.select_option("all_top")
-    selected = "gpt-6-2-astra"
+    selected = "gemini-helium"
     page.locator(f'[data-cap-model="{selected}"]').click()
     expect(page.locator('#capModelPills [aria-pressed="true"]')).to_have_count(4)
     page.get_by_role("button", name="基础测试 · 科学与编程").click()
     entries = [e for e in view["aa_capability_indexes"]["entries"] if e["isTopVariant"]]
     measured = view["aa_effort_evals"]["variants"]
-    weights = {"Terminal-Bench-Science": 15, "CritPt v2 hard": 10, "FrontierCode 2.0": 15, "Terminal-Bench 4.1": 10}
+    weights = {"Terminal-Bench-Science": 15, "FrontierPhysics": 10, "FrontierCode 2.0": 15, "Terminal-Bench 4.1": 10}
     config = next(e for e in entries if e["slug"] == selected)
     chart = page.locator("#capBumpChart")
     expect(chart.locator(".cap-denominator")).to_have_count(5)
@@ -80,7 +80,7 @@ def check_v5_views(page, data, origin, output):
     page.goto(origin + "/?aa=v5", wait_until="networkidle")
     require(page.evaluate("document.documentElement.dataset.aa") == "v5", "v5 view did not load")
     expect(page.locator("#aaVersionSelect")).to_have_value("v5")
-    expect(page.locator('#marketUpdates a[href*="model-card-amazon-ergo-1-0.html"]')).to_have_count(1)
+    expect(page.locator('#marketUpdates a[href*="docs/models/gemini-helium"]')).to_have_count(1)
     full_suite = page.locator("#scaleHighlightsTable tr").filter(has=page.locator('a[href$="tab=full"]'))
     expect(full_suite.locator("td strong")).to_have_text(["#1", "#2", "#2", "#3"])
     # Version-specific prose: only the v5 blocks are visible, and page TOC has no duplicates.
@@ -94,7 +94,7 @@ def check_v5_views(page, data, origin, output):
 
     # Current and historical AA charts remain explicit; low v5 scores stay inside the plot.
     page.locator('[data-panel="explorer"]').click()
-    expect(page.locator("#explorerIntro")).to_contain_text("27 个发布版本、92 个配置")
+    expect(page.locator("#explorerIntro")).to_contain_text("19 个发布版本、69 个配置")
     expect(page.locator("#charttitle")).to_contain_text("AA v4.3.2（历史）")
     current = [r for r in view["aa_release_series"]["releases"] if r["isTrackedFamily"] and r["isCurrent"]]
     expect(page.locator("#releaseChart .release-series")).to_have_count(3)
@@ -107,8 +107,10 @@ def check_v5_views(page, data, origin, output):
         expect(page.locator("#releaseChartTitle")).to_contain_text(label)
         plotted = sum(v.get(axis) is not None and v[axis] > 0 for r in current for v in r["variants"])
         expect(page.locator("#releaseCount")).to_contain_text(f"已选 {selected} 个配置 · 可绘 {plotted} 个 · 未绘 {selected-plotted} 个")
-        missing_label = "Flash 3.8 low" if axis == "outputTokensPerTask" else "Wonder Full max"
-        expect(page.locator("#releaseMissing")).to_contain_text(missing_label)
+        if axis == "outputTokensPerTask":
+            expect(page.locator("#releaseMissing")).to_be_hidden()
+        else:
+            expect(page.locator("#releaseMissing")).to_contain_text("Wonder Full max")
         expect(page.locator("#releaseChart .release-dot")).to_have_count(plotted)
         require(page.eval_on_selector("#releaseChart", "svg => [...svg.querySelectorAll('.release-dot circle')].every(c => Number(c.getAttribute('cy')) >= 34 && Number(c.getAttribute('cy')) <= svg.viewBox.baseVal.height - 62)"), "v5 score outside the plotted y range")
         require("未提供m" not in page.locator("#releaseChart").text_content(), "Missing time received a unit")
@@ -120,7 +122,7 @@ def check_v5_views(page, data, origin, output):
     with page.expect_download() as download:
         page.locator("#exportReleases").click()
     rows = list(csv.DictReader(io.StringIO(Path(download.value.path()).read_text(encoding="utf-8-sig"))))
-    require(all(r["aa_version"] == data["aa_v5"]["version"] and r["aa_snapshot"] == ("2026-12-15" if r["release_id"] == "gpt-6-3-astra" else view["aa_release_series"]["snapshot"]) and r["source_url"].startswith("https://") for r in rows), "Release export lost version, date or source")
+    require(all(r["aa_version"] == data["aa_v5"]["version"] and r["aa_snapshot"] == view["aa_release_series"]["snapshot"] and r["source_url"].startswith("https://") for r in rows), "Release export lost version, date or source")
     full = next(r for r in rows if r["variant_id"] == "muse-wonder-full")
     require(full["cost_per_task_usd"] == "" and "Muse Code" in full["availability_note"], "Missing-cost release export lost availability")
     page.locator('[data-panel="specs"]').click()
@@ -221,9 +223,9 @@ def check_v5_views(page, data, origin, output):
     page.locator("#heroNews").click()
     expect(page.locator("#editionUpdates")).to_be_in_viewport()
     page.select_option("#marketVendor", "Meta")
-    expect(page.locator("#marketTable tbody tr")).to_have_count(6)
-    expect(page.locator("#marketTable")).to_contain_text("Muse Spark 1.3")
-    expect(page.locator('#marketTable a[href*="muse-spark-1-3"]')).to_have_count(1)
+    expect(page.locator("#marketTable tbody tr")).to_have_count(4)
+    expect(page.locator("#marketTable")).to_contain_text("Muse Ember 1.1")
+    expect(page.locator('#marketTable a[href*="muse-ember-1-1"]')).to_have_count(1)
     page.locator("#marketReset").click()
 
     # Task chart: one dot per measured variant, with v5 task labels.
@@ -236,13 +238,13 @@ def check_v5_views(page, data, origin, output):
         for focus in ("all", "low"):
             page.select_option("#taskEffortFocus", focus)
             check_plot_y_bounds(page, "#taskEffortChart", 36, 62)
-        expect(page.locator("#taskEffortChart .axis-label").last).to_contain_text("AA v5 单任务加权成本")
+        expect(page.locator("#taskEffortChart .axis-label").last).to_contain_text("AA v5.1 单任务加权成本")
     page.select_option("#taskEffortFocus", "all")
     page.locator('[data-task-tab="complex"]').click()
     fable = next(r for r in view["aa_release_series"]["releases"] if r["releaseSlug"] == "claude-fable-5-2")
     max_score = next(v for v in fable["variants"] if v["effort"] == "max")["taskScores"]["complex"]
     display_score = page.evaluate("v=>v.toLocaleString('en-US',{maximumFractionDigits:1})", max_score)
-    expect(page.locator("#taskEffortSubnote")).to_contain_text(f"Fable 5.2 max {display_score}%")
+    expect(page.locator("#taskEffortSubnote")).to_contain_text(f"Fable 5.2 max 为 {display_score}%")
     expect(page.locator("#taskEffortLegend")).to_contain_text("Meta")
     page.locator('[data-task-pill="muse-wonder-full"]').click()
     expect(page.locator("#taskEffortDetail")).to_contain_text("未提供耗时")
@@ -263,6 +265,23 @@ def check_v5_views(page, data, origin, output):
     for task in tasks:
         page.select_option("#effortScalingTask", task)
         check_plot_y_bounds(page, "#effortScalingChart", 40, 60)
+    page.select_option("#effortScalingTask", "complex")
+    page.select_option("#effortScalingModel", "gpt-6-luna")
+    expect(page.locator('#effortScalingDetail tr[data-effort="minimal"]')).to_have_count(0)
+    expect(page.locator('#effortScalingDetail tr[data-effort="low"]')).not_to_contain_text("无可比相邻值")
+    page.select_option("#effortScalingModel", "gemini-helium")
+    expect(page.locator('#effortScalingDetail tr[data-effort="minimal"]')).to_have_count(1)
+    page.select_option("#effortScalingTask", "osworld2")
+    page.locator("#allScalingModels").click()
+    sweep = data["computer_use_evidence"]["openaiSweep"]
+    measured = [row for row in csv_download(page, "#exportEffortScaling") if row["low_score"]]
+    require(len(measured) == len(sweep["series"]), "AA visibility affected the independent OSWorld export")
+    for row in measured:
+        reference = next(s for s in sweep["series"] if s["model"] == row["model"])
+        require([float(row[e + "_score"]) for e in sweep["efforts"]] == reference["scores"], "OSWorld score mismatch")
+    expect(page.locator("#effortScalingChart .scaling-dot")).to_have_count(len(sweep["series"]) * len(sweep["efforts"]))
+    page.select_option("#effortScalingModel", "gpt-6-1-sol")
+    expect(page.locator('#effortScalingDetail tr[data-effort="xhigh"]')).to_contain_text("-0.18 pp")
     page.select_option("#effortScalingTask", "complex")
     page.locator("#resetScalingHighlight").click()
     page.locator("#effortScalingChart").screenshot(path=str(output / "v5-effort-chart.png"))

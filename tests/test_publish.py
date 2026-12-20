@@ -43,7 +43,7 @@ class ReleaseTests(unittest.TestCase):
         publish.build(other)
         self.assertEqual({p.name: p.read_bytes() for p in self.base.iterdir()}, {p.name: p.read_bytes() for p in other.iterdir()})
         result = publish.check(other)
-        self.assertEqual((result["rows"], result["models"]), (169, 38))
+        self.assertEqual((result["rows"], result["models"]), (169, 39))
         models = json.loads((other / "report-data.json").read_text())["models"]
         self.assertEqual([m["id"] for m in models if m["vendor"] == "DeepSeek"], ["deepseek-v4.1-flash-1214"])
 

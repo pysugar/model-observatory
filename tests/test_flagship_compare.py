@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from build_report import AA_V5_PATCHES, FLAGSHIP_COMPARE  # noqa: E402
+from build_report import FLAGSHIP_COMPARE  # noqa: E402
 from scripts.market_snapshot import apply_aa_v5_patch  # noqa: E402
 
 
@@ -56,13 +56,14 @@ class FlagshipCompareTests(unittest.TestCase):
     def test_patch_changes_only_allowed_fields(self):
         board = next(b for b in self.data["market_snapshot"]["boards"] if b["id"] == "aa5")
         snapshot = {"boards": [board]}
-        for path in AA_V5_PATCHES:
+        for day in ("2026-12-13", "2026-12-14"):
+            path = ROOT / "research" / day / "aa-v5-patch.json"
             patch = json.loads(path.read_text())
             bad = {**patch, "rows": {"gpt-6-3-astra": {"score": 99}}}
             with self.assertRaises(ValueError):
                 apply_aa_v5_patch(snapshot, bad)
         row = next(r for r in board["rows"] if r["slug"] == "gpt-6-3-astra")
-        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (64, 61.8, "2026-12-15"))
+        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (61, 53.5, "2026-12-21"))
         # The dated release now supplies both of these values.
         self.assertEqual(row["evals"]["HLE-Diamond"], 0.739)
         self.assertEqual(row["evals"]["Terminal-Bench 4.1"], 0.6616)
