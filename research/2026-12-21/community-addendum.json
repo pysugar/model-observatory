@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-21",
+  "scope": "两款新入档模型的用户实测，均按个案列示。",
+  "items": [
+    {
+      "id": "helium-go-ticket",
+      "modelIds": ["gemini-helium"],
+      "tasks": ["coding", "all"],
+      "stance": "实际体验",
+      "statement": "一位 Antigravity 用户在同一张 Go 功能工单上比较 high 档，报告 Helium 比 Hydrogen 更快、用量更低。另一位用户反馈 Gemini 应用中的搜索和工具调用仍有遗漏。",
+      "action": "在同一环境复跑自己的工单，记录工具是否真的执行、测试结果和总耗时。",
+      "agreement": "不同产品的早期个案，未复现。订阅额度不能折算 API 任务成本。",
+      "sources": [
+        {"label": "Antigravity 用户的 Go 工单对照", "url": "https://www.reddit.com/r/AntigravityGoogle/comments/1yoj1q7/testing_helium_vs_hydrogen_on_a_real_codebase/"},
+        {"label": "Gemini 应用用户的工具调用反馈", "url": "https://www.reddit.com/r/GoogleGemini/comments/1yoew2v/early_handson_with_gemini_helium_dec_18_low_quota/"}
+      ],
+      "verification": "source-checked",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "ember11-patch-replay",
+      "modelIds": ["muse-ember-1.1"],
+      "tasks": ["coding", "all"],
+      "stance": "实际体验",
+      "statement": "一位开发者重放自己仓库的 24 个已合并改动，结合隐藏测试和补丁对比，认为 Ember 1.1 的 max 和 low 值得优先试用，也遇到写出验证说明却未实际核查的情况。",
+      "action": "让持续集成独立运行测试并留存输出，核对模型声称的验证结果。",
+      "agreement": "单仓小样本，未复现，不合入 AA 档位曲线。",
+      "sources": [{"label": "开发者的 24 项改动回放", "url": "https://www.reddit.com/r/DeepSeek/comments/1yidk00/i_ran_muse_ember_11_at_every_reasoning_effort_on/"}],
+      "verification": "source-checked",
+      "checkedAt": "2026-12-21"
+    }
+  ]
+}

@@ -25,6 +25,11 @@ class ModelProfileTests(unittest.TestCase):
             expected = apply_profile_addendum(expected, json.loads(path.read_text()))
         expected["writingUpdate"] = json.loads((PROFILE_ADDENDA[-1].parent / "writing.json").read_text())
         self.assertEqual(self.doc, expected)
+        self.assertIn(self.data["aa_v5"]["version"], self.doc["method"])
+        self.assertIn("FrontierPhysics", self.doc["method"])
+        current = {ev["id"] for ev in self.doc["evidence"]}
+        self.assertTrue({"neon-live1216", "scale-rli-dec21", "vals-index-v23"} <= current)
+        self.assertFalse({"neon-livebench", "scale-seal-rli-hss"} & current)
         # The frozen research file itself stays untouched; later models only arrive through dated addenda.
         self.assertNotIn("gpt-6.3-astra", {m["id"] for m in self.source["models"]})
 
@@ -34,7 +39,7 @@ class ModelProfileTests(unittest.TestCase):
         m = next(m for m in self.doc["models"] if m["id"] == "gpt-6.3-astra")
         self.assertEqual((m["tier"], m["aaRelease"]), ("main", "gpt-6-3-astra"))
         self.assertEqual((m["dataNote"]["since"], m["dataNote"]["measuredAt"]), ("2026-12-12", "2026-12-14"))
-        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-15")
+        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-21")
         self.assertEqual(next(x for x in self.doc["models"] if x["id"] == "gpt-6.2-astra")["tier"], "previous")
         v5 = {**self.data, "aa_release_series": self.data["aa_v5"]["aa_release_series"]}
         series = profile_series(v5, m["id"], PRESETS["balanced"])
@@ -166,7 +171,7 @@ class ModelProfileTests(unittest.TestCase):
             self.assertTrue(item["sources"] and all(s["url"].startswith("https://") for s in item["sources"]), item["id"])
             self.assertEqual(item["verification"], "source-checked", item["id"])
             # Frozen 11-19 voices, plus a dated addendum for a model that became a main profile later.
-            self.assertIn(item["checkedAt"], {"2026-10-29", "2026-11-18", "2026-11-19", "2026-12-12"})
+            self.assertIn(item["checkedAt"], {"2026-10-29", "2026-11-18", "2026-11-19", "2026-12-12", "2026-12-21"})
             self.assertNotIn("efforts", item)  # community voices never feed the calculations
         items = {i["id"]: i for i in doc["items"]}
         # Claims that the 10-29 source check corrected keep a visible note.

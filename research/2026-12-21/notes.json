@@ -1,0 +1,30 @@
+{
+  "aa": {
+    "title": "AA v5.1 更新物理、自动化与文档评测",
+    "date": "2026-12-18",
+    "body": "四类权重保持不变。FrontierPhysics 取代 CritPt v2 hard，AutomationBench-AA 更新至 v1.5，GDP.pdf 更新至 v1.1。新旧版的分数和费用分开看。",
+    "sources": [{"label": "AA v5.1 发布说明", "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"}]
+  },
+  "vendors": {
+    "OpenAI": {
+      "slugs": ["gpt-6-3-astra", "gpt-6-3-astra-xhigh", "gpt-6-2-sol", "gpt-6-2-sol-high", "gpt-6-1-terra", "gpt-6-luna"],
+      "note": "Astra 6.3 max 在 AA v5.1 得 61.46 分，每任务 $8.06。12-18 的 Arena 文本和 WebDev 均排第一，Agent Arena 排第二。"
+    },
+    "Anthropic": {
+      "slugs": ["claude-fable-5-2", "claude-fable-5-2-high", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+      "note": "Fable 5.2 max 含默认回退，AA 得 61.62 分，每任务 $32.63。Agent Arena 排第一。LiveBench 选用 xhigh。"
+    },
+    "Google": {
+      "slugs": ["gemini-helium", "gemini-helium-high", "gemini-4-neon", "gemini-4-neon-high", "gemini-4-carbon", "gemini-4-hydrogen"],
+      "note": "Helium xhigh 的 AA 得分为 54.76，每任务 $3.80。Neon xhigh 在 LiveBench 12-16 题集排第一，每成功任务 $2.87。"
+    },
+    "xAI": {
+      "slugs": ["grok-4-7-high", "grok-4-7"],
+      "note": "Grok 4.7 从 high 到 xhigh，AA 得分从 33.31 升至 34.01，每任务费用从 $11.31 升至 $14.89。"
+    },
+    "Meta": {
+      "slugs": ["muse-wonder-full", "muse-wonder", "muse-ember-1-1"],
+      "note": "Ember 1.1 max 的 AA 得分为 37.09，每任务 $0.0882。Wonder Full 未披露同口径成本。"
+    }
+  }
+}

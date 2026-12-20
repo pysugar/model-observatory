@@ -8,27 +8,21 @@ import math
 import re
 import argparse
 from scripts.report_claims import render_claims
-from scripts.market_snapshot import (add_aa_v5_backfill, apply_aa_v5_patch, apply_board_refresh,
-                                     merge_aa_v5, refresh_panorama)
+from scripts.market_snapshot import merge_aa_v5, refresh_panorama
 
 ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
-# Incremental catalog/news check on top of CURRENT_RESEARCH; boards keep their own dates.
-# Incremental checks after the current snapshot, oldest first; each adds catalog entries and dated changes.
-BOARD_REFRESH = ROOT / "research" / "2026-12-15"
+# Catalog and profiles build on the December baseline. Scores come from one complete board revision.
+BOARD_REFRESH = ROOT / "research" / "2026-12-21"
 ADDENDA = [ROOT / "research" / day / "addendum.json" for day in
-           ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15")]
+           ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", BOARD_REFRESH.name)]
 ADDENDUM = ADDENDA[-1]
-AA_V5_BACKFILL = ROOT / "research" / "2026-12-12" / "aa-v5-backfill.json"
 PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in
-                   ("2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15")]
-# Later re-reads of AA pages for rows already on the v5 board, oldest first.
-AA_V5_RELEASE_ADDENDA = [BOARD_REFRESH / "aa-v5-release-addendum.json"]
-AA_V5_PATCHES = [ROOT / "research" / day / "aa-v5-patch.json" for day in ("2026-12-13", "2026-12-14")]
+                   ("2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", BOARD_REFRESH.name)]
 FLAGSHIP_COMPARE = BOARD_REFRESH / "flagship-compare.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
-COMMUNITY_ADDENDA = [ROOT / "research" / "2026-12-14" / "community-addendum.json"]
+COMMUNITY_ADDENDA = [ROOT / "research" / "2026-12-14" / "community-addendum.json", BOARD_REFRESH / "community-addendum.json"]
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
     "Intelligence Index", "AA-Briefcase v1.1", "GDPval-AA v2.1", "AutomationBench-AA",
@@ -74,11 +68,12 @@ def bind_panorama_capabilities(multi):
 def v5_task_scores(m):
     """Task views on v5 evaluations only; v5 dropped SciCode, GDPval-AA and AA-LCR."""
     terminal = "Terminal-Bench 4.1" if "Terminal-Bench 4.1" in m else "Terminal-Bench 4.0"
+    physics = "FrontierPhysics" if "FrontierPhysics" in m else "CritPt v2 hard"
     def weighted(*components):
         return (None if any(m.get(key) is None for key, _ in components) else
                 round(sum(m[key] * weight for key, weight in components) / sum(w for _, w in components), 2))
     return {
-        "complex": weighted(("HLE-Diamond", 1), ("CritPt v2 hard", 1)),
+        "complex": weighted(("HLE-Diamond", 1), (physics, 1)),
         "coding": weighted((terminal, 1), ("FrontierCode 2.0", 1)),
         "planning": m["AA-Briefcase v1.1"],
         "agentic": m["Terminal-Bench-Science"],
@@ -175,7 +170,7 @@ def build_aa_v5(doc):
             if ev:
                 var["evalMetrics"] = ev["metrics"]
                 var["evalSourceUrl"] = ev["source_url"]
-                if rel.get("isTrackedFamily", rel["isFourFamily"]):
+                if rel.get("isTrackedFamily", rel["isFourFamily"]) or rel.get("includeTaskScores"):
                     var["taskScores"] = v5_task_scores(ev["metrics"])
     variants = {v["slug"] for r in doc["aa_release_series"]["releases"] for v in r["variants"]}
     if any(e["slug"] not in variants for e in doc["aa_capability_indexes"]["entries"]):
@@ -218,7 +213,8 @@ def apply_profile_addendum(doc, addendum):
     tier_ids = {t["id"] for t in tiers}
     for m in addendum["models"]:
         independent = m.get("livebenchSlug") and m.get("dataNote", {}).get("note") and m.get("vendorReport")
-        if m["id"] in known or m["tier"] not in tier_ids or not (independent or m.get("provisional", {}).get("note")):
+        measured = m.get("aaRelease") and m.get("dataNote", {}).get("measuredAt") == addendum["checked_at"]
+        if m["id"] in known or m["tier"] not in tier_ids or not (measured or independent or m.get("provisional", {}).get("note")):
             raise ValueError(f"Profile addendum model {m['id']} needs a new id, a known tier and dated evidence")
     models = [dict(m) for m in doc["models"]]
     by_id = {m["id"]: m for m in models}
@@ -243,13 +239,17 @@ def apply_profile_addendum(doc, addendum):
         if model_id not in by_id or tier not in tier_ids or by_id[model_id].get("provisional"):
             raise ValueError(f"Tier move for {model_id} needs a known, measured model and tier")
         by_id[model_id]["tier"] = tier
+    for model_id, slug in addendum.get("aa_links", {}).items():
+        if model_id not in by_id or not slug or by_id[model_id].get("aaRelease") or not by_id[model_id].get("livebenchSlug"):
+            raise ValueError(f"Invalid new AA identity for {model_id}")
+        by_id[model_id]["aaRelease"] = slug
     for model_id, note in addendum.get("data_notes", {}).items():
         m = by_id[model_id]
         m["dataNote"] = {**m["dataNote"], "updatedAt": addendum["checked_at"], "note": note}
     retired = set(addendum.get("supersedes", []))
     if not retired <= {e["id"] for e in doc["evidence"]}:
         raise ValueError("Cannot supersede unknown profile evidence")
-    return {**doc, "tiers": tiers, "models": models,
+    return {**doc, "tiers": tiers, "models": models, "method": addendum.get("method", doc["method"]),
             "evidence": [e for e in doc["evidence"] if e["id"] not in retired] + addendum["evidence"],
             "addenda": [*doc.get("addenda", []), {"checkedAt": addendum["checked_at"], "scope": addendum["scope"]}]}
 
@@ -489,17 +489,15 @@ def build(output_dir=ROOT):
                     "knowledge": round((m["AA-LCR v1.1"] + 2.0 * m["GDP.pdf"] + 3.0 * m["AA-Omniscience"]) / 6.0, 2),
                 }
 
-    v5_doc = read_json(CURRENT_RESEARCH / "aa-v5-series.json")
-    for path in AA_V5_RELEASE_ADDENDA:
-        v5_doc = add_aa_v5_releases(v5_doc, read_json(path))
-    aa_v5 = build_aa_v5(v5_doc)
+    # v5.1 replaces the complete score set. Earlier addenda belong only to v5.0.2.
+    aa_v5 = build_aa_v5(read_json(BOARD_REFRESH / "aa-v5-series.json"))
 
     profiles_doc = read_json(CURRENT_RESEARCH / "model-effort-profiles.json")
     for path in PROFILE_ADDENDA:
         profiles_doc = apply_profile_addendum(profiles_doc, read_json(path))
     profiles_doc["writingUpdate"] = read_json(BOARD_REFRESH / "writing.json")
     check_model_profiles(profiles_doc, catalog, multi,
-                         (r["releaseSlug"] for r in aa_v5["aa_release_series"]["releases"]))
+                         (r["releaseSlug"] for r in aa_v5["aa_release_series"]["releases"] + aa_v5["unmeasured"]))
     community_doc = read_json(COMMUNITY_RESEARCH / "community-consensus.json")
     for path in COMMUNITY_ADDENDA:
         extra = read_json(path)
@@ -507,24 +505,25 @@ def build(output_dir=ROOT):
             raise ValueError(f"Community addendum {path} must be dated after the snapshot and add new ids")
         community_doc = {**community_doc, "items": [*community_doc["items"], *extra["items"]]}
     check_community(community_doc, profiles_doc)
-    market = read_json(CURRENT_RESEARCH / "market-snapshot.json")
-    # v5 is a separate, newer board; the panorama keeps its v4.3.2 references.
-    market = merge_aa_v5(market, read_json(CURRENT_RESEARCH / "aa-index-v5.json"))
-    market = add_aa_v5_backfill(market, read_json(AA_V5_BACKFILL))
-    for path in AA_V5_PATCHES:
-        market = apply_aa_v5_patch(market, read_json(path))
-    market = apply_board_refresh(market, read_json(BOARD_REFRESH / "boards.json"),
-                                 read_json(BOARD_REFRESH / "aa-v5-release-addendum.json"))
+    market = merge_aa_v5(read_json(BOARD_REFRESH / "market-snapshot.json"),
+                         read_json(BOARD_REFRESH / "aa-index-v5.json"))
+    releases = {r["releaseSlug"]: r for r in aa_v5["aa_release_series"]["releases"]}
     live_rows = next(b for b in market["boards"] if b["id"] == "livebench")["rows"]
     for entry in profiles_doc["models"]:
         if entry.get("livebenchSlug"):
             model = next(m for m in catalog["models"] if m["id"] == entry["id"])
             matches = [r for r in live_rows if r["slug"] == entry["livebenchSlug"] and r["model"] == model["name"]]
-            if len(matches) != 1 or model["version"] != entry["vendorReport"]["version"] or entry["aaRelease"]:
+            release = releases.get(entry["aaRelease"])
+            if entry["aaRelease"] and (not release or release["name"] != model["name"]
+                                       or release["releaseDate"] != model["release_date"]
+                                       or any(model["name"] not in v["name"] for v in release["variants"])):
+                raise ValueError("AA release must match the exact catalog version")
+            if len(matches) != 1 or matches[0]["model_version"] != model["version"] or model["version"] != entry["vendorReport"]["version"]:
                 raise ValueError("Independent observations require an exact version match and no AA substitution")
-    refresh_panorama(multi["external_leaderboards"], market, read_json(CURRENT_RESEARCH / "manual-boards.json"))
+    refresh_panorama(multi["external_leaderboards"], market, read_json(BOARD_REFRESH / "manual-boards.json"))
+    changes = [*addenda[-1]["changes"], *market["changes"]]
     market = {**market, "updates_reviewed_at": addenda[-1]["checked_at"],
-              "changes": [*(c for a in reversed(addenda) for c in a["changes"]), *market["changes"]]}
+              "changes": sorted(changes, key=lambda c: c["date"], reverse=True)}
     for index, row in enumerate(rows):
         row["id"] = index
     data = {

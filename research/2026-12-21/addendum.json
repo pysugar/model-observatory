@@ -1,0 +1,319 @@
+{
+  "checked_at": "2026-12-21",
+  "based_on": "2026-12-15",
+  "scope": "AA v5.1 与多站评测，新增 Helium 规格和付费 Standard 价格。",
+  "catalog_models": [
+    {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "short": "Helium",
+      "vendor": "Google",
+      "current": true,
+      "color": "#2867c9",
+      "context": 1048576,
+      "max_output": 65536,
+      "context_kind": "shared",
+      "context_note": "输入、思考与输出共享 1,048,576。常规单次输出上限 65,536，长解码另受剩余窗口限制。",
+      "input_modalities": "文本、图像、音频、视频、PDF、Office、OpenDocument",
+      "output_modalities": "文本",
+      "efforts": "minimal / low / medium / high / xhigh",
+      "default_effort": "high",
+      "input": 1.5,
+      "cached": 0.075,
+      "output": 7.5,
+      "price_checked": "2026-12-21",
+      "source": "https://aistudio.google.com/docs/models/gemini-helium",
+      "price_source": "https://aistudio.google.com/docs/pricing#gemini-helium",
+      "role": "高频任务、并行子代理与多模态文档处理",
+      "price_note": "付费 Standard，按每百万 token 计价。仅隐式缓存，思考 token 计入输出。",
+      "api_available": true,
+      "lifecycle": "Available",
+      "release_date": "2026-12-18",
+      "availability_note": "12-18 发布。支持 Gemini API、AI Studio 和 Antigravity。minimal 仅限 API。"
+    }
+  ],
+  "catalog_patches": {
+    "muse-ember-1.1": {
+      "availability_note": "12-08 发布。AA v5.1 有 max 单点，未沿用 Ember 1.0。"
+    }
+  },
+  "sources": [
+    {
+      "id": "DEC21_AAB",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "title": "AA 智能指数 v5.1",
+      "note": "从公开榜单读取原始精度、任务成本与分项，按配置 ID 与模型页匹配。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_AACHANGE",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "title": "AA v5.1 发布说明",
+      "note": "12-18 调整物理、自动化与长文档测试，四类权重不变。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_METHOD",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "title": "AA 智能指数方法",
+      "note": "四类九项的权重与评分协议。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_DOMAINS",
+      "url": "https://artificialanalysis.ai/methodology/capability-indices",
+      "title": "AA 行业指数方法",
+      "note": "工程指数使用 FrontierPhysics 与终端科研任务。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_AA_GEMINI_HELIUM",
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "title": "AA · Gemini Helium",
+      "note": "minimal 至 xhigh 五档，未见医疗指数。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_AA_GPT_6_3_ASTRA",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "title": "AA · GPT-6.3 Astra",
+      "note": "五档均有 v5.1 得分，persistent 缺测。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_AA_DEEPSEEK_V4_1_FLASH",
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "title": "AA · DeepSeek V4.1 Flash 1214",
+      "note": "按模型名和 12-14 发布日核对 max、high，独立于 1017。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_AA_MUSE_EMBER_1_1",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "title": "AA · Muse Ember 1.1",
+      "note": "本版有 max 单点，未沿用 1.0。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_HF",
+      "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset",
+      "title": "Arena 数据集 · 89fca2b",
+      "note": "12-18 三榜。可下载的具体修订和数据表见各榜。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_TABLE_CSV",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "title": "LiveBench · 12-16 分项",
+      "note": "34 项，包含两版 Flash。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_COST_CSV",
+      "url": "https://livebench.ai/data/20261216/cost.csv",
+      "title": "LiveBench · 12-16 费用及题数",
+      "note": "按总费用、题数与综合成功率计算。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_CATEGORIES_JSON",
+      "url": "https://livebench.ai/data/20261216/categories.json",
+      "title": "LiveBench · 12-16 权重",
+      "note": "长程代理权重 2，编程与设计各 1.5。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_LIVEJS",
+      "url": "https://livebench.ai/static/js/main.40fb2f5f.js",
+      "title": "LiveBench · 页面配置",
+      "note": "核对题集、模型版本及档位。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_SCALE3",
+      "url": "https://labs.scale.com/leaderboard/rli",
+      "title": "Scale · Remote Labor Index",
+      "note": "12-21 重读 26 条。Neon 排第二。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_OR",
+      "url": "https://openrouter.ai/rankings",
+      "title": "OpenRouter · 七日用量",
+      "note": "截至 12-19，按 token 用量排列，免费路由单列。",
+      "type": "平台用量",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_VALSIDX",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "title": "Vals Index v2.3",
+      "note": "复核旗舰对比中的四款模型总分与测试费用。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_HELIUM",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+      "title": "Google · Gemini Helium 开发指南",
+      "note": "HIGH 为默认档位，MINIMAL 仅限 API。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_HELIUM_MODEL",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium",
+      "title": "Google · Gemini Helium 规格",
+      "note": "统一上下文和默认输出限制。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    },
+    {
+      "id": "DEC21_PRICING",
+      "url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+      "title": "Google · Gemini Helium 定价",
+      "note": "仅核对 Helium 付费 Standard，隐式缓存读取价另列。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "changes": [
+    {
+      "id": "aa51",
+      "date": "2026-12-21",
+      "title": "AA v5.1 上线，Fable 5.2 与 Astra 6.3 领先",
+      "body": "Fable 5.2 max 含默认回退，61.62 分，每个加权任务 $32.63。Astra 6.3 max 为 61.46 分、$8.06。两者只差 0.16 分。Astra 的单任务成本约为 Fable 的四分之一。",
+      "sources": [
+        {
+          "label": "版本说明",
+          "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+        },
+        {
+          "label": "AA 总榜",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        },
+        {
+          "label": "评测方法",
+          "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        }
+      ]
+    },
+    {
+      "id": "arena-dec18",
+      "date": "2026-12-18",
+      "title": "Astra 6.3 max 在 Arena 文本和 WebDev 均列第一",
+      "body": "Astra 6.3 max 在风格控制文本榜获得 4,143 票，在 WebDev 获得 1,875 票。Agent Arena 由 Fable 5.2 max 领先，Astra 6.3 的 max 和 medium 分列第二、第六。复核的六张 Scale 专项榜均未见 Astra 6.3。",
+      "sources": [
+        {
+          "label": "Arena 数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/89fca2b172af5547b5a42d9bf00dbd719fc05545"
+        },
+        {
+          "label": "Scale HLE Diamond",
+          "url": "https://labs.scale.com/leaderboard/hle-diamond"
+        }
+      ],
+      "boards": [
+        "scale"
+      ]
+    },
+    {
+      "id": "helium",
+      "date": "2026-12-18",
+      "title": "新增 Gemini Helium 五档与预算",
+      "body": "Helium 默认 high。xhigh 在 AA v5.1 得 54.76 分，每任务 $3.80。LiveBench 同档 80.9 分，每成功任务 $1.094。两站任务成本分开计算。",
+      "sources": [
+        {
+          "label": "官方规格",
+          "url": "https://aistudio.google.com/docs/models/gemini-helium"
+        },
+        {
+          "label": "官方定价",
+          "url": "https://aistudio.google.com/docs/pricing"
+        },
+        {
+          "label": "AA 分档",
+          "url": "https://artificialanalysis.ai/models/gemini-helium"
+        },
+        {
+          "label": "LiveBench 分项",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        }
+      ]
+    },
+    {
+      "id": "dec21-flash",
+      "date": "2026-12-21",
+      "title": "DeepSeek Flash 1214 补入 AA 两档和周用量",
+      "body": "high 35.59 分，max 37.67 分。OpenRouter 截至 12-19 的七日用量为 98.3T tokens，列第一。1017、1214 与未标版本的路由分列。",
+      "sources": [
+        {
+          "label": "AA 模型页",
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+        },
+        {
+          "label": "周用量",
+          "url": "https://openrouter.ai/rankings"
+        }
+      ],
+      "boards": [
+        "arena",
+        "scale",
+        "aa"
+      ]
+    },
+    {
+      "id": "live1216",
+      "date": "2026-12-16",
+      "title": "LiveBench 新题集收录全部 34 款",
+      "body": "Neon xhigh、Fable 5.2 xhigh 和 Astra 6.3 max 依次为 85.7、85.1、85.0 分。只在同一题集比较。Scale 的远程工作榜另补入 Neon，得分 23.33%，排第二。",
+      "sources": [
+        {
+          "label": "分项",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "label": "费用",
+          "url": "https://livebench.ai/data/20261216/cost.csv"
+        },
+        {
+          "label": "Scale RLI",
+          "url": "https://labs.scale.com/leaderboard/rli"
+        }
+      ]
+    }
+  ]
+}

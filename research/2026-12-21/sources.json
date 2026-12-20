@@ -1,0 +1,506 @@
+{
+  "aa-amazon-ergo": {
+    "url": "https://artificialanalysis.ai/models/amazon-ergo",
+    "checked_at": "2026-12-20T19:59:37+00:00",
+    "sha256": "2b68dc3719b0ea5604b3ea5bed3a7fc2c78fef7371b6dfcf51a16127a9eea989",
+    "last_modified": null
+  },
+  "aa-claude-fable-5-1": {
+    "url": "https://artificialanalysis.ai/models/claude-fable-5-1",
+    "checked_at": "2026-12-20T19:59:37+00:00",
+    "sha256": "42e99f21766649c2ae72e30f49b1d3c34e9a0ba29b6192ec5ff2c610b20c5030",
+    "last_modified": null
+  },
+  "aa-claude-fable-5-2": {
+    "url": "https://artificialanalysis.ai/models/claude-fable-5-2",
+    "checked_at": "2026-12-20T19:59:37+00:00",
+    "sha256": "cc09d7d9167a1af45d30763ec3584f38312da05035aa82bbfff084c52a34325c",
+    "last_modified": null
+  },
+  "aa-claude-haiku-5-5": {
+    "url": "https://artificialanalysis.ai/models/claude-haiku-5-5",
+    "checked_at": "2026-12-20T19:59:37+00:00",
+    "sha256": "a75cc5aa937f3aa0331acc268ba1bcc47421133121976cd06dc568424f48378c",
+    "last_modified": null
+  },
+  "aa-claude-opus-5-5": {
+    "url": "https://artificialanalysis.ai/models/claude-opus-5-5",
+    "checked_at": "2026-12-20T19:59:37+00:00",
+    "sha256": "caee7b38ac6878d86b191680ce40cbf6fcba88227f9238b557270f1330131fdc",
+    "last_modified": null
+  },
+  "aa-claude-sonnet-5-5": {
+    "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+    "checked_at": "2026-12-20T19:59:38+00:00",
+    "sha256": "387a54dc0e81793109de7f48df966945af3aa58e8b0b16e8232851fce77d112d",
+    "last_modified": null
+  },
+  "aa-command-a-plus": {
+    "url": "https://artificialanalysis.ai/models/command-a-plus",
+    "checked_at": "2026-12-20T19:59:38+00:00",
+    "sha256": "df63472c2110cb8eb521cd5991f4594923c1666c9e30b9a39a9a1d7e1f6d11d9",
+    "last_modified": null
+  },
+  "aa-deepseek-v4-1-flash": {
+    "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    "checked_at": "2026-12-20T19:59:38+00:00",
+    "sha256": "256355e513b84c79f4a6c31c8e1d05f084cdb60ccf28af4bc0c6dc487ea1a711",
+    "last_modified": null
+  },
+  "aa-ernie-5-5-flash": {
+    "url": "https://artificialanalysis.ai/models/ernie-5-5-flash",
+    "checked_at": "2026-12-20T19:59:38+00:00",
+    "sha256": "2d4082cdafc8b4f55ac7bf22f3964c84ad3de8349748748f1cfbafa73b8f8513",
+    "last_modified": null
+  },
+  "aa-gemini-3-5-flash-lite": {
+    "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+    "checked_at": "2026-12-20T19:59:38+00:00",
+    "sha256": "664fe3f5009e3cc8c6aa9de3e530df55ab152db948fe62478fe93fd7166db25e",
+    "last_modified": null
+  },
+  "aa-gemini-3-8-flash": {
+    "url": "https://artificialanalysis.ai/models/gemini-3-8-flash",
+    "checked_at": "2026-12-20T19:59:39+00:00",
+    "sha256": "897ecc10c7eb5621dafa480162421e0479fef79b9089c6bf5e4674891e26f13c",
+    "last_modified": null
+  },
+  "aa-gemini-4-argon": {
+    "url": "https://artificialanalysis.ai/models/gemini-4-argon",
+    "checked_at": "2026-12-20T19:59:39+00:00",
+    "sha256": "3cc7ea519896a3e34f72d3f0080195b5a0c04b265fc0ba861b38afdad70a16eb",
+    "last_modified": null
+  },
+  "aa-gemini-4-carbon": {
+    "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
+    "checked_at": "2026-12-20T19:59:39+00:00",
+    "sha256": "242670f44f2555bd5df36ccc0074a1c479e7f623ccd2af4ff89f8f3b4caefe74",
+    "last_modified": null
+  },
+  "aa-gemini-4-hydrogen": {
+    "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+    "checked_at": "2026-12-20T19:59:40+00:00",
+    "sha256": "2d6767acefe17fc652f99b949822952ca1bedebbfc291df5bd459696139d5d50",
+    "last_modified": null
+  },
+  "aa-gemini-4-neon": {
+    "url": "https://artificialanalysis.ai/models/gemini-4-neon",
+    "checked_at": "2026-12-20T19:59:40+00:00",
+    "sha256": "1211c084262963695cefede1572b2de3428b5e480257c427f513a3ca5ab1a229",
+    "last_modified": null
+  },
+  "aa-gemini-helium": {
+    "url": "https://artificialanalysis.ai/models/gemini-helium",
+    "checked_at": "2026-12-20T19:59:41+00:00",
+    "sha256": "7ef04e0cd84561a1f5a98ae73f134afc86719bf3d299415fe0803ef9592de893",
+    "last_modified": null
+  },
+  "aa-glm-5-3-flash": {
+    "url": "https://artificialanalysis.ai/models/glm-5-3-flash",
+    "checked_at": "2026-12-20T19:59:41+00:00",
+    "sha256": "96f0f35658edb2ef45079a663696adccf8e177b5111371e9657e10f720f03ff0",
+    "last_modified": null
+  },
+  "aa-glm-5-4": {
+    "url": "https://artificialanalysis.ai/models/glm-5-4",
+    "checked_at": "2026-12-20T19:59:41+00:00",
+    "sha256": "20df50cf51705bbe0bb1c49959aaa221df1776b93b14f41f9acde144dcab5ca6",
+    "last_modified": null
+  },
+  "aa-gpt-6-1-sol": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-1-sol",
+    "checked_at": "2026-12-20T19:59:41+00:00",
+    "sha256": "56af1792ace38aaaea5cdd5051d01c7c4bc8bcce497894b4f621c3afaa841d65",
+    "last_modified": null
+  },
+  "aa-gpt-6-1-terra": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+    "checked_at": "2026-12-20T19:59:41+00:00",
+    "sha256": "fe5ae5176afc372c7fdb63daf0fda0b42f2efa2b0847aca9ecac33338188793b",
+    "last_modified": null
+  },
+  "aa-gpt-6-2-astra": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-2-astra",
+    "checked_at": "2026-12-20T19:59:42+00:00",
+    "sha256": "2d3a8d592e8af95b87a153d9292c1c3963f3bcd17564cbd9e918fb64e0d3073c",
+    "last_modified": null
+  },
+  "aa-gpt-6-2-sol": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+    "checked_at": "2026-12-20T19:59:42+00:00",
+    "sha256": "0884f3599525c50519db623523313fe6e844fd209923e267e67df75562ef82a6",
+    "last_modified": null
+  },
+  "aa-gpt-6-3-astra": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+    "checked_at": "2026-12-20T19:59:42+00:00",
+    "sha256": "aa34095de2524794122ab47548c8c3e2f276fbc2616bd07e45ea06bc328b6cb6",
+    "last_modified": null
+  },
+  "aa-gpt-6-astra": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-astra",
+    "checked_at": "2026-12-20T19:59:42+00:00",
+    "sha256": "3cfc21bcb144396a06a706811cd1a0f5a49063a745208bda1cb71fbe691b9895",
+    "last_modified": null
+  },
+  "aa-gpt-6-luna": {
+    "url": "https://artificialanalysis.ai/models/gpt-6-luna",
+    "checked_at": "2026-12-20T19:59:42+00:00",
+    "sha256": "a0a3414c2f7890f108fc41bbf817b7f45e1da09aaec762b80f45678d5bfa7c04",
+    "last_modified": null
+  },
+  "aa-grok-4-7": {
+    "url": "https://artificialanalysis.ai/models/grok-4-7",
+    "checked_at": "2026-12-20T19:59:43+00:00",
+    "sha256": "7c8eb00d5817dee26378225f718b8069876b872f9f018176e743c89580f10393",
+    "last_modified": null
+  },
+  "aa-inkling-2-mini": {
+    "url": "https://artificialanalysis.ai/models/inkling-2-mini",
+    "checked_at": "2026-12-20T19:59:43+00:00",
+    "sha256": "19fa168d87247d86b728e07af4beeae851fe0741d5ffbd45873b0144d993edb7",
+    "last_modified": null
+  },
+  "aa-inkling-2-small": {
+    "url": "https://artificialanalysis.ai/models/inkling-2-small",
+    "checked_at": "2026-12-20T19:59:44+00:00",
+    "sha256": "0b466fca2fe807448b2e3e32c241b99d7dfc159f3e3acc21e44ae0fc096186a6",
+    "last_modified": null
+  },
+  "aa-kimi-k3-1-pro": {
+    "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+    "checked_at": "2026-12-20T19:59:44+00:00",
+    "sha256": "03835a83033e1f613df275ca2753853296d57f14af171b0f264882c387bbf754",
+    "last_modified": null
+  },
+  "aa-ling-3-2-flash": {
+    "url": "https://artificialanalysis.ai/models/ling-3-2-flash",
+    "checked_at": "2026-12-20T19:59:44+00:00",
+    "sha256": "5381e978165f4358ae36bffe97b567358c5cb8d82fba01e78333d89452630086",
+    "last_modified": null
+  },
+  "aa-mimo-v2-6-flash": {
+    "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash",
+    "checked_at": "2026-12-20T19:59:45+00:00",
+    "sha256": "4330ef13a07f7fdbde1e78d17b5005af1cd9201cb2062fa778e04c3362f02a1e",
+    "last_modified": null
+  },
+  "aa-mimo-v2-6-pro": {
+    "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro",
+    "checked_at": "2026-12-20T19:59:45+00:00",
+    "sha256": "9940ce1fd6cafc954af3b65255cf1cca3f6e37590eeb7c280d5ea186e391e161",
+    "last_modified": null
+  },
+  "aa-minimax-m3": {
+    "url": "https://artificialanalysis.ai/models/minimax-m3",
+    "checked_at": "2026-12-20T19:59:45+00:00",
+    "sha256": "f1efe50a22b76d643db3dcaab1b57c833b863d8c33b8b56aee305758c4268eb8",
+    "last_modified": null
+  },
+  "aa-minimax-m4": {
+    "url": "https://artificialanalysis.ai/models/minimax-m4",
+    "checked_at": "2026-12-20T19:59:45+00:00",
+    "sha256": "8717df59547f992237572f9e09d27e7caff1082ad849cc13c4b58d2540654f8c",
+    "last_modified": null
+  },
+  "aa-mistral-5-0-flash": {
+    "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+    "checked_at": "2026-12-20T19:59:45+00:00",
+    "sha256": "a7d491bba1043f96623baa3ac9c23fbd7dd7c457271e9af12f8e0e265cb45c09",
+    "last_modified": null
+  },
+  "aa-mistral-5-0-nano": {
+    "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+    "checked_at": "2026-12-20T19:59:46+00:00",
+    "sha256": "574ed3337f32b8690ece1d0553e674ef628a47772fac0811ee941f5281a4126c",
+    "last_modified": null
+  },
+  "aa-mistral-large-4": {
+    "url": "https://artificialanalysis.ai/models/mistral-large-4",
+    "checked_at": "2026-12-20T19:59:46+00:00",
+    "sha256": "2b1dcbab008ddfd7c90b974bdcfea924a08a7d76f00b7b6af925b65baf1ed11d",
+    "last_modified": null
+  },
+  "aa-muse-ember-1-1": {
+    "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+    "checked_at": "2026-12-20T19:59:46+00:00",
+    "sha256": "663e18d006ec4228182813dce1d965f67a119b3e95f9139a2c2317b99314c9a1",
+    "last_modified": null
+  },
+  "aa-muse-ember": {
+    "url": "https://artificialanalysis.ai/models/muse-ember",
+    "checked_at": "2026-12-20T19:59:46+00:00",
+    "sha256": "d6c18d863d225f5ea1893f047a534e53b6dd4114e6c30611a149d7fb61c26c60",
+    "last_modified": null
+  },
+  "aa-muse-spark-1-3": {
+    "url": "https://artificialanalysis.ai/models/muse-spark-1-3",
+    "checked_at": "2026-12-20T19:59:47+00:00",
+    "sha256": "7e2408d25c4edb205770e62b5488ff3292ab07203869d66c64c3441523acc54b",
+    "last_modified": null
+  },
+  "aa-muse-wonder-full": {
+    "url": "https://artificialanalysis.ai/models/muse-wonder-full",
+    "checked_at": "2026-12-20T19:59:48+00:00",
+    "sha256": "13af7680833714dbf5a08ba33cd2430ff06359cb06632ed27b257e10b64d6ef9",
+    "last_modified": null
+  },
+  "aa-muse-wonder": {
+    "url": "https://artificialanalysis.ai/models/muse-wonder",
+    "checked_at": "2026-12-20T19:59:48+00:00",
+    "sha256": "57b6e26cafed961f269889e24c69c58dae3e1b946bf92c224ac8910a5a279535",
+    "last_modified": null
+  },
+  "aa-nemotron-3-5-super-vl": {
+    "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl",
+    "checked_at": "2026-12-20T19:59:48+00:00",
+    "sha256": "30df05e92221906ae40cca135f7dc8273c4c8576ffda7c50d8bedaee3480eaa3",
+    "last_modified": null
+  },
+  "aa-north-mini-code": {
+    "url": "https://artificialanalysis.ai/models/north-mini-code",
+    "checked_at": "2026-12-20T19:59:48+00:00",
+    "sha256": "59ed963714a77eebcd7fa2bdc624c6cec7e52e7b76c87e7e82a8533fa3e1593c",
+    "last_modified": null
+  },
+  "aa-qwen4-35b-a3b": {
+    "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+    "checked_at": "2026-12-20T19:59:49+00:00",
+    "sha256": "3e30c99165f0c671de57d4ff4faeec1406538f67464955c33ce2f81689a29f0b",
+    "last_modified": null
+  },
+  "aa-qwen4-max": {
+    "url": "https://artificialanalysis.ai/models/qwen4-max",
+    "checked_at": "2026-12-20T19:59:49+00:00",
+    "sha256": "01e9b7e423c9f176e1aac82a5982db0ff718dc6ac998174099a6f19e93c30243",
+    "last_modified": null
+  },
+  "aa-reflection-beam": {
+    "url": "https://artificialanalysis.ai/models/reflection-beam",
+    "checked_at": "2026-12-20T19:59:49+00:00",
+    "sha256": "cbcaf154b03e27b85e75cb9064ecb0d201ca3375c96f23441be49c5965e46bb5",
+    "last_modified": null
+  },
+  "aa-solar-mini-4-5": {
+    "url": "https://artificialanalysis.ai/models/solar-mini-4-5",
+    "checked_at": "2026-12-20T19:59:49+00:00",
+    "sha256": "a5914ce28ac0adaa3ffa0677774d71bad92b30cca21b7db49b930660d0b1fb11",
+    "last_modified": null
+  },
+  "aa-step-5": {
+    "url": "https://artificialanalysis.ai/models/step-5",
+    "checked_at": "2026-12-20T19:59:49+00:00",
+    "sha256": "6ed9e68018c1f20f385eccebc3eaa0cd2a77ebb1abdf06c11433123dd6863158",
+    "last_modified": null
+  },
+  "aa-tencent-hy4-flash": {
+    "url": "https://artificialanalysis.ai/models/tencent-hy4-flash",
+    "checked_at": "2026-12-20T19:59:50+00:00",
+    "sha256": "0a336c782fe45d0e2b10d16d8fdc95a45bf6a87a910490ab3c0867293829031a",
+    "last_modified": null
+  },
+  "aa-tencent-hy4": {
+    "url": "https://artificialanalysis.ai/models/tencent-hy4",
+    "checked_at": "2026-12-20T19:59:50+00:00",
+    "sha256": "df95dc16563d9d0be3b2eddfc7e37bcd25bbfcdc3c6de4310adef813d222f076",
+    "last_modified": null
+  },
+  "aab": {
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "b7d1aa74d6c53c184d11c494eea51fec37c2cd7677caa8262c2f81764421e25f",
+    "last_modified": null
+  },
+  "aachange": {
+    "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+    "checked_at": "2026-12-20T20:00:43+00:00",
+    "sha256": "16530a2b41324ff3cf90706f7746d4638ea50d0377fdeda82a9766a848c3da62",
+    "last_modified": null
+  },
+  "agent.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:30+00:00",
+    "sha256": "da9088f9c0744f31683f1e7c6e864c4f17b2991b9ef5be4e4bea94818344dfa4",
+    "last_modified": null
+  },
+  "agent_capability.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent_capability/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:30+00:00",
+    "sha256": "a27466cc6edbdd4294931a84d005ab93f6c31e8d46eac1a6a7060b56674db74f",
+    "last_modified": null
+  },
+  "agent_praise_complaint.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent_praise_complaint/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:30+00:00",
+    "sha256": "dbecd5302b42948fc4a38c3da871f8c854d6d8c2cd17ff8da53e9c3fbd373daa",
+    "last_modified": null
+  },
+  "agent_steerability.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent_steerability/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:31+00:00",
+    "sha256": "d745d38237821a45dd8a205a7c16e453908845958bbf4b65fb29dad8dddc1fd1",
+    "last_modified": null
+  },
+  "agent_task_outcome.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent_task_outcome/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:31+00:00",
+    "sha256": "761370a1a7b93a041a44463bcf1a65253525e249dcf866948d59c3ad11e962dc",
+    "last_modified": null
+  },
+  "agent_task_outcome_explicit.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent_task_outcome_explicit/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:31+00:00",
+    "sha256": "facc77b9b336ee2f697ceb125ea078c3acd6e616b8f4e0f18f86e0c6da4d915f",
+    "last_modified": null
+  },
+  "agent_tool_efficiency.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/agent_tool_efficiency/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:31+00:00",
+    "sha256": "a4599c86bdefdb56caeb18e6dc6b6e23f3dc8ff444888f86b2900e83c95ec9e7",
+    "last_modified": null
+  },
+  "categories.json": {
+    "url": "https://livebench.ai/data/20261216/categories.json",
+    "checked_at": "2026-12-20T19:59:35+00:00",
+    "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+    "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT"
+  },
+  "cost.csv": {
+    "url": "https://livebench.ai/data/20261216/cost.csv",
+    "checked_at": "2026-12-20T19:59:35+00:00",
+    "sha256": "2fed6232dbe3a641a0e2fa3d78bc434e3cd7c750603de9967981d0cf388e1a2e",
+    "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT"
+  },
+  "domains": {
+    "url": "https://artificialanalysis.ai/methodology/capability-indices",
+    "checked_at": "2026-12-20T20:00:43+00:00",
+    "sha256": "d2ca2c9b1b50bc1d6bed1130d3470c098a8bcabc3c63be31193a93f6f2c0013e",
+    "last_modified": null
+  },
+  "helium": {
+    "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+    "checked_at": "2026-12-20T20:00:47+00:00",
+    "sha256": "106265f673992ffb1171a9a0fc95190ffc8050f3eb5f1857bc09fd485b595080",
+    "last_modified": "Fri, 18 Dec 2026 21:33:04 GMT"
+  },
+  "helium_model": {
+    "url": "https://aistudio.google.com/docs/models/gemini-helium",
+    "checked_at": "2026-12-20T20:00:47+00:00",
+    "sha256": "c06109707b5ccd3b556a6a8fb660c8afd6259cb9e96c37b5df78c4cdc91393b1",
+    "last_modified": null
+  },
+  "hf": {
+    "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "f9c7fed900331ff25ca1c5e23fe8a70d65ba2c4b13af9ce35e05a76285653863",
+    "last_modified": null
+  },
+  "live": {
+    "url": "https://livebench.ai/",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "4489b43d64c0d426898706debccdda7ef5dead2e1623dc6f3e011290c5ec8223",
+    "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT"
+  },
+  "livejs": {
+    "url": "https://livebench.ai/static/js/main.40fb2f5f.js",
+    "checked_at": "2026-12-20T19:59:35+00:00",
+    "sha256": "11196052c69be94a45c96084ff6db22dce90ec73dd89a1dd83d27c1ce5503d50",
+    "last_modified": "Fri, 18 Dec 2026 18:39:59 GMT"
+  },
+  "method": {
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "f365ea3ce560fcf8ad4e3cd2024b0af3362cafcaa64562e121c45324f4f95862",
+    "last_modified": null
+  },
+  "or": {
+    "url": "https://openrouter.ai/rankings",
+    "checked_at": "2026-12-20T19:59:26+00:00",
+    "sha256": "f307f39a6553964c21f64f78ad64b102074fead82cf05b8608861f6d61256733",
+    "last_modified": null
+  },
+  "pricing": {
+    "url": "https://aistudio.google.com/docs/pricing",
+    "checked_at": "2026-12-20T20:00:47+00:00",
+    "sha256": "c0866e9257fed36f8dbc1bfbaaefbd4a81c46d0194304b92fe1843b653d5dde8",
+    "last_modified": null
+  },
+  "scale0": {
+    "url": "https://labs.scale.com/leaderboard/hle-diamond",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "6c3bc2fd845130479588bff2ea72479c304c8a3ab257eaf39e3e7b495438c246",
+    "last_modified": null
+  },
+  "scale1": {
+    "url": "https://labs.scale.com/leaderboard/hss",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "735bd19eb3df7612397458b7a2af76857d24e92cb5980c9521c0b2fc5d0a2afc",
+    "last_modified": null
+  },
+  "scale2": {
+    "url": "https://labs.scale.com/leaderboard/multichallenge?tab=large",
+    "checked_at": "2026-12-20T19:59:24+00:00",
+    "sha256": "fbcaf17580dc8baf6de6d53e22d32ca2ffa6bcf737bbd0fece1ee7b57b2e11d3",
+    "last_modified": null
+  },
+  "scale3": {
+    "url": "https://labs.scale.com/leaderboard/rli",
+    "checked_at": "2026-12-20T19:59:25+00:00",
+    "sha256": "ca4006bad00eb560770dc6364692c448321b8abcc3178a363901dc8f6c715586",
+    "last_modified": null
+  },
+  "scale4": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+    "checked_at": "2026-12-20T19:59:25+00:00",
+    "sha256": "311ab13965c7134ff22b4b59ac8aed7e1e20a2434718a4116fec37df665a2f8a",
+    "last_modified": null
+  },
+  "scale5": {
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+    "checked_at": "2026-12-20T19:59:25+00:00",
+    "sha256": "c860d229e46a1a7dde8cbfe7fb8a561d3844cb269b05b8a2ef0ffded9c6d69c3",
+    "last_modified": null
+  },
+  "table.csv": {
+    "url": "https://livebench.ai/data/20261216/table.csv",
+    "checked_at": "2026-12-20T19:59:35+00:00",
+    "sha256": "c1e2f058a0b3d4352cad40e58ebfd33252b833e31a7d3899240711a6e282fe55",
+    "last_modified": "Fri, 18 Dec 2026 18:40:00 GMT"
+  },
+  "text.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/text/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:34+00:00",
+    "sha256": "cb50282e6725912c4a8a6acce41d41fe68142d1c3f7643db4c0ce08d316286a7",
+    "last_modified": null
+  },
+  "text_factuality.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/text_factuality/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:34+00:00",
+    "sha256": "5b4bfcb72b825c5e6fe45fd1238572531f5e4746a543c879028fa852efb21a22",
+    "last_modified": null
+  },
+  "text_style_control.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/text_style_control/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:34+00:00",
+    "sha256": "f18f718969c899538bab0798b0048c6be5fe4f1781903ad9bc4bdcc4d7b8cad8",
+    "last_modified": null
+  },
+  "tonejson": {
+    "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+    "checked_at": "2026-12-20T19:59:25+00:00",
+    "sha256": "d7dd599125f3afa49c67869b2c10ce347d56e281c8e403f255f8d683c03774ba",
+    "last_modified": "Tue, 15 Dec 2026 04:17:27 GMT"
+  },
+  "valsidx": {
+    "url": "https://www.vals.ai/benchmarks/vals_index",
+    "checked_at": "2026-12-20T19:59:25+00:00",
+    "sha256": "8d727cda18409f854f6888e41e7b0ac12efc9e669d1ac7cbc474ca43b76e33ca",
+    "last_modified": "Sun, 20 Dec 2026 19:59:25 GMT"
+  },
+  "webdev.parquet": {
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/89fca2b172af5547b5a42d9bf00dbd719fc05545/webdev/latest-00000-of-00001.parquet",
+    "checked_at": "2026-12-20T19:59:33+00:00",
+    "sha256": "c07bbf9dd730ecc5776e3f6299091cbbce35b00d5e6d511e0982afbbe91b8ed7",
+    "last_modified": null
+  }
+}

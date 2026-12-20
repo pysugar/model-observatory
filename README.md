@@ -18,7 +18,18 @@
 
 工程入口和功能决策维护在本页，跨机器协作规则见 [研究与协作边界](RESEARCH_WORKFLOW.md#当前维护入口与执行边界2026-10-26)，发布事实维护在 `RELEASES.md`。
 
-## 当前研究版（2026-12-15）
+## 当前研究版（2026-12-21）
+
+[离线报告](model-capability-cost.html)收录 **39 款模型、39 份档案、8 张榜单共 343 行**，其中 38 款进入跨榜对照，来源索引有 183 条。各榜的测量日期、配置、选录范围和复算方法见 [12-21 研究记录](research/2026-12-21/README.md)。
+
+- AA 切换到 v5.1。选录 93 个配置，逐档视图覆盖 19 个发布版本的 69 档。物理项换成 FrontierPhysics，自动化和 PDF 项同步换版。未公布新版成绩的型号留空，旧版分数保留在历史快照。
+- 新增 Gemini Helium 的五档成绩、规格和标准价，补入 Muse Ember 1.1 的 max 档，以及 DeepSeek V4.1 Flash 1214 的 high、max 两档。1214 与 1017 各自列示。
+- Arena 三榜更新到 12-18，LiveBench 采用 12-16 题集，OpenRouter 周用量截至 12-19。复核 Scale 六张专项表、Vals Index 和 ToneBench。各站独立计算费用，厂商自测另列。
+- 默认视图与历史视图都能查看 OSWorld 原始 15 个测量点。Helium 的 minimal 单列，Luna 和 Terra 的 non-reasoning 与 low 仍按相邻档位比较。
+
+构建时 `CURRENT_RESEARCH` 指向 12-03 目录与档案基线，`ADDENDA` 和 `PROFILE_ADDENDA` 按日期合并增量。`BOARD_REFRESH` 指向完整评测快照，12-12 至 12-15 的旧版 AA 补丁只在历史回归测试中使用。发布记录独立维护在 [RELEASES.md](RELEASES.md)。
+
+## 上一期研究版（2026-12-15）
 
 本期目录 38 款，模型档案 37 款，八张榜单选录 356 行，来源索引 164 条。保留 12-03 基线及此前各日增量。详见 [12-15 研究记录、原始来源和复算方法](research/2026-12-15/README.md)。
 
@@ -28,7 +39,7 @@
 
 ## 基线及增量（2026-12-03 至 12-14）
 
-12-14 的 AA 整数与当时档案状态详见 [12-14 记录](research/2026-12-14/README.md)。最新观测以 12-15 的独立增量为准。
+12-14 的 AA 整数与当时档案状态详见 [12-14 记录](research/2026-12-14/README.md)。12-15 的独立增量记录了 v5.0.2 最后一次复核。
 
 本期覆盖 **35 款目录模型、33 款跨榜对照型号与 110 条索引来源**，八张榜单共选录 **317 行**。数据口径、原始来源、复算与验证见 [12-03 研究记录](research/2026-12-03/README.md)，可直接打开[离线观测站](model-capability-cost.html)。本节记录本期研究内容，线上版本以[正式版本清单](https://models.localgpt.net/version.json)为准。
 
@@ -189,15 +200,15 @@ Artificial Analysis 于 2026-10-27 发布智能指数 v5：约 60% 权重改用�
 
 | 功能 / 数据结构 | 冻结输入与渲染入口 | 回归入口 |
 | --- | --- | --- |
-| 最新榜单、跨榜对照、官方价格日期提醒、主题选择 | [market-snapshot.json](research/2026-12-03/market-snapshot.json)（`research/2026-12-03/build_snapshot.py` 由各来源输入生成，含 `cross_source`）+ [aa-index-v5.json](research/2026-12-03/aa-index-v5.json)（`scripts/market_snapshot.py:merge_aa_v5` 插入 AA v5 页签）→ `market_snapshot`；`scripts/market_snapshot.py:refresh_panorama` 同步全景；`report.js:renderMarket` / `marketRows` / `marketExportRows` / `renderMarketIntro` / `renderCrossSource`；价格与可用性日历来自目录 `price_effective` / `previous_price` / `promo_end` / `future_*` / `retirement_date` | [test_market_snapshot.py](tests/test_market_snapshot.py)、`scripts/smoke.py:check_market_ui` |
+| 最新榜单、跨榜对照、官方价格日期提醒、主题选择 | [market-snapshot.json](research/2026-12-21/market-snapshot.json)（`research/2026-12-21/extract.py` 由各来源输入生成，含 `cross_source`）+ [aa-index-v5.json](research/2026-12-21/aa-index-v5.json)（`scripts/market_snapshot.py:merge_aa_v5` 插入 AA v5 页签）→ `market_snapshot`；`scripts/market_snapshot.py:refresh_panorama` 同步全景；`report.js:renderMarket` / `marketRows` / `marketExportRows` / `renderMarketIntro` / `renderCrossSource`；价格与可用性日历来自目录 `price_effective` / `previous_price` / `promo_end` / `future_*` / `retirement_date` | [test_market_snapshot.py](tests/test_market_snapshot.py)、`scripts/smoke.py:check_market_ui` |
 | 既有记录、AA 代表配置、Opus 独立证据 | `research/2026-10-15/aa-pair-*.json`、[tonebench-leaderboard.json](research/2026-10-15/tonebench-leaderboard.json)、[arena-web-extract.json](research/2026-10-15/arena-web-extract.json)；`research/2026-10-16/claude-catalog/claude-supplement.json`、`research/2026-10-16/opus55-coding-supplement.json`；后者进入 `opus_coding_evidence` | `tests/test_publish.py`、`scripts/smoke.py`；历史复算入口见下文 |
-| AA v5 发布系列、六域与逐档评测（默认视图） | [aa-v5-series.json](research/2026-12-03/aa-v5-series.json) → `aa_v5`（`build_report.py:build_aa_v5` / `v5_task_scores`）；`report.js` 顶部按版本装入，`TASK_DEFINITIONS_V5`、`sweetTasks`、档案任务轴随版本切换 | [test_aa_v5.py](tests/test_aa_v5.py)、[v5_smoke.py](scripts/v5_smoke.py) |
+| AA v5 发布系列、六域与逐档评测（默认视图 v5.1） | [aa-v5-series.json](research/2026-12-21/aa-v5-series.json) → `aa_v5`（`build_report.py:build_aa_v5` / `v5_task_scores`）；`report.js` 顶部按版本装入，`TASK_DEFINITIONS_V5`、`sweetTasks`、档案任务轴随版本切换 | [test_aa_v5.py](tests/test_aa_v5.py)、[v5_smoke.py](scripts/v5_smoke.py) |
 | AA 六域、发布系列与五站全景 | [multi-benchmark-supplement.json](research/2026-10-19/multi-benchmark-supplement.json) → `aa_capability_indexes`、`aa_release_series`、`external_leaderboards`；`build_report.py:bind_panorama_capabilities`，`report.js:renderCapIndexChart` / `renderCapDetail`，计算/CSV 共用 `capScore` / `capRanking` / `capExportRows` | [test_capability_integrity.py](tests/test_capability_integrity.py)、[capability_smoke.py](scripts/capability_smoke.py) |
 | 44 配置底层子评测 | [aa-effort-evals.json](research/2026-10-20/aa-effort-evals.json) → `aa_effort_evals` 及精确 variant 的 `evalMetrics` / `evalSourceUrl`；构建中另保留并标注派生 `taskScores`；`effortRows` / `renderReasoningCharts`、`renderEffortScalingChart` | `tests/test_report_claims.py`、`tests/test_capability_integrity.py`、`scripts/capability_smoke.py`、`scripts/scaling_smoke.py` |
 | 原生档位建议 | [task-effort-guidance.json](research/2026-10-20/task-effort-guidance.json) → `task_effort_guidance`；`renderTaskAdvice`（`#taskEffortAdvice`） | [test_selection_guidance.py](tests/test_selection_guidance.py)、[selection_smoke.py](scripts/selection_smoke.py) |
 | 第三方方法导航、实战证据卡 | [practical-evidence.json](research/2026-10-20/practical-evidence.json) → `practical_evidence`；`report.js` 中 `#practicalEvidence`，静态说明 `report.template.html:#benchmarkGuide` | `scripts/capability_smoke.py`、`scripts/selection_smoke.py` |
 | 选档速查矩阵、官方/社区参考、避坑清单、象限分界 | `aa_release_series` 逐档数据 + `task_effort_guidance` + 编码行（Vulcan）；`report.js:renderSweetSpot` / `sweetPick` / `kneeOf` / `sweetRefs`，`taskQuadrant`；避坑数字用 `{{aa:…}}` 构建时解析；Python 参考实现 [sweet_spot.py](scripts/sweet_spot.py) | [test_sweet_spot.py](tests/test_sweet_spot.py)、`scripts/smoke.py:check_overview_ui` |
-| 模型档案（单模型 × 任务 × 档位、选档卡、避坑指南、深链） | [model-effort-profiles.json](research/2026-12-03/model-effort-profiles.json) → `model_effort_profiles`（构建校验 `build_report.py:check_model_profiles`）；`report.js:renderModelProfile` / `mpSeries` / `mpPick` / `mpStart` / `mpExplain` / `mpPitfalls` / `mpAlternatives`，AA 行复用 `upperHull` / `kneeOf` / `sweetThreshold`；Python 参考 `scripts/sweet_spot.py:profile_series` / `profile_pitfalls` | [test_model_profiles.py](tests/test_model_profiles.py)、`scripts/smoke.py:check_profile_ui` |
+| 模型档案（单模型 × 任务 × 档位、选档卡、避坑指南、深链） | [model-effort-profiles.json](research/2026-12-03/model-effort-profiles.json) + `PROFILE_ADDENDA` + [写作证据](research/2026-12-21/writing.json) → `model_effort_profiles`（构建校验 `build_report.py:check_model_profiles`）；`report.js:renderModelProfile` / `mpSeries` / `mpPick` / `mpStart` / `mpExplain` / `mpPitfalls` / `mpAlternatives`，AA 行复用 `upperHull` / `kneeOf` / `sweetThreshold`；Python 参考 `scripts/sweet_spot.py:profile_series` / `profile_pitfalls` | [test_model_profiles.py](tests/test_model_profiles.py)、`scripts/smoke.py:check_profile_ui` |
 | Computer Use、限定协议替代组合、三张经验卡 | [computer-use-evidence.json](research/2026-10-20/computer-use-evidence.json) → `computer_use_evidence`；`renderComputerUseEvidence`、`renderPitfallGuide` / `renderObservedConfig`；同一 `renderEffortScalingChart` 切换 OpenAI 曲线；`scalingRows` / `scalingPath`、`osworldSweepPoints` / `observedAlternatives` 负责差分、缺档和限定范围计算 | [test_computer_use.py](tests/test_computer_use.py)、[scaling_smoke.py](scripts/scaling_smoke.py) |
 
 建议记录含 `modelId`、`nativeEffort`、`taskType`、`evidenceType`、`sourceUrl`、`checkedAt`、`caveats` 和已知时的 `sampleSize` / `harness`；`support` 将官方支持与任务经验映射分开。Computer Use 使用 `openaiSweep`、`anthropicMax`、`geminiReference`、`grokReference`、`pitfallExperience`、`pitfallReminders` 独立分组。来源 URL、版本、统计量、原生档位与未知协议字段应随记录保存；未知保持 null，不借用相邻来源补齐。

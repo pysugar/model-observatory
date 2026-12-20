@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import unittest
 
-from build_report import CURRENT_RESEARCH, v5_task_scores
+from build_report import BOARD_REFRESH, CURRENT_RESEARCH, v5_task_scores
 from scripts.report_claims import render_claims
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +17,7 @@ class AaV5Tests(unittest.TestCase):
     def setUpClass(cls):
         cls.data = json.loads((ROOT / "report-data.json").read_text())
         cls.v5 = cls.data["aa_v5"]
-        cls.raw = json.loads((CURRENT_RESEARCH / "aa-v5-series.json").read_text())
+        cls.raw = json.loads((BOARD_REFRESH / "aa-v5-series.json").read_text())
 
     def test_november_page_schema_preserves_explicit_identity_and_missing_values(self):
         spec = importlib.util.spec_from_file_location("refresh_aa", ROOT / "research/2026-11-19/refresh_aa.py")
@@ -43,9 +43,9 @@ class AaV5Tests(unittest.TestCase):
         # v4.3.2 stays in the top-level keys; v5 lives in its own bundle and the page loads one of them.
         self.assertEqual(self.data["aa_release_series"]["version"], "v4.3.2")
         self.assertEqual(len(self.data["aa_release_series"]["releases"]), 30)
-        self.assertEqual(self.v5["aa_release_series"]["version"], "v5.0.2")
-        # 26 frozen 12-03 releases plus GPT-6.3 Astra from the 12-15 release-page addendum.
-        self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 27)
+        self.assertEqual(self.v5["aa_release_series"]["version"], "v5.1")
+        # Only releases with a v5.1 score are plotted.
+        self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 19)
 
     def test_unmeasured_models_are_listed_not_filled(self):
         unmeasured = {u["releaseSlug"] for u in self.v5["unmeasured"]}
@@ -62,9 +62,9 @@ class AaV5Tests(unittest.TestCase):
     def test_five_families_have_every_v5_evaluation(self):
         current = [r for r in self.v5["aa_release_series"]["releases"]
                    if r["isTrackedFamily"] and r["isCurrent"] and r.get("indexPrecision") != "integer"]
-        self.assertEqual(len(current), 23)
+        self.assertEqual(len(current), 16)
         variants = [v for r in current for v in r["variants"]]
-        self.assertEqual(len(variants), 88)
+        self.assertEqual(len(variants), 65)
         # Gemini 4 Neon (2026-11-18) joined AA v5 with all four effort levels and measured costs.
         neon = next(r for r in current if r["releaseSlug"] == "gemini-4-neon")
         self.assertEqual([v["effort"] for v in neon["variants"]], ["low", "medium", "high", "xhigh"])
@@ -81,7 +81,7 @@ class AaV5Tests(unittest.TestCase):
         before = next(r for r in morning["aa_release_series"]["releases"] if r["releaseSlug"] == "gemini-4-carbon")
         nov21 = json.loads((ROOT / "research/2026-11-21/aa-v5-series.json").read_text())
         earlier_carbon = next(r for r in nov21["aa_release_series"]["releases"] if r["releaseSlug"] == "gemini-4-carbon")
-        self.assertEqual(carbon["variants"][-1]["intelligenceIndex"], 60.13)
+        self.assertEqual(carbon["variants"][-1]["intelligenceIndex"], 55.12)
         self.assertEqual([v["intelligenceIndex"] for v in earlier_carbon["variants"]], [v["intelligenceIndex"] for v in before["variants"]])
         self.assertIn("12-01 常规价", carbon["availabilityNote"])
         for v in variants:
@@ -107,12 +107,12 @@ class AaV5Tests(unittest.TestCase):
         self.assertIsNone(v5_task_scores(m)["knowledge"])
         self.assertEqual(v5_task_scores(m)["coding"],40)
         meta = [r for r in self.v5["aa_release_series"]["releases"] if r["vendor"] == "Meta"]
-        self.assertEqual({r["releaseSlug"] for r in meta}, {"muse-wonder","muse-wonder-full","muse-spark-1-3","muse-ember"})
+        self.assertEqual({r["releaseSlug"] for r in meta}, {"muse-wonder","muse-wonder-full","muse-ember-1-1"})
         full = next(r for r in meta if r["releaseSlug"] == "muse-wonder-full")["variants"][0]
         self.assertIsNone(full["costPerTask"])
         self.assertEqual(len(full["capabilities"]), 6)  # newly published; costs remain unknown
-        spark = next(r for r in meta if r["releaseSlug"] == "muse-spark-1-3")
-        self.assertEqual([v["effort"] for v in spark["variants"]],["max"])
+        ember = next(r for r in meta if r["releaseSlug"] == "muse-ember-1-1")
+        self.assertEqual([v["effort"] for v in ember["variants"]],["max"])
 
     def test_terminal_bench_41_uses_its_own_measurements(self):
         metrics = {name: None for name in self.raw["aa_effort_evals"]["evals"]}
@@ -126,9 +126,10 @@ class AaV5Tests(unittest.TestCase):
         for v in variants.values():
             expected = int(Decimal(str(v["intelligenceIndexRaw"])).quantize(Decimal("1"), ROUND_HALF_UP))
             self.assertEqual(v["intelligenceIndexRounded"], expected)
-        flash = variants["gemini-3-8-flash-low"]
+        flash = json.loads((CURRENT_RESEARCH / "aa-v5-series.json").read_text())
+        flash = next(v for r in flash["aa_release_series"]["releases"] for v in r["variants"] if v["slug"] == "gemini-3-8-flash-low")
         self.assertEqual((flash["intelligenceIndex"], flash["intelligenceIndexRounded"]), (22.50, 22))
-        self.assertEqual(variants["claude-opus-5-5-low"]["intelligenceIndexRounded"], 35)
+        self.assertEqual(variants["claude-opus-5-5-low"]["intelligenceIndexRounded"], 32)
         for rel in self.v5["aa_release_series"]["releases"]:
             top = [v for v in rel["variants"] if v["isTopVariant"]]
             self.assertEqual(len(top), 1)
@@ -150,7 +151,7 @@ class AaV5Tests(unittest.TestCase):
                                  (variant.get("evalMetrics") or {}).get("Terminal-Bench 4.1"))
 
     def test_v5_narrative_references(self):
-        self.assertEqual(render_claims("{{aa5:claude-opus-5-5:max:intelligenceIndex:1}}", self.data), "59.1")
+        self.assertEqual(render_claims("{{aa5:claude-opus-5-5:max:intelligenceIndex:1}}", self.data), "55.1")
         self.assertEqual(render_claims("{{aa:claude-opus-5-5:max:intelligenceIndex:1}}", self.data), "57.6")
         with self.assertRaises(ValueError):
             render_claims("{{aa5:claude-opus-5:max:intelligenceIndex:1}}", self.data)
@@ -159,18 +160,18 @@ class AaV5Tests(unittest.TestCase):
     def test_new_decimal_release_has_exact_ids_evals_and_missing_industry_scores(self):
         rel = next(r for r in self.v5["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-3-astra")
         self.assertEqual(rel["indexPrecision"], "decimal")
-        self.assertEqual([r["intelligenceIndex"] for r in rel["variants"]], [43.24, 57.24, 61.05, 62.17, 64.03])
+        self.assertEqual([r["intelligenceIndex"] for r in rel["variants"]], [38.63, 53.68, 57.64, 58.93, 61.46])
         self.assertEqual([len(r["capabilities"]) for r in rel["variants"]], [5, 5, 5, 5, 6])
         self.assertTrue(all("healthcareAndMedical" not in r["capabilities"] for r in rel["variants"][:-1]))
-        self.assertEqual(rel["variants"][-1]["taskScores"], dict(complex=72.95, coding=57.26, planning=1752.5,
-                         agentic=82.86, automation=76.17, knowledge=38.56))
-        self.assertEqual([r["intelligenceIndex"] for r in rel["excludedVariants"]], [62.96])
+        self.assertEqual(rel["variants"][-1]["taskScores"], dict(complex=54.54, coding=57.26, planning=1749.72,
+                         agentic=82.86, automation=82.38, knowledge=44.96))
+        self.assertIn("gpt-6-3-astra-persistent", {v for r in self.v5["unmeasured"] for v in r["variants"]})
         self.assertNotIn("gpt-6-3-astra-persistent", self.v5["aa_effort_evals"]["variants"])
 
     def test_integer_only_release_is_added_without_borrowed_values(self):
         from build_report import add_aa_v5_releases, build_aa_v5
         old = json.loads((ROOT / "research/2026-12-14/aa-v5-release-addendum.json").read_text())
-        frozen = build_aa_v5(add_aa_v5_releases(json.loads(json.dumps(self.raw)), old))
+        frozen = build_aa_v5(add_aa_v5_releases(json.loads((CURRENT_RESEARCH / "aa-v5-series.json").read_text()), old))
         rel = next(r for r in frozen["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-3-astra")
         self.assertEqual(rel["indexPrecision"], "integer")
         self.assertEqual([v["effort"] for v in rel["variants"]], ["low", "medium", "high", "xhigh", "max"])

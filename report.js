@@ -4,7 +4,7 @@
   // AA Intelligence Index version. v5 is the default; v4.3.2 keeps the older models AA did
   // not re-run. One version is loaded per page view, so no chart mixes the two.
   const AA_VERSIONS = {
-    v5:{label:DATA.aa_v5.version,short:"AA v5",evalsLabel:"9 项评测"},
+    v5:{label:DATA.aa_v5.version,short:"AA "+DATA.aa_v5.version,evalsLabel:"9 项评测"},
     v4:{label:"v4.3.2",short:"AA v4.3.2",evalsLabel:"10 项评测"}
   };
   const aaVersion = (() => {
@@ -559,7 +559,7 @@
   const capIndustryMethod = "https://artificialanalysis.ai/methodology/capability-indexes";
   const capBenchmarks = [
     {key:"eval:Terminal-Bench-Science", label:"Terminal-Bench-Science", shortLabel:"科研终端任务", weight:15},
-    {key:"eval:CritPt v2 hard", label:"CritPt v2 Hard", shortLabel:"物理难题", weight:10},
+    {key:"eval:FrontierPhysics", label:"FrontierPhysics", shortLabel:"物理难题", weight:10},
     {key:"eval:FrontierCode 2.0", label:"FrontierCode 2.0", shortLabel:"代码库编程", weight:15},
     {key:"eval:Terminal-Bench 4.1", label:"Terminal-Bench 4.1", shortLabel:"终端执行", weight:10}
   ];
@@ -734,7 +734,7 @@
   }
 
   // Same-release, same-snapshot official effort evidence in the reasoning tab.
-  const reasoningEvals = aaVersion === "v5" ? ["HLE-Diamond", "CritPt v2 hard", "Terminal-Bench 4.1", "FrontierCode 2.0", "Terminal-Bench-Science"] : ["Humanity's Last Exam", "CritPt", "Terminal-Bench 4.0", "SciCode"];
+  const reasoningEvals = aaVersion === "v5" ? ["HLE-Diamond", "FrontierPhysics", "Terminal-Bench 4.1", "FrontierCode 2.0", "Terminal-Bench-Science"] : ["Humanity's Last Exam", "CritPt", "Terminal-Bench 4.0", "SciCode"];
   const effortView = {selectedSlug:null};
   function guidanceNotice(id, model, missing) {
     const box=$(id);
@@ -1053,15 +1053,15 @@
     complex: {
       key: "complex",
       shortLabel: "复杂问题解决",
-      title: "复杂问题解决能力（HLE-Diamond 50% + CritPt v2 hard 50%）vs. 单任务成本（对数刻度）",
-      yLabel: "复杂问题解决得分（HLE-Diamond + CritPt v2 hard 均值 · %）",
+      title: "复杂问题解决能力（HLE-Diamond 50% + FrontierPhysics 50%）vs. 单任务成本（对数刻度）",
+      yLabel: "复杂问题解决得分（HLE-Diamond + FrontierPhysics 均值 · %）",
       unit: "%",
       digits: 1,
       yrange: [0, 72],
       yTicks: [0, 10, 20, 30, 40, 50, 60, 70],
       attractiveY: 50,
       attractiveX: 1.10,
-      subnote: "本报告任务视图（v5）：HLE-Diamond 与私有 CritPt v2 hard 子集的等权均值，不是 AA 单独发布的任务指数。Fable 5.2 max {{aa5:claude-fable-5-2:max:complex:1}}% 最高；Astra 6.2 max {{aa5:gpt-6-2-astra:max:complex:1}}%，成本 ${{aa5:gpt-6-2-astra:max:costPerTask:2}}，不到 Fable 5.2 max 的六分之一；Sol 6.2 max {{aa5:gpt-6-2-sol:max:complex:1}}%（${{aa5:gpt-6-2-sol:max:costPerTask:2}}）；Opus 5.5 low {{aa5:claude-opus-5-5:low:complex:1}}% → max {{aa5:claude-opus-5-5:max:complex:1}}%。点估计差异不证明统计显著性。",
+      subnote: "本报告取 HLE-Diamond 和 FrontierPhysics 的等权均值。Fable 5.2 max 为 {{aa5:claude-fable-5-2:max:complex:1}}%，Astra 6.3 max 为 {{aa5:gpt-6-3-astra:max:complex:1}}%。这项自定义均值不能与使用 CritPt 的旧版直接比较。",
       getScore: v => v.taskScores?.complex
     },
     coding: {
@@ -1075,7 +1075,7 @@
       yTicks: [0, 10, 20, 30, 40, 50, 60],
       attractiveY: 40,
       attractiveX: 1.10,
-      subnote: "本报告任务视图（v5）：Terminal-Bench 4.1 与 Cognition 私有 FrontierCode 2.0（按维护者是否会合并评分）的等权均值，不是通用软件工程通过率。Astra 6.2 xhigh {{aa5:gpt-6-2-astra:xhigh:coding:1}}% 最高（${{aa5:gpt-6-2-astra:xhigh:costPerTask:2}}），max 反而略低（{{aa5:gpt-6-2-astra:max:coding:1}}%）；Fable 5.2 xhigh {{aa5:claude-fable-5-2:xhigh:coding:1}}%、Opus 5.5 max {{aa5:claude-opus-5-5:max:coding:1}}%；Sol 6.2 max {{aa5:gpt-6-2-sol:max:coding:1}}%（${{aa5:gpt-6-2-sol:max:costPerTask:2}}）。Vulcan 的题集、脚手架与成本另列。",
+      subnote: "本报告取 Terminal-Bench 4.1 与 FrontierCode 2.0 的等权均值。Astra 6.3 从 xhigh 的 {{aa5:gpt-6-3-astra:xhigh:coding:1}}% 升至 max 的 {{aa5:gpt-6-3-astra:max:coding:1}}%。对应的 AA 综合任务成本为 ${{aa5:gpt-6-3-astra:xhigh:costPerTask:2}} 和 ${{aa5:gpt-6-3-astra:max:costPerTask:2}}，单项编程费用未披露。",
       getScore: v => v.taskScores?.coding
     },
     planning: {
@@ -1103,7 +1103,7 @@
       yTicks: [0, 10, 20, 30, 40, 50, 60, 70],
       attractiveY: 45,
       attractiveX: 1.10,
-      subnote: "本报告任务视图（v5）：Terminal-Bench-Science 的 70 个终端科研工作流，任务的每项测试都通过才计分；v5 不再计入 GDPval-AA，本视图改用这项长程代理评测。Astra 6.2 xhigh {{aa5:gpt-6-2-astra:xhigh:agentic:1}}% 最高、medium 已达 {{aa5:gpt-6-2-astra:medium:agentic:1}}%；Fable 5.2 max {{aa5:claude-fable-5-2:max:agentic:1}}%、上一代 Astra max {{aa5:gpt-6-astra:max:agentic:1}}%、Opus 5.5 xhigh {{aa5:claude-opus-5-5:xhigh:agentic:1}}%（max {{aa5:claude-opus-5-5:max:agentic:1}}%）；Sol max {{aa5:gpt-6-1-sol:max:agentic:1}}% / ${{aa5:gpt-6-1-sol:max:costPerTask:2}}；Grok 4.7 high 只有 {{aa5:grok-4-7:high:agentic:1}}%。",
+      subnote: "Terminal-Bench-Science 使用 70 个终端科研工作流。Astra 6.3 medium 得 {{aa5:gpt-6-3-astra:medium:agentic:1}}%，max 得 {{aa5:gpt-6-3-astra:max:agentic:1}}%。Fable 5.2 max 得 {{aa5:claude-fable-5-2:max:agentic:1}}%。",
       getScore: v => v.taskScores?.agentic
     },
     automation: {
@@ -1117,7 +1117,7 @@
       yTicks: [0, 20, 40, 60, 80],
       attractiveY: 58,
       attractiveX: 1.10,
-      subnote: "本报告任务视图（v5）：直接展示 AutomationBench-AA 完成率。Carbon high {{aa5:gemini-4-carbon:high:automation:1}}%、Argon high {{aa5:gemini-4-argon:high:automation:1}}%、Sonnet 5.5 max {{aa5:claude-sonnet-5-5:max:automation:1}}%、Opus 5.5 max {{aa5:claude-opus-5-5:max:automation:1}}%；Astra 6.2 max {{aa5:gpt-6-2-astra:max:automation:1}}%，Sol 6.2 max {{aa5:gpt-6-2-sol:max:automation:1}}%。同名档位不表示相同推理预算。",
+      subnote: "AutomationBench-AA v1.5 使用 100 个业务工作流，每题测三次。Neon xhigh 得 {{aa5:gemini-4-neon:xhigh:automation:1}}%，Helium xhigh 得 {{aa5:gemini-helium:xhigh:automation:1}}%，Astra 6.3 max 得 {{aa5:gpt-6-3-astra:max:automation:1}}%。",
       getScore: v => v.taskScores?.automation
     },
     knowledge: {
@@ -1131,13 +1131,13 @@
       yTicks: [-10, 0, 10, 20, 30, 40],
       attractiveY: 30,
       attractiveX: 1.10,
-      subnote: "本报告自定义合成分（v5）：(2 × GDP.pdf + 3 × AA-Omniscience v1.1) / 5；v5 不再计入 AA-LCR，因此去掉长上下文项。Omniscience 指数在幻觉多于答对时为负，所以合成分可以低于 0。Fable 5.2 max {{aa5:claude-fable-5-2:max:knowledge:1}} 分、Opus 5.5 max {{aa5:claude-opus-5-5:max:knowledge:1}} 分、Astra 6.2 max {{aa5:gpt-6-2-astra:max:knowledge:1}} 分；Luna max {{aa5:gpt-6-luna:max:knowledge:1}} 分。档位变化不证明幻觉变化的原因。",
+      subnote: "本报告自定义合成分（v5.1）：(2 × GDP.pdf v1.1 + 3 × AA-Omniscience v1.1) / 5；v5 不再计入 AA-LCR，因此去掉长上下文项。Omniscience 指数在幻觉多于答对时为负，所以合成分可以低于 0。Fable 5.2 max {{aa5:claude-fable-5-2:max:knowledge:1}} 分、Opus 5.5 max {{aa5:claude-opus-5-5:max:knowledge:1}} 分、Astra 6.3 max {{aa5:gpt-6-3-astra:max:knowledge:1}} 分；Luna max {{aa5:gpt-6-luna:max:knowledge:1}} 分。档位变化不证明幻觉变化的原因。",
       getScore: v => v.taskScores?.knowledge
     },
     intelligenceIndex: {
       key: "intelligenceIndex",
       shortLabel: "AA 智能指数",
-      title: "AA 智能指数（v5，9 项评测）vs. 单任务成本",
+      title: "AA 智能指数（v5.1，9 项评测）vs. 单任务成本",
       yLabel: "AA 智能指数 v5（分）",
       unit: " 分",
       digits: 1,
@@ -1145,7 +1145,7 @@
       yTicks: [10, 20, 30, 40, 50, 60],
       attractiveY: 40,
       attractiveX: 1.10,
-      subnote: "直接使用 AA 智能指数 v5（9 项评测；知识工作、编程、科学、通用各 25%，约 60% 权重为私有或答案不公开的评测）。AA 没有用 v5 重测旧型号，旧版本只在 v4.3.2 视图中显示；两版分数不可直接比较。",
+      subnote: "直接使用 AA 智能指数 v5.1。知识工作、编程、科学和通用各占 25%。缺少本版综合分的配置不参与排名。",
       getScore: v => v.intelligenceIndex
     }
   };
@@ -1162,19 +1162,19 @@
   }
   // Static tab and option labels in the template describe v4.3.2; rewrite them for v5.
   if (aaVersion === "v5") {
-    const tabText = {complex:"复杂问题解决（HLE-Diamond + CritPt v2）",coding:"编程与软件工程（Terminal-Bench + FrontierCode）",
+    const tabText = {complex:"复杂问题解决（HLE-Diamond + FrontierPhysics）",coding:"编程与软件工程（Terminal-Bench + FrontierCode）",
       agentic:"长程科研代理（Terminal-Bench-Science）",knowledge:"文档与知识抗幻觉（PDF + Omniscience）",intelligenceIndex:"AA 智能指数（v5 · 9 项）"};
-    const optionText = {complex:"复杂问题解决（HLE-Diamond 50% + CritPt v2 hard 50% · 百分点）",coding:"编程与软件工程（Terminal-Bench 4.1 + FrontierCode 2.0 · 百分点）",
+    const optionText = {complex:"复杂问题解决（HLE-Diamond 50% + FrontierPhysics 50% · 百分点）",coding:"编程与软件工程（Terminal-Bench 4.1 + FrontierCode 2.0 · 百分点）",
       agentic:"长程科研代理（Terminal-Bench-Science · 通过率 %）",knowledge:"文档与知识抗幻觉（GDP.pdf + AA-Omniscience v1.1）",intelligenceIndex:"AA 智能指数（v5）"};
     document.querySelectorAll("[data-task-tab]").forEach(btn => { if (tabText[btn.dataset.taskTab]) btn.textContent = tabText[btn.dataset.taskTab]; });
     document.querySelectorAll("#effortScalingTask option").forEach(o => { if (optionText[o.value]) o.textContent = optionText[o.value]; });
   }
   const pct = value => `${fmt(value, 0)}%`;
   const DETAIL_EVAL_HEADS = aaVersion === "v5"
-    ? ["复杂问题：HLE-Diamond / CritPt v2","编程工程：Terminal / FrontierCode","规划与代理：Briefcase / TB-Science / AutoBench","知识与文档：GDP.pdf / Omniscience v1.1"]
+    ? ["复杂问题：HLE-Diamond / FrontierPhysics","编程工程：Terminal / FrontierCode","规划与代理：Briefcase / TB-Science / AutoBench","知识与文档：GDP.pdf / Omniscience v1.1"]
     : ["复杂问题：HLE / CritPt","编程工程：Terminal / SciCode","规划与代理：Briefcase / GDPval / AutoBench","知识与文档：LCR / PDF / Omniscience"];
   const detailEvalCells = em => (aaVersion === "v5"
-    ? [`${pct(em["HLE-Diamond"])} / ${pct(em["CritPt v2 hard"])}`, `${pct(em["Terminal-Bench 4.1"])} / ${pct(em["FrontierCode 2.0"])}`,
+    ? [`${pct(em["HLE-Diamond"])} / ${pct(em["FrontierPhysics"])}`, `${pct(em["Terminal-Bench 4.1"])} / ${pct(em["FrontierCode 2.0"])}`,
        `${fmt(em["AA-Briefcase v1.1"], 0)} / ${pct(em["Terminal-Bench-Science"])} / ${pct(em["AutomationBench-AA"])}`, `${pct(em["GDP.pdf"])} / ${fmt(em["AA-Omniscience v1.1"], 0)}`]
     : [`${pct(em["Humanity's Last Exam"])} / ${pct(em["CritPt"])}`, `${pct(em["Terminal-Bench 4.0"])} / ${pct(em["SciCode"])}`,
        `${fmt(em["AA-Briefcase v1.1"], 0)} / ${fmt(em["GDPval-AA v2.1"], 0)} / ${pct(em["AutomationBench-AA"])}`, `${pct(em["AA-LCR v1.1"])} / ${pct(em["GDP.pdf"])} / ${fmt(em["AA-Omniscience"], 0)}`]
@@ -1209,8 +1209,8 @@
     selectedReleaseId: "claude-opus-5-5",
     selectedVariantSlug: null
   };
-  const EFFORT_ORDER = ["non-reasoning", "low", "medium", "high", "xhigh", "max"];
-  const EFFORT_SHORT = {"non-reasoning":"non-reas.", low:"low", medium:"med", high:"high", xhigh:"xhigh", max:"max"};
+  const EFFORT_ORDER = ["non-reasoning", ...(aaVersion==="v5"?["minimal"]:[]), "low", "medium", "high", "xhigh", "max"];
+  const EFFORT_SHORT = {"non-reasoning":"non-reas.", minimal:"min", low:"low", medium:"med", high:"high", xhigh:"xhigh", max:"max"};
 
   // Select by the displayed task, breaking equal scores by the lower known cost.
   function bestTaskVariant(rel, taskDef) {
@@ -1521,6 +1521,12 @@
       harness:sweep.harness, maxSteps:sweep.maxSteps, runs:sweep.runs, ci:sweep.ci
     })));
   }
+  function scalingEfforts(points, efforts) {
+    // Luna and Terra go directly from non-reasoning to low. Helium starts at minimal.
+    if (points.some(p=>p.effort==="non-reasoning") && !points.some(p=>p.effort==="minimal"))
+      return efforts.filter(e=>e!=="minimal");
+    return efforts;
+  }
   function scalingRows(points, efforts) {
     return efforts.map((effort,i)=>{
       const p=points.find(p=>p.effort===effort), previous=points.find(p=>p.effort===efforts[i-1]);
@@ -1533,10 +1539,10 @@
   }
   function scalingPath(points, efforts, x, y) {
     let path="", previous=-2;
-    efforts.forEach((effort,i)=>{
+    scalingEfforts(points,efforts).forEach((effort,i)=>{
       const p=points.find(p=>p.effort===effort);
       if(!finite(p?.score)) { previous=-2; return; }
-      path+=`${previous===i-1 ? "L" : "M"}${x(i)},${y(p.score)} `;previous=i;
+      path+=`${previous===i-1 ? "L" : "M"}${x(efforts.indexOf(effort))},${y(p.score)} `;previous=i;
     });
     return path.trim();
   }
@@ -1562,18 +1568,26 @@
     const task=isOS ? {shortLabel:"OSWorld 2.0 · offline · v2026.08.08 · 部分得分（partial reward）",unit:"%",digits:2,yLabel:"部分得分（partial reward · %）",yrange:[0,100],yTicks:[0,20,40,60,80,100]} : TASK_DEFINITIONS[taskKey] || TASK_DEFINITIONS.complex;
     const efforts=isOS ? sweep.efforts : EFFORT_ORDER;
     const osPoints=osworldSweepPoints(sweep);
-    const active=DATA.aa_release_series.releases.filter(r=>r.variants.some(v=>v.taskScores) || (isOS && osPoints.some(p=>p.modelId===r.releaseSlug)));
+    // OSWorld has a separate roster. Its published runs survive an AA version change.
+    const releases=[...DATA.aa_release_series.releases];
+    if(isOS) for(const {modelId,model} of sweep.series) {
+      if(releases.some(r=>r.releaseSlug===modelId)) continue;
+      const profile=MP.models.find(m=>m.cuIds?.includes(modelId));
+      const cat=mpCat(profile.id);
+      releases.push({releaseSlug:modelId,name:model,shortName:cat.short,vendor:cat.vendor,color:cat.color,variants:[]});
+    }
+    const active=releases.filter(r=>r.variants.some(v=>v.taskScores) || (isOS && osPoints.some(p=>p.modelId===r.releaseSlug)));
     const fam=$("effortScalingFamily").value;
     const models=active.filter(r=>fam==="all" || r.vendor===fam).map(r=>({...r,points:isOS ? osPoints.filter(p=>p.modelId===r.releaseSlug) :
       r.variants.map(v=>({effort:v.effort,score:task.getScore(v),cost:taskKey==="intelligenceIndex" ? v.costPerTask : null,sourceUrl:v.evalSourceUrl || r.sourceUrl}))}));
-    return {isOS,sweep,task,efforts,models};
+    return {isOS,sweep,task,efforts,models,releases};
   }
   function renderScalingDetail(context=scalingContext()) {
     const {models,efforts,task,isOS}=context, id=scalingState.pinned;
     const model=models.find(r=>r.releaseSlug===id) || DATA.aa_release_series.releases.find(r=>r.releaseSlug===id);
     const points=models.find(r=>r.releaseSlug===id)?.points || [];
     if(!id) { $("effortScalingDetail").innerHTML='<p>点图例可多选，重复点选取消。下拉菜单查看单款详情，表格和导出保留当前范围的全部记录。</p>';return; }
-    const valid=points.filter(p=>finite(p.score)), rows=scalingRows(points,efforts);
+    const valid=points.filter(p=>finite(p.score)), rows=scalingRows(points,scalingEfforts(points,efforts));
     const text=valid.length===0 ? "此口径暂无数据；不补零、不推断档位。" : valid.length===1 ? "仅 1 个已测点，不能建立档位曲线或上升结论。" : "只连接相邻且有实测分数的档位；缺档不连线、不计算跨档差分。";
     $("effortScalingDetail").innerHTML=`<h4>${esc(model?.name || id)} · ${esc(task.shortLabel)}</h4><p>${text}</p><div class="table-scroll">${table(["原生档位","原始分数","相邻档位分差","同口径 USD/task","相邻成本变化","该指标来源"],rows.map(r=>`<tr data-effort="${r.effort}"><th>${r.effort}</th><td>${finite(r.score)?fmt(r.score,2)+task.unit:'无数据'}</td><td>${finite(r.deltaScore)?(r.deltaScore>0?'+':'')+fmt(r.deltaScore,2)+(task.unit==='%'?' pp':task.unit):'无可比相邻值'}</td><td>${finite(r.cost)?(isOS?'$'+fmt(r.cost,4):money(r.cost)):'未提供'}</td><td>${finite(r.deltaCostPct)?(r.deltaCostPct>0?'+':'')+fmt(r.deltaCostPct,2)+'%':'未提供'}</td><td>${r.sourceUrl && finite(r.score)?link(r.sourceUrl,'原始来源'):'无该指标来源'}</td></tr>`).join(''))}</div><p class="small">${isOS?'厂商自报（provider-reported）；费用是同次评测的 USD/task，不是每成功任务成本或本机实际账单；重复次数、harness、最大步数和置信区间均未提供。':'AA 原始单位各守口径；任务视图含既有自定义合成项，不能与具名子评测混同。只有 AA 智能指数保留其综合加权成本。'} 分差中性展示，不强制单调，不代表显著性。</p>`;
   }
@@ -1631,7 +1645,7 @@
     const visible=comparisonModels(scalingState,valid);
     $("allScalingModels").textContent=scalingState.showAll?"只看已选":"显示全部";
     $("allScalingModels").disabled=!scalingState.chosen.size;
-    $("effortScalingModel").innerHTML='<option value="">查看单款详情</option>'+DATA.aa_release_series.releases.filter(r=>$("effortScalingFamily").value==="all" || r.vendor===$("effortScalingFamily").value).map(r=>`<option value="${r.releaseSlug}">${esc(r.name)}</option>`).join('');
+    $("effortScalingModel").innerHTML='<option value="">查看单款详情</option>'+context.releases.filter(r=>$("effortScalingFamily").value==="all" || r.vendor===$("effortScalingFamily").value).map(r=>`<option value="${r.releaseSlug}">${esc(r.name)}</option>`).join('');
     $("effortScalingLegend").innerHTML=models.map(r=>`<button type="button" class="aa-legend-item" data-scale-model="${r.releaseSlug}" aria-pressed="false"><span class="aa-vendor-dot" style="background:${r.color}"></span>${esc(r.shortName || r.name)}${r.points.some(p=>finite(p.score))?'':' · 此口径暂无数据'}</button>`).join('');
     $("effortScalingScope").innerHTML=`${esc(task.shortLabel)}。已显示 ${visible.length} / ${valid.length} 款有分数的模型。点图例可多选。不同模型的同名档位不等预算，不假定 non-reasoning 是每款模型的起点。${isOS?'厂商自报（provider-reported）。non-reasoning 未测，不补点。'+link(sweep.source,'发布页来源'):'缺少分数不连线。'}`;
     const width=Math.max(760,Math.round(svg.getBoundingClientRect().width || 1100)), height=440,m={left:68,right:145,top:40,bottom:60};
@@ -1657,6 +1671,7 @@
     bindScalingInteractions();updateScalingEmphasis();renderScalingDetail(context);
   }
   if($("effortScalingTask")) {
+    if (aaVersion==="v5") $("effortScalingFamily").add(new Option("DeepSeek", "DeepSeek"));
     ['effortScalingTask','effortScalingFamily'].forEach(id=>$(id).addEventListener('change',renderEffortScalingChart));
     $("effortScalingModel").addEventListener('change',()=>pinScalingModel($("effortScalingModel").value,false));
     $("resetScalingHighlight").addEventListener("click",()=>{scalingState.group=null;renderEffortScalingChart();});
@@ -1749,7 +1764,7 @@
     const title = `${AAV.short} · 智能指数与${xMeta.label}`;
     $("releaseChartTitle").textContent = title;
     svg.setAttribute("aria-label", title + "散点轨迹图");
-    $("explorerIntro").textContent = `上图使用 ${AAV.short}：已收录 ${ser.releases.length} 个发布版本、${ser.releases.reduce((n,r) => n + r.variants.length,0)} 个配置，基线 ${ser.snapshot}${aaVersion==="v5"?"，6.3 于 12-15 更新":""}。下方 ${DATA.rows.length} 条历史实验记录保留各自版本与运行日期，不随页首切换。`;
+    $("explorerIntro").textContent = `上图使用 ${AAV.short}：已收录 ${ser.releases.length} 个发布版本、${ser.releases.reduce((n,r) => n + r.variants.length,0)} 个配置，核验日 ${ser.snapshot}。下方 ${DATA.rows.length} 条历史实验记录保留各自版本与运行日期，不随页首切换。`;
     $("releaseScope").querySelector('[value="all_releases"]').textContent = `全部 ${ser.releases.length} 个已收录发布版本`;
     $("releaseScope").querySelector('[value="four_family_current"]').textContent = aaVersion === "v5" ? "五厂主力与受限观察" : "四家历史主力与兼容版本";
 
@@ -1942,7 +1957,7 @@
   const sweetTasks=aaVersion==="v5" ? [
     {key:"ii",label:"综合",sub:"AA 智能指数 v5",get:v=>v.intelligenceIndex,elo:false},
     {key:"coding",label:"编程",sub:"Terminal-Bench + FrontierCode",get:v=>v.taskScores?.coding,elo:false},
-    {key:"complex",label:"复杂推理",sub:"HLE-Diamond + CritPt v2",get:v=>v.taskScores?.complex,elo:false},
+    {key:"complex",label:"复杂推理",sub:"HLE-Diamond + FrontierPhysics",get:v=>v.taskScores?.complex,elo:false},
     {key:"automation",label:"工具自动化",sub:"AutomationBench",get:v=>v.taskScores?.automation,elo:false},
     {key:"agentic",label:"长程科研代理",sub:"Terminal-Bench-Science",get:v=>v.taskScores?.agentic,elo:false},
     {key:"planning",label:"方案规划",sub:"Briefcase Elo",get:v=>v.taskScores?.planning,elo:true},
@@ -2115,7 +2130,7 @@
   const MP=DATA.model_effort_profiles||{models:[],evidence:[],taskAxis:[]};
   // The profile rows follow the loaded AA version's task definitions.
   if(aaVersion==="v5"){
-    const v5Axis={ii:{sub:"AA 智能指数 v5"},coding:{sub:"Terminal-Bench + FrontierCode · Vulcan 23 题"},complex:{sub:"HLE-Diamond + CritPt v2"},
+    const v5Axis={ii:{sub:"AA 智能指数 v5"},coding:{sub:"Terminal-Bench + FrontierCode · Vulcan 23 题"},complex:{sub:"HLE-Diamond + FrontierPhysics"},
       agentic:{label:"长程科研代理",sub:"Terminal-Bench-Science"},knowledge:{label:"文档 · 事实",sub:"PDF / Omniscience"}};
     MP.taskAxis=MP.taskAxis.map(t=>({...t,...(v5Axis[t.id]||{})}));
   }
@@ -2569,7 +2584,7 @@
     $("profileAltScope").addEventListener("change",e=>{mpAltView.scope=e.target.value;renderModelProfile();});
     $("profileQuick").innerHTML=MP.models.filter(m=>m.tier==="main"||m.provisional||m.livebenchSlug).map(m=>`<button type="button" class="pill-btn" data-mp-quick="${esc(m.id)}">${esc(mpCat(m.id).short||mpCat(m.id).name)}</button>`).join("");
     $("profileQuick").querySelectorAll("[data-mp-quick]").forEach(b=>b.addEventListener("click",()=>{$("profileModel").value=b.dataset.mpQuick;setModel(b.dataset.mpQuick);}));
-    $("exportProfile").addEventListener("click",()=>exportCSV(mpExportRows(),`模型档案-${mpView.model}-${mpEntry(mpView.model).dataNote?.updatedAt||MP.checkedAt}.csv`));
+    $("exportProfile").addEventListener("click",()=>exportCSV(mpExportRows(),`模型档案-${mpView.model}-${MP.addenda.at(-1)?.checkedAt||MP.checkedAt}.csv`));
   }
 
   // BEGIN MARKET_MATH
@@ -2645,11 +2660,10 @@
     const filtered=marketRows(board,query,"all","score").length>0;
     const astra=/6[.\s-]?3/i.test(query);
     const flash=/1214/i.test(query);
-    const note=(astra||flash) && market.changes.find(c=>c.boards?.includes(board.id) && (flash?c.id==="flash-1214":c.id!=="flash-1214"));
+    const note=(astra||flash) && market.changes.find(c=>c.boards?.includes(board.id) && (flash?c.id==="dec21-flash":c.id==="arena-dec18"));
     const snapshot=board.source_updated_at?`原榜 ${board.source_updated_at}`:board.release?`题集 ${board.release}`:"原榜更新日未披露";
     const reason=filtered?"其他厂商有匹配项，请重置厂商筛选。":
-      flash?"当前快照未收录匹配的 DeepSeek 配置。1214 已在 LiveBench 单列，不能沿用 1017 成绩。":
-      astra&&board.id==="arena"?"Text 榜早于 GPT-6.3 Astra 发布，当前快照未收录该版本。":
+      flash?"当前快照未收录匹配的 DeepSeek 配置。1214 已在 AA v5.1 与 LiveBench 单列，不能沿用 1017 成绩。":
       astra&&board.id==="scale"?"本次核验的六张 Scale 专项榜均未收录 GPT-6.3 Astra。":
       "这份快照的选录中未找到匹配项。原榜可能已更新，缺项不代表零分。";
     return `<div class="market-empty"><b>没有匹配的模型</b><p>${esc(snapshot)} · 快照核验 ${esc(board.refreshed_at||board.checked_at)}</p><p>${reason}</p>
@@ -2669,7 +2683,7 @@
     $("boardCostBasis").textContent = board.cost_basis;
     const method = board.methodology;
     $("boardMethod").hidden = !method;
-    $("boardMethodBody").innerHTML = method ? `<p>${esc(method.previous_version)} → ${esc(method.version)}。v5 系列首发于 ${esc(method.released)}。${esc(method.private_share)}</p><table class="method-weights"><caption class="sr">${esc(board.metric)} 分类与权重</caption><thead><tr><th scope="col">类别</th><th scope="col">评测与权重</th></tr></thead><tbody>${method.categories.map(c => `<tr><th scope="row">${esc(c.name)} <small>${c.weight}%</small></th><td>${c.evals.map(([name,w]) => `${esc(name)} <small>${w}%</small>`).join("；")}</td></tr>`).join("")}</tbody></table><p>移除：${method.removed.map(esc).join("、")}。旧版：${esc(method.previous_weights)}</p>${method.reading.map(text => `<p>${esc(text)}</p>`).join("")}<p class="small">待补：${board.pending.map(esc).join(" ")}</p><p class="small">${link(method.announcement_url,"v5 发布说明")} · ${link(method.methodology_url,"方法页")}</p>` : "";
+    $("boardMethodBody").innerHTML = method ? `<p>${esc(method.previous_version)} → ${esc(method.version)}。本版发布于 ${esc(method.released)}。${esc(method.private_share)}</p><table class="method-weights"><caption class="sr">${esc(board.metric)} 分类与权重</caption><thead><tr><th scope="col">类别</th><th scope="col">评测与权重</th></tr></thead><tbody>${method.categories.map(c => `<tr><th scope="row">${esc(c.name)} <small>${c.weight}%</small></th><td>${c.evals.map(([name,w]) => `${esc(name)} <small>${w}%</small>`).join("；")}</td></tr>`).join("")}</tbody></table><p>移除：${method.removed.map(esc).join("、")}。旧版：${esc(method.previous_weights)}</p>${method.reading.map(text => `<p>${esc(text)}</p>`).join("")}<p class="small">待补：${board.pending.map(esc).join(" ")}</p><p class="small">${link(method.announcement_url,"v5.1 发布说明")} · ${link(method.methodology_url,"方法页")}</p>` : "";
     $("marketSort").options[0].textContent = board.id === "openrouter" ? "用量从高到低" : "分数从高到低";
     $("marketSort").options[1].disabled = !board.cost_label;
     const costHeader = board.cost_label ? `${esc(board.cost_label)}<small>USD / ${board.id === "livebench" ? "成功任务" : "任务"}</small>` : "费用<small>本视图未提供</small>";
@@ -2748,7 +2762,7 @@
         status:model.lifecycle === "Retired" ? "已退役" : "计划退役", text:model.availability_note,
         detail:"Claude API 生命周期", url:model.lifecycle_source});
       if (model.redirect_date) items.push({date:model.redirect_date, model,
-        status:"计划自动转向", text:model.availability_note,
+        status:model.redirect_date <= updatedAt ? "已到计划转向日" : "计划自动转向", text:model.availability_note,
         detail:"API 型号迁移", url:model.lifecycle_source});
       return items;
     }).sort((a,b) => b.date.localeCompare(a.date) || a.model.name.localeCompare(b.model.name));

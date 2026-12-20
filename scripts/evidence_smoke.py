@@ -14,29 +14,33 @@ HIDE_NAV = ".nav-shell{visibility:hidden!important}"
 def check_search(page, output, width):
     table = page.locator("#marketTable")
     page.fill("#marketSearch", "6.3")
-    expect(table.locator("tbody tr")).to_have_count(6)
-    expect(table.locator("tbody tr").first).to_contain_text("64.03")
+    expect(table.locator("tbody tr")).to_have_count(5)
+    expect(table.locator("tbody tr").first).to_contain_text("61.46")
     page.locator('[data-board="livebench"]').click()
     expect(table.locator("tbody tr")).to_have_count(1)
     expect(table).to_contain_text("85.0 分")
-    expect(table).to_contain_text("$2.757")
+    expect(table).to_contain_text("$3.208")
     table.locator("summary").click()
-    assert table.locator("dd").all_text_contents() == ["74.4", "90.1", "89.1", "96.6", "82.9", "86.8", "84.3"]
+    assert table.locator("dd").all_text_contents() == ["74.4", "90.1", "88.6", "96.6", "82.9", "86.8", "84.8"]
     table.screenshot(path=str(output / f"livebench-{width}.png"), style=HIDE_NAV)
     row, = csv_download(page, "#exportMarket")
     assert (row["slug"], row["configuration"], row["checked_at"], row["task_release"]) == (
-        ASTRA, "max", "2026-12-15", "2026-11-06")
+        ASTRA, "max", "2026-12-21", "2026-12-16")
     page.select_option("#marketVendor", "Anthropic")
     expect(table).to_contain_text("其他厂商")
     page.select_option("#marketVendor", "all")
     page.locator('[data-board="arena"]').click()
-    for text in ("2026-11-22", "2026-12-15", "未收录该版本"):
+    expect(table.locator("tbody tr")).to_have_count(1)
+    expect(table).to_contain_text("4,143")
+    expect(table).to_contain_text("来源 #1")
+    page.locator('[data-board="scale"]').click()
+    for text in ("原榜更新日未披露", "2026-12-21", "六张 Scale 专项榜"):
         expect(table).to_contain_text(text)
-    expect(table.locator("a")).to_have_attribute("href", "https://arena.ai/leaderboard/chat/text")
+    expect(table.locator("a")).to_have_attribute("href", "https://labs.scale.com/leaderboard/hle-diamond")
     expect(page.locator("#exportMarket")).to_be_disabled()
     table.screenshot(path=str(output / f"missing-{width}.png"), style=HIDE_NAV)
-    table.locator('[data-note="astra-arena"]').click()
-    note = page.locator("#note-astra-arena")
+    table.locator('[data-note="arena-dec18"]').click()
+    note = page.locator("#note-arena-dec18")
     expect(note).to_be_focused()
     expect(note).to_be_in_viewport()
     assert note.evaluate("n=>n.classList.contains('jump-target') && n.getBoundingClientRect().top >= document.querySelector('.nav-shell').offsetHeight")
@@ -44,10 +48,11 @@ def check_search(page, output, width):
     expect(table).to_contain_text("六张 Scale 专项榜")
     page.locator('[data-board="aa5"]').click()
     page.fill("#marketSearch", "1214")
-    expect(table).to_contain_text("不能沿用 1017")
-    expect(table.locator('[data-note="flash-1214"]')).to_be_visible()
+    expect(table.locator("tbody tr")).to_have_count(2)
+    expect(table).to_contain_text("37.67")
+    expect(table).to_contain_text("35.59")
     page.locator('[data-board="livebench"]').click()
-    for version, total in (("1214", "72.6"), ("1017", "70.3")):
+    for version, total in (("1214", "70.2"), ("1017", "67.6")):
         page.fill("#marketSearch", version)
         expect(table.locator("tbody tr")).to_have_count(1)
         expect(table).to_contain_text("Flash " + version)
@@ -88,23 +93,26 @@ def check_profiles(page, output, width):
     expect(writing.locator("td.has")).to_have_count(2)
     rows = csv_download(page, "#exportProfile")
     assert len(rows) == 37
-    assert all(r["checked_at"] == "2026-12-15" for r in rows)
-    assert len([r for r in rows if r["aa_version"] == "v5.0.2"]) == 35
+    assert all(r["checked_at"] == "2026-12-21" for r in rows)
+    assert len([r for r in rows if r["aa_version"] == "v5.1"]) == 35
     assert {r["effort"]: r["score"] for r in rows if r["generated_at"] == "2026-12-14 23:14 UTC"} == {
         "medium": "85.26", "max": "85.62"}
     page.select_option("#profileModel", FLASH)
     report = page.locator("#profileHeader .independent-results")
-    expect(report).to_contain_text("72.6 分")
+    expect(report).to_contain_text("70.2 分")
     expect(report).to_contain_text("厂商自测")
     expect(report).to_contain_text("effort 未披露")
     expect(report.locator("tbody tr")).to_have_count(5)
     assert report.locator(".table-scroll").evaluate("el=>el.scrollWidth <= el.clientWidth"), width
     expect(report.locator("dd")).to_have_count(7)
     expect(page.locator("#profilePhaseCard")).to_be_hidden()
-    expect(page.locator("#profileGrid td.has")).to_have_count(0)
+    expect(page.locator("#profileGrid td.has")).to_have_count(14)
     page.locator("#profileHeader").screenshot(path=str(output / f"flash-{width}.png"), style=HIDE_NAV)
-    live, *vendor = csv_download(page, "#exportProfile")
-    assert (live["model_id"], live["effort"], live["basis"], live["score"]) == (FLASH, "max", "独立评测", "72.6")
+    live, *others = csv_download(page, "#exportProfile")
+    vendor, aa = others[:5], others[5:]
+    assert len(aa) == 14 and {r["effort"] for r in aa} == {"high", "max"}
+    assert all(r["aa_version"] == "v5.1" for r in aa)
+    assert (live["model_id"], live["effort"], live["basis"], live["score"]) == (FLASH, "max", "独立评测", "70.2")
     assert [r["score"] for r in vendor] == ["61.1", "46.5", "13.1", "83.3", "65.7"]
     assert all(r["model_id"] == FLASH and r["effort"] == "" and r["basis"] == "厂商自测" for r in vendor)
     page.select_option("#profileModel", ASTRA)
@@ -140,6 +148,7 @@ def check_prices(page):
         page.fill("#inputTokens", str(tokens))
         price(ASTRA, tokens, rates)
     expect(page.locator("#deepseekRate")).to_have_value("peak")
+    price("gemini-helium", 272001, (1.5, .075, 7.5))
     price(FLASH, 272001, (.30, .006, 1.2))
     page.select_option("#deepseekRate", "offPeak")
     price(FLASH, 272001, (.15, .003, .6))

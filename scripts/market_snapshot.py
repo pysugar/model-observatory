@@ -15,12 +15,12 @@ def merge_aa_v5(snapshot, v5):
     aa_index = next(i for i, b in enumerate(boards) if b["id"] == "aa")
     boards[aa_index] = {**boards[aa_index], "short": v5["previous_board_short"]}
     boards.insert(aa_index, board)
-    top = max(board["rows"], key=lambda row: row["score"])
+    top = max(board["rows"], key=lambda row: row.get("score_raw", row["score"]))
     highlights = [dict(h) for h in snapshot["highlights"]]
     for item in highlights:
         if item["board_id"] == "aa":
             item.update(board_id=board["id"], row_id=top["id"],
-                        caption=f'AA 智能指数 v5 · {top["configuration"]}')
+                        caption=f'{board["version"]} · {top["configuration"]}')
     return {**snapshot, "boards": boards, "highlights": highlights,
             "changes": [v5["change_note"], *snapshot["changes"]]}
 
