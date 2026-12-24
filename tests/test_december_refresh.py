@@ -9,7 +9,8 @@ from scripts.sweet_spot import PRESETS, profile_series
 ROOT = Path(__file__).resolve().parents[1]
 ASTRA = "gpt-6.3-astra"
 FLASH = "deepseek-v4.1-flash-1214"
-DATE = "2026-12-21"
+DATE = "2026-12-24"
+OPUS, SONNET = "claude-opus-5-6", "claude-sonnet-5-6"
 
 
 class DecemberEvidenceTests(unittest.TestCase):
@@ -30,7 +31,7 @@ class DecemberEvidenceTests(unittest.TestCase):
         old_aa = json.loads((ROOT / "research/2026-12-15/aa-v5-release-addendum.json").read_text())
         self.assertEqual(old_aa["releases"][0]["excluded"][0]["intelligenceIndex"], 62.96)
         self.assertEqual(self.boards["aa5"]["checked_at"], DATE)
-        self.assertEqual(sum(len(b["rows"]) for b in self.boards.values()), 343)
+        self.assertEqual(sum(len(b["rows"]) for b in self.boards.values()), 354)
         for b in ("arena", "arena_agent", "arena_webdev", "livebench", "scale"):
             self.assertEqual(self.boards[b]["checked_at"], DATE)
         for key in ("aa-gpt-6-3-astra", "aab", "table.csv", "categories.json", "cost.csv", "tonejson", "aa-deepseek-v4-1-flash",
@@ -44,10 +45,12 @@ class DecemberEvidenceTests(unittest.TestCase):
         release, = [r for r in self.v5["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-3-astra"]
         self.assertEqual((release["releaseDate"], self.v5["aa_release_series"]["snapshot"]), ("2026-12-11", DATE))
         rows = {r["slug"]: r for r in self.boards["aa5"]["rows"] if r["model"] == "GPT-6.3 Astra"}
-        self.assertEqual(len(rows), 5)
+        self.assertEqual(len(rows), 6)
         self.assertEqual([(v["effort"], v["intelligenceIndex"]) for v in release["variants"]],
                          [("low", 38.63), ("medium", 53.68), ("high", 57.64), ("xhigh", 58.93), ("max", 61.46)])
-        self.assertNotIn("gpt-6-3-astra-persistent", rows)
+        # Persistent is a mode, not an effort level: listed on the board, absent from the effort curve.
+        self.assertEqual(rows["gpt-6-3-astra-persistent"]["score_exact"], 60.75)
+        self.assertNotIn("gpt-6-3-astra-persistent", {v["slug"] for v in release["variants"]})
         for v in release["variants"]:
             row = rows[v["slug"]]
             result = self.v5["aa_effort_evals"]["variants"][v["slug"]]
@@ -68,17 +71,24 @@ class DecemberEvidenceTests(unittest.TestCase):
         self.assertEqual(top["taskScores"]["knowledge"], 44.96)
 
     def test_profile_coverage_and_writing_picks(self):
-        writing = self.profiles["writingUpdate"]
-        self.assertEqual((writing["modelId"], writing["generatedAt"]), (ASTRA, "2026-12-14 23:14 UTC"))
-        self.assertEqual({p["effort"]: (p["score"], p["elo"], p["cost"]) for p in writing["points"]},
-                         {"medium": (85.26, 2230.5, 0.231433), "max": (85.62, 2216.8, 0.704862)})
+        series = {s["key"]: s for s in self.profiles["effortSeries"]}
+        self.assertEqual({k: s["task"] for k, s in series.items()},
+                         {"tonebench-2026-12-22": "writing", "vals-index": "ii", "arc-agi-2": "complex"})
+        def points(key, model):
+            return {p["effort"]: p["score"] for p in series[key]["models"][model]}
+        self.assertEqual(points("tonebench-2026-12-22", ASTRA), {"medium": 85.26, "max": 85.62})
+        self.assertEqual(points("vals-index", OPUS), {"low": 69.38, "high": 70.03, "max": 68.66})
+        self.assertEqual(points("vals-index", SONNET), {"low": 62.56, "high": 68.28, "xhigh": 67.44, "max": 67.54})
+        self.assertEqual(points("arc-agi-2", OPUS), {"low": 95.0, "medium": 92.5, "high": 93.33, "xhigh": 93.75, "max": 95.42})
+        self.assertEqual({k: s["tol"] for k, s in series.items()},
+                         {"tonebench-2026-12-22": 0.5, "vals-index": 1.3, "arc-agi-2": 2.5})
         self.assertEqual(len(self.profiles["taskAxis"]), 9)
         for share in PRESETS.values():
             picks = profile_series(self.view, ASTRA, share)
             self.assertEqual(set(picks), {"aa-ii", "aa-coding", "aa-complex", "aa-automation", "aa-agentic",
-                                         "aa-planning", "aa-knowledge", "tonebench-2026-12-14"})
-            self.assertEqual(picks["tonebench-2026-12-14"], "medium")
-            self.assertEqual(set(profile_series(self.view, FLASH, share)), {k for k in picks if k.startswith("aa-")})
+                                         "aa-planning", "aa-knowledge", *series})
+            self.assertEqual(picks["tonebench-2026-12-22"], "medium")
+            self.assertEqual(set(profile_series(self.view, FLASH, share)), set(picks) - {"vals-index"})
 
     def test_livebench_original_order_and_seven_scores(self):
         lb = self.boards["livebench"]
@@ -88,9 +98,9 @@ class DecemberEvidenceTests(unittest.TestCase):
         weights = [2, 1.5, 1.5, 1, 1, 1, 1]
         self.assertEqual(lb["weights"], dict(zip(keys, weights)))
         for slug, version, rank, cost, total, scores in (
-            (ASTRA, None, 3, 3.208, 85.0, [74.4, 84.8, 88.6, 96.6, 82.9, 86.8, 90.1]),
-            (FLASH, "1214", 11, 0.161, 70.2, [45.8, 77.3, 67.3, 70.8, 79.4, 82.4, 91.1]),
-            ("deepseek-v4.1-flash-1017", "1017", 16, 0.211, 67.6, [38.8, 80.2, 64.1, 67.2, 79.5, 78.6, 89.1]),
+            (ASTRA, None, 4, 3.208, 85.0, [74.4, 84.8, 88.6, 96.6, 82.9, 86.8, 90.1]),
+            (FLASH, "1214", 13, 0.161, 70.2, [45.8, 77.3, 67.3, 70.8, 79.4, 82.4, 91.1]),
+            ("deepseek-v4.1-flash-1017", "1017", 18, 0.211, 67.6, [38.8, 80.2, 64.1, 67.2, 79.5, 78.6, 89.1]),
         ):
             row, = [r for r in lb["rows"] if r["slug"] == slug]
             self.assertEqual((row["model_version"], row["configuration"], row["source_order"]), (version, "max", rank))
@@ -116,22 +126,22 @@ class DecemberEvidenceTests(unittest.TestCase):
 
     def test_arena_protocols_and_scale_gaps(self):
         agent, web, text = (self.boards[k] for k in ("arena_agent", "arena_webdev", "arena"))
-        self.assertEqual([b["source_updated_at"] for b in (agent, web, text)], ["2026-12-18"] * 3)
+        self.assertEqual([b["source_updated_at"] for b in (agent, web, text)], ["2026-12-22", "2026-12-21", "2026-12-20"])
         def astra_rows(b):
             return [r for r in b["rows"] if r["model"] == "GPT-6.3 Astra"]
         t, = astra_rows(text)
-        self.assertEqual((t["source_rank"], t["score"], t["votes"]), (1, 1549.64, 4143))
+        self.assertEqual((t["source_rank"], t["score"], t["votes"]), (1, 1551.54, 5008))
         a, medium = astra_rows(agent)
-        self.assertEqual((medium["configuration"], medium["source_rank"], medium["sessions"]), ("medium", 6, 5796))
+        self.assertEqual((medium["configuration"], medium["source_rank"], medium["sessions"]), ("medium", 7, 5835))
         w, = astra_rows(web)
-        self.assertEqual((a["configuration"], a["source_rank"], a["score"], a["sessions"]), ("max", 2, 1395.8, 9160))
-        self.assertEqual((a["ips"], a["ips_sessions"], a["cost_usd"]), (0.29372, 9309, 4.0316))
+        self.assertEqual((a["configuration"], a["source_rank"], a["score"], a["sessions"]), ("max", 2, 1394.44, 9121))
+        self.assertEqual((a["ips"], a["ips_sessions"], a["cost_usd"]), (0.29622, 9269, 3.9704))
         self.assertEqual({k: v["rank"] for k, v in a["subsets"].items()}, {"code": 2, "work": 2, "chat": 4})
-        self.assertEqual((w["configuration"], w["source_rank"], w["score"], w["votes"]), ("max", 1, 1942.36, 1875))
+        self.assertEqual((w["configuration"], w["source_rank"], w["score"], w["votes"]), ("max", 1, 1939.45, 2222))
         self.assertEqual({k: v["rank"] for k, v in w["subsets"].items()}, {"webdev-html": 1, "webdev-react": 1})
         checks = self.boards["scale"]["checked_tabs"]
-        self.assertEqual([c["total"] for c in checks], [36, 38, 41, 26, 18, 18])
-        self.assertEqual([c["matches"] for c in checks], [0] * 6)
+        self.assertEqual([c["total"] for c in checks], [37, 39, 41, 27, 18, 18])
+        self.assertEqual([c["matches"] for c in checks], [1, 1, 0, 1, 0, 0])  # Opus 5.6
         self.assertEqual(astra_rows(self.boards["scale"]), [])
 
     def test_helium_efforts_and_flash_versions(self):
@@ -140,24 +150,46 @@ class DecemberEvidenceTests(unittest.TestCase):
         self.assertEqual([helium[k] for k in ("input", "cached", "output", "default_effort")], [1.5, .075, 7.5, "high"])
         series = {r["releaseSlug"]:r["variants"] for r in self.v5["aa_release_series"]["releases"]}
         self.assertEqual([v["effort"] for v in series["gemini-helium"]], ["minimal", "low", "medium", "high", "xhigh"])
-        self.assertEqual([v["intelligenceIndex"] for v in series["gemini-helium"]], [20.88, 25.11, 39.92, 49.81, 54.76])
+        self.assertEqual([v["intelligenceIndex"] for v in series["gemini-helium"]], [20.88, 25.11, 39.92, 50.08, 55.31])
         self.assertEqual([(v["effort"],v["intelligenceIndex"]) for v in series["deepseek-v4-1-flash"]],
-                         [("high", 35.59), ("max", 37.67)])
+                         [("high", 37.43), ("max", 39.57)])
         self.assertTrue(all("1214" in v["name"] for v in series["deepseek-v4-1-flash"]))
         self.assertEqual([r["model"] for r in self.boards["openrouter"]["rows"][:2]],
                          ["DeepSeek V4.1 Flash 1214", "DeepSeek V4.1 Flash 1017"])
-        self.assertEqual(self.boards["openrouter"]["source_updated_at"], "2026-12-19")
+        self.assertEqual(self.boards["openrouter"]["source_updated_at"], "2026-12-23")
 
     def test_v51_identity_and_science_protocol(self):
         from build_report import v5_task_scores
         rows = {r["aa_id"]:r for r in self.boards["aa5"]["rows"]}
-        self.assertEqual(len(rows), 93)
+        self.assertEqual(len(rows), 98)
         self.assertEqual({r["model"] for r in rows.values() if r["cost_usd"] == 0}, {"Command A+", "North Mini Code"})
         for rel in self.v5["aa_release_series"]["releases"]:
             for v in rel["variants"]:
-                self.assertEqual(rows[v["aaId"]]["slug"], v["slug"])
+                if not v.get("offBoard"):
+                    self.assertEqual(rows[v["aaId"]]["slug"], v["slug"])
                 self.assertNotIn("CritPt v2 hard", v["evalMetrics"])
                 self.assertIn("FrontierPhysics", v["evalMetrics"])
         metrics = self.v5["aa_effort_evals"]["variants"]["gpt-6-3-astra"]["metrics"]
         self.assertEqual(metrics["FrontierPhysics"], 35.18)
         self.assertIsNone(v5_task_scores({**metrics, "FrontierPhysics":None, "CritPt v2 hard":70})["complex"])
+
+    def test_claude_56_specs_efforts_and_sweet_spots(self):
+        catalog = {m["id"]: m for m in self.data["models"]}
+        self.assertEqual([[catalog[m][k] for k in ("input", "cached", "output", "default_effort")] for m in (OPUS, SONNET)],
+                         [[4, .2, 20, "medium"], [2, .1, 10, "medium"]])
+        releases = {r["releaseSlug"]: r for r in self.v5["aa_release_series"]["releases"]}
+        self.assertEqual([(v["effort"], v["intelligenceIndex"], v["costPerTask"]) for v in releases[OPUS]["variants"]],
+                         [("low", 58.71, 1.4432), ("medium", 58.91, 1.6224), ("high", 61.2, 2.1985), ("xhigh", 62.06, 3.4765), ("max", 65.23, 11.5357)])
+        self.assertEqual([(v["effort"], v["intelligenceIndex"], v["costPerTask"]) for v in releases[SONNET]["variants"]],
+                         [("low", 45.92, 0.5562), ("medium", 49.07, 0.741), ("high", 54.25, 1.4246), ("xhigh", 57.4, 2.8417), ("max", 59.31, 7.9618)])
+        tiers = {m["id"]: m["tier"] for m in self.profiles["models"]}
+        self.assertEqual([tiers[m] for m in (OPUS, SONNET, "claude-opus-5-5", "claude-sonnet-5-5")], ["main", "main", "previous", "previous"])
+        opus = profile_series(self.view, OPUS, PRESETS["balanced"])
+        sonnet = profile_series(self.view, SONNET, PRESETS["balanced"])
+        self.assertEqual([opus[k] for k in ("aa-ii", "aa-coding", "aa-agentic", "vals-index", "arc-agi-2")], ["low", "low", "high", "low", "low"])
+        self.assertEqual([sonnet[k] for k in ("aa-ii", "aa-coding", "aa-agentic", "tonebench-2026-12-22", "arc-agi-2")], ["medium", "medium", "xhigh", "low", "high"])
+        # The previous generation left AA's default board; its curve comes from the model pages.
+        for slug in ("claude-opus-5-5", "claude-sonnet-5-5"):
+            self.assertFalse(releases[slug]["isCurrent"])
+            self.assertEqual(len(releases[slug]["variants"]), 5)
+            self.assertNotIn(slug, {r["slug"] for r in self.boards["aa5"]["rows"]})

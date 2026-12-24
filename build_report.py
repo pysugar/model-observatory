@@ -14,15 +14,15 @@ ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
 # Catalog and profiles build on the December baseline. Scores come from one complete board revision.
-BOARD_REFRESH = ROOT / "research" / "2026-12-21"
+BOARD_REFRESH = ROOT / "research" / "2026-12-24"
 ADDENDA = [ROOT / "research" / day / "addendum.json" for day in
-           ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", BOARD_REFRESH.name)]
+           ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-21", BOARD_REFRESH.name)]
 ADDENDUM = ADDENDA[-1]
 PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in
-                   ("2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", BOARD_REFRESH.name)]
+                   ("2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-21", BOARD_REFRESH.name)]
 FLAGSHIP_COMPARE = BOARD_REFRESH / "flagship-compare.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
-COMMUNITY_ADDENDA = [ROOT / "research" / "2026-12-14" / "community-addendum.json", BOARD_REFRESH / "community-addendum.json"]
+COMMUNITY_ADDENDA = [ROOT / "research" / day / "community-addendum.json" for day in ("2026-12-14", "2026-12-21", BOARD_REFRESH.name)]
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
     "Intelligence Index", "AA-Briefcase v1.1", "GDPval-AA v2.1", "AutomationBench-AA",
@@ -197,6 +197,8 @@ def apply_addendum_catalog(catalog, addendum):
             raise ValueError(f"Addendum adds duplicate model {model['id']}")
         model.setdefault("added_in", addendum["checked_at"])
     catalog["models"].extend(addendum["catalog_models"])
+    # Coding start and escalation notes for the Claude catalog table; newest generation first.
+    catalog["claude_advice"] = addendum.get("claude_advice", []) + catalog["claude_advice"]
     catalog["sources"].extend(addendum["sources"])
     for change in addendum["changes"]:
         if not change.get("date") or not change["sources"] or not all(s["url"].startswith("https://") for s in change["sources"]):
@@ -270,6 +272,10 @@ def check_model_profiles(doc, catalog, multi, extra_releases=()):
             raise ValueError(f"Profile model {m['id']} needs a product line")
         if m["guidanceId"] and m["guidanceId"] not in guidance:
             raise ValueError(f"Unknown guidance id {m['guidanceId']}")
+    for s in doc["effortSeries"]:
+        if s["task"] not in tasks or not set(s["models"]) <= set(profile_ids) or not s["url"].startswith("https://") \
+                or not (s["spread"] > 0 and s["tol"] > 0):
+            raise ValueError(f"Effort series {s['key']} needs known models, a known task, a source and a positive spread")
     for ev in doc["evidence"]:
         if not set(ev["modelIds"]) <= set(profile_ids) or not set(ev["tasks"]) <= tasks | {"all"}:
             raise ValueError(f"Evidence {ev['id']} points at unknown model or task")
@@ -495,7 +501,7 @@ def build(output_dir=ROOT):
     profiles_doc = read_json(CURRENT_RESEARCH / "model-effort-profiles.json")
     for path in PROFILE_ADDENDA:
         profiles_doc = apply_profile_addendum(profiles_doc, read_json(path))
-    profiles_doc["writingUpdate"] = read_json(BOARD_REFRESH / "writing.json")
+    profiles_doc["effortSeries"] = read_json(BOARD_REFRESH / "effort-series.json")["series"]
     check_model_profiles(profiles_doc, catalog, multi,
                          (r["releaseSlug"] for r in aa_v5["aa_release_series"]["releases"] + aa_v5["unmeasured"]))
     community_doc = read_json(COMMUNITY_RESEARCH / "community-consensus.json")

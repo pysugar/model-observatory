@@ -795,7 +795,7 @@
   if ($("reasoningRelease")) {
     const releases=[...new Map(DATA.aa_capability_indexes.entries.map(e=>[e.releaseSlug,e.releaseName])).entries()];
     $("reasoningRelease").innerHTML=releases.map(([id,name])=>`<option value="${esc(id)}">${esc(name)}</option>`).join("");
-    $("reasoningRelease").value="claude-opus-5-5";
+    $("reasoningRelease").value=releases.some(([id])=>id==="claude-opus-5-6")?"claude-opus-5-6":"claude-opus-5-5";
     $("reasoningMetric").innerHTML=`<option value="__ii__">AA 智能指数</option>`+reasoningEvals.map(name=>`<option value="eval:${esc(name)}">${esc(name)}（原始 %）</option>`).join("")+DATA.aa_capability_indexes.domains.map(d=>`<option value="${d.key}">${esc(d.label)}</option>`).join("");
     ["reasoningRelease","reasoningMetric"].forEach(id=>$(id).addEventListener("change",renderReasoningCharts));
     $("reasoningSelected").addEventListener("change",()=>{effortView.selectedSlug=$("reasoningSelected").value;renderReasoningCharts();});
@@ -1180,7 +1180,7 @@
        `${fmt(em["AA-Briefcase v1.1"], 0)} / ${fmt(em["GDPval-AA v2.1"], 0)} / ${pct(em["AutomationBench-AA"])}`, `${pct(em["AA-LCR v1.1"])} / ${pct(em["GDP.pdf"])} / ${fmt(em["AA-Omniscience"], 0)}`]
   ).map(cell => `<td class="metric-value">${cell}</td>`).join("");
 
-  const comparisonDefaults=["gpt-6-3-astra","claude-fable-5-2","gemini-4-neon","gpt-6-2-astra",
+  const comparisonDefaults=["claude-opus-5-6","gpt-6-3-astra","gemini-4-neon","claude-fable-5-2","gpt-6-2-astra",
     "claude-opus-5-5","gpt-6-astra","gemini-4-argon"];
   function comparisonModels(state, pool) {
     const valid=new Set(pool.map(r=>r.releaseSlug));
@@ -1206,7 +1206,7 @@
   }
   const taskEffortState = {
     tab: "complex",
-    selectedReleaseId: "claude-opus-5-5",
+    selectedReleaseId: "claude-opus-5-6",
     selectedVariantSlug: null
   };
   const EFFORT_ORDER = ["non-reasoning", ...(aaVersion==="v5"?["minimal"]:[]), "low", "medium", "high", "xhigh", "max"];
@@ -2137,7 +2137,7 @@
   const mpEffortOrder=["none","minimal","low","medium","high","xhigh","max"];
   const mpNorm=e=>e==="non-reasoning"?"none":e;
   const mpEffortLabel=e=>e==="none"?"none（关推理）":e;
-  const mpView={model:"claude-opus-5-5",task:null};
+  const mpView={model:"claude-opus-5-6",task:null};
   const mpCat=id=>DATA.models.find(m=>m.id===id);
   const mpEntry=id=>MP.models.find(m=>m.id===id);
   const mpTol=()=>sweetTolerance[$("profileTolerance")?.value]||sweetTolerance.balanced;
@@ -2147,12 +2147,14 @@
     return {listed,pending};
   }
   // Generic knee over measured points; falls back to the best score (lowest effort on ties) when costs are missing.
-  function mpPick(points,threshold,elo){
+  function mpPick(points,threshold,tol){
     const pts=points.filter(p=>finite(p.score));
     if(!pts.length) return null;
     const best=Math.max(...pts.map(p=>p.score)), peak=pts.find(p=>p.score===best), top=pts[pts.length-1];
-    return {pick:kneeOf(pts,threshold)||peak,peak,top,topDrop:pts.length>1&&top.score<best-(elo?10:0.5),single:pts.length===1,threshold,priced:pts.filter(p=>finite(p.cost)&&p.cost>0).length};
+    return {pick:kneeOf(pts,threshold)||peak,peak,top,topDrop:pts.length>1&&top.score<best-tol,single:pts.length===1,threshold,priced:pts.filter(p=>finite(p.cost)&&p.cost>0).length};
   }
+  // Score drops within this margin are noise: about one standard error where the source allows an estimate.
+  const mpRegressTol=s=>s.tol??(s.elo?10:0.5);
   const mpSpread=values=>{const v=values.filter(finite);return v.length?Math.max(...v)-Math.min(...v):0;};
   const mpSort=pts=>pts.sort((a,b)=>mpEffortOrder.indexOf(a.effort)-mpEffortOrder.indexOf(b.effort));
   // Every benchmark series for one model. Each series keeps its own unit, cost definition and source.
@@ -2177,13 +2179,10 @@
         spread,threshold:tol=>tol.share*spread});
     };
     rowSeries("coding","coding","vulcan","Vulcan 编码 23 题","每次尝试费用");
-    const writing=MP.writingUpdate;
-    if(writing?.modelId===entry.id){
-      const points=mpSort(writing.points.map(p=>({...p,url:writing.url,n:50})));
-      out.push({task:"writing",key:"tonebench-"+writing.generatedAt.slice(0,10),bench:"ToneBench · "+writing.generatedAt.slice(0,10),
-        unit:"分",elo:false,digits:2,costLabel:"每篇费用",url:writing.url,points,spread:writing.spread,
-        threshold:tol=>tol.share*writing.spread});
-    }else rowSeries("writing","writing","tonebench","ToneBench 英文写作","每篇费用");
+    // Dated effort curves outside AA. A dated writing revision replaces the frozen October series.
+    const dated=(MP.effortSeries||[]).filter(s=>s.models[entry.id]);
+    dated.forEach(({models,...s})=>out.push({...s,elo:false,points:mpSort(models[entry.id].map(p=>({...p,url:s.url}))),threshold:tol=>tol.share*s.spread}));
+    if(!dated.some(s=>s.task==="writing")) rowSeries("writing","writing","tonebench","ToneBench 英文写作","每篇费用");
     const cu=DATA.computer_use_evidence;
     if(cu){
       const sweep=cu.openaiSweep, s=sweep?.series?.find(x=>entry.cuIds.includes(x.modelId));
@@ -2213,7 +2212,7 @@
   function mpPitfalls(entry){
     const cat=mpCat(entry.id), mine=mpSeriesOf(entry), out=[];
     mine.forEach(s=>{
-      const tol=s.elo?10:0.5;
+      const tol=mpRegressTol(s);
       s.points.forEach((p,i)=>{
         const lower=s.points.slice(0,i), prev=lower[lower.length-1];
         if(lower.length){
@@ -2351,7 +2350,7 @@
   }
   function mpAnalyse(entry){
     const cat=mpCat(entry.id), efforts=mpEfforts(entry,cat), series=mpSeriesOf(entry);
-    series.forEach(s=>{s.res={};Object.entries(sweetTolerance).forEach(([k,tol])=>{s.res[k]=mpPick(s.points,s.threshold(tol),s.elo);});});
+    series.forEach(s=>{s.res={};Object.entries(sweetTolerance).forEach(([k,tol])=>{s.res[k]=mpPick(s.points,s.threshold(tol),mpRegressTol(s));});});
     const measured=new Set(series.flatMap(s=>s.points.map(p=>p.effort)));
     const cols=mpEffortOrder.filter(e=>efforts.listed.includes(e)||efforts.pending.includes(e)||measured.has(e));
     return {entry,cat,efforts,series,cols};
@@ -2388,6 +2387,25 @@
     return parts.join("");
   }
   function mpFmt(s,v){return finite(v)?fmt(v,s.digits):"—";}
+  const mpUnit=s=>s.unit==="%"||s.unit==="% 通过"?"%":" "+s.unit;
+  const mpPoint=(s,p)=>`${mpFmt(s,p.score)}${mpUnit(s)} · ${money(p.cost)}`;
+  // Signed change from the sweet spot to another effort of the same series.
+  function mpShift(s,from,to){
+    const gap=to.score-from.score, pct=Math.round((to.cost/from.cost-1)*100);
+    return `${gap>=0?"+":"−"}${fmt(Math.abs(gap),s.digits)}${mpUnit(s)}，费用${pct>=100?` ×${fmt(to.cost/from.cost,1)}`:pct>=0?` +${pct}%`:` −${-pct}%`}`;
+  }
+  // Why the sweet spot sits where it does: the hull step that reached it and the one that was refused.
+  function mpSweetBasis(s,pick,threshold){
+    const hull=upperHull(s.points), i=hull.findIndex(h=>h.x===pick);
+    if(i<0) return "";
+    const step=(a,b)=>{const gain=b.x.score-a.x.score,per=gain/(b.lx-a.lx);
+      return `${esc(a.x.effort)}→${esc(b.x.effort)} 成本 ×${fmt(b.x.cost/a.x.cost,2)}，${gain>=0?"+":"−"}${fmt(Math.abs(gain),s.digits)}${esc(mpUnit(s))}，折合每翻一倍 ${per>=0?"+":"−"}${fmt(Math.abs(per),s.digits)}`;};
+    const limit=`${fmt(threshold,s.digits)}${esc(mpUnit(s))}`;
+    const reach=i?`${step(hull[i-1],hull[i])}，达到门槛 ${limit}。`:`${esc(pick.effort)} 是${s.points.some(p=>finite(p.cost)&&p.cost<pick.cost)?"成本前沿的起点":"最便宜的已测档"}。`;
+    const above=s.points.filter(p=>finite(p.cost)&&p.cost>pick.cost);
+    const stop=i<hull.length-1?`${step(hull[i],hull[i+1])}，低于门槛 ${limit}。`:above.length?"更贵的档位没有更高分。":"已是最高的已测档。";
+    return `<li><b>${i?"升到这里":"起点"}：</b>${reach}</li><li><b>停在这里：</b>${stop}</li>`;
+  }
   const mpSec=v=>!finite(v)?"耗时未测":v>=90?`${fmt(v/60,1)} 分钟`:`${fmt(v,0)} 秒`;
   // Every model shows the same benchmark rows per task (missing ones read "未测"), so a number in one
   // row is never compared with a different benchmark in the same position for another model.
@@ -2404,7 +2422,7 @@
   const mpUnitText=s=>s.unit==="% 通过"?"通过率 %":s.unit==="%"?"%":s.unit;
   const mpPitMeta={cost:{label:"费用刺客",short:"刺客",rule:"相邻两档成本至少翻倍，分数提升却不到该评测分差的 12%（均衡门槛）。"},
     overthink:{label:"过度思考",short:"慢",rule:"相邻两档耗时涨到 1.5 倍以上，分数提升却不到该评测分差的 3%（视为打平）。不看预算时也不值得等。"},
-    regress:{label:"档位倒退",short:"倒退",rule:"更高档的分数比同模型某个更低档还低（超过 0.5 分 / 10 Elo）。点估计，未做显著性检验。"},
+    regress:{label:"档位倒退",short:"倒退",rule:"更高档的分数比同模型某个更低档还低（AA 与写作超过 0.5 分或 10 Elo，Vals 超过 1.3 分，ARC-AGI-2 超过 2.5 分）。点估计，未做显著性检验。"},
     upgrade:{label:"新一代更省",short:"换新更省",rule:"同一产品线、发布更晚的型号的某一档，在双方都测过的所有评测上分数都不低、费用都不高（至少一项更好）。常见情形：升级型号、降低档位反而更便宜。"},
     dominated:{label:"被同家其它型号全面超越",short:"同家更省",rule:"同一厂商其它活跃型号的某一档，在双方都测过的所有评测上分数都不低、费用都不高（至少一项更好）。"}};
   const mpTaskLabel=id=>((MP.taskAxis||[]).find(t=>t.id===id)||{}).label||id;
@@ -2530,7 +2548,7 @@
     const avoidEv=(MP.evidence||[]).filter(x=>x.modelIds.includes(entry.id)&&x.efforts?.avoid);
     $("profilePitfallList").innerHTML=["cost","overthink","regress","upgrade","dominated"].map(k=>{
       const items=pits.filter(x=>x.kind===k).map(x=>x.config?`<li data-mp-pit-kind="${k}" data-key="config" data-effort="${esc(x.effort)}" data-alt="${esc(x.alt.id)}" data-alt-effort="${esc(x.f)}">${mpConfigText(x)}</li>`:`<li data-mp-pit-kind="${k}" data-key="${esc(x.s.key)}" data-effort="${esc(x.p.effort)}">${mpPitText(x)}</li>`);
-      if(k==="cost") avoidEv.forEach(x=>items.push(`<li data-mp-pit-kind="evidence"><span class="evidence-badge">证据 · ${esc(x.kind)}</span>慎用 <b>${esc(x.efforts.avoid)}</b>：${esc(x.statement)} ${link(x.url,"来源")}<span class="task-detail">检索摘要，原页未直接打开</span></li>`));
+      if(k==="cost") avoidEv.forEach(x=>items.push(`<li data-mp-pit-kind="evidence"><span class="evidence-badge">证据 · ${esc(x.kind)}</span>慎用 <b>${esc(x.efforts.avoid)}</b>：${esc(x.statement)} ${link(x.url,"来源")}<span class="task-detail">${x.verification==="search-summary"?"检索摘要，原页未直接打开 · ":""}${esc(x.checkedAt)}</span></li>`));
       const head=`<h4>${esc(mpPitMeta[k].label)} <span class="mp-count">${items.length}</span></h4><p class="small muted">${esc(mpPitMeta[k].rule)}</p>`;
       if(!items.length) return `<section class="mp-pit-group" data-group="${k}">${head}<p class="small muted">本模型未发现。</p></section>`;
       const first=items.slice(0,6).join(""), rest=items.slice(6);
@@ -2542,16 +2560,23 @@
       const r=main?.res[key], start=mpStart(a,t.id), ev=mpEvidence(entry.id,t.id);
       const knee=x=>x&&!x.single&&x.priced>=2?x.pick.effort:null, pick=knee(r), thrifty=knee(main?.res.thrifty), perf=knee(main?.res.performance);
       const ceil=ev.find(x=>x.efforts?.ceiling)?.efforts.ceiling;
+      const at=e=>main.points.find(p=>p.effort===e), shift=e=>`<span class="mp-shift">${esc(mpShift(main,r.pick,at(e)))}</span>`;
+      const alt=pick?mpAlternatives(entry,pick,"all").find(x=>x.s.key===main.key):null;
+      // How many other priced curves for this task put the sweet spot on the same effort.
+      const peers=pick?ss.filter(s=>s!==main).map(s=>knee(s.res[key])).filter(Boolean):[], agree=peers.filter(e=>e===pick).length;
+      const basis=pick?`<div class="mp-basis" data-mp-basis="${esc(main.key)}"><h5>依据 · ${esc(main.bench)}</h5><ul>${mpSweetBasis(main,r.pick,r.threshold)}${peers.length?`<li><b>交叉核对：</b>${agree===peers.length?`另外 ${peers.length} 项评测的甜蜜点也是 ${esc(pick)}。`:agree?`另外 ${peers.length} 项评测中，${agree} 项同为 ${esc(pick)}，其余见下方。`:`另外 ${peers.length} 项评测的甜蜜点不是 ${esc(pick)}，见下方。`}</li>`:""}</ul></div>`:"";
+      const swap=alt?`<div class="mp-swap" data-mp-swap><h5>和 ${esc(pick)} 相比，有没有更优替代</h5><dl><div><dt>同分更省</dt><dd>${mpAltCell(alt,alt.cheaper,"cheaper",entry)}</dd></div><div><dt>同预算更强</dt><dd>${mpAltCell(alt,alt.stronger,"stronger",entry)}</dd></div><div><dt>不限预算</dt><dd>${mpUnboundedCell(alt,entry)}</dd></div></dl></div>`:"";
       const rows=[
         `<div><dt>起步档</dt><dd>${start?`<b class="ss-effort e-${esc(start.effort)}">${esc(start.effort)}</b><span class="mp-kind">${esc(start.kind)}</span>`:'<span class="muted">未核验</span>'}</dd></div>`,
-        `<div><dt>甜蜜点</dt><dd>${pick?`<b class="ss-effort e-${esc(pick)}">${esc(pick)}</b><span class="mp-kind">${esc(main.bench)}</span>`:r?.single?`<span class="muted">仅测 ${esc(r.pick.effort)} 单点</span>`:r?`<span class="muted">${r.priced?`仅 ${esc(r.pick.effort)} 有费用，无法计算`:"缺少费用，无法计算"}</span>`:'<span class="muted">无逐档实测</span>'}</dd></div>`,
-        `<div><dt>降档候选</dt><dd>${thrifty&&thrifty!==pick?`<b class="ss-effort e-${esc(thrifty)}">${esc(thrifty)}</b><span class="mp-kind">省钱门槛</span>`:'<span class="muted">—</span>'}</dd></div>`,
-        `<div><dt>升档上限</dt><dd>${perf&&perf!==pick?`<b class="ss-effort e-${esc(perf)}">${esc(perf)}</b><span class="mp-kind">性能优先门槛</span>`:ceil?`<b class="ss-effort e-${esc(ceil)}">${esc(ceil)}</b><span class="mp-kind">经验证据</span>`:'<span class="muted">—</span>'}</dd></div>`];
+        `<div><dt>甜蜜点</dt><dd>${pick?`<b class="ss-effort e-${esc(pick)}">${esc(pick)}</b><span class="mp-shift">${esc(mpPoint(main,r.pick))}</span>`:r?.single?`<span class="muted">仅测 ${esc(r.pick.effort)} 单点</span>`:r?`<span class="muted">${r.priced?`仅 ${esc(r.pick.effort)} 有费用，无法计算`:"缺少费用，无法计算"}</span>`:'<span class="muted">无逐档实测</span>'}</dd></div>`,
+        `<div><dt>降档候选</dt><dd>${thrifty&&thrifty!==pick?`<b class="ss-effort e-${esc(thrifty)}">${esc(thrifty)}</b>${shift(thrifty)}`:'<span class="muted">—</span>'}</dd></div>`,
+        `<div><dt>升档上限</dt><dd>${perf&&perf!==pick?`<b class="ss-effort e-${esc(perf)}">${esc(perf)}</b>${shift(perf)}`:ceil&&(!pick||mpEffortOrder.indexOf(ceil)>mpEffortOrder.indexOf(pick))?`<b class="ss-effort e-${esc(ceil)}">${esc(ceil)}</b><span class="mp-kind">经验证据</span>`:'<span class="muted">—</span>'}</dd></div>`];
       const cardPits=showPits?pits.filter(x=>!x.config&&x.s.task===t.id):[];
       const flags=[r?.topDrop?'<span class="ss-flag warn">顶档回落</span>':"",ss.some(s=>s.points.some(p=>p.fallback))?'<span class="ss-flag info">含回退</span>':""].join("");
       const others=ss.filter(s=>s!==main&&(s.points.length||s.unplaced)).map(s=>{const rr=s.res[key];return `<li>${esc(s.bench)}：${s.unplaced?esc(s.unplaced):rr?.single?`仅 ${esc(rr.pick.effort)} 单点 ${mpFmt(s,rr.pick.score)}${s.unit}`:rr.priced<2?`仅 ${esc(rr.pick.effort)} 有费用 ${mpFmt(s,rr.pick.score)}${s.unit}，无法计算甜蜜点`:`甜蜜点 <b>${esc(rr.pick.effort)}</b>（${mpFmt(s,rr.pick.score)}${s.unit}，${finite(rr.pick.cost)?money(rr.pick.cost):"费用未测"}）`} ${s.url?link(s.url,"来源"):""}</li>`;}).join("");
       return `<article class="mp-card${mpView.task===t.id?" selected":""}" id="profileCard-${t.id}"><header><h4>${esc(t.label)}</h4><span class="small muted">${esc(t.sub)}</span>${flags}</header><dl class="mp-ladder">${rows.join("")}</dl>
         <p class="mp-advice">${esc(mpCardAdvice(start,pick,thrifty,perf,ev,r?.single?r.pick.effort:null))}</p>
+        ${basis}${swap}
         ${others?`<ul class="mp-others">${others}</ul>`:""}
         ${mpVoices(entry.id,t.id).filter(x=>!x.tasks.includes("all")).length?`<div class="mp-card-voice">${mpVoiceList(mpVoices(entry.id,t.id).filter(x=>!x.tasks.includes("all")))}</div>`:""}
         ${cardPits.length?`<p class="mp-pits"><b>避坑：</b>${[...new Set(cardPits.map(mpCardPit))].map(esc).join(" · ")}</p>`:""}
@@ -2566,8 +2591,9 @@
     a.series.forEach(s=>s.points.forEach(p=>out.push({model:a.cat.name,model_id:a.entry.id,task:(MP.taskAxis.find(t=>t.id===s.task)||{}).label,benchmark:s.bench,effort:p.effort,
       native_supported:a.efforts.listed.includes(p.effort)?"是":a.efforts.pending.includes(p.effort)?"待核验":"目录未列",official_default:p.effort===a.cat.default_effort,
       score:p.score,unit:s.unit,cost_usd:p.cost,cost_definition:s.costLabel,fallback:p.fallback,
-      ...(s.checkedAt?{checked_at:s.checkedAt,aa_version:DATA.aa_release_series.version}:{}),
-      ...(s.key.startsWith("tonebench-")?{elo:p.elo,elo_ci:p.eloCI,checked_at:MP.writingUpdate.checkedAt,generated_at:MP.writingUpdate.generatedAt}:{}),
+      ...(s.checkedAt?{checked_at:s.checkedAt}:{}),
+      ...(s.key.startsWith("aa-")?{aa_version:DATA.aa_release_series.version}:{generated_at:s.generatedAt}),
+      ...(finite(p.elo)?{elo:p.elo,elo_ci:p.eloCI}:{}),
       knee_thrifty:s.res.thrifty?.pick.effort,knee_balanced:s.res.balanced?.pick.effort,knee_performance:s.res.performance?.pick.effort,
       start_effort:mpStart(a,s.task)?.effort,start_basis:mpStart(a,s.task)?.kind,
       pitfalls:pits.filter(x=>x.config?x.effort===p.effort:x.s.key===s.key&&x.p===p).map(x=>mpPitMeta[x.kind].label+(x.config?`→${mpCat(x.alt.id).name} ${x.f}`:"")).join("；"),source_url:p.url||s.url})));
@@ -2660,7 +2686,7 @@
     const filtered=marketRows(board,query,"all","score").length>0;
     const astra=/6[.\s-]?3/i.test(query);
     const flash=/1214/i.test(query);
-    const note=(astra||flash) && market.changes.find(c=>c.boards?.includes(board.id) && (flash?c.id==="dec21-flash":c.id==="arena-dec18"));
+    const note=(astra||flash) && market.changes.find(c=>c.boards?.includes(board.id) && (flash?c.id==="flash1214-dec24":c.id==="arena-dec22"));
     const snapshot=board.source_updated_at?`原榜 ${board.source_updated_at}`:board.release?`题集 ${board.release}`:"原榜更新日未披露";
     const reason=filtered?"其他厂商有匹配项，请重置厂商筛选。":
       flash?"当前快照未收录匹配的 DeepSeek 配置。1214 已在 AA v5.1 与 LiveBench 单列，不能沿用 1017 成绩。":

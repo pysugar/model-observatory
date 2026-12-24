@@ -80,7 +80,7 @@ def check_v5_views(page, data, origin, output):
     page.goto(origin + "/?aa=v5", wait_until="networkidle")
     require(page.evaluate("document.documentElement.dataset.aa") == "v5", "v5 view did not load")
     expect(page.locator("#aaVersionSelect")).to_have_value("v5")
-    expect(page.locator('#marketUpdates a[href*="docs/models/gemini-helium"]')).to_have_count(1)
+    expect(page.locator('#note-claude56 a[href*="anthropic.com/claude-opus-5-6-and-sonnet-5-6"]')).to_have_count(1)
     full_suite = page.locator("#scaleHighlightsTable tr").filter(has=page.locator('a[href$="tab=full"]'))
     expect(full_suite.locator("td strong")).to_have_text(["#1", "#2", "#2", "#3"])
     # Version-specific prose: only the v5 blocks are visible, and page TOC has no duplicates.
@@ -94,7 +94,7 @@ def check_v5_views(page, data, origin, output):
 
     # Current and historical AA charts remain explicit; low v5 scores stay inside the plot.
     page.locator('[data-panel="explorer"]').click()
-    expect(page.locator("#explorerIntro")).to_contain_text("19 个发布版本、69 个配置")
+    expect(page.locator("#explorerIntro")).to_contain_text("21 个发布版本、81 个配置")
     expect(page.locator("#charttitle")).to_contain_text("AA v4.3.2（历史）")
     current = [r for r in view["aa_release_series"]["releases"] if r["isTrackedFamily"] and r["isCurrent"]]
     expect(page.locator("#releaseChart .release-series")).to_have_count(3)
@@ -223,9 +223,9 @@ def check_v5_views(page, data, origin, output):
     page.locator("#heroNews").click()
     expect(page.locator("#editionUpdates")).to_be_in_viewport()
     page.select_option("#marketVendor", "Meta")
-    expect(page.locator("#marketTable tbody tr")).to_have_count(4)
+    expect(page.locator("#marketTable tbody tr")).to_have_count(6)
     expect(page.locator("#marketTable")).to_contain_text("Muse Ember 1.1")
-    expect(page.locator('#marketTable a[href*="muse-ember-1-1"]')).to_have_count(1)
+    expect(page.locator('#marketTable a[href*="muse-ember-1-1"]')).to_have_count(3)
     page.locator("#marketReset").click()
 
     # Task chart: one dot per measured variant, with v5 task labels.
@@ -303,7 +303,19 @@ def check_v5_views(page, data, origin, output):
         got = {tuple(x for x in item if x is not None) for item in rendered}
         require(got == profile_pitfalls(view, m["id"]), f"v5 pitfalls drifted: {m['id']}")
 
-    page.select_option("#profileModel", "claude-opus-5-5")
+    page.select_option("#profileModel", "claude-opus-5-6")
+    # Task cards: the sweet spot carries its score, cost, hull steps and cross-vendor alternatives.
+    card = page.locator("#profileCard-agentic")
+    expect(card.locator(".mp-ladder")).to_contain_text("71.9 分 · $2.2")
+    expect(card.locator(".mp-basis")).to_contain_text("达到门槛 9.8 分")
+    expect(card.locator("[data-mp-swap]")).to_contain_text("Astra 6.3 medium")
+    expect(page.locator("#profileCard-computer_use .mp-basis")).to_have_count(0)
+    require(page.evaluate("document.querySelector('#profileCards').compareDocumentPosition(document.querySelector('#profileGrid')) & 4"), "Task cards should precede the grid")
+    # An evidence ceiling below the measured sweet spot must not be shown as the upper limit.
+    page.select_option("#profileModel", "claude-sonnet-5-6")
+    expect(page.locator("#profileCard-agentic .mp-ladder")).to_contain_text("甜蜜点xhigh")
+    expect(page.locator("#profileCard-agentic .mp-ladder")).not_to_contain_text("经验证据")
+    page.select_option("#profileModel", "claude-opus-5-6")
     # 305px also covers a 320px window with a traditional 15px scrollbar.
     for width in (390, 320, 305):
         page.set_viewport_size({"width": width, "height": 844})

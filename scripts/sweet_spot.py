@@ -82,6 +82,11 @@ def _norm(effort):
     return "none" if effort == "non-reasoning" else effort
 
 
+def _dated_series(profiles, model_id):
+    """Dated effort curves outside AA (ToneBench, Vals Index, ARC-AGI-2) that cover this model."""
+    return [s for s in profiles.get("effortSeries", []) if model_id in s["models"]]
+
+
 def _pick(items, threshold):
     if not items:
         return None
@@ -112,16 +117,18 @@ def profile_series(data, model_id, share):
                      for v in release["variants"] if _finite(get(v))]
             if items:
                 out["aa-" + key] = _pick(items, threshold)
+    dated = _dated_series(profiles, model_id)
+    for s in dated:
+        out[s["key"]] = _pick(s["models"][model_id], share * s["spread"])
     for bench, key in (("coding", "vulcan"), ("writing", "tonebench")):
+        if any(s["task"] == bench for s in dated):  # a dated revision replaces the frozen October series
+            continue
         pool = [r for r in data["rows"] if r["benchmark"] == bench and _finite(r["score"])]
         mine = [r for r in pool if r["model"] == name and _norm(r["effort"]) in EFFORT_ORDER
                 and r.get("variant") not in ("unverified", "ultra_harness")]
         if mine:
             items = [{"effort": _norm(r["effort"]), "score": r["score"], "cost": r.get("cost_usd")} for r in mine]
             out[key] = _pick(items, share * _spread([r["score"] for r in pool]))
-    writing = profiles.get("writingUpdate")
-    if writing and writing["modelId"] == model_id:
-        out["tonebench-" + writing["generatedAt"][:10]] = _pick(writing["points"], share * writing["spread"])
     cu = data["computer_use_evidence"]
     sweep = cu["openaiSweep"]
     series = next((s for s in sweep["series"] if s["modelId"] in entry["cuIds"]), None)
@@ -143,7 +150,7 @@ OVERTHINK_TIME_RATIO = 1.5  # a step that takes 1.5x as long while gaining less 
 
 
 def _profile_points(data, model_id):
-    """{series_key: (points, elo, spread)}; points are dicts with effort/score/cost in effort order."""
+    """{series_key: (points, regress tolerance, spread)}; points are dicts with effort/score/cost in effort order."""
     profiles = data["model_effort_profiles"]
     entry = next(m for m in profiles["models"] if m["id"] == model_id)
     name = next(m["name"] for m in data["models"] if m["id"] == model_id)
@@ -157,22 +164,25 @@ def _profile_points(data, model_id):
             pts = [{"effort": _norm(v["effort"]), "score": get(v), "cost": v.get("costPerTask"), "time": v.get("timePerTaskSeconds")}
                    for v in release["variants"] if _finite(get(v))]
             if pts:
-                out["aa-" + key] = (order(pts), _is_elo(data, key), _spread(values))
+                out["aa-" + key] = (order(pts), 10 if _is_elo(data, key) else 0.5, _spread(values))
+    dated = _dated_series(profiles, model_id)
+    # Same order as the page (Vulcan, dated curves, old ToneBench): ties compare cost on the first shared series.
     for bench, key in (("coding", "vulcan"), ("writing", "tonebench")):
+        if bench == "writing":
+            out.update({s["key"]: (order(s["models"][model_id]), s["tol"], s["spread"]) for s in dated})
+        if any(s["task"] == bench for s in dated):
+            continue
         pool = [r for r in data["rows"] if r["benchmark"] == bench and _finite(r["score"])]
         mine = [r for r in pool if r["model"] == name and _norm(r["effort"]) in EFFORT_ORDER
                 and r.get("variant") not in ("unverified", "ultra_harness")]
         if mine:
             out[key] = (order([{"effort": _norm(r["effort"]), "score": r["score"], "cost": r.get("cost_usd"), "time": _row_seconds(r)} for r in mine]),
-                        False, _spread([r["score"] for r in pool]))
-    writing = profiles.get("writingUpdate")
-    if writing and writing["modelId"] == model_id:
-        out["tonebench-" + writing["generatedAt"][:10]] = (order(writing["points"]), False, writing["spread"])
+                        0.5, _spread([r["score"] for r in pool]))
     sweep = data["computer_use_evidence"]["openaiSweep"]
     series = next((s for s in sweep["series"] if s["modelId"] in entry["cuIds"]), None)
     if series:
         pts = [{"effort": e, "score": sc, "cost": c} for e, sc, c in zip(sweep["efforts"], series["scores"], series["costUsdPerTask"])]
-        out["cu-openai"] = (pts, False, _spread([x for s in sweep["series"] for x in s["scores"]]))
+        out["cu-openai"] = (pts, 0.5, _spread([x for s in sweep["series"] for x in s["scores"]]))
     return out
 
 
@@ -196,8 +206,7 @@ def profile_pitfalls(data, model_id):
     retired = {m["id"] for m in data["models"] if m.get("lifecycle") == "Retired"}
     mine = _profile_points(data, model_id)
     flags = set()
-    for key, (pts, elo, spread) in mine.items():
-        tol = 10 if elo else 0.5
+    for key, (pts, tol, spread) in mine.items():
         for i, p in enumerate(pts):
             lower = pts[:i]
             if lower and p["score"] < max(x["score"] for x in lower) - tol:
@@ -262,7 +271,7 @@ def profile_alternatives(data, model_id, effort, scope="vendor"):
     pool = [m["id"] for m in data["model_effort_profiles"]["models"] if m["id"] not in retired and (scope == "all" or vendor[m["id"]] == vendor[model_id])]
     series = {o: _profile_points(data, o) for o in set(pool) | {model_id}}
     out = {}
-    for key, (pts, _elo, spread) in series[model_id].items():
+    for key, (pts, _tol, spread) in series[model_id].items():
         p = next((x for x in pts if x["effort"] == effort), None)
         if not p or not _finite(p["cost"]):
             continue

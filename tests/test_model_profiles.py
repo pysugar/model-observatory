@@ -23,12 +23,12 @@ class ModelProfileTests(unittest.TestCase):
         expected = self.source
         for path in PROFILE_ADDENDA:
             expected = apply_profile_addendum(expected, json.loads(path.read_text()))
-        expected["writingUpdate"] = json.loads((PROFILE_ADDENDA[-1].parent / "writing.json").read_text())
+        expected["effortSeries"] = json.loads((PROFILE_ADDENDA[-1].parent / "effort-series.json").read_text())["series"]
         self.assertEqual(self.doc, expected)
         self.assertIn(self.data["aa_v5"]["version"], self.doc["method"])
         self.assertIn("FrontierPhysics", self.doc["method"])
         current = {ev["id"] for ev in self.doc["evidence"]}
-        self.assertTrue({"neon-live1216", "scale-rli-dec21", "vals-index-v23"} <= current)
+        self.assertTrue({"neon-live1216", "scale-rli-dec24", "vals-index-dec22"} <= current)
         self.assertFalse({"neon-livebench", "scale-seal-rli-hss"} & current)
         # The frozen research file itself stays untouched; later models only arrive through dated addenda.
         self.assertNotIn("gpt-6.3-astra", {m["id"] for m in self.source["models"]})
@@ -39,7 +39,7 @@ class ModelProfileTests(unittest.TestCase):
         m = next(m for m in self.doc["models"] if m["id"] == "gpt-6.3-astra")
         self.assertEqual((m["tier"], m["aaRelease"]), ("main", "gpt-6-3-astra"))
         self.assertEqual((m["dataNote"]["since"], m["dataNote"]["measuredAt"]), ("2026-12-12", "2026-12-14"))
-        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-21")
+        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-24")
         self.assertEqual(next(x for x in self.doc["models"] if x["id"] == "gpt-6.2-astra")["tier"], "previous")
         v5 = {**self.data, "aa_release_series": self.data["aa_v5"]["aa_release_series"]}
         series = profile_series(v5, m["id"], PRESETS["balanced"])
@@ -80,9 +80,9 @@ class ModelProfileTests(unittest.TestCase):
         self.assertEqual(balanced["gpt-6.1-sol"]["cu-openai"], "max")
         self.assertEqual(balanced["claude-opus-5-5"]["cu-anthropic"], "max")
         # GPT 5.6 Sol only has an overall AA curve plus coding/writing rows; no invented task scores.
-        self.assertEqual(set(balanced["gpt-5.6-sol"]), {"aa-ii", "vulcan", "tonebench"})
-        # Legacy models without measurements stay empty rather than borrowing a sibling's curve.
-        self.assertEqual(balanced["claude-opus-4-7"], {})
+        self.assertEqual(set(balanced["gpt-5.6-sol"]), {"aa-ii", "vulcan", "tonebench-2026-12-22"})
+        # A legacy model keeps only its own measured point; it never borrows a sibling's curve.
+        self.assertEqual(balanced["claude-opus-4-7"], {"tonebench-2026-12-22": "xhigh"})
 
     def test_pitfalls_flag_the_known_traps(self):
         pits = {m["id"]: profile_pitfalls(self.data, m["id"]) for m in self.doc["models"]}
@@ -98,9 +98,9 @@ class ModelProfileTests(unittest.TestCase):
         self.assertIn(("upgrade", "config", "max", "gpt-6.1-sol", "medium"), pits["gpt-5.6-sol"])
         # Other same-vendor model: every Fable 5.1 effort is covered by an Opus 5.5 effort.
         self.assertTrue(all(x[3] == "claude-opus-5-5" for x in pits["claude-fable-5-1"] if x[0] == "dominated"))
-        # Models without curves get no invented pitfalls.
-        for model_id in ("claude-opus-4-7", "gemini-4-argon", "gemini-3.5-flash-lite"):
-            self.assertEqual(pits[model_id], set(), model_id)
+        # A single measured point can be dominated, but never yields a step between efforts.
+        self.assertEqual({x[0] for x in pits["claude-opus-4-7"]}, {"dominated"})
+        self.assertFalse(any(x[1].startswith("aa-") for x in pits["gemini-4-argon"]))
 
     def test_better_alternatives_for_a_specific_effort(self):
         grok = profile_alternatives(self.data, "grok-4-7", "high", "all")
@@ -171,7 +171,7 @@ class ModelProfileTests(unittest.TestCase):
             self.assertTrue(item["sources"] and all(s["url"].startswith("https://") for s in item["sources"]), item["id"])
             self.assertEqual(item["verification"], "source-checked", item["id"])
             # Frozen 11-19 voices, plus a dated addendum for a model that became a main profile later.
-            self.assertIn(item["checkedAt"], {"2026-10-29", "2026-11-18", "2026-11-19", "2026-12-12", "2026-12-21"})
+            self.assertIn(item["checkedAt"], {"2026-10-29", "2026-11-18", "2026-11-19", "2026-12-12", "2026-12-21", "2026-12-24"})
             self.assertNotIn("efforts", item)  # community voices never feed the calculations
         items = {i["id"]: i for i in doc["items"]}
         # Claims that the 10-29 source check corrected keep a visible note.

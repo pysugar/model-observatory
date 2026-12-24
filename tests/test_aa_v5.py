@@ -45,7 +45,7 @@ class AaV5Tests(unittest.TestCase):
         self.assertEqual(len(self.data["aa_release_series"]["releases"]), 30)
         self.assertEqual(self.v5["aa_release_series"]["version"], "v5.1")
         # Only releases with a v5.1 score are plotted.
-        self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 19)
+        self.assertEqual(len(self.v5["aa_release_series"]["releases"]), 21)
 
     def test_unmeasured_models_are_listed_not_filled(self):
         unmeasured = {u["releaseSlug"] for u in self.v5["unmeasured"]}
@@ -64,7 +64,7 @@ class AaV5Tests(unittest.TestCase):
                    if r["isTrackedFamily"] and r["isCurrent"] and r.get("indexPrecision") != "integer"]
         self.assertEqual(len(current), 16)
         variants = [v for r in current for v in r["variants"]]
-        self.assertEqual(len(variants), 65)
+        self.assertEqual(len(variants), 67)
         # Gemini 4 Neon (2026-11-18) joined AA v5 with all four effort levels and measured costs.
         neon = next(r for r in current if r["releaseSlug"] == "gemini-4-neon")
         self.assertEqual([v["effort"] for v in neon["variants"]], ["low", "medium", "high", "xhigh"])
@@ -81,7 +81,7 @@ class AaV5Tests(unittest.TestCase):
         before = next(r for r in morning["aa_release_series"]["releases"] if r["releaseSlug"] == "gemini-4-carbon")
         nov21 = json.loads((ROOT / "research/2026-11-21/aa-v5-series.json").read_text())
         earlier_carbon = next(r for r in nov21["aa_release_series"]["releases"] if r["releaseSlug"] == "gemini-4-carbon")
-        self.assertEqual(carbon["variants"][-1]["intelligenceIndex"], 55.12)
+        self.assertEqual(carbon["variants"][-1]["intelligenceIndex"], 55.32)
         self.assertEqual([v["intelligenceIndex"] for v in earlier_carbon["variants"]], [v["intelligenceIndex"] for v in before["variants"]])
         self.assertIn("12-01 常规价", carbon["availabilityNote"])
         for v in variants:
@@ -112,7 +112,7 @@ class AaV5Tests(unittest.TestCase):
         self.assertIsNone(full["costPerTask"])
         self.assertEqual(len(full["capabilities"]), 6)  # newly published; costs remain unknown
         ember = next(r for r in meta if r["releaseSlug"] == "muse-ember-1-1")
-        self.assertEqual([v["effort"] for v in ember["variants"]],["max"])
+        self.assertEqual([v["effort"] for v in ember["variants"]],["high","xhigh","max"])
 
     def test_terminal_bench_41_uses_its_own_measurements(self):
         metrics = {name: None for name in self.raw["aa_effort_evals"]["evals"]}
@@ -163,9 +163,11 @@ class AaV5Tests(unittest.TestCase):
         self.assertEqual([r["intelligenceIndex"] for r in rel["variants"]], [38.63, 53.68, 57.64, 58.93, 61.46])
         self.assertEqual([len(r["capabilities"]) for r in rel["variants"]], [5, 5, 5, 5, 6])
         self.assertTrue(all("healthcareAndMedical" not in r["capabilities"] for r in rel["variants"][:-1]))
-        self.assertEqual(rel["variants"][-1]["taskScores"], dict(complex=54.54, coding=57.26, planning=1749.72,
+        self.assertEqual(rel["variants"][-1]["taskScores"], dict(complex=54.54, coding=57.26, planning=1747.92,
                          agentic=82.86, automation=82.38, knowledge=44.96))
-        self.assertIn("gpt-6-3-astra-persistent", {v for r in self.v5["unmeasured"] for v in r["variants"]})
+        # Persistent now has a board score, but it is a mode and stays out of the effort series.
+        board = next(b for b in self.data["market_snapshot"]["boards"] if b["id"] == "aa5")
+        self.assertIn("gpt-6-3-astra-persistent", {r["slug"] for r in board["rows"]})
         self.assertNotIn("gpt-6-3-astra-persistent", self.v5["aa_effort_evals"]["variants"])
 
     def test_integer_only_release_is_added_without_borrowed_values(self):
