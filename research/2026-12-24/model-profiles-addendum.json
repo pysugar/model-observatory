@@ -1,0 +1,432 @@
+{
+  "checked_at": "2026-12-24",
+  "scope": "新增 Opus 5.6 与 Sonnet 5.6 档案。写作、Vals Index 与 ARC-AGI-2 改为多型号逐档曲线。",
+  "models": [
+    {
+      "id": "claude-opus-5-6",
+      "aaRelease": "claude-opus-5-6",
+      "tier": "main",
+      "line": "opus",
+      "guidanceId": null,
+      "cuIds": [],
+      "dataNote": {
+        "since": "2026-12-24",
+        "measuredAt": "2026-12-24",
+        "note": "AA 五档覆盖七类任务，另有 ToneBench 五档、ARC-AGI-2 五档和 Vals 三档。医疗指数仅 max 已测，电脑操作缺同协议数据。AA 与 Vals 都把回退到旧型号后的得分计入 Opus 5.6。"
+      }
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "aaRelease": "claude-sonnet-5-6",
+      "tier": "main",
+      "line": "sonnet",
+      "guidanceId": null,
+      "cuIds": [],
+      "dataNote": {
+        "since": "2026-12-24",
+        "measuredAt": "2026-12-24",
+        "note": "AA 五档覆盖七类任务，另有 ToneBench 五档、ARC-AGI-2 五档和 Vals 四档。医疗指数仅 max 已测，电脑操作缺同协议数据。ARC Prize 说明其评测的检查点与正式发布版不同。"
+      }
+    }
+  ],
+  "tier_moves": {
+    "claude-opus-5-5": "previous",
+    "claude-sonnet-5-5": "previous"
+  },
+  "data_notes": {
+    "gpt-6.3-astra": "AA v5.1.1 五档覆盖七类任务，persistent 只列在总榜。另有 ToneBench 两档、Vals 五档和 ARC-AGI-2 五档。电脑操作缺同协议数据。",
+    "muse-ember-1.1": "AA v5.1.1 现有 high、xhigh、max 三档。ToneBench 走免费路由，没有可用费用。1.0 的档位和价格单独保留。",
+    "gemini-helium": "默认 high，minimal 仅限 API。AA v5.1.1 五档均有综合成绩，医疗指数仅 xhigh 已测。",
+    "deepseek-v4.1-flash-1214": "AA v5.1.1 的 high 和 max 分开记录，ToneBench 有两档，ARC-AGI-2 有四档。LiveBench 仅测 max，厂商自测未指定 effort。缺测的点不补值。"
+  },
+  "supersedes": [
+    "astra63-aa51",
+    "astra63-arena-dec18",
+    "astra63-live1216",
+    "flash-1214-aa51",
+    "helium-aa51",
+    "ember11-aa51",
+    "scale-rli-dec21",
+    "vals-index-v23"
+  ],
+  "evidence": [
+    {
+      "id": "claude56-default",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "官方建议",
+      "statement": "官方建议两款都从默认 medium 起步，质量够用时试 low，收益值得时再升档。5.6 的档位与 5.5 不等价。Sonnet 5.6 不够时先试 high 或 xhigh，max 可能多花很多 token 却没有提升。",
+      "action": "迁移时重新比较 low、medium 和 high，不要沿用 5.5 的档位。",
+      "efforts": {
+        "start": "medium"
+      },
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "opus56-vals-effort",
+      "modelIds": [
+        "claude-opus-5-6"
+      ],
+      "tasks": [
+        "planning",
+        "agentic"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals Index 的 low、high、max 分别为 69.4%、70.0%、68.7%，每测试 $9.44、$10.98、$27.30，三档都在误差内。Vals 建议默认 high。",
+      "action": "专业工作可直接从 high 起步，预算紧时退到 low。max 只用来重试 high 已失败的任务。",
+      "efforts": {
+        "start": "high",
+        "avoid": "max"
+      },
+      "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "sonnet56-vals-effort",
+      "modelIds": [
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "planning",
+        "agentic"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals Index 的 low、high、xhigh、max 分别为 62.6%、68.3%、67.4%、67.5%，每测试 $2.77、$6.10、$8.91、$17.87。low 明显掉分，high 以上没有提升。",
+      "action": "金融、法律等专业工作用 high。此时比 Opus 5.6 high 低 1.7 个百分点，费用约为其 56%。",
+      "efforts": {
+        "start": "high",
+        "ceiling": "high",
+        "avoid": "max"
+      },
+      "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-coding-max",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA 的 FrontierCode 在 max 档回落：Opus 5.6 从 low 的 54.35% 降到 50.87%，Sonnet 5.6 从 high 的 52.39% 降到 48.85%。Terminal-Bench 4.1 则升到 73.74% 和 62.63%。Vals 的代码迁移限时 5 小时，Opus 从 high 的 85.7% 降到 max 的 68.2%。",
+      "action": "仓库内改动用 low 到 high。终端疑难任务先跑 high，失败后再用 max 重试。",
+      "efforts": {
+        "avoid": "max"
+      },
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-vendor-frontiercode",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "coding"
+      ],
+      "kind": "厂商自报",
+      "statement": "Anthropic 自测 FrontierCode 2.0 Main：Opus 5.6 medium 56%、xhigh 57.6%。Sonnet 5.6 low 42%（$0.48）、medium 47%（$0.59）、xhigh 52.1%。Sonnet 5.5 medium 为 15%（$0.37）。",
+      "action": "与独立评测方向一致，medium 之后收益变小。仍以自己仓库的通过率为准。",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-briefcase",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "tasks": [
+        "planning"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA-Briefcase 是少数没有进步的项目。max 档 Opus 5.6 为 1758，低于 Opus 5.5 的 1789。Sonnet 5.6 为 1732，低于 Sonnet 5.5 的 1804。",
+      "action": "长篇方案、演示和商业分析保留 5.5 作对照，先盲评交付物再切换。",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "sonnet56-regressions",
+      "modelIds": [
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-5"
+      ],
+      "tasks": [
+        "knowledge",
+        "planning"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals 称 Sonnet 5.6 的税务题通过率从 5.5 的 42.0% 降到 31.0%，主要因为回答更短、漏项更多。带截图的缺陷修复也变差。其余多数任务与 5.5 相当或更好。",
+      "action": "税务与逐项核查类任务要求完整列出依据，或继续用 5.5 对照。",
+      "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "opus56-screenshot-bugs",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-opus-5-5"
+      ],
+      "tasks": [
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals 发现 Opus 5.6 修复带截图的缺陷不如 Opus 5.5。",
+      "action": "界面缺陷修复先保留 Opus 5.5，切换前用自己的截图工单对照。",
+      "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-fallback",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals 的 Terminal-Bench 4.1 中，Opus 5.6 有 26 / 198 次运行被安全分类器拦截并改由旧型号回答，Sonnet 5.6 为 12 次。生物题分别为 41 / 270 和 60 / 270。把回退都算失败，Opus 5.6 在 Terminal-Bench 4.1 低 7.6 个百分点，Vals 总分低 0.9。",
+      "action": "模型训练、生物、密码学与部分数学任务先做小样本，记录回退次数。Opus 被拦截的训练任务可试 Sonnet 5.6 或其他厂商。",
+      "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-arc2",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "complex"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "ARC-AGI-2 中 Opus 5.6 low 为 95.0%（每题 $0.21），max 为 95.4%（$0.74）。Sonnet 5.6 low 为 79.6%，high 为 92.1%（$0.20），max 为 91.3%（$0.75）。",
+      "action": "抽象推理不必升到 max。Sonnet 5.6 从 low 升到 high 的收益明显。",
+      "url": "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-schema",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "automation"
+      ],
+      "kind": "官方建议",
+      "statement": "官方变更说明称，两款 5.6 的结构化输出偶尔会不符合 schema，此时停止原因为 schema_enforcement_failed。5.5 不会返回这一状态。",
+      "action": "解析 JSON 或执行严格工具调用前先检查停止原因，并保留重试路径。",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-omni",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "knowledge"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA-Omniscience 的 max 档幻觉率：Opus 5.6 为 31%，Opus 5.5 为 50%。Sonnet 5.6 为 35%，Sonnet 5.5 为 43%。GDP.pdf 上 Opus 5.6 小幅提高，Sonnet 5.6 从 44% 降到 39%。",
+      "action": "事实问答优先用 5.6。长 PDF 逐项核查另与 GPT-6.3 Astra 比较。",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-live",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 12-16 题集仅测 max。Opus 5.6 87.4 分列第一，每成功任务 $5.753，长程代理 80.0、编程 88.5。Sonnet 5.6 82.8 分列第五，$3.169。",
+      "action": "只有单档，不能据此判断升档收益。",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "scale-rli-dec24",
+      "modelIds": [
+        "claude-opus-5-6",
+        "claude-fable-5-2",
+        "gemini-4-neon",
+        "claude-opus-5-5"
+      ],
+      "tasks": [
+        "agentic"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Scale Remote Labor Index 的远程项目完成率：Opus 5.6 52.92%、Fable 5.2 41.25%、Neon 23.33%、Opus 5.5 21.25%。页面未注明档位。",
+      "action": "端到端项目交付优先试 Opus 5.6，并按验收标准检查成果。",
+      "url": "https://labs.scale.com/leaderboard/rli",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "vals-index-dec22",
+      "modelIds": [
+        "gpt-6.3-astra",
+        "claude-fable-5-2",
+        "claude-opus-5-6",
+        "gemini-4-neon",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-5",
+        "claude-opus-5-5"
+      ],
+      "tasks": [
+        "planning",
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Vals Index v2.3：Astra 6.3 71.74%（$19.70）、Fable 5.2 70.35%（$17.93）、Opus 5.6 70.03%（$10.98）、Neon 69.76%（$7.36）、Sonnet 5.5 69.67%（$16.17）、Opus 5.5 68.60%（$24.93）、Sonnet 5.6 68.28%（$6.10）。",
+      "action": "前七名相差 3.5 个百分点，先看行业子项，再比每测试费用。",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "sonnet56-agent-arena",
+      "modelIds": [
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "agentic"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Agent Arena 12-22：Sonnet 5.6 max 指数 1346.21 列第四，共 6,850 场，任务费用中位数 $2.51。",
+      "action": "真实会话的参考，只测了 max。",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/f75317c18490a8c9b37ec514b6812d2223fb4f00",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "astra63-aa511",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "ii",
+        "complex",
+        "coding",
+        "knowledge"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1.1 的 medium 53.68 分、每任务 $1.20、high 57.64 分、每任务 $2.39、max 61.46 分、每任务 $8.71。persistent 为 60.75 分、$30.53，低于 max 且更贵。",
+      "action": "比较相邻档的分差和额外成本，不必使用 persistent 追求综合分。",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "astra63-arena-dec22",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "Arena 文本（12-20）与 WebDev（12-21）仍由 Astra 6.3 max 领先。Agent Arena（12-22）max 指数 1394.44 列第二，medium 1311.66 列第七，费用中位数 $3.97 对 $0.78。",
+      "action": "区分文本偏好、网页生成和真实代理会话。",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/f75317c18490a8c9b37ec514b6812d2223fb4f00",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "astra63-live-dec24",
+      "modelIds": [
+        "gpt-6.3-astra"
+      ],
+      "tasks": [
+        "agentic",
+        "coding"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "LiveBench 12-16 题集 max 为 85.0 分，现列第四，编程 88.6，每成功任务 $3.208。",
+      "action": "与同题集、同费用定义的配置比较。",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "flash-1214-aa511",
+      "modelIds": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1.1 的 high、max 分别为 37.43、39.57 分，每任务 $1.14、$1.17。",
+      "action": "两档费用接近，优先试 max。只比较 1214 的实测点。",
+      "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "helium-aa511",
+      "modelIds": [
+        "gemini-helium"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1.1 从 minimal 到 xhigh 有五档成绩。high 50.08 分、每任务 $2.25，xhigh 55.31 分、每任务 $3.80。",
+      "action": "从默认 high 起步，按任务比较 xhigh 的收益。",
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "ember11-aa511",
+      "modelIds": [
+        "muse-ember-1.1"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "kind": "第三方评测原页",
+      "statement": "AA v5.1.1 的 high、xhigh、max 分别为 33.79、35.70、37.37 分，每任务 $0.066、$0.080、$0.093。",
+      "action": "三档费用接近，批量任务可直接试 max。",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "verification": "source-page",
+      "checkedAt": "2026-12-24"
+    }
+  ],
+  "method": "AA v5.1.1 逐档分数与费用取自 12-24 核对的公开总榜及模型页。Opus 5.5 与 Sonnet 5.5 只取自模型页。编程视图采用 Terminal-Bench 4.1 与 FrontierCode 2.0，复杂推理视图取 HLE-Diamond 和 FrontierPhysics 的等权均值。写作采用 12-22 ToneBench，综合与复杂推理另列 Vals Index v2.3 和 ARC-AGI-2。v4.3.2、Vulcan 和 OSWorld 各自保留测量日期。厂商说明和社区经验仅作参考。"
+}

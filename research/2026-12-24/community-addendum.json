@@ -1,0 +1,91 @@
+{
+  "checked_at": "2026-12-24",
+  "scope": "两款 5.6 发布后三天内的公开讨论，均按个案列示。",
+  "items": [
+    {
+      "id": "claude56-safeguard-reports",
+      "modelIds": [
+        "claude-opus-5-6"
+      ],
+      "tasks": [
+        "complex",
+        "all"
+      ],
+      "stance": "争议反馈",
+      "statement": "发布后有用户报告，家谱研究、数论、代数几何和图论论文修改等请求被安全分类器拦截或转给 Opus 5.5。",
+      "action": "接入前用自己的正常请求跑一遍，统计 refusal 与回退比例。被误拦的任务固定改用其他型号。",
+      "agreement": "多个帖子描述相近，均为个案，未复现。Vals 的统计也显示回退多于 5.5。",
+      "sources": [
+        {
+          "label": "HN：家谱研究被拦截",
+          "url": "https://news.ycombinator.com/item?id=51000903"
+        },
+        {
+          "label": "HN：数论与代数几何被拦截",
+          "url": "https://news.ycombinator.com/item?id=50999499"
+        }
+      ],
+      "verification": "source-checked",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "sonnet56-design-and-blocks",
+      "modelIds": [
+        "claude-sonnet-5-6"
+      ],
+      "tasks": [
+        "coding",
+        "all"
+      ],
+      "stance": "实际体验",
+      "statement": "有开发者用设计稿还原网页，认为 Sonnet 5.6 仅次于 Opus 5.6。也有用户反映，固件分析和代码漏洞检查会被拦截或转给旧型号。",
+      "action": "前端还原可优先试用。安全相关工作先跑小样本，并准备可替代的型号。",
+      "agreement": "均为单人测试或个案，未复现。",
+      "sources": [
+        {
+          "label": "HN：设计稿还原测试",
+          "url": "https://news.ycombinator.com/item?id=50996429"
+        },
+        {
+          "label": "HN：固件分析被拦截",
+          "url": "https://news.ycombinator.com/item?id=51011649"
+        },
+        {
+          "label": "HN：漏洞检查被降级",
+          "url": "https://news.ycombinator.com/item?id=51022628"
+        }
+      ],
+      "verification": "source-checked",
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "id": "claude56-retention",
+      "modelIds": [
+        "claude-opus-5-6"
+      ],
+      "tasks": [
+        "all"
+      ],
+      "stance": "使用限制",
+      "statement": "Opus 5.6 的 API 默认要求保留数据 30 天，讨论集中在企业合规与隐私影响。符合条件的组织可申请零保留。官方清单未列 Sonnet 5.6，个人订阅的规则也没有变化。",
+      "action": "处理客户或受监管数据前，先确认组织的数据保留协议是否覆盖 Opus 5.6。未获批时可先评估 Sonnet 5.6。",
+      "agreement": "政策见官方说明，影响程度因组织而异。",
+      "sources": [
+        {
+          "label": "官方保留政策",
+          "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+        },
+        {
+          "label": "官方更新说明",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+        },
+        {
+          "label": "HN 讨论",
+          "url": "https://news.ycombinator.com/item?id=51009951"
+        }
+      ],
+      "verification": "source-checked",
+      "checkedAt": "2026-12-24"
+    }
+  ]
+}

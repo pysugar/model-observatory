@@ -1,0 +1,63 @@
+{
+  "aa": {
+    "title": "AA v5.1.1 更换终端评测框架，总榜增至 98 个配置",
+    "date": "2026-12-24",
+    "body": "Terminal-Bench 4.1 与 Terminal-Bench-Science 换用带上下文压缩的代理框架，九项评测和权重不变。多数旧配置上调 0 到 1.9 分。Opus 5.5 与 Sonnet 5.5 被移出默认总榜，模型页仍保留成绩。",
+    "sources": [
+      {
+        "label": "AA 评测方法",
+        "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+      }
+    ]
+  },
+  "vendors": {
+    "OpenAI": {
+      "slugs": [
+        "gpt-6-3-astra",
+        "gpt-6-3-astra-xhigh",
+        "gpt-6-2-sol",
+        "gpt-6-2-sol-high",
+        "gpt-6-1-terra",
+        "gpt-6-luna"
+      ],
+      "note": "Astra 6.3 max 在 AA 得 61.46 分、每任务 $8.71。Arena 文本和 WebDev 均排第一，Agent Arena 排第二，Vals Index 第一。"
+    },
+    "Anthropic": {
+      "slugs": [
+        "claude-opus-5-6",
+        "claude-opus-5-6-medium",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-6-medium",
+        "claude-fable-5-2",
+        "claude-haiku-5-5"
+      ],
+      "note": "Opus 5.6 max 含默认回退，AA 得 65.23 分、每任务 $11.54，总榜第一。low 档只需 $1.44，得 58.71 分。LiveBench 与远程工作榜也排第一。"
+    },
+    "Google": {
+      "slugs": [
+        "gemini-helium",
+        "gemini-helium-high",
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen"
+      ],
+      "note": "Helium xhigh 的 AA 得分为 55.31 分、每任务 $3.80。Neon xhigh 在 LiveBench 12-16 题集排第二，每成功任务 $2.87。"
+    },
+    "xAI": {
+      "slugs": [
+        "grok-4-7-high",
+        "grok-4-7"
+      ],
+      "note": "Grok 4.7 从 high 到 xhigh，AA 得分从 33.69 升至 34.39，每任务费用从 $13.13 升至 $16.07。"
+    },
+    "Meta": {
+      "slugs": [
+        "muse-wonder-full",
+        "muse-wonder",
+        "muse-ember-1-1"
+      ],
+      "note": "Ember 1.1 max 的 AA 得分为 37.37，每任务 $0.0932，新增 high 与 xhigh 两档。Wonder Full 未披露同口径成本。"
+    }
+  }
+}

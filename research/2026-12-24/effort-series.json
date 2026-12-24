@@ -1,0 +1,1879 @@
+{
+  "checked_at": "2026-12-24",
+  "series": [
+    {
+      "key": "tonebench-2026-12-22",
+      "task": "writing",
+      "bench": "ToneBench · 2026-12-22",
+      "unit": "分",
+      "digits": 2,
+      "tol": 0.5,
+      "costLabel": "每篇费用",
+      "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+      "generatedAt": "2026-12-22 00:26 UTC",
+      "spread": 51.82,
+      "basis": "10 个英文 AI 教育脚本，每题 5 稿。分差取来源全部配置。",
+      "models": {
+        "claude-opus-5-6": [
+          {
+            "effort": "low",
+            "score": 83.07,
+            "cost": 0.163417,
+            "time": 49.67,
+            "elo": 1946.9,
+            "eloCI": [
+              1908.2,
+              1983.1
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 83.5,
+            "cost": 0.164505,
+            "time": 49.79,
+            "elo": 1991.1,
+            "eloCI": [
+              1934.0,
+              2037.1
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 84.97,
+            "cost": 0.259827,
+            "time": 85.88,
+            "elo": 2240.6,
+            "eloCI": [
+              2199.8,
+              2282.8
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 85.58,
+            "cost": 0.53915,
+            "time": 184.41,
+            "elo": 2295.7,
+            "eloCI": [
+              2247.3,
+              2344.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 85.18,
+            "cost": 5.870083,
+            "time": 1544.51,
+            "elo": 2214.6,
+            "eloCI": [
+              2173.5,
+              2260.4
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "effort": "medium",
+            "score": 85.26,
+            "cost": 0.231433,
+            "time": 109.06,
+            "elo": 2194.7,
+            "eloCI": [
+              2153.6,
+              2237.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 85.62,
+            "cost": 0.704862,
+            "time": 414.06,
+            "elo": 2194.4,
+            "eloCI": [
+              2142.3,
+              2248.1
+            ],
+            "n": 50
+          }
+        ],
+        "claude-sonnet-5-6": [
+          {
+            "effort": "low",
+            "score": 84.68,
+            "cost": 0.084209,
+            "time": 39.21,
+            "elo": 2166.0,
+            "eloCI": [
+              2130.5,
+              2206.4
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 84.39,
+            "cost": 0.089374,
+            "time": 42.87,
+            "elo": 2102.8,
+            "eloCI": [
+              2061.9,
+              2150.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 84.72,
+            "cost": 0.173898,
+            "time": 91.37,
+            "elo": 2164.7,
+            "eloCI": [
+              2115.1,
+              2219.2
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 84.83,
+            "cost": 0.415703,
+            "time": 222.06,
+            "elo": 2165.9,
+            "eloCI": [
+              2119.0,
+              2211.3
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 84.84,
+            "cost": 1.334228,
+            "time": 707.96,
+            "elo": 2190.3,
+            "eloCI": [
+              2155.2,
+              2223.2
+            ],
+            "n": 50
+          }
+        ],
+        "claude-fable-5-2": [
+          {
+            "effort": "low",
+            "score": 83.77,
+            "cost": 0.459034,
+            "time": 84.45,
+            "elo": 2045.1,
+            "eloCI": [
+              2002.2,
+              2085.4
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 84.02,
+            "cost": 0.508307,
+            "time": 95.78,
+            "elo": 2088.3,
+            "eloCI": [
+              2048.4,
+              2124.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 84.34,
+            "cost": 1.219529,
+            "time": 239.03,
+            "elo": 2129.3,
+            "eloCI": [
+              2086.1,
+              2173.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 84.52,
+            "cost": 2.002874,
+            "time": 400.64,
+            "elo": 2147.9,
+            "eloCI": [
+              2105.3,
+              2193.1
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 84.78,
+            "cost": 5.346605,
+            "time": 1105.87,
+            "elo": 2161.9,
+            "eloCI": [
+              2117.2,
+              2206.0
+            ],
+            "n": 50
+          }
+        ],
+        "claude-opus-5-5": [
+          {
+            "effort": "low",
+            "score": 81.53,
+            "cost": 0.148021,
+            "time": 51.02,
+            "elo": 1772.1,
+            "eloCI": [
+              1743.4,
+              1806.4
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 82.24,
+            "cost": 0.21322,
+            "time": 78.71,
+            "elo": 1858.7,
+            "eloCI": [
+              1822.5,
+              1907.3
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 83.46,
+            "cost": 0.324836,
+            "time": 123.68,
+            "elo": 1998.1,
+            "eloCI": [
+              1956.8,
+              2037.2
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 83.95,
+            "cost": 0.939007,
+            "time": 365.94,
+            "elo": 2069.5,
+            "eloCI": [
+              2028.1,
+              2108.9
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 84.34,
+            "cost": 4.607258,
+            "time": 1764.85,
+            "elo": 2118.4,
+            "eloCI": [
+              2081.4,
+              2163.9
+            ],
+            "n": 50
+          }
+        ],
+        "claude-sonnet-5-5": [
+          {
+            "effort": "low",
+            "score": 80.88,
+            "cost": 0.067494,
+            "time": 32.56,
+            "elo": 1711.6,
+            "eloCI": [
+              1670.2,
+              1753.4
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 81.3,
+            "cost": 0.072403,
+            "time": 36.28,
+            "elo": 1756.0,
+            "eloCI": [
+              1712.1,
+              1797.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 82.37,
+            "cost": 0.10434,
+            "time": 57.72,
+            "elo": 1863.4,
+            "eloCI": [
+              1813.8,
+              1904.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 83.41,
+            "cost": 0.358274,
+            "time": 214.71,
+            "elo": 1989.7,
+            "eloCI": [
+              1957.6,
+              2021.8
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 83.82,
+            "cost": 3.610735,
+            "time": 1701.29,
+            "elo": 2046.3,
+            "eloCI": [
+              2009.0,
+              2083.3
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "effort": "low",
+            "score": 83.51,
+            "cost": 0.053008,
+            "time": 60.65,
+            "elo": 1993.6,
+            "eloCI": [
+              1957.8,
+              2030.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 83.44,
+            "cost": 0.056703,
+            "time": 69.54,
+            "elo": 1961.1,
+            "eloCI": [
+              1916.1,
+              1998.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 83.2,
+            "cost": 0.07283,
+            "time": 104.4,
+            "elo": 1948.3,
+            "eloCI": [
+              1909.6,
+              1989.9
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 83.0,
+            "cost": 0.099489,
+            "time": 159.79,
+            "elo": 1935.4,
+            "eloCI": [
+              1891.4,
+              1976.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 82.98,
+            "cost": 0.27386,
+            "time": 515.14,
+            "elo": 1930.3,
+            "eloCI": [
+              1885.8,
+              1969.4
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6.2-astra": [
+          {
+            "effort": "medium",
+            "score": 83.24,
+            "cost": 0.207318,
+            "time": 81.43,
+            "elo": 1949.0,
+            "eloCI": [
+              1906.2,
+              1986.3
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 83.32,
+            "cost": 1.272514,
+            "time": 737.54,
+            "elo": 1963.6,
+            "eloCI": [
+              1923.1,
+              2004.8
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-5.6-sol": [
+          {
+            "effort": "low",
+            "score": 82.54,
+            "cost": 0.111719,
+            "time": 55.33,
+            "elo": 1893.3,
+            "eloCI": [
+              1846.7,
+              1936.0
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6-sol": [
+          {
+            "effort": "medium",
+            "score": 81.96,
+            "cost": 0.056548,
+            "time": 56.02,
+            "elo": 1820.2,
+            "eloCI": [
+              1782.3,
+              1854.2
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 82.63,
+            "cost": 0.12373,
+            "time": 177.02,
+            "elo": 1887.8,
+            "eloCI": [
+              1839.0,
+              1926.6
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6.1-terra": [
+          {
+            "effort": "low",
+            "score": 81.82,
+            "cost": 0.026946,
+            "time": 51.74,
+            "elo": 1801.0,
+            "eloCI": [
+              1763.6,
+              1837.3
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 81.77,
+            "cost": 0.026888,
+            "time": 51.11,
+            "elo": 1796.6,
+            "eloCI": [
+              1754.7,
+              1834.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 81.92,
+            "cost": 0.027469,
+            "time": 53.3,
+            "elo": 1804.9,
+            "eloCI": [
+              1766.4,
+              1838.2
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 81.66,
+            "cost": 0.027863,
+            "time": 55.9,
+            "elo": 1786.0,
+            "eloCI": [
+              1747.5,
+              1821.9
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 81.99,
+            "cost": 0.07147,
+            "time": 217.09,
+            "elo": 1805.6,
+            "eloCI": [
+              1771.5,
+              1840.7
+            ],
+            "n": 50
+          }
+        ],
+        "claude-haiku-5-5": [
+          {
+            "effort": "low",
+            "score": 72.21,
+            "cost": 0.002982,
+            "time": 16.45,
+            "elo": 1357.7,
+            "eloCI": [
+              1314.5,
+              1415.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 76.57,
+            "cost": 0.003775,
+            "time": 23.28,
+            "elo": 1400.5,
+            "eloCI": [
+              1347.5,
+              1456.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 78.28,
+            "cost": 0.007134,
+            "time": 49.22,
+            "elo": 1515.5,
+            "eloCI": [
+              1467.3,
+              1568.9
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 81.01,
+            "cost": 0.019982,
+            "time": 143.72,
+            "elo": 1721.7,
+            "eloCI": [
+              1675.8,
+              1769.1
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 81.71,
+            "cost": 0.122622,
+            "time": 903.42,
+            "elo": 1802.2,
+            "eloCI": [
+              1756.5,
+              1842.2
+            ],
+            "n": 50
+          }
+        ],
+        "claude-opus-5": [
+          {
+            "effort": "high",
+            "score": 80.72,
+            "cost": 0.230986,
+            "time": 90.46,
+            "elo": 1683.3,
+            "eloCI": [
+              1645.7,
+              1713.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 81.53,
+            "cost": 0.599386,
+            "time": 244.9,
+            "elo": 1775.7,
+            "eloCI": [
+              1733.0,
+              1817.5
+            ],
+            "n": 50
+          }
+        ],
+        "claude-fable-5": [
+          {
+            "effort": "high",
+            "score": 80.72,
+            "cost": 0.804545,
+            "time": 161.03,
+            "elo": 1701.8,
+            "eloCI": [
+              1665.9,
+              1738.9
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 81.37,
+            "cost": 3.043231,
+            "time": 661.72,
+            "elo": 1771.4,
+            "eloCI": [
+              1725.9,
+              1808.2
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6.1-sol": [
+          {
+            "effort": "low",
+            "score": 81.27,
+            "cost": 0.051983,
+            "time": 93.81,
+            "elo": 1752.5,
+            "eloCI": [
+              1709.8,
+              1795.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 81.08,
+            "cost": 0.053139,
+            "time": 97.28,
+            "elo": 1726.3,
+            "eloCI": [
+              1679.4,
+              1763.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 80.54,
+            "cost": 0.066684,
+            "time": 143.21,
+            "elo": 1680.1,
+            "eloCI": [
+              1636.9,
+              1718.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "xhigh",
+            "score": 81.08,
+            "cost": 0.17489,
+            "time": 424.14,
+            "elo": 1728.3,
+            "eloCI": [
+              1689.9,
+              1771.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 81.29,
+            "cost": 0.226238,
+            "time": 583.51,
+            "elo": 1750.9,
+            "eloCI": [
+              1710.9,
+              1781.6
+            ],
+            "n": 50
+          }
+        ],
+        "claude-fable-5-1": [
+          {
+            "effort": "high",
+            "score": 81.22,
+            "cost": 0.649532,
+            "time": 137.92,
+            "elo": 1746.1,
+            "eloCI": [
+              1708.3,
+              1787.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 80.2,
+            "cost": 4.540822,
+            "time": 900.7,
+            "elo": 1732.1,
+            "eloCI": [
+              1678.0,
+              1781.9
+            ],
+            "n": 50
+          }
+        ],
+        "deepseek-v4.1-flash-1214": [
+          {
+            "effort": "high",
+            "score": 80.34,
+            "cost": 0.01177,
+            "time": 58.29,
+            "elo": 1657.2,
+            "eloCI": [
+              1621.4,
+              1697.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 81.26,
+            "cost": 0.021504,
+            "time": 105.89,
+            "elo": 1745.4,
+            "eloCI": [
+              1704.4,
+              1783.6
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6-astra": [
+          {
+            "effort": "medium",
+            "score": 80.83,
+            "cost": 0.264604,
+            "time": 106.3,
+            "elo": 1706.4,
+            "eloCI": [
+              1671.3,
+              1740.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 80.85,
+            "cost": 1.060475,
+            "time": 591.65,
+            "elo": 1724.3,
+            "eloCI": [
+              1680.1,
+              1763.9
+            ],
+            "n": 50
+          }
+        ],
+        "gemini-4-hydrogen": [
+          {
+            "effort": "low",
+            "score": 80.53,
+            "cost": 0.051644,
+            "time": 27.02,
+            "elo": 1682.6,
+            "eloCI": [
+              1645.2,
+              1715.7
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 80.26,
+            "cost": 0.077355,
+            "time": 41.99,
+            "elo": 1670.1,
+            "eloCI": [
+              1631.8,
+              1708.8
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 80.71,
+            "cost": 0.198619,
+            "time": 120.1,
+            "elo": 1723.0,
+            "eloCI": [
+              1682.9,
+              1759.1
+            ],
+            "n": 50
+          }
+        ],
+        "claude-opus-4-8": [
+          {
+            "effort": "high",
+            "score": 79.37,
+            "cost": 0.194928,
+            "time": 76.74,
+            "elo": 1577.7,
+            "eloCI": [
+              1539.0,
+              1615.9
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 80.2,
+            "cost": 1.007674,
+            "time": 451.59,
+            "elo": 1652.4,
+            "eloCI": [
+              1614.4,
+              1688.5
+            ],
+            "n": 50
+          }
+        ],
+        "muse-ember-1.1": [
+          {
+            "effort": "high",
+            "score": 77.59,
+            "cost": null,
+            "time": 40.94,
+            "elo": 1488.1,
+            "eloCI": [
+              1440.0,
+              1524.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 80.0,
+            "cost": null,
+            "time": 131.7,
+            "elo": 1649.9,
+            "eloCI": [
+              1598.7,
+              1691.9
+            ],
+            "n": 50
+          }
+        ],
+        "gemini-4-neon": [
+          {
+            "effort": "low",
+            "score": 79.81,
+            "cost": 0.124964,
+            "time": 61.65,
+            "elo": 1644.3,
+            "eloCI": [
+              1595.8,
+              1687.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 78.2,
+            "cost": 0.180302,
+            "time": 92.35,
+            "elo": 1572.5,
+            "eloCI": [
+              1525.2,
+              1618.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 78.45,
+            "cost": 0.336923,
+            "time": 183.45,
+            "elo": 1644.8,
+            "eloCI": [
+              1597.3,
+              1692.6
+            ],
+            "n": 50
+          }
+        ],
+        "gemini-4-carbon": [
+          {
+            "effort": "low",
+            "score": 77.15,
+            "cost": 0.062139,
+            "time": 60.03,
+            "elo": 1427.3,
+            "eloCI": [
+              1395.1,
+              1469.4
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 78.29,
+            "cost": 0.154775,
+            "time": 157.51,
+            "elo": 1517.8,
+            "eloCI": [
+              1480.0,
+              1559.8
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 79.91,
+            "cost": 0.619048,
+            "time": 572.98,
+            "elo": 1635.1,
+            "eloCI": [
+              1599.2,
+              1665.6
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-6-luna": [
+          {
+            "effort": "medium",
+            "score": 79.61,
+            "cost": 0.002693,
+            "time": 51.0,
+            "elo": 1602.9,
+            "eloCI": [
+              1566.0,
+              1640.1
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 79.93,
+            "cost": 0.002952,
+            "time": 60.32,
+            "elo": 1625.0,
+            "eloCI": [
+              1588.4,
+              1661.1
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 80.01,
+            "cost": 0.004869,
+            "time": 129.45,
+            "elo": 1624.4,
+            "eloCI": [
+              1583.3,
+              1668.1
+            ],
+            "n": 50
+          }
+        ],
+        "claude-sonnet-5": [
+          {
+            "effort": "high",
+            "score": 77.36,
+            "cost": 0.106778,
+            "time": 82.97,
+            "elo": 1481.9,
+            "eloCI": [
+              1432.0,
+              1537.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 78.76,
+            "cost": 1.186597,
+            "time": 1105.95,
+            "elo": 1609.8,
+            "eloCI": [
+              1561.7,
+              1658.3
+            ],
+            "n": 50
+          }
+        ],
+        "claude-opus-4-6": [
+          {
+            "effort": "high",
+            "score": 79.09,
+            "cost": 0.872859,
+            "time": 551.13,
+            "elo": 1585.7,
+            "eloCI": [
+              1539.9,
+              1630.2
+            ],
+            "n": 50
+          }
+        ],
+        "muse-wonder-1.0": [
+          {
+            "effort": "high",
+            "score": 77.17,
+            "cost": 0.152577,
+            "time": 38.37,
+            "elo": 1480.4,
+            "eloCI": [
+              1420.6,
+              1527.5
+            ],
+            "n": 50
+          },
+          {
+            "effort": "max",
+            "score": 78.39,
+            "cost": 0.174748,
+            "time": 43.81,
+            "elo": 1572.5,
+            "eloCI": [
+              1515.7,
+              1618.6
+            ],
+            "n": 50
+          }
+        ],
+        "gpt-5.6-luna": [
+          {
+            "effort": "medium",
+            "score": 78.42,
+            "cost": 0.006568,
+            "time": 60.89,
+            "elo": 1512.5,
+            "eloCI": [
+              1473.8,
+              1545.8
+            ],
+            "n": 50
+          }
+        ],
+        "gemini-4-argon": [
+          {
+            "effort": "high",
+            "score": 77.05,
+            "cost": 0.225404,
+            "time": 241.59,
+            "elo": 1507.3,
+            "eloCI": [
+              1451.8,
+              1560.1
+            ],
+            "n": 50
+          }
+        ],
+        "claude-opus-4-7": [
+          {
+            "effort": "xhigh",
+            "score": 78.36,
+            "cost": 0.374672,
+            "time": 157.34,
+            "elo": 1506.3,
+            "eloCI": [
+              1466.2,
+              1543.6
+            ],
+            "n": 50
+          }
+        ],
+        "claude-sonnet-4-6": [
+          {
+            "effort": "high",
+            "score": 78.22,
+            "cost": 0.781423,
+            "time": 742.97,
+            "elo": 1491.6,
+            "eloCI": [
+              1447.7,
+              1531.9
+            ],
+            "n": 50
+          }
+        ],
+        "grok-4-7": [
+          {
+            "effort": "low",
+            "score": 76.7,
+            "cost": 0.070137,
+            "time": 93.26,
+            "elo": 1417.1,
+            "eloCI": [
+              1364.6,
+              1454.6
+            ],
+            "n": 50
+          },
+          {
+            "effort": "medium",
+            "score": 76.08,
+            "cost": 0.206794,
+            "time": 323.14,
+            "elo": 1385.8,
+            "eloCI": [
+              1336.5,
+              1427.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 76.49,
+            "cost": 0.348722,
+            "time": 583.87,
+            "elo": 1427.9,
+            "eloCI": [
+              1369.3,
+              1475.3
+            ],
+            "n": 50
+          }
+        ],
+        "muse-ember-1.0": [
+          {
+            "effort": "high",
+            "score": 76.73,
+            "cost": 0.003775,
+            "time": 14.39,
+            "elo": 1423.0,
+            "eloCI": [
+              1373.6,
+              1473.1
+            ],
+            "n": 50
+          }
+        ],
+        "muse-spark-1.3": [
+          {
+            "effort": "medium",
+            "score": 75.29,
+            "cost": 0.030788,
+            "time": 16.16,
+            "elo": 1283.0,
+            "eloCI": [
+              1233.3,
+              1329.2
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 76.61,
+            "cost": 0.050813,
+            "time": 31.77,
+            "elo": 1405.4,
+            "eloCI": [
+              1351.2,
+              1451.4
+            ],
+            "n": 50
+          }
+        ],
+        "gemini-3.8-flash": [
+          {
+            "effort": "medium",
+            "score": 70.97,
+            "cost": 0.03578,
+            "time": 63.9,
+            "elo": 1088.9,
+            "eloCI": [
+              1026.6,
+              1148.0
+            ],
+            "n": 50
+          },
+          {
+            "effort": "high",
+            "score": 73.65,
+            "cost": 0.094768,
+            "time": 174.32,
+            "elo": 1236.4,
+            "eloCI": [
+              1187.2,
+              1283.1
+            ],
+            "n": 50
+          }
+        ],
+        "gemini-3.5-flash-lite": [
+          {
+            "effort": "minimal",
+            "score": 68.46,
+            "cost": 0.009224,
+            "time": 7.46,
+            "elo": 909.3,
+            "eloCI": [
+              861.3,
+              974.2
+            ],
+            "n": 50
+          }
+        ]
+      },
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "key": "vals-index",
+      "task": "ii",
+      "bench": "Vals Index v2.3",
+      "unit": "%",
+      "digits": 1,
+      "tol": 1.3,
+      "costLabel": "每测试费用",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "generatedAt": "2026-12-22",
+      "spread": 45.12,
+      "basis": "金融、编程、法律、税务八项评测按行业加权。分差取主榜全部型号，只收录跑完整题集的三款。1.3 分约为一个标准误。",
+      "models": {
+        "gpt-6.3-astra": [
+          {
+            "effort": "low",
+            "score": 56.28,
+            "se": 1.29,
+            "cost": 1.6771,
+            "time": 360.35
+          },
+          {
+            "effort": "medium",
+            "score": 66.12,
+            "se": 1.24,
+            "cost": 3.3113,
+            "time": 737.03
+          },
+          {
+            "effort": "high",
+            "score": 67.96,
+            "se": 1.19,
+            "cost": 5.3053,
+            "time": 1010.392
+          },
+          {
+            "effort": "xhigh",
+            "score": 69.17,
+            "se": 1.18,
+            "cost": 7.656,
+            "time": 1439.324
+          },
+          {
+            "effort": "max",
+            "score": 71.74,
+            "se": 1.13,
+            "cost": 19.6951,
+            "time": 3398.479
+          }
+        ],
+        "claude-opus-5-6": [
+          {
+            "effort": "low",
+            "score": 69.38,
+            "se": 1.24,
+            "cost": 9.4375,
+            "time": 1442.404
+          },
+          {
+            "effort": "high",
+            "score": 70.03,
+            "se": 1.22,
+            "cost": 10.9763,
+            "time": 1719.882
+          },
+          {
+            "effort": "max",
+            "score": 68.66,
+            "se": 1.3,
+            "cost": 27.296,
+            "time": 4473.239
+          }
+        ],
+        "claude-sonnet-5-6": [
+          {
+            "effort": "low",
+            "score": 62.56,
+            "se": 1.27,
+            "cost": 2.7679,
+            "time": 700.727
+          },
+          {
+            "effort": "high",
+            "score": 68.28,
+            "se": 1.16,
+            "cost": 6.0977,
+            "time": 1564.966
+          },
+          {
+            "effort": "xhigh",
+            "score": 67.44,
+            "se": 1.2,
+            "cost": 8.9061,
+            "time": 2042.962
+          },
+          {
+            "effort": "max",
+            "score": 67.54,
+            "se": 1.22,
+            "cost": 17.8707,
+            "time": 3694.937
+          }
+        ]
+      },
+      "checkedAt": "2026-12-24"
+    },
+    {
+      "key": "arc-agi-2",
+      "task": "complex",
+      "bench": "ARC-AGI-2 Semi-Private",
+      "unit": "%",
+      "digits": 1,
+      "tol": 2.5,
+      "costLabel": "每题费用",
+      "url": "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "generatedAt": "2026-12-21",
+      "spread": 100.0,
+      "basis": "抽象推理 120 题。分差取来源全部公开配置，2.5 分约为一个标准误。",
+      "models": {
+        "claude-opus-5-6": [
+          {
+            "effort": "low",
+            "score": 95.0,
+            "cost": 0.2135
+          },
+          {
+            "effort": "medium",
+            "score": 92.5,
+            "cost": 0.2182
+          },
+          {
+            "effort": "high",
+            "score": 93.33,
+            "cost": 0.233
+          },
+          {
+            "effort": "xhigh",
+            "score": 93.75,
+            "cost": 0.2754
+          },
+          {
+            "effort": "max",
+            "score": 95.42,
+            "cost": 0.7439
+          }
+        ],
+        "claude-sonnet-5-6": [
+          {
+            "effort": "low",
+            "score": 79.58,
+            "cost": 0.1225
+          },
+          {
+            "effort": "medium",
+            "score": 84.58,
+            "cost": 0.1523
+          },
+          {
+            "effort": "high",
+            "score": 92.08,
+            "cost": 0.1957
+          },
+          {
+            "effort": "xhigh",
+            "score": 89.17,
+            "cost": 0.2987
+          },
+          {
+            "effort": "max",
+            "score": 91.25,
+            "cost": 0.7517
+          }
+        ],
+        "deepseek-v4.1-flash-1214": [
+          {
+            "effort": "none",
+            "score": 1.67,
+            "cost": 0.0084
+          },
+          {
+            "effort": "low",
+            "score": 73.19,
+            "cost": 0.0612
+          },
+          {
+            "effort": "high",
+            "score": 78.89,
+            "cost": 0.0752
+          },
+          {
+            "effort": "max",
+            "score": 80.83,
+            "cost": 0.1054
+          }
+        ],
+        "gpt-6.3-astra": [
+          {
+            "effort": "low",
+            "score": 86.25,
+            "cost": 0.2992
+          },
+          {
+            "effort": "medium",
+            "score": 89.58,
+            "cost": 0.3089
+          },
+          {
+            "effort": "high",
+            "score": 93.33,
+            "cost": 0.347
+          },
+          {
+            "effort": "xhigh",
+            "score": 94.17,
+            "cost": 0.4155
+          },
+          {
+            "effort": "max",
+            "score": 95.83,
+            "cost": 0.6604
+          }
+        ],
+        "gemini-4-neon": [
+          {
+            "effort": "low",
+            "score": 93.75,
+            "cost": 0.3222
+          },
+          {
+            "effort": "medium",
+            "score": 93.75,
+            "cost": 0.5945
+          },
+          {
+            "effort": "high",
+            "score": 93.33,
+            "cost": 1.1184
+          },
+          {
+            "effort": "xhigh",
+            "score": 93.75,
+            "cost": 2.691
+          }
+        ],
+        "gpt-6.2-astra": [
+          {
+            "effort": "low",
+            "score": 91.67,
+            "cost": 0.2749
+          },
+          {
+            "effort": "medium",
+            "score": 93.33,
+            "cost": 0.3089
+          },
+          {
+            "effort": "high",
+            "score": 94.58,
+            "cost": 0.4083
+          },
+          {
+            "effort": "xhigh",
+            "score": 95.83,
+            "cost": 0.4996
+          },
+          {
+            "effort": "max",
+            "score": 95.83,
+            "cost": 0.9695
+          }
+        ],
+        "gpt-6.2-sol": [
+          {
+            "effort": "low",
+            "score": 57.92,
+            "cost": 0.0758
+          },
+          {
+            "effort": "medium",
+            "score": 82.92,
+            "cost": 0.1032
+          },
+          {
+            "effort": "high",
+            "score": 85.83,
+            "cost": 0.1326
+          },
+          {
+            "effort": "xhigh",
+            "score": 85.83,
+            "cost": 0.1742
+          },
+          {
+            "effort": "max",
+            "score": 85.83,
+            "cost": 0.2611
+          }
+        ],
+        "gemini-4-hydrogen": [
+          {
+            "effort": "low",
+            "score": 65.83,
+            "cost": 0.1418
+          },
+          {
+            "effort": "medium",
+            "score": 89.17,
+            "cost": 0.2839
+          },
+          {
+            "effort": "high",
+            "score": 90.0,
+            "cost": 0.459
+          },
+          {
+            "effort": "xhigh",
+            "score": 92.5,
+            "cost": 1.2633
+          }
+        ],
+        "gemini-4-carbon": [
+          {
+            "effort": "low",
+            "score": 49.58,
+            "cost": 0.0985
+          },
+          {
+            "effort": "medium",
+            "score": 94.17,
+            "cost": 0.3752
+          },
+          {
+            "effort": "high",
+            "score": 92.08,
+            "cost": 0.6839
+          }
+        ],
+        "claude-fable-5-2": [
+          {
+            "effort": "low",
+            "score": 86.67,
+            "cost": 0.5158
+          },
+          {
+            "effort": "medium",
+            "score": 89.58,
+            "cost": 0.6268
+          },
+          {
+            "effort": "high",
+            "score": 90.42,
+            "cost": 0.9076
+          },
+          {
+            "effort": "xhigh",
+            "score": 93.75,
+            "cost": 0.9832
+          },
+          {
+            "effort": "max",
+            "score": 92.5,
+            "cost": 2.8135
+          }
+        ],
+        "gemini-4-argon": [
+          {
+            "effort": "low",
+            "score": 42.08,
+            "cost": 0.0738
+          },
+          {
+            "effort": "medium",
+            "score": 87.08,
+            "cost": 0.1373
+          },
+          {
+            "effort": "high",
+            "score": 91.25,
+            "cost": 0.3249
+          }
+        ],
+        "claude-haiku-5-5": [
+          {
+            "effort": "low",
+            "score": 2.78,
+            "cost": 0.008
+          },
+          {
+            "effort": "medium",
+            "score": 9.44,
+            "cost": 0.015
+          },
+          {
+            "effort": "high",
+            "score": 30.69,
+            "cost": 0.0467
+          },
+          {
+            "effort": "xhigh",
+            "score": 61.25,
+            "cost": 0.085
+          }
+        ],
+        "gpt-6.1-sol": [
+          {
+            "effort": "low",
+            "score": 76.67,
+            "cost": 0.0855
+          },
+          {
+            "effort": "medium",
+            "score": 86.67,
+            "cost": 0.1004
+          },
+          {
+            "effort": "high",
+            "score": 91.67,
+            "cost": 0.1347
+          },
+          {
+            "effort": "xhigh",
+            "score": 91.67,
+            "cost": 0.1781
+          },
+          {
+            "effort": "max",
+            "score": 94.17,
+            "cost": 0.2537
+          }
+        ],
+        "claude-sonnet-5-5": [
+          {
+            "effort": "low",
+            "score": 24.03,
+            "cost": 0.1092
+          },
+          {
+            "effort": "medium",
+            "score": 32.78,
+            "cost": 0.1554
+          },
+          {
+            "effort": "high",
+            "score": 67.36,
+            "cost": 0.2768
+          },
+          {
+            "effort": "xhigh",
+            "score": 83.89,
+            "cost": 0.5462
+          }
+        ],
+        "gpt-6-luna": [
+          {
+            "effort": "none",
+            "score": 0.0,
+            "cost": 0.0037
+          },
+          {
+            "effort": "low",
+            "score": 4.58,
+            "cost": 0.0053
+          },
+          {
+            "effort": "medium",
+            "score": 18.06,
+            "cost": 0.0122
+          },
+          {
+            "effort": "high",
+            "score": 31.39,
+            "cost": 0.0234
+          },
+          {
+            "effort": "xhigh",
+            "score": 41.94,
+            "cost": 0.0323
+          },
+          {
+            "effort": "max",
+            "score": 59.31,
+            "cost": 0.0618
+          }
+        ],
+        "claude-opus-5-5": [
+          {
+            "effort": "low",
+            "score": 70.14,
+            "cost": 0.2413
+          },
+          {
+            "effort": "medium",
+            "score": 87.5,
+            "cost": 0.3369
+          },
+          {
+            "effort": "high",
+            "score": 93.33,
+            "cost": 0.4079
+          },
+          {
+            "effort": "xhigh",
+            "score": 92.5,
+            "cost": 0.6709
+          },
+          {
+            "effort": "max",
+            "score": 91.67,
+            "cost": 1.8517
+          }
+        ],
+        "grok-4-7": [
+          {
+            "effort": "low",
+            "score": 16.67,
+            "cost": 0.1737
+          },
+          {
+            "effort": "medium",
+            "score": 58.75,
+            "cost": 1.4759
+          },
+          {
+            "effort": "high",
+            "score": 58.33,
+            "cost": 1.549
+          },
+          {
+            "effort": "xhigh",
+            "score": 61.39,
+            "cost": 2.0149
+          }
+        ],
+        "gpt-6-astra": [
+          {
+            "effort": "none",
+            "score": 59.58,
+            "cost": 0.3697
+          },
+          {
+            "effort": "low",
+            "score": 85.42,
+            "cost": 0.4162
+          },
+          {
+            "effort": "medium",
+            "score": 92.08,
+            "cost": 0.4801
+          },
+          {
+            "effort": "high",
+            "score": 92.08,
+            "cost": 0.6681
+          },
+          {
+            "effort": "xhigh",
+            "score": 93.33,
+            "cost": 0.8287
+          },
+          {
+            "effort": "max",
+            "score": 95.0,
+            "cost": 1.1195
+          }
+        ],
+        "gemini-3.8-flash": [
+          {
+            "effort": "low",
+            "score": 77.5,
+            "cost": 0.1545
+          },
+          {
+            "effort": "medium",
+            "score": 82.92,
+            "cost": 0.2478
+          },
+          {
+            "effort": "high",
+            "score": 89.17,
+            "cost": 0.3997
+          }
+        ],
+        "claude-fable-5-1": [
+          {
+            "effort": "low",
+            "score": 78.33,
+            "cost": 0.9523
+          },
+          {
+            "effort": "medium",
+            "score": 86.25,
+            "cost": 1.2239
+          },
+          {
+            "effort": "high",
+            "score": 88.75,
+            "cost": 1.6673
+          },
+          {
+            "effort": "xhigh",
+            "score": 90.0,
+            "cost": 3.1202
+          },
+          {
+            "effort": "max",
+            "score": 90.0,
+            "cost": 4.4923
+          }
+        ],
+        "gemini-3.5-flash-lite": [
+          {
+            "effort": "minimal",
+            "score": 0.83,
+            "cost": 0.0143
+          },
+          {
+            "effort": "low",
+            "score": 1.53,
+            "cost": 0.0171
+          },
+          {
+            "effort": "medium",
+            "score": 5.28,
+            "cost": 0.0437
+          },
+          {
+            "effort": "high",
+            "score": 10.28,
+            "cost": 0.139
+          }
+        ]
+      },
+      "checkedAt": "2026-12-24"
+    }
+  ]
+}
