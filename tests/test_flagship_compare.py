@@ -63,7 +63,7 @@ class FlagshipCompareTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_aa_v5_patch(snapshot, bad)
         row = next(r for r in board["rows"] if r["slug"] == "gpt-6-3-astra")
-        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (61, 53.5, "2026-12-21"))
+        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (61, 50.8, "2026-12-24"))
         # The dated release now supplies both of these values.
         self.assertEqual(row["evals"]["HLE-Diamond"], 0.739)
         self.assertEqual(row["evals"]["Terminal-Bench 4.1"], 0.6616)

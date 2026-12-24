@@ -1,0 +1,380 @@
+{
+  "checked_at": "2026-12-24",
+  "based_on": "2026-12-21",
+  "scope": "新增 Claude Opus 5.6 与 Sonnet 5.6，刷新 AA v5.1.1、Arena、LiveBench、Scale 与 OpenRouter。",
+  "catalog_models": [
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "short": "Opus 5.6",
+      "vendor": "Anthropic",
+      "current": true,
+      "color": "#c62f3f",
+      "context": 1000000,
+      "max_output": 128000,
+      "context_kind": "shared",
+      "input_modalities": "文本、图像",
+      "output_modalities": "文本",
+      "efforts": "low / medium / high / xhigh / max",
+      "default_effort": "medium",
+      "input": 4,
+      "cached": 0.2,
+      "output": 20,
+      "price_checked": "2026-12-24",
+      "source": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "role": "复杂编码、科研推理与专业工作主力",
+      "price_note": "1M 窗口标准价，思考始终开启。5 分钟缓存写 $5，1 小时 $8，Batch 五折。",
+      "api_available": true,
+      "lifecycle": "Active",
+      "lifecycle_checked": "2026-12-24",
+      "lifecycle_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "retirement_source_label": "Not sooner than December 21, 2027",
+      "screenshot_visible": false,
+      "release_date": "2026-12-21",
+      "availability_note": "12-21 发布，默认 medium。默认要求保留数据 30 天。生物、密码学、部分数学和大模型预训练请求可能被拦截。"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "short": "Sonnet 5.6",
+      "vendor": "Anthropic",
+      "current": true,
+      "color": "#b5548a",
+      "context": 1000000,
+      "max_output": 128000,
+      "context_kind": "shared",
+      "input_modalities": "文本、图像",
+      "output_modalities": "文本",
+      "efforts": "low / medium / high / xhigh / max",
+      "default_effort": "medium",
+      "input": 2,
+      "cached": 0.1,
+      "output": 10,
+      "price_checked": "2026-12-24",
+      "source": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "price_source": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "role": "日常编码、写作与批量代理任务",
+      "price_note": "1M 窗口标准价，不能关闭思考。5 分钟缓存写 $2.50，1 小时 $4，Batch 五折。",
+      "api_available": true,
+      "lifecycle": "Active",
+      "lifecycle_checked": "2026-12-24",
+      "lifecycle_source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "retirement_source_label": "Not sooner than December 21, 2027",
+      "screenshot_visible": false,
+      "release_date": "2026-12-21",
+      "availability_note": "12-21 发布，默认由 5.5 的 high 改为 medium。官方称 Claude Code 默认档花费比 5.5 约高 10%。"
+    }
+  ],
+  "claude_advice": [
+    {
+      "model": "Claude Opus 5.6",
+      "start": "medium 起步；范围明确时试 low",
+      "basis": "官方起点；AA 与 Vals 均有 low 实测",
+      "upgrade": "验收不过先升 high。max 只重试 high 已失败的难题，费用约为 high 的 5 倍。带截图的缺陷先与 Opus 5.5 对照。"
+    },
+    {
+      "model": "Claude Sonnet 5.6",
+      "start": "medium 日常；high 较难任务",
+      "basis": "官方起点；Vals 建议 high",
+      "upgrade": "FrontierCode 在 high 最高，xhigh 和 max 回落。high 仍不过时换 Opus 5.6 low，费用相近。"
+    }
+  ],
+  "catalog_patches": {
+    "claude-opus-5-5": {
+      "role": "上一代仍可用；新任务优先对照同价的 Opus 5.6",
+      "availability_note": "官方 API 仍可调用。12-24 起 AA 默认总榜不再列出，逐档成绩取自仍公开的模型页。"
+    },
+    "claude-sonnet-5-5": {
+      "role": "上一代仍可用；新任务优先对照同价的 Sonnet 5.6",
+      "availability_note": "官方 API 仍可调用。12-24 起 AA 默认总榜不再列出，逐档成绩取自仍公开的模型页。税务与带截图的缺陷修复请先与 5.6 对照。"
+    },
+    "muse-ember-1.1": {
+      "availability_note": "12-08 发布。AA 现有 high、xhigh、max 三档成绩，未沿用 Ember 1.0。"
+    }
+  },
+  "sources": [
+    {
+      "id": "DEC24_ANN",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title": "Anthropic · Opus 5.6 与 Sonnet 5.6 发布说明",
+      "note": "规格、厂商自测分档与回退说明。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_OPUS56",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+      "title": "Anthropic · Opus 5.6 规格",
+      "note": "窗口、输出上限、默认档位与价格。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_SONNET56",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "title": "Anthropic · Sonnet 5.6 规格",
+      "note": "窗口、输出上限、默认档位与价格。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_EFFORT",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "title": "Anthropic · effort 指南",
+      "note": "两款都建议从 medium 起步，max 留到最后试。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_AAB",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "title": "AA 智能指数 v5.1.1",
+      "note": "98 个配置，按配置 ID 与模型页匹配。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_METHOD",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "title": "AA 智能指数方法",
+      "note": "v5.1.1 更换两项终端评测的代理框架，权重不变。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_AAART",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "title": "AA · Opus 5.6 发布分析",
+      "note": "九项评测中三项最高，Briefcase 低于前代。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_AA_OPUS56",
+      "url": "https://artificialanalysis.ai/models/claude-opus-5-6",
+      "title": "AA · Claude Opus 5.6",
+      "note": "五档齐全，均含默认回退。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_AA_SONNET56",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "title": "AA · Claude Sonnet 5.6",
+      "note": "五档齐全，均含默认回退。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_VALS56",
+      "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation",
+      "title": "Vals · Opus 5.6 与 Sonnet 5.6 该用哪一档",
+      "note": "low、high、max 三档对照与回退统计。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_VALSIDX",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "title": "Vals Index v2.3",
+      "note": "主榜 41 款，另附逐档费用。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_ARC",
+      "url": "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "title": "ARC Prize · Opus 5.6",
+      "note": "ARC-AGI-1、2、3 五档成绩与费用。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_ARCS",
+      "url": "https://arcprize.org/results/anthropic-claude-sonnet-5-6",
+      "title": "ARC Prize · Sonnet 5.6",
+      "note": "评测所用检查点与正式发布版不同。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_TONE",
+      "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+      "title": "ToneBench · 12-22",
+      "note": "181 个配置，10 个英文教育脚本。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_HF",
+      "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset",
+      "title": "Arena 数据集 · f75317c",
+      "note": "Agent 榜 12-22，WebDev 12-21，Text 12-20。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_TABLE_CSV",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "title": "LiveBench · 12-16 分项",
+      "note": "37 项，新增两款 5.6。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_SCALE3",
+      "url": "https://labs.scale.com/leaderboard/rli",
+      "title": "Scale · Remote Labor Index",
+      "note": "27 条，Opus 5.6 居首。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    },
+    {
+      "id": "DEC24_OR",
+      "url": "https://openrouter.ai/rankings",
+      "title": "OpenRouter · 七日用量",
+      "note": "截至 12-23，按 token 用量排列。",
+      "type": "平台用量",
+      "status": "本次已读",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "changes": [
+    {
+      "id": "claude56",
+      "date": "2026-12-21",
+      "title": "Claude Opus 5.6 与 Sonnet 5.6 发布，价格不变",
+      "body": "Opus 5.6 max 在 AA 得 65.23 分、每任务 $11.54，总榜第一。low 档 58.71 分、每任务 $1.44，已高于 Opus 5.5 max 的 55.13 分。Sonnet 5.6 high 为 54.25 分、每任务 $1.42。两款都默认 medium。",
+      "sources": [
+        {
+          "label": "发布说明",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "AA 分析",
+          "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "AA · Opus 5.6",
+          "url": "https://artificialanalysis.ai/models/claude-opus-5-6"
+        },
+        {
+          "label": "AA · Sonnet 5.6",
+          "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+        }
+      ]
+    },
+    {
+      "id": "vals56-effort",
+      "date": "2026-12-22",
+      "title": "Vals：两款 5.6 用 high，不要默认 max",
+      "body": "max 的费用是 high 的 2.5 到 2.9 倍，Vals Index 得分没有提高。代码迁移限时 5 小时，max 更容易超时。high 已失败的单个难题仍可用 max 重试。",
+      "sources": [
+        {
+          "label": "Vals 分档报告",
+          "url": "https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation"
+        },
+        {
+          "label": "Vals Index",
+          "url": "https://www.vals.ai/benchmarks/vals_index"
+        }
+      ]
+    },
+    {
+      "id": "live-rli-56",
+      "date": "2026-12-24",
+      "title": "Opus 5.6 在 LiveBench 与远程工作榜均列第一",
+      "body": "LiveBench 12-16 题集：Opus 5.6 max 87.4 分，每成功任务 $5.753。Sonnet 5.6 max 82.8 分、$3.169，列第五。Scale 的远程工作榜中，Opus 5.6 完成 52.92% 的项目，Fable 5.2 为 41.25%。",
+      "sources": [
+        {
+          "label": "LiveBench 分项",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "label": "Scale RLI",
+          "url": "https://labs.scale.com/leaderboard/rli"
+        }
+      ]
+    },
+    {
+      "id": "arena-dec22",
+      "date": "2026-12-22",
+      "title": "Sonnet 5.6 max 进入 Agent Arena，列第四",
+      "body": "Sonnet 5.6 max 指数 1346.21，6,850 场，任务费用中位数 $2.51。三张 Arena 榜都还没有 Opus 5.6。GPT-6.3 Astra 继续领先 Text 与 WebDev，仍未进入复核的六张 Scale 专项榜。",
+      "sources": [
+        {
+          "label": "Arena 数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/f75317c18490a8c9b37ec514b6812d2223fb4f00"
+        },
+        {
+          "label": "Scale HLE Diamond",
+          "url": "https://labs.scale.com/leaderboard/hle-diamond"
+        }
+      ],
+      "boards": [
+        "scale",
+        "arena",
+        "arena_webdev"
+      ]
+    },
+    {
+      "id": "flash1214-dec24",
+      "date": "2026-12-24",
+      "title": "DeepSeek Flash 1214 周用量升至 124T tokens",
+      "body": "截至 12-23 的七日用量列 OpenRouter 第一，1017 与未标版本的路由分列。AA 新框架下 high 37.43 分，max 39.57 分。Arena 与 Scale 尚未单列 1214。",
+      "sources": [
+        {
+          "label": "周用量",
+          "url": "https://openrouter.ai/rankings"
+        },
+        {
+          "label": "AA 模型页",
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+        }
+      ],
+      "boards": [
+        "arena",
+        "scale",
+        "aa"
+      ]
+    },
+    {
+      "id": "other-dec21",
+      "date": "2026-12-21",
+      "title": "另外四款新模型：两款入榜，两款不作通用候选",
+      "body": "Kimi K3.2 Flash max 在 AA 得 43.65 分、每任务 $1.64，WebDev 列第五。SubQ Savant 1.5 得 37.52 分、$0.92。两款只有单档成绩，暂不建档。GPT-6.2 Cyber 面向安全工作，GPT-Ada 仅向合作伙伴开放，不列入通用选型。",
+      "sources": [
+        {
+          "label": "AA · Kimi K3.2 Flash",
+          "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+        },
+        {
+          "label": "AA · SubQ Savant 1.5",
+          "url": "https://artificialanalysis.ai/models/subq-savant-1-5"
+        },
+        {
+          "label": "Arena 数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/f75317c18490a8c9b37ec514b6812d2223fb4f00"
+        }
+      ]
+    }
+  ]
+}

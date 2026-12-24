@@ -1,0 +1,5403 @@
+{
+  "reviewed_at": "2026-12-24",
+  "scale_highlight_updates": {
+    "0": {
+      "source_url": "https://labs.scale.com/leaderboard/hss",
+      "checked_at": "2026-12-24",
+      "source_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "top1": "Gemini 4 Neon xhigh (75.86 ±3.40)",
+      "top2": "Gemini 4 Carbon high (71.10 ±3.60)",
+      "top3": "Claude Opus 5.6 max (70.69 ±3.60)",
+      "top4": "Gemini 4 Hydrogen xhigh (63.35 ±3.70)"
+    },
+    "1": {
+      "source_url": "https://labs.scale.com/leaderboard/hle-diamond",
+      "checked_at": "2026-12-24",
+      "source_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "top1": "Claude Fable 5.2 high (72.40 ±2.80)",
+      "top2": "Claude Opus 5.6 high (69.00 ±2.87)",
+      "top3": "GPT 6.2 Astra high (66.90 ±2.90)",
+      "top4": "Gemini 4 Neon high (65.30 ±2.89)"
+    },
+    "4": {
+      "source_url": "https://labs.scale.com/leaderboard/rli",
+      "checked_at": "2026-12-24",
+      "source_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "top1": "Claude Opus 5.6 (52.92%)",
+      "top2": "Claude Fable 5.2 (41.25%)",
+      "top3": "Gemini 4 Neon (23.33%)",
+      "top4": "Claude Opus 5.5 (21.25%)"
+    },
+    "5": {
+      "source_url": "https://labs.scale.com/leaderboard/multichallenge?tab=large",
+      "checked_at": "2026-12-24",
+      "source_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "top1": "Gemini 4 Carbon high (85.90 ±4.40)",
+      "top2": "GPT 6.1 Sol high (81.95 ±4.16)",
+      "top3": "Gemini 4 Hydrogen high (80.60 ±5.00)",
+      "top4": "Claude Fable 5.2 high (80.40 ±5.10)"
+    },
+    "2": {
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+      "checked_at": "2026-12-24",
+      "source_ranks": [
+        1,
+        2,
+        2,
+        3
+      ],
+      "top1": "Claude Opus 5 (Claude Code) xhigh (99.40 ±0.40)",
+      "top2": "Gemini 4 Argon (mini-swe-agent) high (99.22 ±0.45)",
+      "top3": "Claude Fable 5.1 (Claude Code) high (99.10 ±0.50)",
+      "top4": "Kimi K3 (mini-swe-agent) max (97.70 ±0.90)"
+    },
+    "3": {
+      "source_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+      "checked_at": "2026-12-24",
+      "source_ranks": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "top1": "Claude Opus 5 (Claude Code) xhigh (98.00%)",
+      "top2": "Claude Fable 5.1 (Claude Code) high (92.20%)",
+      "top3": "Gemini 4 Argon (mini-swe-agent) high (92.16%)",
+      "top4": "GPT 6 Astra (Codex) high (90.20%)"
+    }
+  },
+  "boards": [
+    {
+      "id": "aa",
+      "name": "Artificial Analysis",
+      "short": "AA 智能指数",
+      "kind": "综合能力",
+      "metric": "AA 智能指数",
+      "unit": "分",
+      "precision": 0,
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "source_updated_at": null,
+      "version": "AA 智能指数 v4.3.2 · 公开榜单显示精度",
+      "cost_label": "加权单任务成本",
+      "cost_basis": "AA 智能指数加权单任务成本（USD），不是 API 每百万 token 单价。",
+      "extra_key": "output_tps",
+      "extra_label": "输出速度",
+      "extra_unit": "tok/s",
+      "selection": "选录四大家族代表配置与近期其他厂商模型，另保留 Opus / Sol / Grok 的对照档位；不是完整全球榜。榜单分数与费用保留页面舍入精度，不覆盖旧曲线的高精度原始值。",
+      "note": "含回退的 Claude 配置按来源完整标记；缺失成本、速度保持为空。输出速度不等于任务端到端完成速度。",
+      "rows": [
+        {
+          "id": "r1",
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "max · 含回退",
+          "score": 58,
+          "cost_usd": 5.98,
+          "output_tps": 96
+        },
+        {
+          "id": "r2",
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "max · 含回退",
+          "score": 56,
+          "cost_usd": 5.46,
+          "output_tps": 134
+        },
+        {
+          "id": "r3",
+          "model": "Muse Wonder Full",
+          "vendor": "Meta",
+          "configuration": "max",
+          "score": 56,
+          "cost_usd": null,
+          "output_tps": null
+        },
+        {
+          "id": "r4",
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high · 含回退",
+          "score": 54,
+          "cost_usd": 1.82,
+          "output_tps": 78
+        },
+        {
+          "id": "r5",
+          "model": "Claude Fable 5.1",
+          "vendor": "Anthropic",
+          "configuration": "max · 含回退",
+          "score": 53,
+          "cost_usd": 7.63,
+          "output_tps": 69
+        },
+        {
+          "id": "r6",
+          "model": "GPT-6 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "score": 53,
+          "cost_usd": 3.26,
+          "output_tps": 57
+        },
+        {
+          "id": "r7",
+          "model": "Gemini 4 Argon",
+          "vendor": "Google",
+          "configuration": "high",
+          "score": 53,
+          "cost_usd": 1.99,
+          "output_tps": 82
+        },
+        {
+          "id": "r8",
+          "model": "Muse Wonder",
+          "vendor": "Meta",
+          "configuration": "max",
+          "score": 52,
+          "cost_usd": 4.54,
+          "output_tps": 149
+        },
+        {
+          "id": "r9",
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "score": 52,
+          "cost_usd": 0.72,
+          "output_tps": 55
+        },
+        {
+          "id": "r10",
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "high",
+          "score": 50,
+          "cost_usd": 0.32,
+          "output_tps": 49
+        },
+        {
+          "id": "r11",
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "configuration": "xhigh",
+          "score": 46,
+          "cost_usd": 3.74,
+          "output_tps": 97
+        },
+        {
+          "id": "r12",
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "configuration": "high",
+          "score": 46,
+          "cost_usd": 2.73,
+          "output_tps": 92
+        },
+        {
+          "id": "r13",
+          "model": "MiMo-V2.6-Pro",
+          "vendor": "Xiaomi",
+          "configuration": "页面未注明档位",
+          "score": 46,
+          "cost_usd": 0.13,
+          "output_tps": 53
+        },
+        {
+          "id": "r14",
+          "model": "DeepSeek V4.1 Flash 1017",
+          "vendor": "DeepSeek",
+          "configuration": "max",
+          "score": 45,
+          "cost_usd": 0.26,
+          "output_tps": 204
+        },
+        {
+          "id": "r15",
+          "model": "Qwen3.8 Max (0902)",
+          "vendor": "Alibaba",
+          "configuration": "页面未注明档位",
+          "score": 45,
+          "cost_usd": 5.41,
+          "output_tps": 42
+        },
+        {
+          "id": "r16",
+          "model": "GLM-5.3",
+          "vendor": "Z.AI",
+          "configuration": "max",
+          "score": 45,
+          "cost_usd": 2.01,
+          "output_tps": 78
+        },
+        {
+          "id": "r17",
+          "model": "Ling 3.1 Flash 1019",
+          "vendor": "InclusionAI",
+          "configuration": "页面未注明档位",
+          "score": 44,
+          "cost_usd": 1.49,
+          "output_tps": null
+        },
+        {
+          "id": "r18",
+          "model": "Step 5 Preview",
+          "vendor": "StepFun",
+          "configuration": "页面未注明档位",
+          "score": 44,
+          "cost_usd": 1.03,
+          "output_tps": 217
+        },
+        {
+          "id": "r19",
+          "model": "Kimi K3",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "score": 44,
+          "cost_usd": 2,
+          "output_tps": 37
+        },
+        {
+          "id": "r20",
+          "model": "Claude Haiku 5.5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "score": 43,
+          "cost_usd": 0.21,
+          "output_tps": 235
+        },
+        {
+          "id": "r21",
+          "model": "MiniMax-M3.1-Flash",
+          "vendor": "MiniMax",
+          "configuration": "页面未注明档位",
+          "score": 43,
+          "cost_usd": 0.22,
+          "output_tps": 96
+        },
+        {
+          "id": "r22",
+          "model": "Gemini 3.8 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "score": 41,
+          "cost_usd": 1.24,
+          "output_tps": 141
+        },
+        {
+          "id": "r23",
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "score": 38,
+          "cost_usd": 0.07,
+          "output_tps": 136
+        }
+      ],
+      "checked_at": "2026-10-23"
+    },
+    {
+      "id": "arena",
+      "name": "Arena",
+      "short": "Arena 偏好",
+      "kind": "人类偏好",
+      "metric": "Text Arena Elo",
+      "unit": "Elo",
+      "precision": 0,
+      "source_url": "https://arena.ai/leaderboard/chat/text",
+      "source_updated_at": "2026-12-20",
+      "version": "Text Arena · Overall · Style Control",
+      "cost_label": null,
+      "cost_basis": "本次 Text 页未展示 Cost/Task，保持缺失；不挪用 Agent Arena 的费用。",
+      "extra_key": "votes",
+      "extra_label": "投票数",
+      "extra_unit": "票",
+      "selection": "数据集 f75317c · text_style_control，全表 432 项，选录前 40 名及关注型号。",
+      "note": "风格控制榜衡量回答偏好。区间重叠时，名次高低不足以说明显著差异。",
+      "rows": [
+        {
+          "model": "GPT-6.3 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 1,
+          "cost_usd": null,
+          "score": 1551.54,
+          "score_raw": 1551.5404968490843,
+          "interval": 10.19,
+          "votes": 5008,
+          "id": "r1"
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 2,
+          "cost_usd": null,
+          "score": 1528.31,
+          "score_raw": 1528.3065701988717,
+          "interval": 6.47,
+          "votes": 12857,
+          "id": "r2"
+        },
+        {
+          "model": "Gemini 4 Argon",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 3,
+          "cost_usd": null,
+          "score": 1523.02,
+          "score_raw": 1523.0230609829914,
+          "interval": 4.55,
+          "votes": 44426,
+          "id": "r3"
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 4,
+          "cost_usd": null,
+          "score": 1514.03,
+          "score_raw": 1514.028857164889,
+          "interval": 6.29,
+          "votes": 14782,
+          "id": "r4"
+        },
+        {
+          "model": "Muse Wonder",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 5,
+          "cost_usd": null,
+          "score": 1513.82,
+          "score_raw": 1513.8151172197722,
+          "interval": 5.18,
+          "votes": 25614,
+          "id": "r5"
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 6,
+          "cost_usd": null,
+          "score": 1505.92,
+          "score_raw": 1505.922259243448,
+          "interval": 7.02,
+          "votes": 10635,
+          "id": "r6"
+        },
+        {
+          "model": "Claude Fable 5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 7,
+          "cost_usd": null,
+          "score": 1504.1,
+          "score_raw": 1504.1048194316468,
+          "interval": 4.18,
+          "votes": 44974,
+          "id": "r7"
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 8,
+          "cost_usd": null,
+          "score": 1503.38,
+          "score_raw": 1503.3763181987533,
+          "interval": 5.23,
+          "votes": 24612,
+          "id": "r8"
+        },
+        {
+          "model": "Claude Opus 4.6",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 9,
+          "cost_usd": null,
+          "score": 1502.74,
+          "score_raw": 1502.739781809585,
+          "interval": 3.26,
+          "votes": 83673,
+          "id": "r9"
+        },
+        {
+          "model": "Claude Fable 5.1",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 10,
+          "cost_usd": null,
+          "score": 1501.34,
+          "score_raw": 1501.3361769876187,
+          "interval": 4.99,
+          "votes": 27422,
+          "id": "r10"
+        },
+        {
+          "model": "Claude Opus 4.7",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 11,
+          "cost_usd": null,
+          "score": 1501.32,
+          "score_raw": 1501.3215818728004,
+          "interval": 3.77,
+          "votes": 63708,
+          "id": "r11"
+        },
+        {
+          "model": "Muse Spark 1.3",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 12,
+          "cost_usd": null,
+          "score": 1497.76,
+          "score_raw": 1497.7611019753808,
+          "interval": 4.5,
+          "votes": 39576,
+          "id": "r12"
+        },
+        {
+          "model": "Gemini 3.8 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 13,
+          "cost_usd": null,
+          "score": 1497.02,
+          "score_raw": 1497.0178078044241,
+          "interval": 3.6,
+          "votes": 116289,
+          "id": "r13"
+        },
+        {
+          "model": "Gemini Helium",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 14,
+          "cost_usd": null,
+          "score": 1496.61,
+          "score_raw": 1496.6076828103523,
+          "interval": 9.53,
+          "votes": 5576,
+          "id": "r14"
+        },
+        {
+          "model": "Claude Opus 4.6",
+          "vendor": "Anthropic",
+          "configuration": "未注明档位",
+          "source_rank": 15,
+          "cost_usd": null,
+          "score": 1496.28,
+          "score_raw": 1496.284806444939,
+          "interval": 3.19,
+          "votes": 88456,
+          "id": "r15"
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 16,
+          "cost_usd": null,
+          "score": 1495.11,
+          "score_raw": 1495.10848272559,
+          "interval": 6.3,
+          "votes": 13898,
+          "id": "r16"
+        },
+        {
+          "model": "Claude Opus 4.7",
+          "vendor": "Anthropic",
+          "configuration": "未注明档位",
+          "source_rank": 17,
+          "cost_usd": null,
+          "score": 1494.11,
+          "score_raw": 1494.106133866032,
+          "interval": 3.78,
+          "votes": 64721,
+          "id": "r17"
+        },
+        {
+          "model": "Muse Spark 1.2",
+          "vendor": "Meta",
+          "configuration": "xhigh",
+          "source_rank": 18,
+          "cost_usd": null,
+          "score": 1493.43,
+          "score_raw": 1493.4265558635611,
+          "interval": 5.06,
+          "votes": 24922,
+          "id": "r18"
+        },
+        {
+          "model": "Muse Spark 1.1",
+          "vendor": "Meta",
+          "configuration": "未注明档位",
+          "source_rank": 19,
+          "cost_usd": null,
+          "score": 1491.48,
+          "score_raw": 1491.4827484172633,
+          "interval": 4.17,
+          "votes": 45039,
+          "id": "r19"
+        },
+        {
+          "model": "Gemini 3.7 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 20,
+          "cost_usd": null,
+          "score": 1490.27,
+          "score_raw": 1490.2658953699834,
+          "interval": 4.7,
+          "votes": 32798,
+          "id": "r20"
+        },
+        {
+          "model": "Claude Opus 5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 21,
+          "cost_usd": null,
+          "score": 1489.69,
+          "score_raw": 1489.687107076954,
+          "interval": 3.63,
+          "votes": 72762,
+          "id": "r21"
+        },
+        {
+          "model": "Muse Spark",
+          "vendor": "Meta",
+          "configuration": "未注明档位",
+          "source_rank": 22,
+          "cost_usd": null,
+          "score": 1489.68,
+          "score_raw": 1489.6797170863515,
+          "interval": 5.77,
+          "votes": 13914,
+          "id": "r22"
+        },
+        {
+          "model": "Claude Opus 5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 23,
+          "cost_usd": null,
+          "score": 1488.65,
+          "score_raw": 1488.6483105973416,
+          "interval": 4.73,
+          "votes": 35301,
+          "id": "r23"
+        },
+        {
+          "model": "Kimi K3",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 24,
+          "cost_usd": null,
+          "score": 1487.46,
+          "score_raw": 1487.4565627082684,
+          "interval": 3.97,
+          "votes": 52544,
+          "id": "r24"
+        },
+        {
+          "model": "Gemini 3.1 Pro Preview",
+          "vendor": "Google",
+          "configuration": "未注明档位",
+          "source_rank": 25,
+          "cost_usd": null,
+          "score": 1487.05,
+          "score_raw": 1487.0493663082098,
+          "interval": 2.92,
+          "votes": 131109,
+          "id": "r25"
+        },
+        {
+          "model": "Gemini 3 Pro",
+          "vendor": "Google",
+          "configuration": "未注明档位",
+          "source_rank": 26,
+          "cost_usd": null,
+          "score": 1485.69,
+          "score_raw": 1485.691248343543,
+          "interval": 3.8,
+          "votes": 41706,
+          "id": "r26"
+        },
+        {
+          "model": "GPT-5.6 Sol",
+          "vendor": "OpenAI",
+          "configuration": "xhigh",
+          "source_rank": 27,
+          "cost_usd": null,
+          "score": 1485.29,
+          "score_raw": 1485.2860521956068,
+          "interval": 4.26,
+          "votes": 43463,
+          "id": "r27"
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 28,
+          "cost_usd": null,
+          "score": 1484.82,
+          "score_raw": 1484.8153243909078,
+          "interval": 6.39,
+          "votes": 14511,
+          "id": "r28"
+        },
+        {
+          "model": "Qwen3.8-Max",
+          "vendor": "Alibaba",
+          "configuration": "未注明档位",
+          "source_rank": 29,
+          "cost_usd": null,
+          "score": 1484.06,
+          "score_raw": 1484.058747351552,
+          "interval": 4.17,
+          "votes": 49666,
+          "id": "r29"
+        },
+        {
+          "model": "GLM-5.3",
+          "vendor": "Z.AI",
+          "configuration": "max",
+          "source_rank": 30,
+          "cost_usd": null,
+          "score": 1482.7,
+          "score_raw": 1482.6991615199731,
+          "interval": 4.29,
+          "votes": 43393,
+          "id": "r30"
+        },
+        {
+          "model": "Gemini 3.6 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 31,
+          "cost_usd": null,
+          "score": 1482.46,
+          "score_raw": 1482.4612218697566,
+          "interval": 4.47,
+          "votes": 34996,
+          "id": "r31"
+        },
+        {
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 32,
+          "cost_usd": null,
+          "score": 1482.07,
+          "score_raw": 1482.0662159994245,
+          "interval": 5.43,
+          "votes": 21719,
+          "id": "r32"
+        },
+        {
+          "model": "Claude Opus 4.8",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 33,
+          "cost_usd": null,
+          "score": 1482.05,
+          "score_raw": 1482.054245547777,
+          "interval": 3.88,
+          "votes": 62571,
+          "id": "r33"
+        },
+        {
+          "model": "GPT-5.5",
+          "vendor": "OpenAI",
+          "configuration": "high",
+          "source_rank": 34,
+          "cost_usd": null,
+          "score": 1481.45,
+          "score_raw": 1481.4494682037334,
+          "interval": 3.73,
+          "votes": 67675,
+          "id": "r34"
+        },
+        {
+          "model": "MiMo-V2.6-Pro",
+          "vendor": "Xiaomi",
+          "configuration": "未注明档位",
+          "source_rank": 35,
+          "cost_usd": null,
+          "score": 1480.52,
+          "score_raw": 1480.5177416316778,
+          "interval": 9.51,
+          "votes": 4024,
+          "id": "r35"
+        },
+        {
+          "model": "Gemini 3.5 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 36,
+          "cost_usd": null,
+          "score": 1478.41,
+          "score_raw": 1478.4132830369063,
+          "interval": 3.92,
+          "votes": 47068,
+          "id": "r36"
+        },
+        {
+          "model": "GPT-6 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 37,
+          "cost_usd": null,
+          "score": 1477.71,
+          "score_raw": 1477.7117035159163,
+          "interval": 4.94,
+          "votes": 26797,
+          "id": "r37"
+        },
+        {
+          "model": "GPT-5.5",
+          "vendor": "OpenAI",
+          "configuration": "未注明档位",
+          "source_rank": 38,
+          "cost_usd": null,
+          "score": 1476.13,
+          "score_raw": 1476.1305875927223,
+          "interval": 3.71,
+          "votes": 69270,
+          "id": "r38"
+        },
+        {
+          "model": "Gemini 3.5 Flash",
+          "vendor": "Google",
+          "configuration": "medium",
+          "source_rank": 39,
+          "cost_usd": null,
+          "score": 1476.05,
+          "score_raw": 1476.0484576610193,
+          "interval": 4.18,
+          "votes": 45854,
+          "id": "r39"
+        },
+        {
+          "model": "Muse Ember 1.0",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 40,
+          "cost_usd": null,
+          "score": 1475.83,
+          "score_raw": 1475.8255163752278,
+          "interval": 6.41,
+          "votes": 14256,
+          "id": "r40"
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 41,
+          "cost_usd": null,
+          "score": 1475.49,
+          "score_raw": 1475.4877107340417,
+          "interval": 6.53,
+          "votes": 16275,
+          "id": "r41"
+        },
+        {
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "xhigh",
+          "source_rank": 50,
+          "cost_usd": null,
+          "score": 1473.49,
+          "score_raw": 1473.4859779302797,
+          "interval": 5.23,
+          "votes": 23275,
+          "id": "r42"
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 60,
+          "cost_usd": null,
+          "score": 1466.02,
+          "score_raw": 1466.0244498939087,
+          "interval": 5.66,
+          "votes": 24000,
+          "id": "r43"
+        },
+        {
+          "model": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 72,
+          "cost_usd": null,
+          "score": 1459.0,
+          "score_raw": 1458.9997571140761,
+          "interval": 5.76,
+          "votes": 22005,
+          "id": "r44"
+        },
+        {
+          "model": "MiniMax-M4",
+          "vendor": "MiniMax",
+          "configuration": "未注明档位",
+          "source_rank": 73,
+          "cost_usd": null,
+          "score": 1458.56,
+          "score_raw": 1458.5577965088873,
+          "interval": 10.22,
+          "votes": 4149,
+          "id": "r45"
+        },
+        {
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 107,
+          "cost_usd": null,
+          "score": 1441.11,
+          "score_raw": 1441.106357988213,
+          "interval": 3.49,
+          "votes": 159007,
+          "id": "r46"
+        },
+        {
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "configuration": "xhigh",
+          "source_rank": 108,
+          "cost_usd": null,
+          "score": 1440.97,
+          "score_raw": 1440.9677919264886,
+          "interval": 4.71,
+          "votes": 34820,
+          "id": "r47"
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 141,
+          "cost_usd": null,
+          "score": 1423.01,
+          "score_raw": 1423.0073758541962,
+          "interval": 5.17,
+          "votes": 27342,
+          "id": "r48"
+        },
+        {
+          "model": "Inkling 2 Small",
+          "vendor": "thinky",
+          "configuration": "未注明档位",
+          "source_rank": 163,
+          "cost_usd": null,
+          "score": 1411.37,
+          "score_raw": 1411.3704713499628,
+          "interval": 11.87,
+          "votes": 2642,
+          "id": "r49"
+        },
+        {
+          "model": "Inkling 2 Mini",
+          "vendor": "thinky",
+          "configuration": "未注明档位",
+          "source_rank": 215,
+          "cost_usd": null,
+          "score": 1369.14,
+          "score_raw": 1369.1385032790467,
+          "interval": 7.34,
+          "votes": 10960,
+          "id": "r50"
+        }
+      ],
+      "checked_at": "2026-12-24",
+      "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/f75317c18490a8c9b37ec514b6812d2223fb4f00/text_style_control/latest-00000-of-00001.parquet"
+    },
+    {
+      "id": "arena_webdev",
+      "name": "Arena",
+      "short": "Arena WebDev",
+      "kind": "网页开发偏好",
+      "metric": "Code Arena (WebDev) 分数",
+      "unit": "分",
+      "precision": 0,
+      "source_url": "https://arena.ai/leaderboard/code/webdev",
+      "source_updated_at": "2026-12-21",
+      "version": "WebDev · Overall",
+      "cost_label": null,
+      "cost_basis": "来源不报告费用。",
+      "extra_key": "votes",
+      "extra_label": "对战数",
+      "extra_unit": "场",
+      "selection": "数据集 f75317c · webdev，全表 175 项，选录前 40 名及关注型号。",
+      "note": "用户对两个模型生成的网页做盲选，衡量前端与交互生成的偏好，不等于后端工程或代码审查能力。同一模型不同档位分列；区间重叠不说明显著领先。",
+      "checked_at": "2026-12-24",
+      "rows": [
+        {
+          "model": "GPT-6.3 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 1,
+          "cost_usd": null,
+          "score": 1939.45,
+          "score_raw": 1939.4544139714376,
+          "interval": 18.19,
+          "votes": 2222,
+          "subsets": {
+            "webdev-html": {
+              "score": 2013.22,
+              "rank": 1,
+              "votes": 353
+            },
+            "webdev-react": {
+              "score": 1975.49,
+              "rank": 1,
+              "votes": 1488
+            }
+          },
+          "id": "r1"
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 2,
+          "cost_usd": null,
+          "score": 1819.84,
+          "score_raw": 1819.8377505675621,
+          "interval": 9.47,
+          "votes": 6691,
+          "id": "r2"
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "configuration": "xhigh",
+          "source_rank": 3,
+          "cost_usd": null,
+          "score": 1817.22,
+          "score_raw": 1817.2188773787552,
+          "interval": 11.97,
+          "votes": 3651,
+          "id": "r3"
+        },
+        {
+          "model": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 4,
+          "cost_usd": null,
+          "score": 1780.2,
+          "score_raw": 1780.198355122422,
+          "interval": 10.49,
+          "votes": 4526,
+          "id": "r4"
+        },
+        {
+          "model": "Kimi K3.2 Flash",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 5,
+          "cost_usd": null,
+          "score": 1775.81,
+          "score_raw": 1775.8104231797734,
+          "interval": 19.15,
+          "votes": 1323,
+          "id": "r5"
+        },
+        {
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "xhigh",
+          "source_rank": 6,
+          "cost_usd": null,
+          "score": 1771.3,
+          "score_raw": 1771.2960801777858,
+          "interval": 8.17,
+          "votes": 8836,
+          "id": "r6"
+        },
+        {
+          "model": "GPT-6 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 7,
+          "cost_usd": null,
+          "score": 1766.4,
+          "score_raw": 1766.3970925360622,
+          "interval": 7.43,
+          "votes": 11390,
+          "id": "r7"
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 8,
+          "cost_usd": null,
+          "score": 1761.25,
+          "score_raw": 1761.2524209820704,
+          "interval": 9.54,
+          "votes": 5098,
+          "id": "r8"
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 9,
+          "cost_usd": null,
+          "score": 1759.2,
+          "score_raw": 1759.1992394572972,
+          "interval": 9.66,
+          "votes": 5470,
+          "id": "r9"
+        },
+        {
+          "model": "Gemini Helium",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 10,
+          "cost_usd": null,
+          "score": 1756.19,
+          "score_raw": 1756.1900550299056,
+          "interval": 13.82,
+          "votes": 3109,
+          "id": "r10"
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 11,
+          "cost_usd": null,
+          "score": 1755.74,
+          "score_raw": 1755.7421031171048,
+          "interval": 10.38,
+          "votes": 4552,
+          "id": "r11"
+        },
+        {
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 12,
+          "cost_usd": null,
+          "score": 1750.05,
+          "score_raw": 1750.0475400079235,
+          "interval": 8.16,
+          "votes": 8443,
+          "id": "r12"
+        },
+        {
+          "model": "MAI-Code-2.1",
+          "vendor": "microsoft-ai",
+          "configuration": "未注明档位",
+          "source_rank": 13,
+          "cost_usd": null,
+          "score": 1745.35,
+          "score_raw": 1745.3470616000018,
+          "interval": 20.44,
+          "votes": 1017,
+          "id": "r13"
+        },
+        {
+          "model": "Claude Fable 5.1",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 14,
+          "cost_usd": null,
+          "score": 1743.65,
+          "score_raw": 1743.6526753744224,
+          "interval": 7.04,
+          "votes": 12381,
+          "id": "r14"
+        },
+        {
+          "model": "Qwen4-Max",
+          "vendor": "Alibaba",
+          "configuration": "xhigh",
+          "source_rank": 15,
+          "cost_usd": null,
+          "score": 1736.59,
+          "score_raw": 1736.5895623058218,
+          "interval": 11.68,
+          "votes": 3177,
+          "id": "r15"
+        },
+        {
+          "model": "MiniMax-M4",
+          "vendor": "MiniMax",
+          "configuration": "未注明档位",
+          "source_rank": 16,
+          "cost_usd": null,
+          "score": 1732.24,
+          "score_raw": 1732.2402930843655,
+          "interval": 11.98,
+          "votes": 3000,
+          "id": "r16"
+        },
+        {
+          "model": "Muse Wonder Full",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 17,
+          "cost_usd": null,
+          "score": 1722.45,
+          "score_raw": 1722.4482449784568,
+          "interval": 14.49,
+          "votes": 2024,
+          "id": "r17"
+        },
+        {
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 18,
+          "cost_usd": null,
+          "score": 1710.24,
+          "score_raw": 1710.2415391578147,
+          "interval": 7.23,
+          "votes": 10943,
+          "id": "r18"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-20261214",
+          "vendor": "DeepSeek",
+          "configuration": "max",
+          "source_rank": 19,
+          "cost_usd": null,
+          "score": 1705.31,
+          "score_raw": 1705.3130267117804,
+          "interval": 11.23,
+          "votes": 4743,
+          "id": "r19"
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 20,
+          "cost_usd": null,
+          "score": 1697.76,
+          "score_raw": 1697.7572430978921,
+          "interval": 9.76,
+          "votes": 4667,
+          "id": "r20"
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 21,
+          "cost_usd": null,
+          "score": 1694.4,
+          "score_raw": 1694.4022359753453,
+          "interval": 8.21,
+          "votes": 7557,
+          "id": "r21"
+        },
+        {
+          "model": "GLM-5.4",
+          "vendor": "Z.AI",
+          "configuration": "max",
+          "source_rank": 22,
+          "cost_usd": null,
+          "score": 1692.26,
+          "score_raw": 1692.2594000365584,
+          "interval": 10.39,
+          "votes": 3804,
+          "id": "r22"
+        },
+        {
+          "model": "Claude Opus 5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 23,
+          "cost_usd": null,
+          "score": 1692.06,
+          "score_raw": 1692.059746790495,
+          "interval": 6.09,
+          "votes": 19340,
+          "id": "r23"
+        },
+        {
+          "model": "Gemini 4 Argon",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 24,
+          "cost_usd": null,
+          "score": 1684.23,
+          "score_raw": 1684.2325969726348,
+          "interval": 7.96,
+          "votes": 7984,
+          "id": "r24"
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 25,
+          "cost_usd": null,
+          "score": 1681.11,
+          "score_raw": 1681.112656049685,
+          "interval": 7.94,
+          "votes": 8094,
+          "id": "r25"
+        },
+        {
+          "model": "GPT-6 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 26,
+          "cost_usd": null,
+          "score": 1673.09,
+          "score_raw": 1673.0915537990504,
+          "interval": 7.16,
+          "votes": 10424,
+          "id": "r26"
+        },
+        {
+          "model": "Seed-2.2-turbo",
+          "vendor": "bytedance",
+          "configuration": "未注明档位",
+          "source_rank": 27,
+          "cost_usd": null,
+          "score": 1672.47,
+          "score_raw": 1672.4717280021373,
+          "interval": 14.48,
+          "votes": 1848,
+          "id": "r27"
+        },
+        {
+          "model": "Qwen3.8-Max",
+          "vendor": "Alibaba",
+          "configuration": "未注明档位",
+          "source_rank": 28,
+          "cost_usd": null,
+          "score": 1670.78,
+          "score_raw": 1670.7757907190721,
+          "interval": 12.16,
+          "votes": 3333,
+          "id": "r28"
+        },
+        {
+          "model": "Qwen3.8-Max (0902)",
+          "vendor": "Alibaba",
+          "configuration": "未注明档位",
+          "source_rank": 29,
+          "cost_usd": null,
+          "score": 1667.8,
+          "score_raw": 1667.7991242491557,
+          "interval": 5.08,
+          "votes": 34938,
+          "id": "r29"
+        },
+        {
+          "model": "Kimi K3",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 30,
+          "cost_usd": null,
+          "score": 1659.37,
+          "score_raw": 1659.3684124053193,
+          "interval": 5.38,
+          "votes": 25248,
+          "id": "r30"
+        },
+        {
+          "model": "Claude Opus 5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 31,
+          "cost_usd": null,
+          "score": 1656.82,
+          "score_raw": 1656.8167742633086,
+          "interval": 5.24,
+          "votes": 26561,
+          "id": "r31"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-20261017",
+          "vendor": "DeepSeek",
+          "configuration": "max",
+          "source_rank": 32,
+          "cost_usd": null,
+          "score": 1656.75,
+          "score_raw": 1656.7493113896658,
+          "interval": 5.54,
+          "votes": 25690,
+          "id": "r32"
+        },
+        {
+          "model": "Mistral 5 Flash",
+          "vendor": "Mistral AI",
+          "configuration": "max",
+          "source_rank": 33,
+          "cost_usd": null,
+          "score": 1656.44,
+          "score_raw": 1656.4399073858835,
+          "interval": 14.42,
+          "votes": 2188,
+          "id": "r33"
+        },
+        {
+          "model": "Hy4",
+          "vendor": "Tencent",
+          "configuration": "未注明档位",
+          "source_rank": 34,
+          "cost_usd": null,
+          "score": 1652.02,
+          "score_raw": 1652.0241170914687,
+          "interval": 8.63,
+          "votes": 6176,
+          "id": "r34"
+        },
+        {
+          "model": "Muse Ember 1.1",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 35,
+          "cost_usd": null,
+          "score": 1651.9,
+          "score_raw": 1651.9022486112017,
+          "interval": 11.16,
+          "votes": 3320,
+          "id": "r35"
+        },
+        {
+          "model": "Muse Spark 1.3",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 36,
+          "cost_usd": null,
+          "score": 1651.01,
+          "score_raw": 1651.0095667260011,
+          "interval": 6.21,
+          "votes": 15783,
+          "id": "r36"
+        },
+        {
+          "model": "Muse Wonder",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 37,
+          "cost_usd": null,
+          "score": 1643.07,
+          "score_raw": 1643.0708672225146,
+          "interval": 7.55,
+          "votes": 8936,
+          "id": "r37"
+        },
+        {
+          "model": "Inkling 2 Small",
+          "vendor": "thinky",
+          "configuration": "未注明档位",
+          "source_rank": 38,
+          "cost_usd": null,
+          "score": 1639.27,
+          "score_raw": 1639.2731649103457,
+          "interval": 17.61,
+          "votes": 1223,
+          "id": "r38"
+        },
+        {
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "configuration": "xhigh",
+          "source_rank": 39,
+          "cost_usd": null,
+          "score": 1639.27,
+          "score_raw": 1639.265516598718,
+          "interval": 6.93,
+          "votes": 11356,
+          "id": "r39"
+        },
+        {
+          "model": "MiMo-V2.6-Flash",
+          "vendor": "Xiaomi",
+          "configuration": "未注明档位",
+          "source_rank": 40,
+          "cost_usd": null,
+          "score": 1635.5,
+          "score_raw": 1635.5036070812862,
+          "interval": 6.87,
+          "votes": 11865,
+          "id": "r40"
+        },
+        {
+          "model": "MiMo-V2.6-Pro",
+          "vendor": "Xiaomi",
+          "configuration": "未注明档位",
+          "source_rank": 44,
+          "cost_usd": null,
+          "score": 1624.17,
+          "score_raw": 1624.1734784554687,
+          "interval": 6.63,
+          "votes": 13255,
+          "id": "r41"
+        },
+        {
+          "model": "GLM-5.3",
+          "vendor": "Z.AI",
+          "configuration": "max",
+          "source_rank": 45,
+          "cost_usd": null,
+          "score": 1620.7,
+          "score_raw": 1620.701772325781,
+          "interval": 6.16,
+          "votes": 16093,
+          "id": "r42"
+        },
+        {
+          "model": "Muse Spark 1.3",
+          "vendor": "Meta",
+          "configuration": "xhigh",
+          "source_rank": 47,
+          "cost_usd": null,
+          "score": 1617.18,
+          "score_raw": 1617.1794873337553,
+          "interval": 6.23,
+          "votes": 15168,
+          "id": "r43"
+        },
+        {
+          "model": "Ergo",
+          "vendor": "Amazon",
+          "configuration": "未注明档位",
+          "source_rank": 50,
+          "cost_usd": null,
+          "score": 1614.19,
+          "score_raw": 1614.193329752426,
+          "interval": 12.66,
+          "votes": 2456,
+          "id": "r44"
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 55,
+          "cost_usd": null,
+          "score": 1595.13,
+          "score_raw": 1595.1272721898945,
+          "interval": 6.54,
+          "votes": 13489,
+          "id": "r45"
+        },
+        {
+          "model": "Gemini 3.8 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 58,
+          "cost_usd": null,
+          "score": 1584.59,
+          "score_raw": 1584.5880678324752,
+          "interval": 6.0,
+          "votes": 17444,
+          "id": "r46"
+        },
+        {
+          "model": "Muse Ember 1.0",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 59,
+          "cost_usd": null,
+          "score": 1582.62,
+          "score_raw": 1582.6174498545602,
+          "interval": 5.86,
+          "votes": 19407,
+          "id": "r47"
+        },
+        {
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 64,
+          "cost_usd": null,
+          "score": 1580.69,
+          "score_raw": 1580.6938986445916,
+          "interval": 5.36,
+          "votes": 37284,
+          "id": "r48"
+        },
+        {
+          "model": "Hy4 Flash",
+          "vendor": "Tencent",
+          "configuration": "未注明档位",
+          "source_rank": 65,
+          "cost_usd": null,
+          "score": 1576.24,
+          "score_raw": 1576.2438240422844,
+          "interval": 10.64,
+          "votes": 3898,
+          "id": "r49"
+        },
+        {
+          "model": "Inkling 2 Mini",
+          "vendor": "thinky",
+          "configuration": "未注明档位",
+          "source_rank": 68,
+          "cost_usd": null,
+          "score": 1559.45,
+          "score_raw": 1559.4506005972917,
+          "interval": 11.13,
+          "votes": 3535,
+          "id": "r50"
+        }
+      ],
+      "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/f75317c18490a8c9b37ec514b6812d2223fb4f00/webdev/latest-00000-of-00001.parquet"
+    },
+    {
+      "id": "arena_agent",
+      "name": "Arena",
+      "short": "Agent Arena",
+      "kind": "真实代理会话",
+      "metric": "Agent Arena Index",
+      "unit": "分",
+      "precision": 0,
+      "fixed_precision": false,
+      "source_url": "https://arena.ai/leaderboard/agent",
+      "source_updated_at": "2026-12-22",
+      "version": "Agent Arena · Overall · Capability",
+      "cost_label": "任务费用中位数",
+      "cost_basis": "同日 agent 数据表的 Cost/Task P50。未公布的费用留空。",
+      "extra_key": "sessions",
+      "extra_label": "会话",
+      "extra_unit": "场",
+      "selection": "数据集 f75317c · agent_capability，全表 80 项，选录前 40 名及关注型号。",
+      "note": "按 agent_capability 指数排序。IPS 与费用中位数取自同日 agent 表，会话数各自列示。",
+      "checked_at": "2026-12-24",
+      "rows": [
+        {
+          "model": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 1,
+          "cost_usd": 11.0219,
+          "score": 1448.5,
+          "score_raw": 1448.5048975162222,
+          "interval": 24.05,
+          "sessions": 15315,
+          "ips": 0.35028,
+          "ips_rank": 1,
+          "ips_sessions": 15570,
+          "praise": 0.71283,
+          "id": "r1"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 2,
+          "cost_usd": 3.9704,
+          "score": 1394.44,
+          "score_raw": 1394.4408720102122,
+          "interval": 25.69,
+          "sessions": 9121,
+          "ips": 0.29622,
+          "ips_rank": 2,
+          "ips_sessions": 9269,
+          "praise": 0.57273,
+          "subsets": {
+            "chat": {
+              "score": 1325.5,
+              "rank": 4,
+              "sessions": 3091
+            },
+            "code": {
+              "score": 1427.16,
+              "rank": 2,
+              "sessions": 2983
+            },
+            "work": {
+              "score": 1392.5,
+              "rank": 2,
+              "sessions": 5077
+            }
+          },
+          "signals": {
+            "agent_praise_complaint": {
+              "rank": 2,
+              "score": 0.57273
+            },
+            "agent_steerability": {
+              "rank": 4,
+              "score": 0.16323
+            },
+            "agent_task_outcome": {
+              "rank": 2,
+              "index_score": 1501.35866
+            },
+            "agent_task_outcome_explicit": {
+              "rank": 1,
+              "score": 0.23905
+            },
+            "agent_tool_efficiency": {
+              "rank": 10,
+              "index_score": 1217.21537
+            }
+          },
+          "id": "r2"
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 3,
+          "cost_usd": 7.6028,
+          "score": 1387.72,
+          "score_raw": 1387.722317103234,
+          "interval": 28.02,
+          "sessions": 10105,
+          "ips": 0.2895,
+          "ips_rank": 3,
+          "ips_sessions": 11181,
+          "praise": 0.53254,
+          "id": "r3"
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 4,
+          "cost_usd": 2.5085,
+          "score": 1346.21,
+          "score_raw": 1346.2066170226665,
+          "interval": 35.05,
+          "sessions": 6850,
+          "ips": 0.24798,
+          "ips_rank": 4,
+          "ips_sessions": 6902,
+          "praise": 0.40567,
+          "subsets": {
+            "chat": {
+              "score": 1319.36,
+              "rank": 6,
+              "sessions": 1890
+            },
+            "code": {
+              "score": 1390.77,
+              "rank": 4,
+              "sessions": 2032
+            },
+            "work": {
+              "score": 1334.35,
+              "rank": 4,
+              "sessions": 3928
+            }
+          },
+          "signals": {
+            "agent_praise_complaint": {
+              "rank": 7,
+              "score": 0.40567
+            },
+            "agent_steerability": {
+              "rank": 3,
+              "score": 0.16809
+            },
+            "agent_task_outcome": {
+              "rank": 6,
+              "index_score": 1402.16408
+            },
+            "agent_task_outcome_explicit": {
+              "rank": 3,
+              "score": 0.20772
+            },
+            "agent_tool_efficiency": {
+              "rank": 4,
+              "index_score": 1266.63435
+            }
+          },
+          "id": "r4"
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 5,
+          "cost_usd": 2.5543,
+          "score": 1336.77,
+          "score_raw": 1336.7740059295165,
+          "interval": 16.52,
+          "sessions": 15661,
+          "ips": 0.23855,
+          "ips_rank": 5,
+          "ips_sessions": 15784,
+          "praise": 0.47137,
+          "id": "r5"
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 6,
+          "cost_usd": 2.1555,
+          "score": 1314.44,
+          "score_raw": 1314.435335665115,
+          "interval": 8.01,
+          "sessions": 61680,
+          "ips": 0.21621,
+          "ips_rank": 6,
+          "ips_sessions": 65269,
+          "praise": 0.42696,
+          "id": "r6"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "vendor": "OpenAI",
+          "configuration": "medium",
+          "source_rank": 7,
+          "cost_usd": 0.784,
+          "score": 1311.66,
+          "score_raw": 1311.6566603162555,
+          "interval": 24.58,
+          "sessions": 5835,
+          "ips": 0.21343,
+          "ips_rank": 7,
+          "ips_sessions": 5912,
+          "praise": 0.40597,
+          "subsets": {
+            "chat": {
+              "score": 1213.54,
+              "rank": 15,
+              "sessions": 1829
+            },
+            "code": {
+              "score": 1364.76,
+              "rank": 5,
+              "sessions": 1911
+            },
+            "work": {
+              "score": 1313.9,
+              "rank": 6,
+              "sessions": 3335
+            }
+          },
+          "signals": {
+            "agent_praise_complaint": {
+              "rank": 6,
+              "score": 0.40597
+            },
+            "agent_steerability": {
+              "rank": 5,
+              "score": 0.15971
+            },
+            "agent_task_outcome": {
+              "rank": 7,
+              "index_score": 1368.92567
+            },
+            "agent_task_outcome_explicit": {
+              "rank": 12,
+              "score": 0.14095
+            },
+            "agent_tool_efficiency": {
+              "rank": 19,
+              "index_score": 1174.48642
+            }
+          },
+          "id": "r7"
+        },
+        {
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 8,
+          "cost_usd": 4.3498,
+          "score": 1289.96,
+          "score_raw": 1289.9550247571156,
+          "interval": 39.75,
+          "sessions": 6098,
+          "ips": 0.19173,
+          "ips_rank": 8,
+          "ips_sessions": 6946,
+          "praise": 0.31477,
+          "id": "r8"
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 9,
+          "cost_usd": 2.3651,
+          "score": 1288.22,
+          "score_raw": 1288.215164863383,
+          "interval": 15.12,
+          "sessions": 21164,
+          "ips": 0.18999,
+          "ips_rank": 9,
+          "ips_sessions": 22418,
+          "praise": 0.32507,
+          "id": "r9"
+        },
+        {
+          "model": "Gemini Helium",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 10,
+          "cost_usd": 1.1303,
+          "score": 1282.52,
+          "score_raw": 1282.515708086908,
+          "interval": 22.8,
+          "sessions": 8031,
+          "ips": 0.18429,
+          "ips_rank": 10,
+          "ips_sessions": 8075,
+          "praise": 0.36726,
+          "id": "r10"
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "configuration": "xhigh",
+          "source_rank": 11,
+          "cost_usd": 1.5102,
+          "score": 1265.3,
+          "score_raw": 1265.2994923482368,
+          "interval": 14.87,
+          "sessions": 17755,
+          "ips": 0.16708,
+          "ips_rank": 11,
+          "ips_sessions": 18102,
+          "praise": 0.33757,
+          "id": "r11"
+        },
+        {
+          "model": "GPT-6 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 12,
+          "cost_usd": 7.1532,
+          "score": 1257.24,
+          "score_raw": 1257.2384983595362,
+          "interval": 28.33,
+          "sessions": 12202,
+          "ips": 0.15901,
+          "ips_rank": 12,
+          "ips_sessions": 12613,
+          "praise": 0.23703,
+          "id": "r12"
+        },
+        {
+          "model": "Claude Fable 5.1",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 13,
+          "cost_usd": 7.9396,
+          "score": 1253.1,
+          "score_raw": 1253.104753636404,
+          "interval": 28.55,
+          "sessions": 11823,
+          "ips": 0.15488,
+          "ips_rank": 13,
+          "ips_sessions": 12185,
+          "praise": 0.19695,
+          "id": "r13"
+        },
+        {
+          "model": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 14,
+          "cost_usd": 3.6007,
+          "score": 1248.47,
+          "score_raw": 1248.4719882783384,
+          "interval": 17.85,
+          "sessions": 13050,
+          "ips": 0.15025,
+          "ips_rank": 14,
+          "ips_sessions": 13176,
+          "praise": 0.26702,
+          "id": "r14"
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 15,
+          "cost_usd": 0.9666,
+          "score": 1235.54,
+          "score_raw": 1235.5405723980607,
+          "interval": 10.91,
+          "sessions": 33876,
+          "ips": 0.13732,
+          "ips_rank": 15,
+          "ips_sessions": 34893,
+          "praise": 0.20557,
+          "id": "r15"
+        },
+        {
+          "model": "Kimi K3.2 Flash",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 16,
+          "cost_usd": 0.3564,
+          "score": 1235.4,
+          "score_raw": 1235.4004282758235,
+          "interval": 30.37,
+          "sessions": 5512,
+          "ips": 0.13718,
+          "ips_rank": 16,
+          "ips_sessions": 5549,
+          "praise": 0.22977,
+          "id": "r16"
+        },
+        {
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 17,
+          "cost_usd": 1.1937,
+          "score": 1234.84,
+          "score_raw": 1234.8421901544948,
+          "interval": 13.47,
+          "sessions": 28083,
+          "ips": 0.13662,
+          "ips_rank": 17,
+          "ips_sessions": 29933,
+          "praise": 0.23863,
+          "id": "r17"
+        },
+        {
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 18,
+          "cost_usd": 0.9487,
+          "score": 1229.96,
+          "score_raw": 1229.9571474605086,
+          "interval": 27.64,
+          "sessions": 9291,
+          "ips": 0.13173,
+          "ips_rank": 18,
+          "ips_sessions": 9917,
+          "praise": 0.22739,
+          "id": "r18"
+        },
+        {
+          "model": "Gemini 4 Argon",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 19,
+          "cost_usd": 1.0749,
+          "score": 1227.76,
+          "score_raw": 1227.7560694575623,
+          "interval": 10.86,
+          "sessions": 40959,
+          "ips": 0.12953,
+          "ips_rank": 19,
+          "ips_sessions": 43811,
+          "praise": 0.2406,
+          "id": "r19"
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 20,
+          "cost_usd": 1.0576,
+          "score": 1220.15,
+          "score_raw": 1220.1515332309523,
+          "interval": 18.95,
+          "sessions": 11897,
+          "ips": 0.12193,
+          "ips_rank": 20,
+          "ips_sessions": 11999,
+          "praise": 0.22397,
+          "id": "r20"
+        },
+        {
+          "model": "MiniMax-M4",
+          "vendor": "MiniMax",
+          "configuration": "未注明档位",
+          "source_rank": 21,
+          "cost_usd": 0.661,
+          "score": 1214.56,
+          "score_raw": 1214.5633130813615,
+          "interval": 16.81,
+          "sessions": 21268,
+          "ips": 0.11634,
+          "ips_rank": 21,
+          "ips_sessions": 21509,
+          "praise": 0.18259,
+          "id": "r21"
+        },
+        {
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "medium",
+          "source_rank": 22,
+          "cost_usd": 0.4282,
+          "score": 1203.27,
+          "score_raw": 1203.2745089959153,
+          "interval": 11.65,
+          "sessions": 28593,
+          "ips": 0.10505,
+          "ips_rank": 22,
+          "ips_sessions": 29597,
+          "praise": 0.14615,
+          "id": "r22"
+        },
+        {
+          "model": "Claude Opus 5",
+          "vendor": "Anthropic",
+          "configuration": "max",
+          "source_rank": 23,
+          "cost_usd": 6.2933,
+          "score": 1192.46,
+          "score_raw": 1192.4641101510306,
+          "interval": 22.15,
+          "sessions": 17980,
+          "ips": 0.09424,
+          "ips_rank": 23,
+          "ips_sessions": 19880,
+          "praise": 0.12974,
+          "id": "r23"
+        },
+        {
+          "model": "Claude Fable 5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 24,
+          "cost_usd": 4.3967,
+          "score": 1183.02,
+          "score_raw": 1183.0183293260536,
+          "interval": 18.5,
+          "sessions": 30316,
+          "ips": 0.08479,
+          "ips_rank": 24,
+          "ips_sessions": 32048,
+          "praise": 0.08759,
+          "id": "r24"
+        },
+        {
+          "model": "GPT-6 Sol",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 25,
+          "cost_usd": 2.0309,
+          "score": 1175.18,
+          "score_raw": 1175.1760075165541,
+          "interval": 22.44,
+          "sessions": 11137,
+          "ips": 0.07695,
+          "ips_rank": 25,
+          "ips_sessions": 11923,
+          "praise": 0.11816,
+          "id": "r25"
+        },
+        {
+          "model": "Qwen4-Max",
+          "vendor": "Alibaba",
+          "configuration": "xhigh",
+          "source_rank": 26,
+          "cost_usd": 1.9128,
+          "score": 1166.24,
+          "score_raw": 1166.2373795084482,
+          "interval": 14.87,
+          "sessions": 15519,
+          "ips": 0.06801,
+          "ips_rank": 26,
+          "ips_sessions": 16347,
+          "praise": 0.10891,
+          "id": "r26"
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "vendor": "OpenAI",
+          "configuration": "medium",
+          "source_rank": 27,
+          "cost_usd": 0.1809,
+          "score": 1166.12,
+          "score_raw": 1166.1158961679357,
+          "interval": 5.87,
+          "sessions": 102740,
+          "ips": 0.06789,
+          "ips_rank": 27,
+          "ips_sessions": 104811,
+          "praise": 0.07629,
+          "id": "r27"
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "configuration": "max",
+          "source_rank": 28,
+          "cost_usd": 1.4905,
+          "score": 1156.32,
+          "score_raw": 1156.3200285628577,
+          "interval": 12.11,
+          "sessions": 21730,
+          "ips": 0.0581,
+          "ips_rank": 28,
+          "ips_sessions": 22690,
+          "praise": 0.0899,
+          "id": "r28"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-20261214",
+          "vendor": "DeepSeek",
+          "configuration": "max",
+          "source_rank": 29,
+          "cost_usd": 0.1567,
+          "score": 1153.86,
+          "score_raw": 1153.8609477293207,
+          "interval": 15.14,
+          "sessions": 16517,
+          "ips": 0.05564,
+          "ips_rank": 29,
+          "ips_sessions": 16633,
+          "praise": 0.04942,
+          "id": "r29"
+        },
+        {
+          "model": "Mistral 5 Flash",
+          "vendor": "Mistral AI",
+          "configuration": "max",
+          "source_rank": 30,
+          "cost_usd": 0.2345,
+          "score": 1153.65,
+          "score_raw": 1153.6512666775957,
+          "interval": 19.29,
+          "sessions": 9593,
+          "ips": 0.05543,
+          "ips_rank": 30,
+          "ips_sessions": 9676,
+          "praise": 0.06423,
+          "id": "r30"
+        },
+        {
+          "model": "GPT-5.6 Sol",
+          "vendor": "OpenAI",
+          "configuration": "xhigh",
+          "source_rank": 31,
+          "cost_usd": 1.9222,
+          "score": 1146.53,
+          "score_raw": 1146.532259778147,
+          "interval": 17.53,
+          "sessions": 28261,
+          "ips": 0.04831,
+          "ips_rank": 31,
+          "ips_sessions": 30143,
+          "praise": 0.0145,
+          "id": "r31"
+        },
+        {
+          "model": "Hy4",
+          "vendor": "Tencent",
+          "configuration": "未注明档位",
+          "source_rank": 32,
+          "cost_usd": 0.573,
+          "score": 1146.49,
+          "score_raw": 1146.490568007707,
+          "interval": 10.13,
+          "sessions": 38691,
+          "ips": 0.04827,
+          "ips_rank": 32,
+          "ips_sessions": 40012,
+          "praise": 0.07501,
+          "id": "r32"
+        },
+        {
+          "model": "GLM-5.4",
+          "vendor": "Z.AI",
+          "configuration": "max",
+          "source_rank": 33,
+          "cost_usd": 1.0055,
+          "score": 1133.88,
+          "score_raw": 1133.883902662944,
+          "interval": 19.47,
+          "sessions": 9051,
+          "ips": 0.03566,
+          "ips_rank": 33,
+          "ips_sessions": 9141,
+          "praise": 0.05722,
+          "id": "r33"
+        },
+        {
+          "model": "Muse Wonder",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 34,
+          "cost_usd": 1.4545,
+          "score": 1117.68,
+          "score_raw": 1117.6793080010443,
+          "interval": 15.27,
+          "sessions": 14362,
+          "ips": 0.01946,
+          "ips_rank": 34,
+          "ips_sessions": 15163,
+          "praise": 0.00034,
+          "id": "r34"
+        },
+        {
+          "model": "Muse Spark 1.3",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 35,
+          "cost_usd": 0.575,
+          "score": 1115.28,
+          "score_raw": 1115.282532782421,
+          "interval": 10.31,
+          "sessions": 60518,
+          "ips": 0.01706,
+          "ips_rank": 35,
+          "ips_sessions": 63074,
+          "praise": 0.00966,
+          "id": "r35"
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high",
+          "source_rank": 36,
+          "cost_usd": 0.1157,
+          "score": 1109.82,
+          "score_raw": 1109.8245893501694,
+          "interval": 12.14,
+          "sessions": 30496,
+          "ips": 0.0116,
+          "ips_rank": 36,
+          "ips_sessions": 31958,
+          "praise": -0.02968,
+          "id": "r36"
+        },
+        {
+          "model": "MiMo-V2.6-Pro",
+          "vendor": "Xiaomi",
+          "configuration": "未注明档位",
+          "source_rank": 37,
+          "cost_usd": 0.1707,
+          "score": 1108.49,
+          "score_raw": 1108.4919876336623,
+          "interval": 7.25,
+          "sessions": 80563,
+          "ips": 0.01027,
+          "ips_rank": 37,
+          "ips_sessions": 84067,
+          "praise": 0.00236,
+          "id": "r37"
+        },
+        {
+          "model": "Gemini 3.8 Flash",
+          "vendor": "Google",
+          "configuration": "high",
+          "source_rank": 38,
+          "cost_usd": 0.8368,
+          "score": 1107.18,
+          "score_raw": 1107.183397468164,
+          "interval": 11.9,
+          "sessions": 36940,
+          "ips": 0.00896,
+          "ips_rank": 38,
+          "ips_sessions": 39818,
+          "praise": 0.02252,
+          "id": "r38"
+        },
+        {
+          "model": "DeepSeek-V4.1-Flash-20261017",
+          "vendor": "DeepSeek",
+          "configuration": "max",
+          "source_rank": 39,
+          "cost_usd": 0.1542,
+          "score": 1103.02,
+          "score_raw": 1103.0229998943155,
+          "interval": 5.0,
+          "sessions": 160828,
+          "ips": 0.0048,
+          "ips_rank": 39,
+          "ips_sessions": 166042,
+          "praise": -0.00102,
+          "id": "r39"
+        },
+        {
+          "model": "Inkling 2 Small",
+          "vendor": "thinky",
+          "configuration": "未注明档位",
+          "source_rank": 40,
+          "cost_usd": 0.2492,
+          "score": 1102.75,
+          "score_raw": 1102.7458426959151,
+          "interval": 8.2,
+          "sessions": 50600,
+          "ips": 0.00452,
+          "ips_rank": 40,
+          "ips_sessions": 51375,
+          "praise": -0.00731,
+          "id": "r40"
+        },
+        {
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "configuration": "xhigh",
+          "source_rank": 41,
+          "cost_usd": 3.5338,
+          "score": 1102.07,
+          "score_raw": 1102.0730182264244,
+          "interval": 20.51,
+          "sessions": 13515,
+          "ips": 0.00385,
+          "ips_rank": 41,
+          "ips_sessions": 14865,
+          "praise": 0.00885,
+          "id": "r41"
+        },
+        {
+          "model": "Muse Ember 1.0",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 42,
+          "cost_usd": 0.0196,
+          "score": 1101.94,
+          "score_raw": 1101.942977929771,
+          "interval": 4.87,
+          "sessions": 266151,
+          "ips": 0.00372,
+          "ips_rank": 42,
+          "ips_sessions": 273634,
+          "praise": -0.01484,
+          "id": "r42"
+        },
+        {
+          "model": "GLM-5.3",
+          "vendor": "Z.AI",
+          "configuration": "max",
+          "source_rank": 44,
+          "cost_usd": 1.1954,
+          "score": 1099.43,
+          "score_raw": 1099.430086515991,
+          "interval": 13.62,
+          "sessions": 62358,
+          "ips": 0.00121,
+          "ips_rank": 44,
+          "ips_sessions": 65157,
+          "praise": 0.01611,
+          "id": "r43"
+        },
+        {
+          "model": "Muse Ember 1.1",
+          "vendor": "Meta",
+          "configuration": "max",
+          "source_rank": 47,
+          "cost_usd": 0.0502,
+          "score": 1093.6,
+          "score_raw": 1093.5966158723945,
+          "interval": 10.51,
+          "sessions": 33331,
+          "ips": -0.00463,
+          "ips_rank": 47,
+          "ips_sessions": 33724,
+          "praise": -0.0018,
+          "id": "r44"
+        },
+        {
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "configuration": "max",
+          "source_rank": 49,
+          "cost_usd": 0.0994,
+          "score": 1092.01,
+          "score_raw": 1092.005959269563,
+          "interval": 4.5,
+          "sessions": 279227,
+          "ips": -0.00622,
+          "ips_rank": 49,
+          "ips_sessions": 290836,
+          "praise": -0.01998,
+          "id": "r45"
+        },
+        {
+          "model": "Ergo",
+          "vendor": "Amazon",
+          "configuration": "未注明档位",
+          "source_rank": 51,
+          "cost_usd": 0.3192,
+          "score": 1085.58,
+          "score_raw": 1085.5822952846613,
+          "interval": 16.42,
+          "sessions": 16733,
+          "ips": -0.01264,
+          "ips_rank": 51,
+          "ips_sessions": 16988,
+          "praise": 0.00811,
+          "id": "r46"
+        },
+        {
+          "model": "Hy4 Flash",
+          "vendor": "Tencent",
+          "configuration": "未注明档位",
+          "source_rank": 57,
+          "cost_usd": 0.0269,
+          "score": 1057.61,
+          "score_raw": 1057.6110013315404,
+          "interval": 15.01,
+          "sessions": 13946,
+          "ips": -0.04061,
+          "ips_rank": 57,
+          "ips_sessions": 14098,
+          "praise": -0.06437,
+          "id": "r47"
+        },
+        {
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "configuration": "medium",
+          "source_rank": 60,
+          "cost_usd": 0.029,
+          "score": 1049.45,
+          "score_raw": 1049.453787529993,
+          "interval": 4.09,
+          "sessions": 265575,
+          "ips": -0.04877,
+          "ips_rank": 60,
+          "ips_sessions": 269711,
+          "praise": -0.0708,
+          "id": "r48"
+        },
+        {
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "configuration": "low",
+          "source_rank": 65,
+          "cost_usd": 0.0105,
+          "score": 1012.19,
+          "score_raw": 1012.192464792725,
+          "interval": 5.19,
+          "sessions": 145261,
+          "ips": -0.08603,
+          "ips_rank": 65,
+          "ips_sessions": 147376,
+          "praise": -0.1084,
+          "id": "r49"
+        },
+        {
+          "model": "Inkling 2 Mini",
+          "vendor": "thinky",
+          "configuration": "未注明档位",
+          "source_rank": 66,
+          "cost_usd": 0.1245,
+          "score": 1005.74,
+          "score_raw": 1005.7357805777713,
+          "interval": 16.58,
+          "sessions": 12381,
+          "ips": -0.09249,
+          "ips_rank": 66,
+          "ips_sessions": 12499,
+          "praise": -0.11084,
+          "id": "r50"
+        }
+      ],
+      "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/f75317c18490a8c9b37ec514b6812d2223fb4f00/agent_capability/latest-00000-of-00001.parquet"
+    },
+    {
+      "id": "livebench",
+      "name": "LiveBench 2.0",
+      "short": "LiveBench 任务",
+      "kind": "长程任务",
+      "metric": "Overall",
+      "unit": "分",
+      "precision": 1,
+      "source_url": "https://livebench.ai/#/",
+      "source_updated_at": null,
+      "version": "LiveBench 2.0 · 2026-12-16 题集（长程代理×2、编程与设计×1.5）",
+      "cost_label": "每成功任务成本",
+      "cost_basis": "由 LiveBench 各项费用、题数与加权成功率复算每成功任务成本（USD），与 AA 加权成本分列。",
+      "extra_key": "coding",
+      "extra_label": "Coding",
+      "extra_unit": "分",
+      "selection": "收录原表全部 37 项，按七项加权总分复算顺序，档位来自网页配置。",
+      "note": "题集和页头日期均为 12-16。原表未披露各行加入日期。使用本期题集，未补入 11-06 的旧成绩。每成功任务费用用七项总费用除以总题数和未舍入成功率。",
+      "rows": [
+        {
+          "model": "Claude Opus 5.6",
+          "vendor": "Anthropic",
+          "slug": "claude-opus-5.6",
+          "configuration": "max",
+          "model_version": null,
+          "score": 87.4,
+          "score_exact": 87.361,
+          "score_raw": 87.36111111111111,
+          "cost_usd": 5.753,
+          "coding": 88.5,
+          "suites": {
+            "long_agentic": 80.0,
+            "reasoning": 92.1,
+            "coding": 88.5,
+            "browser": 97.4,
+            "data_analysis": 84.9,
+            "research": 93.4,
+            "design": 83.8
+          },
+          "source_order": 1,
+          "id": "r1"
+        },
+        {
+          "model": "Gemini 4 Neon",
+          "vendor": "Google",
+          "slug": "gemini-4-neon",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 85.7,
+          "score_exact": 85.694,
+          "score_raw": 85.69444444444444,
+          "cost_usd": 2.87,
+          "coding": 79.0,
+          "suites": {
+            "long_agentic": 82.6,
+            "reasoning": 89.6,
+            "coding": 79.0,
+            "browser": 95.6,
+            "data_analysis": 85.3,
+            "research": 94.5,
+            "design": 81.7
+          },
+          "source_order": 2,
+          "id": "r2"
+        },
+        {
+          "model": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "slug": "claude-fable-5.2",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 85.1,
+          "score_exact": 85.117,
+          "score_raw": 85.11666666666667,
+          "cost_usd": 10.377,
+          "coding": 79.2,
+          "suites": {
+            "long_agentic": 82.9,
+            "reasoning": 88.8,
+            "coding": 79.2,
+            "browser": 86.9,
+            "data_analysis": 81.5,
+            "research": 94.5,
+            "design": 86.5
+          },
+          "source_order": 3,
+          "id": "r3"
+        },
+        {
+          "model": "GPT-6.3 Astra",
+          "vendor": "OpenAI",
+          "slug": "gpt-6.3-astra",
+          "configuration": "max",
+          "model_version": null,
+          "score": 85.0,
+          "score_exact": 85.033,
+          "score_raw": 85.03333333333333,
+          "cost_usd": 3.208,
+          "coding": 88.6,
+          "suites": {
+            "long_agentic": 74.4,
+            "reasoning": 90.1,
+            "coding": 88.6,
+            "browser": 96.6,
+            "data_analysis": 82.9,
+            "research": 86.8,
+            "design": 84.8
+          },
+          "source_order": 4,
+          "id": "r4"
+        },
+        {
+          "model": "Claude Sonnet 5.6",
+          "vendor": "Anthropic",
+          "slug": "claude-sonnet-5.6",
+          "configuration": "max",
+          "model_version": null,
+          "score": 82.8,
+          "score_exact": 82.778,
+          "score_raw": 82.77777777777777,
+          "cost_usd": 3.169,
+          "coding": 88.1,
+          "suites": {
+            "long_agentic": 75.5,
+            "reasoning": 89.2,
+            "coding": 88.1,
+            "browser": 83.3,
+            "data_analysis": 75.7,
+            "research": 86.3,
+            "design": 84.9
+          },
+          "source_order": 5,
+          "id": "r5"
+        },
+        {
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "slug": "claude-opus-5.5",
+          "configuration": "max",
+          "model_version": null,
+          "score": 82.3,
+          "score_exact": 82.344,
+          "score_raw": 82.34444444444445,
+          "cost_usd": 6.994,
+          "coding": 79.3,
+          "suites": {
+            "long_agentic": 72.8,
+            "reasoning": 92.2,
+            "coding": 79.3,
+            "browser": 88.4,
+            "data_analysis": 80.3,
+            "research": 88.9,
+            "design": 84.5
+          },
+          "source_order": 6,
+          "id": "r6"
+        },
+        {
+          "model": "Gemini 4 Carbon",
+          "vendor": "Google",
+          "slug": "gemini-4-carbon",
+          "configuration": "high",
+          "model_version": null,
+          "score": 82.1,
+          "score_exact": 82.15,
+          "score_raw": 82.14999999999999,
+          "cost_usd": 4.31,
+          "coding": 83.3,
+          "suites": {
+            "long_agentic": 71.8,
+            "reasoning": 90.6,
+            "coding": 83.3,
+            "browser": 80.0,
+            "data_analysis": 86.5,
+            "research": 92.5,
+            "design": 80.8
+          },
+          "source_order": 7,
+          "id": "r7"
+        },
+        {
+          "model": "Gemini Helium",
+          "vendor": "Google",
+          "slug": "gemini-helium",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 80.9,
+          "score_exact": 80.922,
+          "score_raw": 80.92222222222222,
+          "cost_usd": 1.094,
+          "coding": 73.8,
+          "suites": {
+            "long_agentic": 72.0,
+            "reasoning": 90.2,
+            "coding": 73.8,
+            "browser": 96.1,
+            "data_analysis": 81.9,
+            "research": 91.4,
+            "design": 76.0
+          },
+          "source_order": 8,
+          "id": "r8"
+        },
+        {
+          "model": "GPT-6.2 Sol",
+          "vendor": "OpenAI",
+          "slug": "gpt-6.2-sol",
+          "configuration": "max",
+          "model_version": null,
+          "score": 80.0,
+          "score_exact": 79.956,
+          "score_raw": 79.95555555555555,
+          "cost_usd": 0.57,
+          "coding": 77.8,
+          "suites": {
+            "long_agentic": 63.6,
+            "reasoning": 90.6,
+            "coding": 77.8,
+            "browser": 88.2,
+            "data_analysis": 81.1,
+            "research": 90.1,
+            "design": 83.8
+          },
+          "source_order": 9,
+          "id": "r9"
+        },
+        {
+          "model": "GPT-6.1 Terra",
+          "vendor": "OpenAI",
+          "slug": "gpt-6.1-terra",
+          "configuration": "max",
+          "model_version": null,
+          "score": 76.9,
+          "score_exact": 76.872,
+          "score_raw": 76.87222222222222,
+          "cost_usd": 0.709,
+          "coding": 77.7,
+          "suites": {
+            "long_agentic": 55.3,
+            "reasoning": 88.7,
+            "coding": 77.7,
+            "browser": 93.1,
+            "data_analysis": 82.3,
+            "research": 79.1,
+            "design": 81.0
+          },
+          "source_order": 10,
+          "id": "r10"
+        },
+        {
+          "model": "Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "slug": "gemini-4-hydrogen",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 75.4,
+          "score_exact": 75.433,
+          "score_raw": 75.43333333333334,
+          "cost_usd": 2.256,
+          "coding": 68.6,
+          "suites": {
+            "long_agentic": 61.8,
+            "reasoning": 88.6,
+            "coding": 68.6,
+            "browser": 77.1,
+            "data_analysis": 83.2,
+            "research": 86.8,
+            "design": 77.8
+          },
+          "source_order": 11,
+          "id": "r11"
+        },
+        {
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "slug": "claude-sonnet-5.5",
+          "configuration": "max",
+          "model_version": null,
+          "score": 75.4,
+          "score_exact": 75.378,
+          "score_raw": 75.37777777777778,
+          "cost_usd": 6.126,
+          "coding": 68.7,
+          "suites": {
+            "long_agentic": 62.5,
+            "reasoning": 91.6,
+            "coding": 68.7,
+            "browser": 89.3,
+            "data_analysis": 59.5,
+            "research": 88.0,
+            "design": 81.3
+          },
+          "source_order": 12,
+          "id": "r12"
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1214",
+          "vendor": "DeepSeek",
+          "slug": "deepseek-v4.1-flash-1214",
+          "configuration": "max",
+          "model_version": "1214",
+          "score": 70.2,
+          "score_exact": 70.244,
+          "score_raw": 70.24444444444444,
+          "cost_usd": 0.161,
+          "coding": 67.3,
+          "suites": {
+            "long_agentic": 45.8,
+            "reasoning": 91.1,
+            "coding": 67.3,
+            "browser": 70.8,
+            "data_analysis": 79.4,
+            "research": 82.4,
+            "design": 77.3
+          },
+          "source_order": 13,
+          "id": "r13"
+        },
+        {
+          "model": "Mistral 5 Flash (Preview)",
+          "vendor": "Mistral AI",
+          "slug": "mistral-5-flash",
+          "configuration": "max",
+          "model_version": null,
+          "score": 70.0,
+          "score_exact": 69.967,
+          "score_raw": 69.96666666666665,
+          "cost_usd": 0.197,
+          "coding": 66.3,
+          "suites": {
+            "long_agentic": 46.3,
+            "reasoning": 91.6,
+            "coding": 66.3,
+            "browser": 69.6,
+            "data_analysis": 81.6,
+            "research": 76.5,
+            "design": 78.9
+          },
+          "source_order": 14,
+          "id": "r14"
+        },
+        {
+          "model": "MiniMax M4",
+          "vendor": "MiniMax",
+          "slug": "minimax-m4",
+          "configuration": "max",
+          "model_version": null,
+          "score": 69.9,
+          "score_exact": 69.889,
+          "score_raw": 69.88888888888889,
+          "cost_usd": 0.585,
+          "coding": 60.2,
+          "suites": {
+            "long_agentic": 50.9,
+            "reasoning": 85.8,
+            "coding": 60.2,
+            "browser": 68.5,
+            "data_analysis": 78.8,
+            "research": 86.8,
+            "design": 78.0
+          },
+          "source_order": 15,
+          "id": "r15"
+        },
+        {
+          "model": "Qwen4-Max",
+          "vendor": "Alibaba",
+          "slug": "qwen4-max",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 69.3,
+          "score_exact": 69.328,
+          "score_raw": 69.32777777777778,
+          "cost_usd": 0.747,
+          "coding": 47.1,
+          "suites": {
+            "long_agentic": 46.6,
+            "reasoning": 92.2,
+            "coding": 47.1,
+            "browser": 80.7,
+            "data_analysis": 83.4,
+            "research": 84.7,
+            "design": 79.4
+          },
+          "source_order": 16,
+          "id": "r16"
+        },
+        {
+          "model": "Muse Wonder 1.0",
+          "vendor": "Meta",
+          "slug": "muse-wonder-1.0",
+          "configuration": "max",
+          "model_version": null,
+          "score": 67.8,
+          "score_exact": 67.767,
+          "score_raw": 67.76666666666667,
+          "cost_usd": 2.64,
+          "coding": 56.9,
+          "suites": {
+            "long_agentic": 46.2,
+            "reasoning": 90.6,
+            "coding": 56.9,
+            "browser": 60.0,
+            "data_analysis": 81.6,
+            "research": 93.0,
+            "design": 71.3
+          },
+          "source_order": 17,
+          "id": "r17"
+        },
+        {
+          "model": "DeepSeek V4.1 Flash 1017",
+          "vendor": "DeepSeek",
+          "slug": "deepseek-v4.1-flash-1017",
+          "configuration": "max",
+          "model_version": "1017",
+          "score": 67.6,
+          "score_exact": 67.606,
+          "score_raw": 67.60555555555555,
+          "cost_usd": 0.211,
+          "coding": 64.1,
+          "suites": {
+            "long_agentic": 38.8,
+            "reasoning": 89.1,
+            "coding": 64.1,
+            "browser": 67.2,
+            "data_analysis": 79.5,
+            "research": 78.6,
+            "design": 80.2
+          },
+          "source_order": 18,
+          "id": "r18"
+        },
+        {
+          "model": "Claude Haiku 5.5",
+          "vendor": "Anthropic",
+          "slug": "claude-haiku-5.5",
+          "configuration": "max",
+          "model_version": null,
+          "score": 67.5,
+          "score_exact": 67.539,
+          "score_raw": 67.53888888888889,
+          "cost_usd": 1.367,
+          "coding": 68.8,
+          "suites": {
+            "long_agentic": 47.9,
+            "reasoning": 82.4,
+            "coding": 68.8,
+            "browser": 69.5,
+            "data_analysis": 53.1,
+            "research": 84.3,
+            "design": 79.7
+          },
+          "source_order": 19,
+          "id": "r19"
+        },
+        {
+          "model": "Muse Ember 1.1",
+          "vendor": "Meta",
+          "slug": "muse-ember-1.1",
+          "configuration": "max",
+          "model_version": null,
+          "score": 66.3,
+          "score_exact": 66.294,
+          "score_raw": 66.29444444444444,
+          "cost_usd": 0.039,
+          "coding": 56.8,
+          "suites": {
+            "long_agentic": 40.1,
+            "reasoning": 90.6,
+            "coding": 56.8,
+            "browser": 63.7,
+            "data_analysis": 80.0,
+            "research": 90.9,
+            "design": 70.7
+          },
+          "source_order": 20,
+          "id": "r20"
+        },
+        {
+          "model": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "slug": "kimi-k3.1-pro",
+          "configuration": "max",
+          "model_version": null,
+          "score": 66.3,
+          "score_exact": 66.283,
+          "score_raw": 66.28333333333333,
+          "cost_usd": 1.128,
+          "coding": 51.0,
+          "suites": {
+            "long_agentic": 38.7,
+            "reasoning": 91.1,
+            "coding": 51.0,
+            "browser": 75.9,
+            "data_analysis": 79.1,
+            "research": 82.1,
+            "design": 76.3
+          },
+          "source_order": 21,
+          "id": "r21"
+        },
+        {
+          "model": "GLM-5.4",
+          "vendor": "Z.AI",
+          "slug": "glm-5.4",
+          "configuration": "max",
+          "model_version": null,
+          "score": 66.1,
+          "score_exact": 66.089,
+          "score_raw": 66.08888888888889,
+          "cost_usd": 1.885,
+          "coding": 60.4,
+          "suites": {
+            "long_agentic": 41.3,
+            "reasoning": 85.2,
+            "coding": 60.4,
+            "browser": 64.5,
+            "data_analysis": 72.2,
+            "research": 86.0,
+            "design": 75.8
+          },
+          "source_order": 22,
+          "id": "r22"
+        },
+        {
+          "model": "Muse Spark 1.3",
+          "vendor": "Meta",
+          "slug": "muse-spark-1.3",
+          "configuration": "max",
+          "model_version": null,
+          "score": 65.3,
+          "score_exact": 65.322,
+          "score_raw": 65.32222222222222,
+          "cost_usd": 1.708,
+          "coding": 64.0,
+          "suites": {
+            "long_agentic": 47.9,
+            "reasoning": 89.7,
+            "coding": 64.0,
+            "browser": 30.9,
+            "data_analysis": 79.6,
+            "research": 82.5,
+            "design": 75.6
+          },
+          "source_order": 23,
+          "id": "r23"
+        },
+        {
+          "model": "Mistral 5 Nano (Preview)",
+          "vendor": "Mistral AI",
+          "slug": "mistral-5-nano",
+          "configuration": "max",
+          "model_version": null,
+          "score": 64.6,
+          "score_exact": 64.55,
+          "score_raw": 64.55000000000001,
+          "cost_usd": 0.122,
+          "coding": 61.5,
+          "suites": {
+            "long_agentic": 39.5,
+            "reasoning": 90.1,
+            "coding": 61.5,
+            "browser": 58.0,
+            "data_analysis": 78.6,
+            "research": 68.4,
+            "design": 76.4
+          },
+          "source_order": 24,
+          "id": "r24"
+        },
+        {
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "slug": "grok-4.7",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 64.2,
+          "score_exact": 64.172,
+          "score_raw": 64.17222222222222,
+          "cost_usd": 4.765,
+          "coding": 50.3,
+          "suites": {
+            "long_agentic": 45.3,
+            "reasoning": 82.7,
+            "coding": 50.3,
+            "browser": 49.3,
+            "data_analysis": 76.9,
+            "research": 89.5,
+            "design": 75.4
+          },
+          "source_order": 25,
+          "id": "r25"
+        },
+        {
+          "model": "MiMo V2.6 Pro",
+          "vendor": "Xiaomi",
+          "slug": "mimo-v2.6-pro",
+          "configuration": "high",
+          "model_version": null,
+          "score": 62.2,
+          "score_exact": 62.228,
+          "score_raw": 62.227777777777774,
+          "cost_usd": 0.191,
+          "coding": 42.0,
+          "suites": {
+            "long_agentic": 36.4,
+            "reasoning": 79.6,
+            "coding": 42.0,
+            "browser": 77.3,
+            "data_analysis": 72.3,
+            "research": 84.8,
+            "design": 73.5
+          },
+          "source_order": 26,
+          "id": "r26"
+        },
+        {
+          "model": "Inkling 2 Small",
+          "vendor": "Thinking Machines",
+          "slug": "inkling-2-small",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 61.3,
+          "score_exact": 61.339,
+          "score_raw": 61.33888888888888,
+          "cost_usd": 0.322,
+          "coding": 69.8,
+          "suites": {
+            "long_agentic": 28.8,
+            "reasoning": 87.1,
+            "coding": 69.8,
+            "browser": 37.1,
+            "data_analysis": 78.2,
+            "research": 88.5,
+            "design": 65.9
+          },
+          "source_order": 27,
+          "id": "r27"
+        },
+        {
+          "model": "MiniMax M3.1 Flash",
+          "vendor": "MiniMax",
+          "slug": "minimax-m3.1-flash",
+          "configuration": "max",
+          "model_version": null,
+          "score": 61.2,
+          "score_exact": 61.217,
+          "score_raw": 61.21666666666667,
+          "cost_usd": 0.188,
+          "coding": 53.7,
+          "suites": {
+            "long_agentic": 25.7,
+            "reasoning": 82.9,
+            "coding": 53.7,
+            "browser": 80.6,
+            "data_analysis": 71.4,
+            "research": 76.7,
+            "design": 71.6
+          },
+          "source_order": 28,
+          "id": "r28"
+        },
+        {
+          "model": "Muse Glimmer 1.5",
+          "vendor": "Meta",
+          "slug": "muse-glimmer-1.5",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 61.2,
+          "score_exact": 61.183,
+          "score_raw": 61.18333333333333,
+          "cost_usd": 0.266,
+          "coding": 55.6,
+          "suites": {
+            "long_agentic": 37.0,
+            "reasoning": 86.9,
+            "coding": 55.6,
+            "browser": 48.4,
+            "data_analysis": 77.2,
+            "research": 81.3,
+            "design": 66.3
+          },
+          "source_order": 29,
+          "id": "r29"
+        },
+        {
+          "model": "Amazon Ergo 1.0",
+          "vendor": "Amazon",
+          "slug": "ergo-1.0",
+          "configuration": "max",
+          "model_version": null,
+          "score": 60.4,
+          "score_exact": 60.45,
+          "score_raw": 60.449999999999996,
+          "cost_usd": 0.735,
+          "coding": 65.6,
+          "suites": {
+            "long_agentic": 43.9,
+            "reasoning": 87.7,
+            "coding": 65.6,
+            "browser": 0.0,
+            "data_analysis": 79.1,
+            "research": 81.7,
+            "design": 72.9
+          },
+          "source_order": 30,
+          "id": "r30"
+        },
+        {
+          "model": "GLM-5.3 Flash",
+          "vendor": "Z.AI",
+          "slug": "glm-5.3-flash",
+          "configuration": "max",
+          "model_version": null,
+          "score": 59.4,
+          "score_exact": 59.417,
+          "score_raw": 59.416666666666664,
+          "cost_usd": 0.189,
+          "coding": 63.4,
+          "suites": {
+            "long_agentic": 20.7,
+            "reasoning": 77.6,
+            "coding": 63.4,
+            "browser": 59.8,
+            "data_analysis": 76.4,
+            "research": 73.9,
+            "design": 73.7
+          },
+          "source_order": 31,
+          "id": "r31"
+        },
+        {
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "slug": "gpt-6-luna",
+          "configuration": "max",
+          "model_version": null,
+          "score": 58.3,
+          "score_exact": 58.3,
+          "score_raw": 58.300000000000004,
+          "cost_usd": 0.136,
+          "coding": 58.1,
+          "suites": {
+            "long_agentic": 24.7,
+            "reasoning": 81.8,
+            "coding": 58.1,
+            "browser": 70.3,
+            "data_analysis": 73.4,
+            "research": 48.5,
+            "design": 76.1
+          },
+          "source_order": 32,
+          "id": "r32"
+        },
+        {
+          "model": "Qwen4-35B-A3B",
+          "vendor": "Alibaba",
+          "slug": "qwen4-35b-a3b",
+          "configuration": "max",
+          "model_version": null,
+          "score": 57.4,
+          "score_exact": 57.361,
+          "score_raw": 57.361111111111114,
+          "cost_usd": 0.057,
+          "coding": 53.1,
+          "suites": {
+            "long_agentic": 24.7,
+            "reasoning": 75.8,
+            "coding": 53.1,
+            "browser": 49.9,
+            "data_analysis": 74.2,
+            "research": 77.5,
+            "design": 73.2
+          },
+          "source_order": 33,
+          "id": "r33"
+        },
+        {
+          "model": "Mistral Large 4 1029",
+          "vendor": "Mistral AI",
+          "slug": "mistral-large-4-0",
+          "configuration": "high",
+          "model_version": "1029",
+          "score": 57.0,
+          "score_exact": 57.006,
+          "score_raw": 57.00555555555555,
+          "cost_usd": 0.653,
+          "coding": 56.0,
+          "suites": {
+            "long_agentic": 24.7,
+            "reasoning": 85.2,
+            "coding": 56.0,
+            "browser": 17.4,
+            "data_analysis": 76.6,
+            "research": 80.3,
+            "design": 80.1
+          },
+          "source_order": 34,
+          "id": "r34"
+        },
+        {
+          "model": "Inkling 2 Mini",
+          "vendor": "Thinking Machines",
+          "slug": "inkling-2-mini",
+          "configuration": "xhigh",
+          "model_version": null,
+          "score": 52.9,
+          "score_exact": 52.9,
+          "score_raw": 52.9,
+          "cost_usd": 0.17,
+          "coding": 46.4,
+          "suites": {
+            "long_agentic": 18.9,
+            "reasoning": 78.9,
+            "coding": 46.4,
+            "browser": 35.7,
+            "data_analysis": 71.6,
+            "research": 71.8,
+            "design": 73.8
+          },
+          "source_order": 35,
+          "id": "r35"
+        },
+        {
+          "model": "Nemotron 3.5 Super VL",
+          "vendor": "NVIDIA",
+          "slug": "nemotron-super-vl-3.5",
+          "configuration": "max",
+          "model_version": null,
+          "score": 43.7,
+          "score_exact": 43.672,
+          "score_raw": 43.67222222222222,
+          "cost_usd": 0.332,
+          "coding": 33.7,
+          "suites": {
+            "long_agentic": 12.0,
+            "reasoning": 74.6,
+            "coding": 33.7,
+            "browser": 21.6,
+            "data_analysis": 64.6,
+            "research": 67.1,
+            "design": 60.4
+          },
+          "source_order": 36,
+          "id": "r36"
+        },
+        {
+          "model": "Nemotron 3.5 Super VL (NVFP4)",
+          "vendor": "NVIDIA",
+          "slug": "nemotron-super-vl-3.5-nvfp4",
+          "configuration": "max",
+          "model_version": null,
+          "score": 39.3,
+          "score_exact": 39.283,
+          "score_raw": 39.28333333333333,
+          "cost_usd": 0.194,
+          "coding": 16.7,
+          "suites": {
+            "long_agentic": 11.0,
+            "reasoning": 71.7,
+            "coding": 16.7,
+            "browser": 18.0,
+            "data_analysis": 65.7,
+            "research": 67.4,
+            "design": 55.8
+          },
+          "source_order": 37,
+          "id": "r37"
+        }
+      ],
+      "checked_at": "2026-12-24",
+      "weights": {
+        "long_agentic": 2.0,
+        "reasoning": 1,
+        "coding": 1.5,
+        "browser": 1,
+        "data_analysis": 1,
+        "research": 1,
+        "design": 1.5
+      },
+      "release": "2026-12-16",
+      "page_date": "2026-12-16",
+      "data_url": "https://livebench.ai/data/20261216/table.csv"
+    },
+    {
+      "id": "scale",
+      "name": "Scale Labs",
+      "short": "Scale 推理",
+      "kind": "专家难题",
+      "metric": "HLE Diamond",
+      "unit": "%",
+      "precision": 2,
+      "source_url": "https://labs.scale.com/leaderboard/hle-diamond",
+      "source_updated_at": null,
+      "version": "Humanity's Last Exam · Diamond",
+      "cost_label": null,
+      "cost_basis": "来源未给出每任务成本，保持缺失。",
+      "extra_key": "calibration_error",
+      "extra_label": "校准误差",
+      "extra_unit": "",
+      "selection": "来源 36 项，选录 35 项。保留来源并列名次、95% 区间及逐行标注的档位和框架。",
+      "note": "读取 Performance Comparison 动态榜。主指标为 1,000 道专家题的正确率，校准误差单独列出。AA 的 HLE 子项使用其自身评测协议。",
+      "rows": [
+        {
+          "id": "r1",
+          "model": "Claude Fable 5.2",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 72.4,
+          "interval": 2.8,
+          "calibration_error": null,
+          "source_rank": 1,
+          "cost_usd": null
+        },
+        {
+          "id": "r2",
+          "model": "Claude Opus 5.6",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 69,
+          "interval": 2.87,
+          "calibration_error": 10.4,
+          "source_rank": 2,
+          "cost_usd": null
+        },
+        {
+          "id": "r3",
+          "model": "GPT-6.2 Astra",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 66.9,
+          "interval": 2.9,
+          "calibration_error": 21.6,
+          "source_rank": 3,
+          "cost_usd": null
+        },
+        {
+          "id": "r4",
+          "model": "Gemini 4 Neon",
+          "vendor": "Google",
+          "configuration": "high · 未注明代理框架",
+          "score": 65.3,
+          "interval": 2.89,
+          "calibration_error": 17.7,
+          "source_rank": 4,
+          "cost_usd": null
+        },
+        {
+          "id": "r5",
+          "model": "Gemini 4 Carbon",
+          "vendor": "Google",
+          "configuration": "high · 未注明代理框架",
+          "score": 63.2,
+          "interval": 2.93,
+          "calibration_error": 27.8,
+          "source_rank": 5,
+          "cost_usd": null
+        },
+        {
+          "id": "r6",
+          "model": "GPT-6 Astra",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 60.6,
+          "interval": 3,
+          "calibration_error": 28.1,
+          "source_rank": 6,
+          "cost_usd": null
+        },
+        {
+          "id": "r7",
+          "model": "GPT-6.2 Sol",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 56.5,
+          "interval": 3.1,
+          "calibration_error": 29.7,
+          "source_rank": 7,
+          "cost_usd": null
+        },
+        {
+          "id": "r8",
+          "model": "GPT-6.1 Sol",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 53.6,
+          "interval": 3.1,
+          "calibration_error": 34,
+          "source_rank": 8,
+          "cost_usd": null
+        },
+        {
+          "id": "r9",
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 53.2,
+          "interval": 3.07,
+          "calibration_error": 4.7,
+          "source_rank": 9,
+          "cost_usd": null
+        },
+        {
+          "id": "r10",
+          "model": "Gemini 4 Argon",
+          "vendor": "Google",
+          "configuration": "high · 未注明代理框架",
+          "score": 53.2,
+          "interval": 3.07,
+          "calibration_error": 53.3,
+          "source_rank": 9,
+          "cost_usd": null
+        },
+        {
+          "id": "r11",
+          "model": "Gemini 4 Hydrogen",
+          "vendor": "Google",
+          "configuration": "high · 未注明代理框架",
+          "score": 53.2,
+          "interval": 3.07,
+          "calibration_error": 28.4,
+          "source_rank": 9,
+          "cost_usd": null
+        },
+        {
+          "id": "r12",
+          "model": "Claude Fable 5.1",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 51.3,
+          "interval": 3.1,
+          "calibration_error": 13.8,
+          "source_rank": 12,
+          "cost_usd": null
+        },
+        {
+          "id": "r13",
+          "model": "Claude Opus 5",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 38.6,
+          "interval": 3,
+          "calibration_error": 21.5,
+          "source_rank": 13,
+          "cost_usd": null
+        },
+        {
+          "id": "r14",
+          "model": "GPT-6.1 Terra",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 35.7,
+          "interval": 3,
+          "calibration_error": 32.9,
+          "source_rank": 14,
+          "cost_usd": null
+        },
+        {
+          "id": "r15",
+          "model": "Muse Wonder 1.0",
+          "vendor": "Meta",
+          "configuration": "high · 未注明代理框架",
+          "score": 34.4,
+          "interval": 3,
+          "calibration_error": 23.9,
+          "source_rank": 15,
+          "cost_usd": null
+        },
+        {
+          "id": "r16",
+          "model": "Gemini 3.8 Flash",
+          "vendor": "Google",
+          "configuration": "high · 未注明代理框架",
+          "score": 34.2,
+          "interval": 3,
+          "calibration_error": 58.7,
+          "source_rank": 16,
+          "cost_usd": null
+        },
+        {
+          "id": "r17",
+          "model": "Claude Sonnet 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 34,
+          "interval": 2.99,
+          "calibration_error": 16.7,
+          "source_rank": 17,
+          "cost_usd": null
+        },
+        {
+          "id": "r18",
+          "model": "GPT-6 Sol",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 33.8,
+          "interval": 2.9,
+          "calibration_error": 38.8,
+          "source_rank": 18,
+          "cost_usd": null
+        },
+        {
+          "id": "r19",
+          "model": "GPT-5.6 Sol",
+          "vendor": "OpenAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 31.2,
+          "interval": 2.9,
+          "calibration_error": 53.8,
+          "source_rank": 19,
+          "cost_usd": null
+        },
+        {
+          "id": "r20",
+          "model": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "configuration": "high · 未注明代理框架",
+          "score": 29.7,
+          "interval": 2.8,
+          "calibration_error": null,
+          "source_rank": 20,
+          "cost_usd": null
+        },
+        {
+          "id": "r21",
+          "model": "Muse Spark 1.3",
+          "vendor": "Meta",
+          "configuration": "high · 未注明代理框架",
+          "score": 25.4,
+          "interval": 2.7,
+          "calibration_error": 48.2,
+          "source_rank": 22,
+          "cost_usd": null
+        },
+        {
+          "id": "r22",
+          "model": "Inkling 2 Small",
+          "vendor": "Thinking Machines",
+          "configuration": "high · 未注明代理框架",
+          "score": 23,
+          "interval": 2.71,
+          "calibration_error": 44.5,
+          "source_rank": 23,
+          "cost_usd": null
+        },
+        {
+          "id": "r23",
+          "model": "Qwen3.8-2.4T-A95B",
+          "vendor": "Alibaba",
+          "configuration": "high · 未注明代理框架",
+          "score": 23,
+          "interval": 2.71,
+          "calibration_error": 62,
+          "source_rank": 23,
+          "cost_usd": null
+        },
+        {
+          "id": "r24",
+          "model": "Muse Ember",
+          "vendor": "Meta",
+          "configuration": "high · 未注明代理框架",
+          "score": 22.5,
+          "interval": 2.69,
+          "calibration_error": 29.1,
+          "source_rank": 25,
+          "cost_usd": null
+        },
+        {
+          "id": "r25",
+          "model": "Kimi K3",
+          "vendor": "Moonshot AI",
+          "configuration": "high · 未注明代理框架",
+          "score": 22.2,
+          "interval": 2.6,
+          "calibration_error": 54.4,
+          "source_rank": 26,
+          "cost_usd": null
+        },
+        {
+          "id": "r26",
+          "model": "Grok 4.7",
+          "vendor": "xAI",
+          "configuration": "high · 未注明代理框架",
+          "score": 21.7,
+          "interval": 2.66,
+          "calibration_error": 30.4,
+          "source_rank": 27,
+          "cost_usd": null
+        },
+        {
+          "id": "r27",
+          "model": "Qwen 3.8 Max",
+          "vendor": "Alibaba",
+          "configuration": "high · 未注明代理框架",
+          "score": 21.3,
+          "interval": 2.65,
+          "calibration_error": 57.7,
+          "source_rank": 28,
+          "cost_usd": null
+        },
+        {
+          "id": "r28",
+          "model": "Claude Haiku 5.5",
+          "vendor": "Anthropic",
+          "configuration": "high · 未注明代理框架",
+          "score": 21.1,
+          "interval": 2.5,
+          "calibration_error": 18.4,
+          "source_rank": 29,
+          "cost_usd": null
+        },
+        {
+          "id": "r29",
+          "model": "DeepSeek V4.1 Flash 1017",
+          "vendor": "DeepSeek",
+          "configuration": "high · 未注明代理框架",
+          "score": 20.5,
+          "interval": 2.5,
+          "calibration_error": null,
+          "source_rank": 30,
+          "cost_usd": null
+        },
+        {
+          "id": "r30",
+          "model": "MiniMax-M3.1-Flash",
+          "vendor": "MiniMax",
+          "configuration": "high · 未注明代理框架",
+          "score": 20.4,
+          "interval": 2.61,
+          "calibration_error": 40.9,
+          "source_rank": 31,
+          "cost_usd": null
+        },
+        {
+          "id": "r31",
+          "model": "GLM-5.3",
+          "vendor": "Z.AI",
+          "configuration": "high · 未注明代理框架",
+          "score": 18,
+          "interval": 2.5,
+          "calibration_error": 48.7,
+          "source_rank": 32,
+          "cost_usd": null
+        },
+        {
+          "id": "r32",
+          "model": "GLM 5.3 Flash",
+          "vendor": "Z.AI",
+          "configuration": "high · 未注明代理框架",
+          "score": 16.8,
+          "interval": 2.44,
+          "calibration_error": 54.7,
+          "source_rank": 33,
+          "cost_usd": null
+        },
+        {
+          "id": "r33",
+          "model": "DeepSeek V4 Pro",
+          "vendor": "DeepSeek",
+          "configuration": "high · 未注明代理框架",
+          "score": 13.4,
+          "interval": 2.1,
+          "calibration_error": 76.3,
+          "source_rank": 34,
+          "cost_usd": null
+        },
+        {
+          "id": "r34",
+          "model": "Mistral Large 4",
+          "vendor": "Mistral AI",
+          "configuration": "high · 未注明代理框架",
+          "score": 12.3,
+          "interval": 2.18,
+          "calibration_error": 70.1,
+          "source_rank": 35,
+          "cost_usd": null
+        },
+        {
+          "id": "r35",
+          "model": "Inkling",
+          "vendor": "Thinking Machines",
+          "configuration": "xhigh · 未注明代理框架",
+          "score": 11.2,
+          "interval": 2.11,
+          "calibration_error": 64.6,
+          "source_rank": 36,
+          "cost_usd": null
+        },
+        {
+          "id": "r36",
+          "model": "Nemotron 3.5 Super VL",
+          "vendor": "NVIDIA",
+          "configuration": "medium · 未注明代理框架",
+          "score": 5.8,
+          "interval": 1.62,
+          "calibration_error": 57.7,
+          "source_rank": 37,
+          "cost_usd": null
+        }
+      ],
+      "checked_at": "2026-12-24",
+      "checked_tabs": [
+        {
+          "url": "https://labs.scale.com/leaderboard/hle-diamond",
+          "total": 37,
+          "matches": 1
+        },
+        {
+          "url": "https://labs.scale.com/leaderboard/hss",
+          "total": 39,
+          "matches": 1
+        },
+        {
+          "url": "https://labs.scale.com/leaderboard/multichallenge?tab=large",
+          "total": 41,
+          "matches": 0
+        },
+        {
+          "url": "https://labs.scale.com/leaderboard/rli",
+          "total": 27,
+          "matches": 1
+        },
+        {
+          "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full",
+          "total": 18,
+          "matches": 0
+        },
+        {
+          "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard",
+          "total": 18,
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "short": "OpenRouter 热度",
+      "kind": "调用热度",
+      "metric": "近 7 日 Token 用量",
+      "unit": "T",
+      "precision": 2,
+      "source_url": "https://openrouter.ai/rankings",
+      "source_updated_at": "2026-12-23",
+      "version": "Text · 截至 2026-12-23 的滚动 7 天",
+      "cost_label": null,
+      "cost_basis": "该视图统计输入与输出 token 用量，不报告同任务费用。",
+      "extra_key": "change",
+      "extra_label": "较上个 7 天",
+      "extra_unit": "",
+      "selection": "来源页面Weekly usage前十；token用量不等于用户数、收入或能力排名。",
+      "note": "OpenRouter 按 token 用量排序，自带密钥（BYOK）的流量有统计上限。该指标不能作为能力分。",
+      "rows": [
+        {
+          "source_rank": 1,
+          "model": "DeepSeek V4.1 Flash 1214",
+          "vendor": "DeepSeek",
+          "score": 124.0,
+          "change": "+256%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r1"
+        },
+        {
+          "source_rank": 2,
+          "model": "DeepSeek V4.1 Flash 1017",
+          "vendor": "DeepSeek",
+          "score": 37.1,
+          "change": "-53%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r2"
+        },
+        {
+          "source_rank": 3,
+          "model": "DeepSeek V4.1 Flash",
+          "vendor": "DeepSeek",
+          "score": 11.4,
+          "change": "-7%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r3"
+        },
+        {
+          "source_rank": 4,
+          "model": "GPT-6 Luna",
+          "vendor": "OpenAI",
+          "score": 7.87,
+          "change": "-10%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r4"
+        },
+        {
+          "source_rank": 5,
+          "model": "Claude Opus 5.5",
+          "vendor": "Anthropic",
+          "score": 7.51,
+          "change": "-27%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r5"
+        },
+        {
+          "source_rank": 6,
+          "model": "GLM 5.3 Flash",
+          "vendor": "Z.AI",
+          "score": 7.37,
+          "change": "-40%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r6"
+        },
+        {
+          "source_rank": 7,
+          "model": "Hy4 flash",
+          "vendor": "Tencent",
+          "score": 6.52,
+          "change": "-1%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r7"
+        },
+        {
+          "source_rank": 8,
+          "model": "Muse Ember 1.1",
+          "vendor": "Meta",
+          "score": 6.14,
+          "change": ">999%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r8"
+        },
+        {
+          "source_rank": 9,
+          "model": "Kimi K3.1 Pro",
+          "vendor": "Moonshot AI",
+          "score": 4.84,
+          "change": "-27%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "平台全部已统计档位",
+          "id": "r9"
+        },
+        {
+          "source_rank": 10,
+          "model": "Nemotron 3.5 Super VL (free)",
+          "vendor": "NVIDIA",
+          "score": 4.1,
+          "change": "+75%",
+          "cost_usd": null,
+          "byok_capped": false,
+          "configuration": "免费路由",
+          "id": "r10"
+        }
+      ],
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "highlights": [
+    {
+      "board_id": "aa",
+      "row_id": "r1",
+      "label": "综合基准",
+      "caption": "AA 智能指数 · max 含回退"
+    },
+    {
+      "board_id": "arena",
+      "row_id": "r1",
+      "label": "人类偏好",
+      "caption": "Text Arena · max · 12-20"
+    },
+    {
+      "board_id": "livebench",
+      "row_id": "r1",
+      "label": "长程交付",
+      "caption": "LiveBench 2.0 · Overall"
+    }
+  ],
+  "changes": [],
+  "official_sources": [
+    {
+      "vendor": "Google",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "checked_at": "2026-12-03",
+      "note": "Carbon / Argon 自 12-01 为 $4 / $0.20 / $20；12-02 新增 Gemini 4 Live / Translate。 Argon 已弃用，12-15 起 AI Studio 不再可选、API 自动转向 Carbon。"
+    },
+    {
+      "vendor": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "checked_at": "2026-12-03",
+      "note": "Sonnet 4.5 已退役；Opus 4.5 计划于 2027-01-22 退役；Opus 4.8 移除 fast mode。"
+    },
+    {
+      "vendor": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "checked_at": "2026-12-03",
+      "note": "Astra / Sol 6.2 Standard 为 $8 / $40、$2 / $10；GPT-5.6 Sol 官网现为 $5 / $30。"
+    },
+    {
+      "vendor": "Meta",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "checked_at": "2026-12-03",
+      "note": "Standard 价格表列出 Wonder、Spark 1.3 与 Ember。Ember 以 200k 输入 token 为常规价上限。"
+    },
+    {
+      "vendor": "xAI",
+      "url": "https://docs.x.ai/developers/pricing",
+      "checked_at": "2026-12-03",
+      "note": "公开文本 API 目录列出 Grok 4.7。低于 200k 输入时，输入 / 缓存读取 / 输出为 $2 / $0.50 / $6。"
+    }
+  ],
+  "cross_source": {
+    "columns": [
+      {
+        "id": "aa5",
+        "label": "AA v5.1",
+        "group": "能力",
+        "unit": "智能指数",
+        "covered": 29
+      },
+      {
+        "id": "arena",
+        "label": "Arena 文本",
+        "group": "偏好",
+        "unit": "Elo",
+        "covered": 28
+      },
+      {
+        "id": "arena_webdev",
+        "label": "Arena WebDev",
+        "group": "偏好",
+        "unit": "分",
+        "covered": 38
+      },
+      {
+        "id": "arena_agent",
+        "label": "Agent Arena",
+        "group": "真实会话",
+        "unit": "Index",
+        "covered": 38
+      },
+      {
+        "id": "livebench",
+        "label": "LiveBench",
+        "group": "能力",
+        "unit": "分",
+        "covered": 28
+      },
+      {
+        "id": "scale",
+        "label": "HLE Diamond",
+        "group": "能力",
+        "unit": "%",
+        "covered": 24
+      },
+      {
+        "id": "openrouter",
+        "label": "OpenRouter 用量",
+        "group": "热度",
+        "unit": "T tokens",
+        "covered": 7
+      }
+    ],
+    "models": [
+      {
+        "model": "GPT-6 Astra",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 17,
+            "value": 1477.71,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 7,
+            "value": 1766.4,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 10,
+            "value": 1257.24,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 6,
+            "value": 60.6,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 11
+      },
+      {
+        "model": "GPT-6.1 Sol",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 15,
+            "value": 1482.07,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 12,
+            "value": 1750.05,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 15,
+            "value": 1234.84,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 8,
+            "value": 53.6,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 7
+      },
+      {
+        "model": "GPT-6 Luna",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 27,
+            "value": 24.39,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 24,
+            "value": 1441.11,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 36,
+            "value": 1580.69,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 35,
+            "value": 1092.01,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 27,
+            "value": 58.3,
+            "config": "max"
+          },
+          "openrouter": {
+            "rank": 3,
+            "value": 7.87,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 12
+      },
+      {
+        "model": "Claude Opus 5.5",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 7,
+            "value": 1503.38,
+            "config": "high"
+          },
+          "arena_webdev": {
+            "rank": 2,
+            "value": 1819.84,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 3,
+            "value": 1387.72,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 6,
+            "value": 82.3,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 9,
+            "value": 53.2,
+            "config": "high · 未注明代理框架"
+          },
+          "openrouter": {
+            "rank": 4,
+            "value": 7.51,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 7
+      },
+      {
+        "model": "Claude Fable 5.1",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 8,
+            "value": 1501.34,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 13,
+            "value": 1743.65,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 11,
+            "value": 1253.1,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 12,
+            "value": 51.3,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 5
+      },
+      {
+        "model": "Claude Sonnet 5.5",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 20,
+            "value": 1473.49,
+            "config": "xhigh"
+          },
+          "arena_webdev": {
+            "rank": 6,
+            "value": 1771.3,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 7,
+            "value": 1289.96,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 12,
+            "value": 75.4,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 16,
+            "value": 34,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 14
+      },
+      {
+        "model": "Claude Haiku 5.5",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 23,
+            "value": 34.15,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 26,
+            "value": 1423.01,
+            "config": "high"
+          },
+          "arena_webdev": {
+            "rank": 33,
+            "value": 1595.13,
+            "config": "high"
+          },
+          "arena_agent": {
+            "rank": 26,
+            "value": 1109.82,
+            "config": "high"
+          },
+          "livebench": {
+            "rank": 18,
+            "value": 67.5,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 22,
+            "value": 21.1,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 15
+      },
+      {
+        "model": "Gemini 4 Argon",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 3,
+            "value": 1523.02,
+            "config": "high"
+          },
+          "arena_webdev": {
+            "rank": 21,
+            "value": 1684.23,
+            "config": "high"
+          },
+          "arena_agent": {
+            "rank": 16,
+            "value": 1227.76,
+            "config": "high"
+          },
+          "scale": {
+            "rank": 9,
+            "value": 53.2,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 18
+      },
+      {
+        "model": "Gemini 3.8 Flash",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 10,
+            "value": 1497.02,
+            "config": "high"
+          },
+          "arena_webdev": {
+            "rank": 34,
+            "value": 1584.59,
+            "config": "high"
+          },
+          "arena_agent": {
+            "rank": 28,
+            "value": 1107.18,
+            "config": "high"
+          },
+          "scale": {
+            "rank": 15,
+            "value": 34.2,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 24
+      },
+      {
+        "model": "Grok 4.7",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 22,
+            "value": 34.39,
+            "config": "xhigh"
+          },
+          "arena": {
+            "rank": 25,
+            "value": 1440.97,
+            "config": "xhigh"
+          },
+          "arena_webdev": {
+            "rank": 29,
+            "value": 1639.27,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 31,
+            "value": 1102.07,
+            "config": "xhigh"
+          },
+          "livebench": {
+            "rank": 23,
+            "value": 64.2,
+            "config": "xhigh"
+          },
+          "scale": {
+            "rank": 21,
+            "value": 21.7,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 10
+      },
+      {
+        "model": "DeepSeek V4.1 Flash 1017",
+        "open_weights": true,
+        "cells": {
+          "arena_webdev": {
+            "rank": 23,
+            "value": 1656.75,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 29,
+            "value": 1103.02,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 17,
+            "value": 67.6,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 23,
+            "value": 20.5,
+            "config": "high · 未注明代理框架"
+          },
+          "openrouter": {
+            "rank": 2,
+            "value": 37.1,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 12
+      },
+      {
+        "model": "Kimi K3.1 Pro",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 14,
+            "value": 43.16,
+            "config": "max · 开放权重"
+          },
+          "arena": {
+            "rank": 13,
+            "value": 1484.82,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 22,
+            "value": 1681.11,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 20,
+            "value": 1156.32,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 20,
+            "value": 66.3,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 17,
+            "value": 29.7,
+            "config": "high · 未注明代理框架"
+          },
+          "openrouter": {
+            "rank": 7,
+            "value": 4.84,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 9
+      },
+      {
+        "model": "GLM-5.3",
+        "open_weights": true,
+        "cells": {
+          "arena": {
+            "rank": 14,
+            "value": 1482.7,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 31,
+            "value": 1620.7,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 33,
+            "value": 1099.43,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 24,
+            "value": 18,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 19
+      },
+      {
+        "model": "MiMo V2.6 Pro",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 26,
+            "value": 27.48,
+            "config": "页面未注明档位 · 开放权重"
+          },
+          "arena": {
+            "rank": 16,
+            "value": 1480.52,
+            "config": "未注明档位"
+          },
+          "arena_webdev": {
+            "rank": 30,
+            "value": 1624.17,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 27,
+            "value": 1108.49,
+            "config": "未注明档位"
+          },
+          "livebench": {
+            "rank": 24,
+            "value": 62.2,
+            "config": "high"
+          }
+        },
+        "spread": 14
+      },
+      {
+        "model": "Gemini 4 Carbon",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 6,
+            "value": 55.32,
+            "config": "high"
+          },
+          "arena": {
+            "rank": 2,
+            "value": 1528.31,
+            "config": "high"
+          },
+          "arena_webdev": {
+            "rank": 9,
+            "value": 1759.2,
+            "config": "high"
+          },
+          "arena_agent": {
+            "rank": 6,
+            "value": 1314.44,
+            "config": "high"
+          },
+          "livebench": {
+            "rank": 7,
+            "value": 82.1,
+            "config": "high"
+          },
+          "scale": {
+            "rank": 5,
+            "value": 63.2,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 7
+      },
+      {
+        "model": "GPT-6.1 Terra",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 10,
+            "value": 47.06,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 19,
+            "value": 1475.49,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 19,
+            "value": 1694.4,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 13,
+            "value": 1235.54,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 10,
+            "value": 76.9,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 13,
+            "value": 35.7,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 9
+      },
+      {
+        "model": "Muse Wonder",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 15,
+            "value": 40.31,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 5,
+            "value": 1513.82,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 27,
+            "value": 1643.07,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 24,
+            "value": 1117.68,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 16,
+            "value": 67.8,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 14,
+            "value": 34.4,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 22
+      },
+      {
+        "model": "Muse Wonder Full",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 11,
+            "value": 46.49,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 16,
+            "value": 1722.45,
+            "config": "max"
+          }
+        },
+        "spread": 5
+      },
+      {
+        "model": "Muse Spark 1.3",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 9,
+            "value": 1497.76,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 26,
+            "value": 1651.01,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 25,
+            "value": 1115.28,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 22,
+            "value": 65.3,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 18,
+            "value": 25.4,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 17
+      },
+      {
+        "model": "Claude Fable 5.2",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 2,
+            "value": 61.89,
+            "config": "max · 含回退"
+          },
+          "arena": {
+            "rank": 6,
+            "value": 1505.92,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 3,
+            "value": 1817.22,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 1,
+            "value": 1448.5,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 3,
+            "value": 85.1,
+            "config": "xhigh"
+          },
+          "scale": {
+            "rank": 1,
+            "value": 72.4,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 5
+      },
+      {
+        "model": "Gemini 4 Hydrogen",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 9,
+            "value": 50.89,
+            "config": "xhigh"
+          },
+          "arena": {
+            "rank": 12,
+            "value": 1495.11,
+            "config": "xhigh"
+          },
+          "arena_webdev": {
+            "rank": 18,
+            "value": 1697.76,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 9,
+            "value": 1265.3,
+            "config": "xhigh"
+          },
+          "livebench": {
+            "rank": 11,
+            "value": 75.4,
+            "config": "xhigh"
+          },
+          "scale": {
+            "rank": 9,
+            "value": 53.2,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 9
+      },
+      {
+        "model": "Gemini 4 Neon",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 4,
+            "value": 59.39,
+            "config": "xhigh"
+          },
+          "arena": {
+            "rank": 4,
+            "value": 1514.03,
+            "config": "xhigh"
+          },
+          "arena_webdev": {
+            "rank": 8,
+            "value": 1761.25,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 5,
+            "value": 1336.77,
+            "config": "xhigh"
+          },
+          "livebench": {
+            "rank": 2,
+            "value": 85.7,
+            "config": "xhigh"
+          },
+          "scale": {
+            "rank": 4,
+            "value": 65.3,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 6
+      },
+      {
+        "model": "Muse Ember",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 18,
+            "value": 1475.83,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 35,
+            "value": 1582.62,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 32,
+            "value": 1101.94,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 20,
+            "value": 22.5,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 17
+      },
+      {
+        "model": "GPT-6.2 Astra",
+        "open_weights": false,
+        "cells": {
+          "arena": {
+            "rank": 22,
+            "value": 1459.0,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 4,
+            "value": 1780.2,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 12,
+            "value": 1248.47,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 3,
+            "value": 66.9,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 19
+      },
+      {
+        "model": "GPT-6.2 Sol",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 8,
+            "value": 53.81,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 21,
+            "value": 1466.02,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 11,
+            "value": 1755.74,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 17,
+            "value": 1220.15,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 9,
+            "value": 80.0,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 7,
+            "value": 56.5,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 14
+      },
+      {
+        "model": "Qwen4-Max",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 17,
+            "value": 39.44,
+            "config": "页面未注明档位"
+          },
+          "arena_webdev": {
+            "rank": 14,
+            "value": 1736.59,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 19,
+            "value": 1166.24,
+            "config": "xhigh"
+          },
+          "livebench": {
+            "rank": 15,
+            "value": 69.3,
+            "config": "xhigh"
+          }
+        },
+        "spread": 5
+      },
+      {
+        "model": "Tencent Hy4",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 24,
+            "value": 32.22,
+            "config": "页面未注明档位 · 开放权重"
+          },
+          "arena_webdev": {
+            "rank": 24,
+            "value": 1652.02,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 22,
+            "value": 1146.49,
+            "config": "未注明档位"
+          }
+        },
+        "spread": 2
+      },
+      {
+        "model": "Hy4 flash",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 28,
+            "value": 22.25,
+            "config": "页面未注明档位 · 开放权重"
+          },
+          "arena_webdev": {
+            "rank": 37,
+            "value": 1576.24,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 37,
+            "value": 1057.61,
+            "config": "未注明档位"
+          },
+          "openrouter": {
+            "rank": 5,
+            "value": 6.52,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 9
+      },
+      {
+        "model": "Inkling 2 Small",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 25,
+            "value": 27.88,
+            "config": "页面未注明档位 · 开放权重"
+          },
+          "arena": {
+            "rank": 27,
+            "value": 1411.37,
+            "config": "未注明档位"
+          },
+          "arena_webdev": {
+            "rank": 28,
+            "value": 1639.27,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 30,
+            "value": 1102.75,
+            "config": "未注明档位"
+          },
+          "livebench": {
+            "rank": 25,
+            "value": 61.3,
+            "config": "xhigh"
+          },
+          "scale": {
+            "rank": 19,
+            "value": 23,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 11
+      },
+      {
+        "model": "Inkling 2 Mini",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 29,
+            "value": 19.01,
+            "config": "页面未注明档位 · 开放权重"
+          },
+          "arena": {
+            "rank": 28,
+            "value": 1369.14,
+            "config": "未注明档位"
+          },
+          "arena_webdev": {
+            "rank": 38,
+            "value": 1559.45,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 38,
+            "value": 1005.74,
+            "config": "未注明档位"
+          },
+          "livebench": {
+            "rank": 28,
+            "value": 52.9,
+            "config": "xhigh"
+          }
+        },
+        "spread": 10
+      },
+      {
+        "model": "Step 5",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 20,
+            "value": 36.55,
+            "config": "页面未注明档位"
+          }
+        },
+        "spread": null
+      },
+      {
+        "model": "Amazon Ergo 1.0",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 21,
+            "value": 35.07,
+            "config": "页面未注明档位 · 开放权重"
+          },
+          "arena_webdev": {
+            "rank": 32,
+            "value": 1614.19,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 36,
+            "value": 1085.58,
+            "config": "未注明档位"
+          },
+          "livebench": {
+            "rank": 26,
+            "value": 60.4,
+            "config": "max"
+          }
+        },
+        "spread": 15
+      },
+      {
+        "model": "GLM-5.4",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 19,
+            "value": 37.17,
+            "config": "max · 开放权重"
+          },
+          "arena_webdev": {
+            "rank": 20,
+            "value": 1692.26,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 23,
+            "value": 1133.88,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 21,
+            "value": 66.1,
+            "config": "max"
+          }
+        },
+        "spread": 4
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 3,
+            "value": 61.46,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 1,
+            "value": 1551.54,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 1,
+            "value": 1939.45,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 2,
+            "value": 1394.44,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 4,
+            "value": 85.0,
+            "config": "max"
+          }
+        },
+        "spread": 3
+      },
+      {
+        "model": "DeepSeek V4.1 Flash 1214",
+        "open_weights": true,
+        "cells": {
+          "aa5": {
+            "rank": 16,
+            "value": 39.57,
+            "config": "max · 开放权重"
+          },
+          "arena_webdev": {
+            "rank": 17,
+            "value": 1705.31,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 21,
+            "value": 1153.86,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 13,
+            "value": 70.2,
+            "config": "max"
+          },
+          "openrouter": {
+            "rank": 1,
+            "value": 124.0,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 8
+      },
+      {
+        "model": "Gemini Helium",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 7,
+            "value": 55.31,
+            "config": "xhigh"
+          },
+          "arena": {
+            "rank": 11,
+            "value": 1496.61,
+            "config": "xhigh"
+          },
+          "arena_webdev": {
+            "rank": 10,
+            "value": 1756.19,
+            "config": "xhigh"
+          },
+          "arena_agent": {
+            "rank": 8,
+            "value": 1282.52,
+            "config": "xhigh"
+          },
+          "livebench": {
+            "rank": 8,
+            "value": 80.9,
+            "config": "xhigh"
+          }
+        },
+        "spread": 4
+      },
+      {
+        "model": "Muse Ember 1.1",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 18,
+            "value": 37.37,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 25,
+            "value": 1651.9,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 34,
+            "value": 1093.6,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 19,
+            "value": 66.3,
+            "config": "max"
+          },
+          "openrouter": {
+            "rank": 6,
+            "value": 6.14,
+            "config": "平台全部已统计档位"
+          }
+        },
+        "spread": 16
+      },
+      {
+        "model": "MiniMax-M4",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 13,
+            "value": 43.39,
+            "config": "max"
+          },
+          "arena": {
+            "rank": 23,
+            "value": 1458.56,
+            "config": "未注明档位"
+          },
+          "arena_webdev": {
+            "rank": 15,
+            "value": 1732.24,
+            "config": "未注明档位"
+          },
+          "arena_agent": {
+            "rank": 18,
+            "value": 1214.56,
+            "config": "未注明档位"
+          },
+          "livebench": {
+            "rank": 14,
+            "value": 69.9,
+            "config": "max"
+          }
+        },
+        "spread": 10
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 1,
+            "value": 65.23,
+            "config": "max · 含回退"
+          },
+          "livebench": {
+            "rank": 1,
+            "value": 87.4,
+            "config": "max"
+          },
+          "scale": {
+            "rank": 2,
+            "value": 69,
+            "config": "high · 未注明代理框架"
+          }
+        },
+        "spread": 1
+      },
+      {
+        "model": "Claude Sonnet 5.6",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 5,
+            "value": 59.31,
+            "config": "max · 含回退"
+          },
+          "arena_agent": {
+            "rank": 4,
+            "value": 1346.21,
+            "config": "max"
+          },
+          "livebench": {
+            "rank": 5,
+            "value": 82.8,
+            "config": "max"
+          }
+        },
+        "spread": 1
+      },
+      {
+        "model": "Kimi K3.2 Flash",
+        "open_weights": false,
+        "cells": {
+          "aa5": {
+            "rank": 12,
+            "value": 43.65,
+            "config": "max"
+          },
+          "arena_webdev": {
+            "rank": 5,
+            "value": 1775.81,
+            "config": "max"
+          },
+          "arena_agent": {
+            "rank": 14,
+            "value": 1235.4,
+            "config": "max"
+          }
+        },
+        "spread": 9
+      }
+    ],
+    "note": "名次只在这 41 款型号内计算，每款取该来源最高分。按保留精度排序，同分并列。空格表示缺测，用量不计入名次跨度。"
+  },
+  "vendor_updates": [
+    {
+      "vendor": "OpenAI",
+      "slugs": [
+        "gpt-6-3-astra",
+        "gpt-6-3-astra-xhigh",
+        "gpt-6-2-sol",
+        "gpt-6-2-sol-high",
+        "gpt-6-1-terra",
+        "gpt-6-luna"
+      ],
+      "note": "Astra 6.3 max 在 AA 得 61.46 分、每任务 $8.71。Arena 文本和 WebDev 均排第一，Agent Arena 排第二，Vals Index 第一。",
+      "url": "https://developers.openai.com/api/docs/models"
+    },
+    {
+      "vendor": "Anthropic",
+      "slugs": [
+        "claude-opus-5-6",
+        "claude-opus-5-6-medium",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-6-medium",
+        "claude-fable-5-2",
+        "claude-haiku-5-5"
+      ],
+      "note": "Opus 5.6 max 含默认回退，AA 得 65.23 分、每任务 $11.54，总榜第一。low 档只需 $1.44，得 58.71 分。LiveBench 与远程工作榜也排第一。",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+    },
+    {
+      "vendor": "Google",
+      "slugs": [
+        "gemini-helium",
+        "gemini-helium-high",
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen"
+      ],
+      "note": "Helium xhigh 的 AA 得分为 55.31 分、每任务 $3.80。Neon xhigh 在 LiveBench 12-16 题集排第二，每成功任务 $2.87。",
+      "url": "https://aistudio.google.com/docs/models"
+    },
+    {
+      "vendor": "xAI",
+      "slugs": [
+        "grok-4-7-high",
+        "grok-4-7"
+      ],
+      "note": "Grok 4.7 从 high 到 xhigh，AA 得分从 33.69 升至 34.39，每任务费用从 $13.13 升至 $16.07。",
+      "url": "https://docs.x.ai/developers/models"
+    },
+    {
+      "vendor": "Meta",
+      "slugs": [
+        "muse-wonder-full",
+        "muse-wonder",
+        "muse-ember-1-1"
+      ],
+      "note": "Ember 1.1 max 的 AA 得分为 37.37，每任务 $0.0932，新增 high 与 xhigh 两档。Wonder Full 未披露同口径成本。",
+      "url": "https://dev.meta.ai/docs/models"
+    }
+  ],
+  "boards_checked_at": "2026-12-24"
+}
