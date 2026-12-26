@@ -14,15 +14,15 @@ ROOT = Path(__file__).resolve().parent
 RESEARCH = ROOT / "research" / "2026-10-15"
 CURRENT_RESEARCH = ROOT / "research" / "2026-12-03"
 # Catalog and profiles build on the December baseline. Scores come from one complete board revision.
-BOARD_REFRESH = ROOT / "research" / "2026-12-24"
+BOARD_REFRESH = ROOT / "research" / "2026-12-27"
 ADDENDA = [ROOT / "research" / day / "addendum.json" for day in
-           ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-21", BOARD_REFRESH.name)]
+           ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-21", "2026-12-24", BOARD_REFRESH.name)]
 ADDENDUM = ADDENDA[-1]
 PROFILE_ADDENDA = [ROOT / "research" / day / "model-profiles-addendum.json" for day in
-                   ("2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-21", BOARD_REFRESH.name)]
+                   ("2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-21", "2026-12-24", BOARD_REFRESH.name)]
 FLAGSHIP_COMPARE = BOARD_REFRESH / "flagship-compare.json"
 COMMUNITY_RESEARCH = ROOT / "research" / "2026-11-19"
-COMMUNITY_ADDENDA = [ROOT / "research" / day / "community-addendum.json" for day in ("2026-12-14", "2026-12-21", BOARD_REFRESH.name)]
+COMMUNITY_ADDENDA = [ROOT / "research" / day / "community-addendum.json" for day in ("2026-12-14", "2026-12-21", "2026-12-24")]
 ORIGINAL = ROOT / "archive" / "model-capability-cost-2026-10-14.html"
 NUMERIC_METRICS = {
     "Intelligence Index", "AA-Briefcase v1.1", "GDPval-AA v2.1", "AutomationBench-AA",
@@ -272,10 +272,23 @@ def check_model_profiles(doc, catalog, multi, extra_releases=()):
             raise ValueError(f"Profile model {m['id']} needs a product line")
         if m["guidanceId"] and m["guidanceId"] not in guidance:
             raise ValueError(f"Unknown guidance id {m['guidanceId']}")
+    if len({s["key"] for s in doc["effortSeries"]}) != len(doc["effortSeries"]):
+        raise ValueError("Effort series keys must be unique")
     for s in doc["effortSeries"]:
         if s["task"] not in tasks or not set(s["models"]) <= set(profile_ids) or not s["url"].startswith("https://") \
                 or not (s["spread"] > 0 and s["tol"] > 0):
             raise ValueError(f"Effort series {s['key']} needs known models, a known task, a source and a positive spread")
+        for mid, points in s["models"].items():
+            if not points or len({p["effort"] for p in points}) != len(points):
+                raise ValueError(f"Expected distinct measured efforts in {s['key']} for {mid}")
+            if s["key"] == "coding-agent-v2.1":
+                if not points[0].get("harness") or len({p.get("harness") for p in points}) != 1:
+                    raise ValueError(f"Coding agent curve for {mid} must use a single harness")
+                for p in points:
+                    scores = p["components"]
+                    if set(scores) != {"FrontierCode 2.0", "Terminal-Bench v4", "SWE-Atlas-QnA"} or not math.isclose(
+                            sum(scores.values()) / 3, p["score"], abs_tol=0.0001):
+                        raise ValueError(f"Invalid coding agent components for {mid} {p['effort']}")
     for ev in doc["evidence"]:
         if not set(ev["modelIds"]) <= set(profile_ids) or not set(ev["tasks"]) <= tasks | {"all"}:
             raise ValueError(f"Evidence {ev['id']} points at unknown model or task")

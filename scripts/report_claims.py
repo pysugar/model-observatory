@@ -56,6 +56,11 @@ def render_claims(text, data):
                    "aa_count": len(boards["aa5"]["rows"]), "hle_count": len(boards["scale"]["rows"])}
         for key in ("arena", "arena_webdev", "arena_agent", "openrouter"):
             edition[key] = boards[key]["source_updated_at"][5:]
+        series = data["model_effort_profiles"]["effortSeries"]
+        tone = next(s for s in series if s["task"] == "writing")["generatedAt"]
+        agents = next(s for s in series if s["key"] == "coding-agent-v2.1")["models"]
+        edition.update(tone=tone[5:10], tone_stamp=tone, agent_models=len(agents),
+                       agent_points=sum(len(points) for points in agents.values()))
         text = re.sub(r"\{\{edition:(\w+)\}\}", lambda m: escape(str(edition[m[1]])), text)
 
     def replace(match):
@@ -66,6 +71,10 @@ def render_claims(text, data):
             series = data["aa_release_series"] if kind == "aa" else data["aa_v5"]["aa_release_series"]
             candidates = [v for r in series["releases"] if r["releaseSlug"] == release
                           for v in r["variants"] if v["effort"] == effort]
+        elif kind == "series":
+            key, model, effort, metric, digits = parts
+            candidates = [p for s in data["model_effort_profiles"]["effortSeries"] if s["key"] == key
+                          for p in s["models"].get(model, []) if p["effort"] == effort]
         else:
             benchmark, model, effort, metric, digits = parts
             candidates = [r for r in data["rows"] if
@@ -75,6 +84,8 @@ def render_claims(text, data):
         record = candidates[0]
         if metric.startswith("eval/"):
             value = record["evalMetrics"][metric[5:]]
+        elif kind == "series" and metric == "minutes":
+            value = record["time"] / 60 if record.get("time") is not None else None
         elif metric in {"complex", "coding", "planning", "agentic", "automation", "knowledge"}:
             value = record["taskScores"][metric]
         else:
@@ -85,4 +96,4 @@ def render_claims(text, data):
         rounded = Decimal(str(value)).quantize(Decimal(1).scaleb(-int(digits)), rounding=ROUND_HALF_UP)
         return f"{rounded:.{digits}f}"
 
-    return re.sub(r"\{\{(aa5|aa|row):([^{}]+)\}\}", replace, text)
+    return re.sub(r"\{\{(aa5|aa|row|series):([^{}]+)\}\}", replace, text)

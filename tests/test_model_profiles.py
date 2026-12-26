@@ -39,7 +39,7 @@ class ModelProfileTests(unittest.TestCase):
         m = next(m for m in self.doc["models"] if m["id"] == "gpt-6.3-astra")
         self.assertEqual((m["tier"], m["aaRelease"]), ("main", "gpt-6-3-astra"))
         self.assertEqual((m["dataNote"]["since"], m["dataNote"]["measuredAt"]), ("2026-12-12", "2026-12-14"))
-        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-24")
+        self.assertEqual(m["dataNote"]["updatedAt"], "2026-12-27")
         self.assertEqual(next(x for x in self.doc["models"] if x["id"] == "gpt-6.2-astra")["tier"], "previous")
         v5 = {**self.data, "aa_release_series": self.data["aa_v5"]["aa_release_series"]}
         series = profile_series(v5, m["id"], PRESETS["balanced"])
@@ -80,9 +80,9 @@ class ModelProfileTests(unittest.TestCase):
         self.assertEqual(balanced["gpt-6.1-sol"]["cu-openai"], "max")
         self.assertEqual(balanced["claude-opus-5-5"]["cu-anthropic"], "max")
         # GPT 5.6 Sol only has an overall AA curve plus coding/writing rows; no invented task scores.
-        self.assertEqual(set(balanced["gpt-5.6-sol"]), {"aa-ii", "vulcan", "tonebench-2026-12-22"})
+        self.assertEqual(set(balanced["gpt-5.6-sol"]), {"aa-ii", "vulcan", "tonebench-2026-12-26"})
         # A legacy model keeps only its own measured point; it never borrows a sibling's curve.
-        self.assertEqual(balanced["claude-opus-4-7"], {"tonebench-2026-12-22": "xhigh"})
+        self.assertEqual(balanced["claude-opus-4-7"], {"tonebench-2026-12-26": "xhigh"})
 
     def test_pitfalls_flag_the_known_traps(self):
         pits = {m["id"]: profile_pitfalls(self.data, m["id"]) for m in self.doc["models"]}

@@ -1,0 +1,578 @@
+{
+  "aa-amazon-ergo": {
+    "checked_at": "2026-12-26T18:27:33+00:00",
+    "last_modified": null,
+    "sha256": "0d7bb10c19b475f3654f5bb8fac7cb4d5739cf999bc1a6e7c68f92f4cca825be",
+    "url": "https://artificialanalysis.ai/models/amazon-ergo"
+  },
+  "aa-claude-fable-5-1": {
+    "checked_at": "2026-12-26T18:27:33+00:00",
+    "last_modified": null,
+    "sha256": "d9bbcb97466a7d402da2dcf4c105b165a47b8ec2a73d6b2ae648534cd57c6609",
+    "url": "https://artificialanalysis.ai/models/claude-fable-5-1"
+  },
+  "aa-claude-fable-5-2": {
+    "checked_at": "2026-12-26T18:27:33+00:00",
+    "last_modified": null,
+    "sha256": "585fc838f14d75b24317da018d458eacc066409154f26b8481d878eeb8686a5f",
+    "url": "https://artificialanalysis.ai/models/claude-fable-5-2"
+  },
+  "aa-claude-haiku-5-5": {
+    "checked_at": "2026-12-26T18:27:33+00:00",
+    "last_modified": null,
+    "sha256": "2b5d4783a8487b534e0d8661fe5f30a3f5763f76bfd9d55da601692f167bd4ca",
+    "url": "https://artificialanalysis.ai/models/claude-haiku-5-5"
+  },
+  "aa-claude-opus-5-5": {
+    "checked_at": "2026-12-26T18:27:33+00:00",
+    "last_modified": null,
+    "sha256": "799c9403100dc3b1ed536d24058606de865deaf6eff05f5851f6e3bfcccc4afd",
+    "url": "https://artificialanalysis.ai/models/claude-opus-5-5"
+  },
+  "aa-claude-opus-5-6": {
+    "checked_at": "2026-12-26T18:27:34+00:00",
+    "last_modified": null,
+    "sha256": "a4571521b6a8d9ee959d4bd7b807da9f98edc5f1373b28a9faf88a221106cb7e",
+    "url": "https://artificialanalysis.ai/models/claude-opus-5-6"
+  },
+  "aa-claude-sonnet-5-5": {
+    "checked_at": "2026-12-26T18:27:35+00:00",
+    "last_modified": null,
+    "sha256": "a4f83946001bb5f567b9331fac94ea02190dab412bbe4a1cd32bdc1e7692faa2",
+    "url": "https://artificialanalysis.ai/models/claude-sonnet-5-5"
+  },
+  "aa-claude-sonnet-5-6": {
+    "checked_at": "2026-12-26T18:27:34+00:00",
+    "last_modified": null,
+    "sha256": "4b7fc7c824965a401b3757185fab66e5265bb21ed8b2f0e6b58e264a123e7bb6",
+    "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6"
+  },
+  "aa-command-a-plus": {
+    "checked_at": "2026-12-26T18:27:34+00:00",
+    "last_modified": null,
+    "sha256": "24d9da18262dd00c7bfef08d0f1cc718424f546b023c48c051f1b219833c8411",
+    "url": "https://artificialanalysis.ai/models/command-a-plus"
+  },
+  "aa-deepseek-v4-1-flash": {
+    "checked_at": "2026-12-26T18:27:34+00:00",
+    "last_modified": null,
+    "sha256": "d686a57bb4e30e7b4408eaac036ac6c0295f2176aff43a122452e47aefb087c7",
+    "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+  },
+  "aa-ernie-5-5-flash": {
+    "checked_at": "2026-12-26T18:27:35+00:00",
+    "last_modified": null,
+    "sha256": "60268e13bd81fe2b2f855827ec27848c2d0df772daf9991109ae9b9e04fefb05",
+    "url": "https://artificialanalysis.ai/models/ernie-5-5-flash"
+  },
+  "aa-gemini-3-5-flash-lite": {
+    "checked_at": "2026-12-26T18:27:35+00:00",
+    "last_modified": null,
+    "sha256": "f4050687b641b5319560cae267c278ffa73d8f57691732abffc7db73de918ad5",
+    "url": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite"
+  },
+  "aa-gemini-3-8-flash": {
+    "checked_at": "2026-12-26T18:27:35+00:00",
+    "last_modified": null,
+    "sha256": "b720814312a8c631ddfa7def5070a8917a01832b3c441910b6214ce98e589b00",
+    "url": "https://artificialanalysis.ai/models/gemini-3-8-flash"
+  },
+  "aa-gemini-4-argon": {
+    "checked_at": "2026-12-26T18:27:35+00:00",
+    "last_modified": null,
+    "sha256": "498451273ca1d3d0a3011c0900f41f6d5a57500abc8b3d206ef334af41e21864",
+    "url": "https://artificialanalysis.ai/models/gemini-4-argon"
+  },
+  "aa-gemini-4-carbon": {
+    "checked_at": "2026-12-26T18:27:36+00:00",
+    "last_modified": null,
+    "sha256": "142e1b61c28d7ef73bee63f6a98beab3f135af12261dcb639395d7f2edda039e",
+    "url": "https://artificialanalysis.ai/models/gemini-4-carbon"
+  },
+  "aa-gemini-4-hydrogen": {
+    "checked_at": "2026-12-26T18:27:37+00:00",
+    "last_modified": null,
+    "sha256": "8c01df623dbb063a4231504e79221cd8e52b15d1e5d39546d9a7a8e83941a167",
+    "url": "https://artificialanalysis.ai/models/gemini-4-hydrogen"
+  },
+  "aa-gemini-4-neon": {
+    "checked_at": "2026-12-26T18:27:37+00:00",
+    "last_modified": null,
+    "sha256": "0d6ef4b0b3ccb6c9152bf39d3b635b368562702393363f6b762de47bb6454c1d",
+    "url": "https://artificialanalysis.ai/models/gemini-4-neon"
+  },
+  "aa-gemini-helium": {
+    "checked_at": "2026-12-26T18:27:37+00:00",
+    "last_modified": null,
+    "sha256": "ba56209b33d7f969dcf4bee9cc8f3d4320c70df8f1e7f7f87e5949ec8016a305",
+    "url": "https://artificialanalysis.ai/models/gemini-helium"
+  },
+  "aa-glm-5-3-flash": {
+    "checked_at": "2026-12-26T18:27:37+00:00",
+    "last_modified": null,
+    "sha256": "82e857f98c493a8ea77a4f14413c2c179c059d2373fd42fda7169c8eb5df5b7f",
+    "url": "https://artificialanalysis.ai/models/glm-5-3-flash"
+  },
+  "aa-glm-5-4": {
+    "checked_at": "2026-12-26T18:27:38+00:00",
+    "last_modified": null,
+    "sha256": "04ddf761b2fe99224452096a68f678009118d5e84878b3499323a3ad0e034840",
+    "url": "https://artificialanalysis.ai/models/glm-5-4"
+  },
+  "aa-gpt-6-1-sol": {
+    "checked_at": "2026-12-26T18:27:38+00:00",
+    "last_modified": null,
+    "sha256": "f5625f2d2bf37711962fdbd8c796e2b7ada5775df324ff079287edab76d1cbda",
+    "url": "https://artificialanalysis.ai/models/gpt-6-1-sol"
+  },
+  "aa-gpt-6-1-terra": {
+    "checked_at": "2026-12-26T18:27:38+00:00",
+    "last_modified": null,
+    "sha256": "bd27d6190f86a0f149339382e595761a3808d667360d9e4320fe4632809563f5",
+    "url": "https://artificialanalysis.ai/models/gpt-6-1-terra"
+  },
+  "aa-gpt-6-2-astra": {
+    "checked_at": "2026-12-26T18:27:38+00:00",
+    "last_modified": null,
+    "sha256": "3c4e4bd966ffa8ff2a0412c9cd265da0d6c45ce20ce99f26aba05070ddcc3eb5",
+    "url": "https://artificialanalysis.ai/models/gpt-6-2-astra"
+  },
+  "aa-gpt-6-2-sol": {
+    "checked_at": "2026-12-26T18:27:38+00:00",
+    "last_modified": null,
+    "sha256": "a96d5f74c20ea5562b70f6504cfc814d31e6e0dffd933bac6245e335e26208b6",
+    "url": "https://artificialanalysis.ai/models/gpt-6-2-sol"
+  },
+  "aa-gpt-6-3-astra": {
+    "checked_at": "2026-12-26T18:27:39+00:00",
+    "last_modified": null,
+    "sha256": "2f3c9ddd3e67bba84e112a7f9910741a3a44a8243f11fd9c3a4f1669d3d87646",
+    "url": "https://artificialanalysis.ai/models/gpt-6-3-astra"
+  },
+  "aa-gpt-6-astra": {
+    "checked_at": "2026-12-26T18:27:39+00:00",
+    "last_modified": null,
+    "sha256": "32c3da3e9ca6c355107a41f3a1961567ca8b7de7de777bb195e6ea7ee11b3e6a",
+    "url": "https://artificialanalysis.ai/models/gpt-6-astra"
+  },
+  "aa-gpt-6-luna": {
+    "checked_at": "2026-12-26T18:27:39+00:00",
+    "last_modified": null,
+    "sha256": "90be56e90c6ce10e92841b596eb557e650bdcb5d1d04725ed661be17328beb56",
+    "url": "https://artificialanalysis.ai/models/gpt-6-luna"
+  },
+  "aa-grok-4-7": {
+    "checked_at": "2026-12-26T18:27:40+00:00",
+    "last_modified": null,
+    "sha256": "3b463c94db427e74789be2f7087910f48604f4e791c514a090d14a86b920d3da",
+    "url": "https://artificialanalysis.ai/models/grok-4-7"
+  },
+  "aa-inkling-2-mini": {
+    "checked_at": "2026-12-26T18:27:40+00:00",
+    "last_modified": null,
+    "sha256": "aa65c37be3822696f60f4c966e3cbc0508391e425ad919635aa7d4924d1b66bc",
+    "url": "https://artificialanalysis.ai/models/inkling-2-mini"
+  },
+  "aa-inkling-2-small": {
+    "checked_at": "2026-12-26T18:27:40+00:00",
+    "last_modified": null,
+    "sha256": "e3d48f61efc12de90302cd4e706f86af548d6306c7122a27316c67666acf060c",
+    "url": "https://artificialanalysis.ai/models/inkling-2-small"
+  },
+  "aa-kimi-k3-1-pro": {
+    "checked_at": "2026-12-26T18:27:41+00:00",
+    "last_modified": null,
+    "sha256": "07d57ab2f954a38772cf1958bb535d01a63270bb1d75bd0ab458d4bfdd53d1c5",
+    "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro"
+  },
+  "aa-kimi-k3-2-flash": {
+    "checked_at": "2026-12-26T18:27:41+00:00",
+    "last_modified": null,
+    "sha256": "e3b889d4f2091e24af207c7f5ab57ccea583aaa8a5eb4e7fa97feed34e19b192",
+    "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash"
+  },
+  "aa-ling-3-2-flash": {
+    "checked_at": "2026-12-26T18:27:41+00:00",
+    "last_modified": null,
+    "sha256": "e013adcfdd3fcd703cbdea3c56886849870844777d0cdbb710171769c0b3ac51",
+    "url": "https://artificialanalysis.ai/models/ling-3-2-flash"
+  },
+  "aa-ling-3-3-flash": {
+    "checked_at": "2026-12-26T18:27:41+00:00",
+    "last_modified": null,
+    "sha256": "b179917fb493dc6d967cc146dbc221a5b44ccf42989cf7dbbbd8f879880683c4",
+    "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+  },
+  "aa-mimo-v2-6-flash": {
+    "checked_at": "2026-12-26T18:27:41+00:00",
+    "last_modified": null,
+    "sha256": "a7fcae2f70bbb902ed1e0b8a798d9b521ac3a6a7c366d71abc9fb6bcc34288db",
+    "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash"
+  },
+  "aa-mimo-v2-6-pro": {
+    "checked_at": "2026-12-26T18:27:42+00:00",
+    "last_modified": null,
+    "sha256": "3fb823ae9d922212d090c46df2613048833d23074a528760fb0e1f0f176b3324",
+    "url": "https://artificialanalysis.ai/models/mimo-v2-6-pro"
+  },
+  "aa-minimax-m3": {
+    "checked_at": "2026-12-26T18:27:42+00:00",
+    "last_modified": null,
+    "sha256": "113427dd930c653e86cd73bd61641b16719673887469907bba0d07917807dc34",
+    "url": "https://artificialanalysis.ai/models/minimax-m3"
+  },
+  "aa-minimax-m4": {
+    "checked_at": "2026-12-26T18:27:42+00:00",
+    "last_modified": null,
+    "sha256": "3a26f370b22af0df19e1e33bc7f10c388336e642996779344c6d70a33342da99",
+    "url": "https://artificialanalysis.ai/models/minimax-m4"
+  },
+  "aa-mistral-5-0-flash": {
+    "checked_at": "2026-12-26T18:27:43+00:00",
+    "last_modified": null,
+    "sha256": "8e75b9317dfee6fb413b6ed5aba95c464dbbd4fe8e5aab39a91c4c469c69d0ba",
+    "url": "https://artificialanalysis.ai/models/mistral-5-0-flash"
+  },
+  "aa-mistral-5-0-nano": {
+    "checked_at": "2026-12-26T18:27:43+00:00",
+    "last_modified": null,
+    "sha256": "6f0e66ffd04ee608b05bd391b6e9a9b1191e087fafbdb40084e6152e43737bf9",
+    "url": "https://artificialanalysis.ai/models/mistral-5-0-nano"
+  },
+  "aa-mistral-large-4": {
+    "checked_at": "2026-12-26T18:27:43+00:00",
+    "last_modified": null,
+    "sha256": "475863d9ec37d29124eddb4096c751fe7d84008022e4120532bde614644a6214",
+    "url": "https://artificialanalysis.ai/models/mistral-large-4"
+  },
+  "aa-muse-ember": {
+    "checked_at": "2026-12-26T18:27:43+00:00",
+    "last_modified": null,
+    "sha256": "b54c8f4bf4e2d9eea557f7f3bb3023e5bd5a52127afd1275d4a26c4a1f498f57",
+    "url": "https://artificialanalysis.ai/models/muse-ember"
+  },
+  "aa-muse-ember-1-1": {
+    "checked_at": "2026-12-26T18:27:44+00:00",
+    "last_modified": null,
+    "sha256": "3d25a41d227b4d2361d6d067ba64127d2d615c4208f22088f36e56ded7208aa3",
+    "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
+  },
+  "aa-muse-spark-1-3": {
+    "checked_at": "2026-12-26T18:27:44+00:00",
+    "last_modified": null,
+    "sha256": "3126a7c32f5b9805c60af4a1d2d5982c319a56e1341ca1a0fb9df96cbf82eae8",
+    "url": "https://artificialanalysis.ai/models/muse-spark-1-3"
+  },
+  "aa-muse-wonder": {
+    "checked_at": "2026-12-26T18:27:44+00:00",
+    "last_modified": null,
+    "sha256": "487a5515d75873e8bf51d2efb2c0320d7b6aed72ec52ed407e2be55c85e55faf",
+    "url": "https://artificialanalysis.ai/models/muse-wonder"
+  },
+  "aa-muse-wonder-full": {
+    "checked_at": "2026-12-26T18:27:45+00:00",
+    "last_modified": null,
+    "sha256": "9e14e84a6b5b8424437fa4199f9e15c30553cc1a588399295947441a4c9555db",
+    "url": "https://artificialanalysis.ai/models/muse-wonder-full"
+  },
+  "aa-nemotron-3-5-super-vl": {
+    "checked_at": "2026-12-26T18:27:45+00:00",
+    "last_modified": null,
+    "sha256": "3b1ab77e37528c0d47fb0b7468564b4e72e70281536db718456d0762e1f275b2",
+    "url": "https://artificialanalysis.ai/models/nemotron-3-5-super-vl"
+  },
+  "aa-north-mini-code": {
+    "checked_at": "2026-12-26T18:27:45+00:00",
+    "last_modified": null,
+    "sha256": "2235c2744a7ce71c201cd15ade526fc8a31cfb17fae98c4cf294d308c8419204",
+    "url": "https://artificialanalysis.ai/models/north-mini-code"
+  },
+  "aa-qwen4-35b-a3b": {
+    "checked_at": "2026-12-26T18:27:45+00:00",
+    "last_modified": null,
+    "sha256": "a1a530c5f5b304da12df8827510862e9f268d460b6b14b4730c5dfa76874bf27",
+    "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+  },
+  "aa-qwen4-max": {
+    "checked_at": "2026-12-26T18:27:46+00:00",
+    "last_modified": null,
+    "sha256": "7c91682da673f11d90f8a560d852e25aa7e89adbf1362d18dbf3bd88fbc10ec5",
+    "url": "https://artificialanalysis.ai/models/qwen4-max"
+  },
+  "aa-reflection-beam": {
+    "checked_at": "2026-12-26T18:27:46+00:00",
+    "last_modified": null,
+    "sha256": "d2b243b93b7cece041bdd9b0eab2390159dc319ff80699b538805c9ca3e8701f",
+    "url": "https://artificialanalysis.ai/models/reflection-beam"
+  },
+  "aa-solar-mini-4-5": {
+    "checked_at": "2026-12-26T18:27:46+00:00",
+    "last_modified": null,
+    "sha256": "957bd1fe7ac6f777c322b87ebabc1c566dd9721d2cfcf59bee308c85f2b43c22",
+    "url": "https://artificialanalysis.ai/models/solar-mini-4-5"
+  },
+  "aa-step-5": {
+    "checked_at": "2026-12-26T18:27:46+00:00",
+    "last_modified": null,
+    "sha256": "65f04e26f7601e323a664ab7e2dcb021b54f043d114b391fcbae2375b551ba3c",
+    "url": "https://artificialanalysis.ai/models/step-5"
+  },
+  "aa-subq-savant-1-5": {
+    "checked_at": "2026-12-26T18:27:47+00:00",
+    "last_modified": null,
+    "sha256": "fa871b17514a737381da1ed58a2c129a427efec37f00f6ddac1a10a5ca150de8",
+    "url": "https://artificialanalysis.ai/models/subq-savant-1-5"
+  },
+  "aa-tencent-hy4": {
+    "checked_at": "2026-12-26T18:27:47+00:00",
+    "last_modified": null,
+    "sha256": "3c5029164fc0972952270e018ee7567ff79f85f3c8f18eb01f21f75f792cb837",
+    "url": "https://artificialanalysis.ai/models/tencent-hy4"
+  },
+  "aa-tencent-hy4-flash": {
+    "checked_at": "2026-12-26T18:27:47+00:00",
+    "last_modified": null,
+    "sha256": "1fec39842768b6eef8a6072d4fb3c1bb7987ae54da94b8cdbbf0ee4e4fdf1c30",
+    "url": "https://artificialanalysis.ai/models/tencent-hy4-flash"
+  },
+  "aaagents": {
+    "checked_at": "2026-12-26T18:27:24+00:00",
+    "last_modified": null,
+    "sha256": "371f5322766e89b7f8dd85d1afd793547dcad60197838740735a31fbdf925723",
+    "url": "https://artificialanalysis.ai/agents/coding-agents"
+  },
+  "aab": {
+    "checked_at": "2026-12-26T18:27:20+00:00",
+    "last_modified": null,
+    "sha256": "76238703a3b2d919a40829e002d0ed6d7de25c5d3314822b5c967d38feaf3a66",
+    "url": "https://artificialanalysis.ai/leaderboards/models"
+  },
+  "aachange": {
+    "checked_at": "2026-12-26T18:27:25+00:00",
+    "last_modified": null,
+    "sha256": "01f3ef0fc49fe196be06534e02e73e7b5e6e82151ced5c175cc4dfe7badaa9f6",
+    "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+  },
+  "agent.parquet": {
+    "checked_at": "2026-12-26T18:27:27+00:00",
+    "last_modified": null,
+    "sha256": "18de5f60cb89febbaf1401ea1c95b65cbecfb990f2a9d7d6c6babc3da8630687",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent/latest-00000-of-00001.parquet"
+  },
+  "agent_capability.parquet": {
+    "checked_at": "2026-12-26T18:27:27+00:00",
+    "last_modified": null,
+    "sha256": "5280de6149df1573a783b4252fb6a07efa3c7da53328f4292ca1539e4d749959",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent_capability/latest-00000-of-00001.parquet"
+  },
+  "agent_method": {
+    "checked_at": "2026-12-26T18:28:16+00:00",
+    "last_modified": null,
+    "sha256": "caf5b145bcc01fb605bdcc7b65e09df97bf228b68c1c3d7a65d0a684cab26eff",
+    "url": "https://arena.ai/blog/agent-arena-methodology"
+  },
+  "agent_praise_complaint.parquet": {
+    "checked_at": "2026-12-26T18:27:27+00:00",
+    "last_modified": null,
+    "sha256": "b24bbe882809d7d8c5cb27101270f83c19fbb14361d215fd3969c8c5ddb8a94d",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent_praise_complaint/latest-00000-of-00001.parquet"
+  },
+  "agent_steerability.parquet": {
+    "checked_at": "2026-12-26T18:27:27+00:00",
+    "last_modified": null,
+    "sha256": "5286ea8f8689323ea5f351e24882827e005a5ed65007562cda90473cb4a74af4",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent_steerability/latest-00000-of-00001.parquet"
+  },
+  "agent_task_outcome.parquet": {
+    "checked_at": "2026-12-26T18:27:28+00:00",
+    "last_modified": null,
+    "sha256": "fb4e554f080f62a37ec467034f70e2636db9b2d32a6b4471cbcdcc882b8a33d5",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent_task_outcome/latest-00000-of-00001.parquet"
+  },
+  "agent_task_outcome_explicit.parquet": {
+    "checked_at": "2026-12-26T18:27:29+00:00",
+    "last_modified": null,
+    "sha256": "7e29311e4ac18fe275d71a546d7f8962313449197575e0be297b0c4d5de5863e",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent_task_outcome_explicit/latest-00000-of-00001.parquet"
+  },
+  "agent_tool_efficiency.parquet": {
+    "checked_at": "2026-12-26T18:27:29+00:00",
+    "last_modified": null,
+    "sha256": "8704480a19c511a99264b6203e9d89efef018d90345f71a58c3240d43ad5c198",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/agent_tool_efficiency/latest-00000-of-00001.parquet"
+  },
+  "arc": {
+    "checked_at": "2026-12-26T18:27:23+00:00",
+    "last_modified": null,
+    "sha256": "759dfa61adfe4634dd55d1a2cfe201750131e0e0cdfc6be0b60736fae72e6e7f",
+    "url": "https://arcprize.org/results/anthropic-claude-opus-5-6"
+  },
+  "arcsonnet": {
+    "checked_at": "2026-12-26T18:27:25+00:00",
+    "last_modified": null,
+    "sha256": "6f4350fca18f341b1d328cb9e76f5d3a12849df72b206205a17d2ce207c906c8",
+    "url": "https://arcprize.org/results/anthropic-claude-sonnet-5-6"
+  },
+  "categories.json": {
+    "checked_at": "2026-12-26T18:27:31+00:00",
+    "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+    "sha256": "b5366a69719445fa91e970de6f248c666115bbc5d8b8d134f33bb5fcc399a7ce",
+    "url": "https://livebench.ai/data/20261216/categories.json"
+  },
+  "coding_method": {
+    "checked_at": "2026-12-26T18:32:01+00:00",
+    "last_modified": null,
+    "sha256": "5f512fc08b9262d515c254e4a49f4725c92d7c8441e4cc1f3cb5584ea110c1da",
+    "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+  },
+  "cost.csv": {
+    "checked_at": "2026-12-26T18:27:31+00:00",
+    "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+    "sha256": "d5982a37b9a4bade4ac13176c1dec67bd1f59be30094c9c86c21f8d81faf5148",
+    "url": "https://livebench.ai/data/20261216/cost.csv"
+  },
+  "domains": {
+    "checked_at": "2026-12-26T18:27:20+00:00",
+    "last_modified": null,
+    "sha256": "ed96d1fea042844dc9da733ed38197bcd693d77a0619a112897038b5de0ba9c0",
+    "url": "https://artificialanalysis.ai/methodology/capability-indices"
+  },
+  "epoch": {
+    "checked_at": "2026-12-26T18:28:14+00:00",
+    "last_modified": null,
+    "sha256": "967104284760dfd08b3ef4bce7b4b59c76efdd1d1d4698c777a88d58f938e23d",
+    "url": "https://epoch.ai/eci?tab=leaderboard"
+  },
+  "epoch.csv": {
+    "checked_at": "2026-12-26T18:28:57+00:00",
+    "last_modified": null,
+    "sha256": "5fbe0234de4145074489f2e4823dee65294bf0154bd82efa8d7f4ac5fc9de208",
+    "url": "https://epoch.ai/data/eci_scores.csv"
+  },
+  "hf": {
+    "checked_at": "2026-12-26T18:27:19+00:00",
+    "last_modified": null,
+    "sha256": "e34c4e1b15ac8d09ff85f7e59631687c8607dbdfdf0298cdab1e2ef21a667749",
+    "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset"
+  },
+  "hy41": {
+    "checked_at": "2026-12-26T18:32:01+00:00",
+    "last_modified": null,
+    "sha256": "38ab42bd61993721e281b5c7987c05e2aebd85b82ee2ae7d404fb2f88300d2af",
+    "url": "https://huggingface.co/tencent/Hy4.1-flash"
+  },
+  "live": {
+    "checked_at": "2026-12-26T18:27:19+00:00",
+    "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+    "sha256": "f70b31b4256c1a2e4b09d989e3487b16e6c881685d09062f1d12dead80a6ba63",
+    "url": "https://livebench.ai/"
+  },
+  "livejs": {
+    "checked_at": "2026-12-26T18:27:26+00:00",
+    "last_modified": "Tue, 22 Dec 2026 20:53:18 GMT",
+    "sha256": "5f2de0c65d6b262c9ae77acebc4879bffcd884cd34ba754943e91d23232f93cb",
+    "url": "https://livebench.ai/static/js/main.0fbe8384.js"
+  },
+  "method": {
+    "checked_at": "2026-12-26T18:27:20+00:00",
+    "last_modified": null,
+    "sha256": "0429fc546a6d95a5f6f777572fc580904360369007908eeb75b5156b0c7dc7fd",
+    "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+  },
+  "or": {
+    "checked_at": "2026-12-26T18:27:20+00:00",
+    "last_modified": null,
+    "sha256": "4bed96686ad2952de5e8e50c965ccdfe6bb5f60466ff1f16db1b2073a1630543",
+    "url": "https://openrouter.ai/rankings"
+  },
+  "scale0": {
+    "checked_at": "2026-12-26T18:27:22+00:00",
+    "last_modified": null,
+    "sha256": "079f4c4215cb32de3cf7b3ee9f0291647e376362fcdcfb3309a50b2da66df2c6",
+    "url": "https://labs.scale.com/leaderboard/hle-diamond"
+  },
+  "scale1": {
+    "checked_at": "2026-12-26T18:27:21+00:00",
+    "last_modified": null,
+    "sha256": "40c748e007ccfff98131d492d6e75b0f97a7a8cd99904b50b838d41a706cfc7a",
+    "url": "https://labs.scale.com/leaderboard/hss"
+  },
+  "scale2": {
+    "checked_at": "2026-12-26T18:27:23+00:00",
+    "last_modified": null,
+    "sha256": "ffd0b488209f8d08e9b6fae61b3266ebd1a3e7961a3da625bc25042fa5d3e616",
+    "url": "https://labs.scale.com/leaderboard/multichallenge?tab=large"
+  },
+  "scale3": {
+    "checked_at": "2026-12-26T18:27:23+00:00",
+    "last_modified": null,
+    "sha256": "26456b422a4b5a59fcc267cac42e3514a5aa4adcc5e76bf40e8672e0ebf44280",
+    "url": "https://labs.scale.com/leaderboard/rli"
+  },
+  "scale4": {
+    "checked_at": "2026-12-26T18:27:23+00:00",
+    "last_modified": null,
+    "sha256": "1f3c4932a0dfb14427e9a780bf4387a3a2966836a0712ab919442bf80f50dcb4",
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=full"
+  },
+  "scale5": {
+    "checked_at": "2026-12-26T18:27:24+00:00",
+    "last_modified": null,
+    "sha256": "3ae0d8d56dc93d11efcda5304c484691866d8808bbd0bc72a18a16267aec6fee",
+    "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2?tab=hard"
+  },
+  "table.csv": {
+    "checked_at": "2026-12-26T18:27:31+00:00",
+    "last_modified": "Tue, 22 Dec 2026 20:53:20 GMT",
+    "sha256": "6fc9c1694b125e226d86ff091e5566a98d5db1a27958ab77c852741da5c25952",
+    "url": "https://livebench.ai/data/20261216/table.csv"
+  },
+  "tbench": {
+    "checked_at": "2026-12-26T18:28:16+00:00",
+    "last_modified": null,
+    "sha256": "8eaad35f75f5df3e6b47248068998ac12e3a5963731ac97c2e78095b4874bb12",
+    "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+  },
+  "text.parquet": {
+    "checked_at": "2026-12-26T18:27:29+00:00",
+    "last_modified": null,
+    "sha256": "29be7110df5e92ca708c6c092a8704a73f8bc7fe8f5b1e7c5782a71472cc56cf",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/text/latest-00000-of-00001.parquet"
+  },
+  "text_factuality.parquet": {
+    "checked_at": "2026-12-26T18:27:29+00:00",
+    "last_modified": null,
+    "sha256": "7e2c7a2dbf7011456abf93e47a6254461f29d0d2f8f23e67b4f67ac32a6d25c2",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/text_factuality/latest-00000-of-00001.parquet"
+  },
+  "text_style_control.parquet": {
+    "checked_at": "2026-12-26T18:27:30+00:00",
+    "last_modified": null,
+    "sha256": "d459a8b83899d6c432fadac2e78e4bc082940f43ee8bb1ab6904c0a9b7df7b8d",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/text_style_control/latest-00000-of-00001.parquet"
+  },
+  "tonejson": {
+    "checked_at": "2026-12-26T18:27:23+00:00",
+    "last_modified": "Sat, 26 Dec 2026 04:35:48 GMT",
+    "sha256": "e205e0b64ec5798ff937904aaa43d265d1696223c87047a2aa9575cf5a6ec2e3",
+    "url": "https://benchmark.towardsai.com/data/leaderboard.json"
+  },
+  "valsidx": {
+    "checked_at": "2026-12-26T18:27:22+00:00",
+    "last_modified": "Sat, 26 Dec 2026 08:18:21 GMT",
+    "sha256": "a09044ab39c60a792be753ba356bb6b09b898875708447113d32440e1e685421",
+    "url": "https://www.vals.ai/benchmarks/vals_index"
+  },
+  "vending": {
+    "checked_at": "2026-12-26T18:28:14+00:00",
+    "last_modified": null,
+    "sha256": "2d8c5314a741e4e2468113d277b40bcee743fc2e3fb766c58a503974bb9595fc",
+    "url": "https://andonlabs.com/evals/vending-bench-3"
+  },
+  "webdev.parquet": {
+    "checked_at": "2026-12-26T18:27:31+00:00",
+    "last_modified": null,
+    "sha256": "c180f70e367122fd203959cb310eebc18a9a59c19534e7da043c9a3be483f6bb",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7/webdev/latest-00000-of-00001.parquet"
+  }
+}

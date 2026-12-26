@@ -1,0 +1,67 @@
+{
+  "aa": {
+    "title": "AA 新增 Ling 3.3 Flash，原有 98 个配置的综合分和费用未变",
+    "date": "2026-12-27",
+    "body": "本期选录 AA v5.1.1 的 99 个配置。Ling 3.3 Flash 得 41.10 分，尚无可比的任务费用和输出速度。其余配置中有 94 项刷新了输出速度，任务耗时估计随之更新。",
+    "sources": [
+      {
+        "label": "AA 总榜",
+        "url": "https://artificialanalysis.ai/leaderboards/models"
+      },
+      {
+        "label": "Ling 3.3 Flash",
+        "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+      }
+    ]
+  },
+  "vendors": {
+    "OpenAI": {
+      "slugs": [
+        "gpt-6-3-astra",
+        "gpt-6-3-astra-xhigh",
+        "gpt-6-2-sol",
+        "gpt-6-2-sol-high",
+        "gpt-6-1-terra",
+        "gpt-6-luna"
+      ],
+      "note": "Astra 6.3 max 继续领先 Arena 文本和 WebDev，Agent Arena 排第二。Codex 编程代理指数中，high 到 xhigh 仅多 0.04 分，每任务多花约 $1.20。"
+    },
+    "Anthropic": {
+      "slugs": [
+        "claude-opus-5-6",
+        "claude-opus-5-6-medium",
+        "claude-sonnet-5-6",
+        "claude-sonnet-5-6-medium",
+        "claude-fable-5-2",
+        "claude-haiku-5-5"
+      ],
+      "note": "Opus 5.6 max 含默认回退，AA 综合分 65.23，每任务 $11.54。WebDev 和 Agent Arena 测的是 high，分别排第二和第四。Sonnet 5.6 max 在 Agent Arena 排第五。"
+    },
+    "Google": {
+      "slugs": [
+        "gemini-helium",
+        "gemini-helium-high",
+        "gemini-4-neon",
+        "gemini-4-neon-high",
+        "gemini-4-carbon",
+        "gemini-4-hydrogen"
+      ],
+      "note": "Neon xhigh 在 Antigravity CLI 下的编程代理指数为 58.81 分，每任务 $6.86。Helium xhigh 在 WebDev 和 Agent Arena 都排第 11。"
+    },
+    "xAI": {
+      "slugs": [
+        "grok-4-7-high",
+        "grok-4-7"
+      ],
+      "note": "Grok 4.7 从 high 到 xhigh，AA 得分从 33.69 升至 34.39，每任务费用从 $13.13 升至 $16.07。"
+    },
+    "Meta": {
+      "slugs": [
+        "muse-wonder-full",
+        "muse-wonder",
+        "muse-ember-1-1"
+      ],
+      "note": "Ember 1.1 max 的 AA 综合分为 37.37，每任务 $0.0932。在 Muse Code 下编程代理指数为 45.94，每任务约 $0.077。Wonder Full 未披露同口径费用。"
+    }
+  }
+}
