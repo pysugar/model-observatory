@@ -1,0 +1,609 @@
+{
+  "checked_at": "2026-12-27",
+  "title": "三家旗舰对比",
+  "models": [
+    {
+      "id": "gpt-6.3-astra",
+      "lab": "OpenAI",
+      "role": "旗舰",
+      "aa5": "gpt-6-3-astra"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "lab": "Anthropic",
+      "role": "旗舰",
+      "aa5": "claude-fable-5-2"
+    },
+    {
+      "id": "gemini-4-neon",
+      "lab": "Google",
+      "role": "旗舰",
+      "aa5": "gemini-4-neon"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "lab": "Anthropic",
+      "role": "对照 · 主力",
+      "aa5": "claude-opus-5-6"
+    }
+  ],
+  "views": [
+    {
+      "id": "independent",
+      "label": "第三方评测",
+      "note": "AA 智能指数 v5.1.1 与编程代理指数 v2.1 各取本型号在该指数上得分最高的档位。编程代理比较模型与运行工具的组合。Terminal-Bench 4.1 原榜和 AA 复测分列，原榜的 ± 为 95% 区间半宽。Vals v2.3 使用代表档位。费用仅在同一行内比较。",
+      "metrics": [
+        {
+          "id": "aa_ii",
+          "label": "AA 智能指数 v5.1",
+          "group": "综合能力",
+          "unit": "分",
+          "cost_label": "每个加权任务",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6"
+            }
+          }
+        },
+        {
+          "id": "vals_index",
+          "label": "Vals Index v2.3",
+          "group": "专业工作",
+          "unit": "%",
+          "cost_label": "每测试",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 71.74,
+              "cost": 19.7,
+              "config": "max",
+              "url": "https://www.vals.ai/benchmarks/vals_index",
+              "checked_at": "2026-12-27"
+            },
+            "claude-fable-5-2": {
+              "score": 70.35,
+              "cost": 17.93,
+              "config": "high（据 Vals 博客）",
+              "url": "https://www.vals.ai/benchmarks/vals_index",
+              "checked_at": "2026-12-27"
+            },
+            "gemini-4-neon": {
+              "score": 69.76,
+              "cost": 7.36,
+              "config": "页面未注明档位",
+              "url": "https://www.vals.ai/benchmarks/vals_index",
+              "checked_at": "2026-12-27"
+            },
+            "claude-opus-5-6": {
+              "score": 70.03,
+              "cost": 10.98,
+              "config": "high",
+              "url": "https://www.vals.ai/benchmarks/vals_index",
+              "checked_at": "2026-12-27"
+            }
+          }
+        },
+        {
+          "id": "coding-agent-v2.1",
+          "label": "AA 编程代理指数 v2.1",
+          "group": "代理编程",
+          "unit": "分",
+          "cost_label": "编程任务",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 55.2876,
+              "cost": 6.19719,
+              "config": "Codex · max",
+              "url": "https://artificialanalysis.ai/agents/coding-agents",
+              "checked_at": "2026-12-27"
+            },
+            "claude-fable-5-2": {
+              "score": 58.4719,
+              "cost": 15.4693,
+              "config": "Claude Code · xhigh · 含回退",
+              "url": "https://artificialanalysis.ai/agents/coding-agents",
+              "checked_at": "2026-12-27"
+            },
+            "gemini-4-neon": {
+              "score": 58.8079,
+              "cost": 6.864888,
+              "config": "Antigravity CLI · xhigh",
+              "url": "https://artificialanalysis.ai/agents/coding-agents",
+              "checked_at": "2026-12-27"
+            },
+            "claude-opus-5-6": {
+              "score": 59.7973,
+              "cost": 10.923574,
+              "config": "Claude Code · max · 含回退",
+              "url": "https://artificialanalysis.ai/agents/coding-agents",
+              "checked_at": "2026-12-27"
+            }
+          }
+        },
+        {
+          "id": "tb41-original",
+          "label": "Terminal-Bench 4.1（原榜）",
+          "group": "代理编程",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 68.18,
+              "config": "±2.10 pp · Codex · max",
+              "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+              "checked_at": "2026-12-27"
+            },
+            "claude-fable-5-2": {
+              "score": 65.76,
+              "config": "±2.85 pp · Claude Code · max",
+              "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+              "checked_at": "2026-12-27"
+            },
+            "gemini-4-neon": {
+              "score": 61.21,
+              "config": "±2.85 pp · Antigravity CLI · xhigh",
+              "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+              "checked_at": "2026-12-27"
+            },
+            "claude-opus-5-6": {
+              "score": 70.3,
+              "config": "±2.34 pp · Claude Code · max",
+              "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+              "checked_at": "2026-12-27"
+            }
+          }
+        },
+        {
+          "id": "tb41",
+          "label": "Terminal-Bench 4.1（AA）",
+          "group": "代理编程",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra",
+              "eval": "Terminal-Bench 4.1"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2",
+              "eval": "Terminal-Bench 4.1"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon",
+              "eval": "Terminal-Bench 4.1"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6",
+              "eval": "Terminal-Bench 4.1"
+            }
+          }
+        },
+        {
+          "id": "frontiercode",
+          "label": "FrontierCode-AA 2.0",
+          "group": "代理编程",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra",
+              "eval": "FrontierCode 2.0"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2",
+              "eval": "FrontierCode 2.0"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon",
+              "eval": "FrontierCode 2.0"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6",
+              "eval": "FrontierCode 2.0"
+            }
+          }
+        },
+        {
+          "id": "tbsci",
+          "label": "Terminal-Bench-Science（AA）",
+          "group": "科研",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra",
+              "eval": "Terminal-Bench-Science"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2",
+              "eval": "Terminal-Bench-Science"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon",
+              "eval": "Terminal-Bench-Science"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6",
+              "eval": "Terminal-Bench-Science"
+            }
+          }
+        },
+        {
+          "id": "hle",
+          "label": "HLE-Diamond（AA）",
+          "group": "复杂推理",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra",
+              "eval": "HLE-Diamond"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2",
+              "eval": "HLE-Diamond"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon",
+              "eval": "HLE-Diamond"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6",
+              "eval": "HLE-Diamond"
+            }
+          }
+        },
+        {
+          "id": "frontierphysics",
+          "label": "FrontierPhysics（AA）",
+          "group": "复杂推理",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra",
+              "eval": "FrontierPhysics"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2",
+              "eval": "FrontierPhysics"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon",
+              "eval": "FrontierPhysics"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6",
+              "eval": "FrontierPhysics"
+            }
+          }
+        },
+        {
+          "id": "automation",
+          "label": "AutomationBench-AA v1.5",
+          "group": "办公自动化",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "aa5": "gpt-6-3-astra",
+              "eval": "AutomationBench-AA"
+            },
+            "claude-fable-5-2": {
+              "aa5": "claude-fable-5-2",
+              "eval": "AutomationBench-AA"
+            },
+            "gemini-4-neon": {
+              "aa5": "gemini-4-neon",
+              "eval": "AutomationBench-AA"
+            },
+            "claude-opus-5-6": {
+              "aa5": "claude-opus-5-6",
+              "eval": "AutomationBench-AA"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vendor",
+      "label": "OpenAI 自报",
+      "note": "OpenAI 发布页对比表原样转录，对手分数由 OpenAI 引用或自测；表内未注明档位，正文称 medium 档已在关键评测上拿到最高分与最低单任务成本。部分数字与第三方页面不一致：Vals Index 每测试费用 OpenAI 写 $15.94、Vals 页面为 $19.70；Terminal-Bench 4.1 中 Fable 5.2 写 65.8%，AA 序列为 61.62%。数据科学是 OpenAI 内部评测。原表早于 Opus 5.6 发布，因此该列留空。",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "checked_at": "2026-12-13",
+      "metrics": [
+        {
+          "id": "v_vals",
+          "label": "Vals Index v2.3",
+          "group": "专业工作",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 71.7,
+              "cost": 15.94
+            },
+            "claude-fable-5-2": {
+              "score": 70.4,
+              "cost": 17.93
+            },
+            "gemini-4-neon": {
+              "score": 69.8,
+              "cost": 7.36
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_aa",
+          "label": "AA 智能指数 v5.0.2",
+          "group": "综合能力",
+          "unit": "分",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 64.0,
+              "cost": 6.13
+            },
+            "claude-fable-5-2": {
+              "score": 64.8,
+              "cost": 26.54
+            },
+            "gemini-4-neon": {
+              "score": 61.5,
+              "cost": 6.44
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_tb41",
+          "label": "Terminal-Bench 4.1",
+          "group": "代理编程",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 67.3,
+              "cost": 4.4
+            },
+            "claude-fable-5-2": {
+              "score": 65.8,
+              "cost": 49.98
+            },
+            "gemini-4-neon": {
+              "score": 61.2,
+              "cost": 5.82
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_frontiercode",
+          "label": "FrontierCode-AA 2.0",
+          "group": "代理编程",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 48.4,
+              "cost": 7.78
+            },
+            "claude-fable-5-2": {
+              "score": 48.8,
+              "cost": 43.37
+            },
+            "gemini-4-neon": {
+              "score": 44.4,
+              "cost": 8.65
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_migration",
+          "label": "Vals Code Migration v1.1",
+          "group": "代理编程",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 89.6,
+              "cost": 46.77
+            },
+            "claude-fable-5-2": {
+              "score": 85.8,
+              "cost": 68.68
+            },
+            "gemini-4-neon": {
+              "score": 75.8,
+              "cost": 18.09
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_tbsci",
+          "label": "Terminal-Bench-Science 0.1",
+          "group": "科研",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 78.9,
+              "cost": 10.28
+            },
+            "claude-fable-5-2": {
+              "score": 74.6,
+              "cost": null
+            },
+            "gemini-4-neon": {
+              "score": 70.5,
+              "cost": null
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_harvey",
+          "label": "Harvey 法律代理（AA）v1.1",
+          "group": "法律",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 17.5,
+              "cost": 13.22
+            },
+            "claude-fable-5-2": {
+              "score": 7.2,
+              "cost": 39.84
+            },
+            "gemini-4-neon": {
+              "score": 5.8,
+              "cost": 7.57
+            },
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_finance",
+          "label": "Julius DeepFinance",
+          "group": "金融",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 64.7,
+              "cost": 5.99
+            },
+            "claude-fable-5-2": {
+              "score": 62.0,
+              "cost": 37.77
+            },
+            "gemini-4-neon": null,
+            "claude-opus-5-6": null
+          }
+        },
+        {
+          "id": "v_datasci",
+          "label": "数据科学（OpenAI 内部）",
+          "group": "数据分析",
+          "unit": "%",
+          "values": {
+            "gpt-6.3-astra": {
+              "score": 51.0,
+              "cost": 13.83
+            },
+            "claude-fable-5-2": {
+              "score": 43.5,
+              "cost": 42.31
+            },
+            "gemini-4-neon": {
+              "score": 45.7,
+              "cost": 5.24
+            },
+            "claude-opus-5-6": null
+          }
+        }
+      ]
+    }
+  ],
+  "tracker": {
+    "model": "gpt-6.3-astra",
+    "title": "GPT-6.3 Astra 发布后各评测站进度",
+    "rows": [
+      {
+        "source": "Artificial Analysis",
+        "status": "已测",
+        "detail": "v5.1.1 的五档分项齐全。max 61.46 分、每任务 $8.71。persistent 60.75 分、$30.53。",
+        "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Arena Text",
+        "status": "已测",
+        "detail": "12-24 max 第 1，1551.56 ±9.94。5,330 票。",
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Arena WebDev",
+        "status": "已测",
+        "detail": "12-23 max 第 1，1938.40 ±18.16。2,226 票。HTML 第 1。React 第 1。",
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Arena Agent",
+        "status": "已测",
+        "detail": "12-23 max 第 2，1395.01 ±25.78。共 9,099 场。medium 第 8。另表任务费用中位数分别为 $3.95 和 $0.79。",
+        "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "LiveBench",
+        "status": "已测",
+        "detail": "12-16 题集 max 85.0 分，现列第 4，每成功任务 $3.208。长程代理 74.4、推理 90.1、编程 88.6、浏览 96.6、数据分析 82.9、研究 86.8、设计 84.8。",
+        "url": "https://livebench.ai/",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Scale SEAL",
+        "status": "未收录",
+        "detail": "HLE Diamond、HSS、MultiChallenge Large、RLI 和 SWE-Bench Pro Public v2 两个标签均未列出。",
+        "url": "https://labs.scale.com/leaderboard/hle-diamond",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "ToneBench",
+        "status": "已测",
+        "detail": "12-26 版 medium 和 max 的英文脚本得分分别为 85.26 和 85.62。",
+        "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Terminal-Bench",
+        "status": "已测",
+        "detail": "4.1 原榜 Codex + max 第 4，225/330 次通过，68.18% ±2.1 个百分点。",
+        "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Vals AI",
+        "status": "已测",
+        "detail": "Vals Index v2.3 排第 1，71.74%，每测试 $19.70。low 到 max 五档均已测。",
+        "url": "https://www.vals.ai/benchmarks/vals_index",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "CodeRabbit",
+        "status": "已测",
+        "detail": "12-11 代码审查重放（medium）：召回 68.8%、精确率 31.5%；6.2 Astra 精确率 12.2%。已在 12-12 收入模型档案。",
+        "url": "https://www.coderabbit.ai/blog/gpt-6-3-astra-code-review",
+        "checked_at": "2026-12-12"
+      },
+      {
+        "source": "OpenRouter",
+        "status": "用量",
+        "detail": "截至 12-25 的周用量前十未见该型号。",
+        "url": "https://openrouter.ai/rankings",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Epoch AI",
+        "status": "已测",
+        "detail": "ECI 为 174.66，90% 可信区间为 170.54 至 179.24，与 Opus 5.6 重叠。",
+        "url": "https://epoch.ai/eci?tab=leaderboard",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "Vending-Bench 3",
+        "status": "已测",
+        "detail": "两名代理经营一年，max 六次模拟的平均期末企业价值为 $73,596.19，标准误 $13,540。单次运行费用 $162.86。",
+        "url": "https://andonlabs.com/evals/vending-bench-3",
+        "checked_at": "2026-12-27"
+      },
+      {
+        "source": "AA 编程代理指数",
+        "status": "已测",
+        "detail": "Codex 五档均有实测。high 和 xhigh 得分接近，平均每任务费用分别为 $2.15 和 $3.35。",
+        "url": "https://artificialanalysis.ai/agents/coding-agents",
+        "checked_at": "2026-12-27"
+      }
+    ]
+  }
+}

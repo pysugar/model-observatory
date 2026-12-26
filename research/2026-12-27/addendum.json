@@ -1,0 +1,298 @@
+{
+  "checked_at": "2026-12-27",
+  "based_on": "2026-12-24",
+  "scope": "刷新公开评测与平台用量，补入编程代理逐档数据和终端原榜。保留原有目录、定价及社区核验日期。",
+  "catalog_models": [],
+  "catalog_patches": {},
+  "changes": [
+    {
+      "id": "coding-agents",
+      "date": "2026-12-27",
+      "title": "编程代理实测覆盖 25 款模型、57 个配置",
+      "body": "在 Claude Code 中，Opus 5.6 从 xhigh 升到 max，AA 编程代理指数仅提高 0.05 分，每任务费用从 $3.11 增至 $10.92，平均运行时间从 24 分钟增至 65 分钟。模型档案现可逐档查看这项评测。",
+      "sources": [
+        {
+          "label": "AA 编程代理榜",
+          "url": "https://artificialanalysis.ai/agents/coding-agents"
+        },
+        {
+          "label": "评测方法",
+          "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking"
+        }
+      ]
+    },
+    {
+      "id": "arena-dec24",
+      "date": "2026-12-27",
+      "title": "Opus 5.6 high 在 WebDev 排第二，Agent Arena 排第四",
+      "body": "12-23 的 WebDev 由 Astra 6.3 max 领先，Agent Arena 由 Fable 5.2 max 领先。12-24 的文本偏好榜上，Astra 6.3 max 仍居首，Opus 和 Sonnet 5.6 的 medium 分列第 19、20，区间重叠。六张 Scale 专项表仍未收录 Astra 6.3。",
+      "sources": [
+        {
+          "label": "Arena 数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7"
+        },
+        {
+          "label": "Scale HLE Diamond",
+          "url": "https://labs.scale.com/leaderboard/hle-diamond"
+        }
+      ],
+      "boards": [
+        "scale",
+        "aa"
+      ],
+      "model_ids": [
+        "gpt-6.3-astra"
+      ]
+    },
+    {
+      "id": "terminal-dec27",
+      "date": "2026-12-27",
+      "title": "Terminal-Bench 4.1 原榜更新了两款 Claude 5.6 的成绩",
+      "body": "同为 max，Claude Code 搭配 Opus 5.6、Sonnet 5.6 的通过率为 70.30% 和 69.39%，Codex 搭配 Astra 6.3 为 68.18%。三者的 95% 区间重叠。旗舰对比中可分别查看原榜与 AA 复测。",
+      "sources": [
+        {
+          "label": "Terminal-Bench 原榜",
+          "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+        },
+        {
+          "label": "AA 综合榜",
+          "url": "https://artificialanalysis.ai/leaderboards/models"
+        }
+      ]
+    },
+    {
+      "id": "flash1214-dec27",
+      "date": "2026-12-27",
+      "title": "DeepSeek Flash 1214 在两个 Arena 榜单都有独立成绩",
+      "body": "1214 max 在 WebDev 列第 20，在 Agent Arena 列第 30。文本榜和 Scale HLE Diamond 未单列该版本。截至 12-25 的七日用量为 107T tokens，列 OpenRouter 第一。腾讯 Hy4.1 flash 与 Hy4 flash 分列第八、第十。",
+      "sources": [
+        {
+          "label": "Arena 数据集",
+          "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7"
+        },
+        {
+          "label": "七日用量",
+          "url": "https://openrouter.ai/rankings"
+        },
+        {
+          "label": "腾讯模型卡",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "label": "AA · Flash 1214",
+          "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+        }
+      ],
+      "boards": [
+        "arena",
+        "scale",
+        "aa"
+      ],
+      "model_ids": [
+        "deepseek-v4.1-flash-1214"
+      ]
+    },
+    {
+      "id": "epoch-dec27",
+      "date": "2026-12-27",
+      "title": "Epoch 能力指数中 Opus 5.6 和 Astra 6.3 的估计值接近",
+      "body": "两者的 ECI 分别为 174.70 和 174.66，90% 可信区间大幅重叠。具体到任务，LiveBench 的 12-16 题集仍由 Opus 5.6 max 领先，Vals Index v2.3 仍由 Astra 6.3 max 领先。",
+      "sources": [
+        {
+          "label": "Epoch ECI",
+          "url": "https://epoch.ai/eci?tab=leaderboard"
+        },
+        {
+          "label": "LiveBench",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "label": "Vals Index",
+          "url": "https://www.vals.ai/benchmarks/vals_index"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "DEC27_AAB",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "title": "AA 智能指数 v5.1.1",
+      "note": "选录 99 个配置，按配置 ID 与模型页匹配。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_METHOD",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "title": "AA 智能指数评测方法",
+      "note": "九项权重与上期一致。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_LING33",
+      "url": "https://artificialanalysis.ai/models/ling-3-3-flash",
+      "title": "AA · Ling 3.3 Flash",
+      "note": "开放权重，综合分 41.10，档位、任务费用与速度未披露。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_AAAGENTS",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "title": "AA 编程代理指数 v2.1",
+      "note": "按工具、模型和档位提取总分、三项分数、平均费用及运行时间。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_CODING_METHOD",
+      "url": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+      "title": "AA 编程代理指数评测方法",
+      "note": "三项等权，每题运行三次。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_HF",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/tree/05c3ac2c66f3a2cfba56b99dcec7895f549cbca7",
+      "title": "Arena 官方数据集 · 05c3ac2",
+      "note": "Text 风格控制榜 12-24，WebDev 与 Agent 12-23。按各表公布日匹配。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_TABLE_CSV",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "title": "LiveBench 2.0 · 12-16 分项",
+      "note": "37 个配置，七项成绩和题集未变。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_COST_CSV",
+      "url": "https://livebench.ai/data/20261216/cost.csv",
+      "title": "LiveBench 2.0 · 12-16 费用",
+      "note": "按分项费用、题数与成功率复算每成功任务费用。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_SCALE0",
+      "url": "https://labs.scale.com/leaderboard/hle-diamond",
+      "title": "Scale · HLE Diamond",
+      "note": "37 条中选录 36 条，保留来源名次。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_SCALE3",
+      "url": "https://labs.scale.com/leaderboard/rli",
+      "title": "Scale · Remote Labor Index",
+      "note": "27 条，Opus 5.6 排第一。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_TONEJSON",
+      "url": "https://benchmark.towardsai.com/data/leaderboard.json",
+      "title": "ToneBench · 12-26",
+      "note": "来源 183 个配置，档案采用可匹配的 36 款、96 档英文脚本成绩。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_VALSIDX",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "title": "Vals Index v2.3",
+      "note": "12-22 版。仅三款完整题集的分档结果进入曲线。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_ARC",
+      "url": "https://arcprize.org/results/anthropic-claude-opus-5-6",
+      "title": "ARC Prize · ARC-AGI-2",
+      "note": "半私有题集，分数与每题费用按档位列示。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_ARCSONNET",
+      "url": "https://arcprize.org/results/anthropic-claude-sonnet-5-6",
+      "title": "ARC Prize · Sonnet 5.6",
+      "note": "测试检查点与上线版本有别。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_OR",
+      "url": "https://openrouter.ai/rankings",
+      "title": "OpenRouter · 七日用量",
+      "note": "截至 12-25 的滚动七日，按 token 用量排序。",
+      "type": "平台用量",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_HY41",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "title": "Tencent · Hy4.1 flash 模型卡",
+      "note": "核对独立型号和开放权重状态，与 Hy4 flash 分列。",
+      "type": "厂商文档",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_TBENCH",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "title": "Terminal-Bench 4.1 原榜",
+      "note": "区分 Claude Code、Codex 和 Antigravity CLI 等工具及测试档位。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_EPOCH",
+      "url": "https://epoch.ai/eci?tab=leaderboard",
+      "title": "Epoch Capabilities Index",
+      "note": "综合能力估计及 90% 可信区间。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_EPOCH_CSV",
+      "url": "https://epoch.ai/data/eci_scores.csv",
+      "title": "Epoch · ECI 数据表",
+      "note": "保留原始小数。模型发布日期不作为评测日。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    },
+    {
+      "id": "DEC27_VENDING",
+      "url": "https://andonlabs.com/evals/vending-bench-3",
+      "title": "Andon Labs · Vending-Bench 3",
+      "note": "双代理经营模拟六次，区分期末企业价值、标准误和运行费用。",
+      "type": "第三方评测",
+      "status": "本次已读",
+      "accessed": "2026-12-27"
+    }
+  ]
+}

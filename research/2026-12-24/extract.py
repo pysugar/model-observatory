@@ -237,7 +237,7 @@ def livebench():
                      "每成功任务费用用七项总费用除以总题数和未舍入成功率。", data_url=url("table.csv"))
 
 
-def arena_boards(aliases):
+def arena_boards(aliases, dates):
     revision = json.loads(raw("hf"))["sha"]
     tables, overall = {}, {}
     for key in SOURCES:
@@ -246,7 +246,7 @@ def arena_boards(aliases):
             cfg = key.split(".")[0]
             tables[cfg] = pq.read_table(RAW / key).to_pylist()
             overall[cfg] = {r["model_name"]: r for r in tables[cfg] if r["category"] == "overall"}
-            assert {r["leaderboard_publish_date"] for r in tables[cfg] if r["category"] != "image_to_webdev"} == {"2026-12-22" if cfg.startswith("agent") else "2026-12-21" if cfg.startswith("webdev") else "2026-12-20"}
+            assert {r["leaderboard_publish_date"] for r in tables[cfg] if r["category"] != "image_to_webdev"} == {dates[cfg.split("_")[0]]}
     updated = {}
     for bid, cfg in (("arena", "text_style_control"), ("arena_webdev", "webdev"), ("arena_agent", "agent_capability")):
         table = overall[cfg]
@@ -377,8 +377,9 @@ def effort_series(profile_ids):
         model_id = ARC_IDS.get(name)
         if model_id and effort in efforts:
             arc.setdefault(model_id, []).append(dict(effort=effort, score=round(score, 2), cost=round(cost, 4)))
+    tone_date = tone["generated_at"].split()[0]
     series = [
-        dict(key="tonebench-2026-12-22", task="writing", bench="ToneBench · 2026-12-22", unit="分", digits=2, tol=0.5,
+        dict(key=f"tonebench-{tone_date}", task="writing", bench=f"ToneBench · {tone_date}", unit="分", digits=2, tol=0.5,
              costLabel="每篇费用", url=url("tonejson"), generatedAt=tone["generated_at"],
              spread=round(max(m["overall"] for m in tone["models"]) - min(m["overall"] for m in tone["models"]), 2),
              basis="10 个英文 AI 教育脚本，每题 5 稿。分差取来源全部配置。", models=writing),
@@ -396,7 +397,7 @@ def effort_series(profile_ids):
     write(HERE / "effort-series.json", dict(checked_at=DAY, series=series))
 
 
-def market(aa):
+def market(aa, *, arena_dates=None, extra_models=()):
     cols = OLD["cross_source"]["columns"]
     next(c for c in cols if c["id"] == "arena_agent").update(label="Agent Arena", unit="Index")
     next(c for c in cols if c["id"] == "aa5").update(label="AA v5.1")
@@ -407,10 +408,12 @@ def market(aa):
                "DeepSeek V4.1 Flash 1214": ["DeepSeek-V4.1-Flash-20261214"], "MiniMax-M4": ["MiniMax M4"]}
     names = [m["model"] for m in OLD["cross_source"]["models"]] + [
         "GPT-6.3 Astra", "DeepSeek V4.1 Flash 1214", "Gemini Helium", "Muse Ember 1.1", "MiniMax-M4",
-        "Claude Opus 5.6", "Claude Sonnet 5.6", "Kimi K3.2 Flash"]
+        "Claude Opus 5.6", "Claude Sonnet 5.6", "Kimi K3.2 Flash", *extra_models]
     focus = [(n, [n, *aliases.get(n, [])]) for n in names]
     opened = {m["model"] for m in OLD["cross_source"]["models"] if m["open_weights"]} | {"DeepSeek V4.1 Flash 1214"}
-    updates = arena_boards({a for _, group in focus for a in group})
+    opened.update(r["model"] for r in aa["rows"] if r["model"] in extra_models and r["open_weights"])
+    dates = arena_dates or dict(agent="2026-12-22", webdev="2026-12-21", text="2026-12-20")
+    updates = arena_boards({a for _, group in focus for a in group}, dates)
     updates.update(livebench=livebench(), scale=scale(), openrouter=usage())
     boards = {b["id"]: b for b in OLD["boards"]}
     for key, patch in updates.items():
@@ -421,7 +424,7 @@ def market(aa):
     OLD["cross_source"] = cross_source(cols, focus, opened, {**boards, "aa5":aa})
     OLD["reviewed_at"] = OLD["boards_checked_at"] = DAY
     OLD["changes"] = []
-    next(h for h in OLD["highlights"] if h["board_id"] == "arena")["caption"] = "Text Arena · max · 12-20"
+    next(h for h in OLD["highlights"] if h["board_id"] == "arena")["caption"] = "Text Arena · max · " + dates["text"][5:]
     notes = read(HERE / "notes.json")
     for vendor in OLD["vendor_updates"]:
         vendor.update(notes["vendors"][vendor["vendor"]])

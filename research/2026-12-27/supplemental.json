@@ -1,0 +1,214 @@
+{
+  "checked_at": "2026-12-27",
+  "terminal": {
+    "Copilot Fusion": {
+      "rank": 1,
+      "harness": "GitHub Copilot",
+      "effort": "max",
+      "date": "2026-11-17",
+      "score": 71.21,
+      "ci95": 2.88,
+      "successes": 235,
+      "trials": 330
+    },
+    "Opus 5.6": {
+      "rank": 2,
+      "harness": "Claude Code",
+      "effort": "max",
+      "date": "2026-12-21",
+      "score": 70.3,
+      "ci95": 2.34,
+      "successes": 232,
+      "trials": 330
+    },
+    "Sonnet 5.6": {
+      "rank": 3,
+      "harness": "Claude Code",
+      "effort": "max",
+      "date": "2026-12-21",
+      "score": 69.39,
+      "ci95": 2.66,
+      "successes": 229,
+      "trials": 330
+    },
+    "GPT-6.3 Astra": {
+      "rank": 4,
+      "harness": "Codex",
+      "effort": "max",
+      "date": "2026-12-11",
+      "score": 68.18,
+      "ci95": 2.1,
+      "successes": 225,
+      "trials": 330
+    },
+    "Opus 5.5": {
+      "rank": 5,
+      "harness": "Claude Code",
+      "effort": "max",
+      "date": "2026-09-22",
+      "score": 65.76,
+      "ci95": 3.11,
+      "successes": 217,
+      "trials": 330
+    },
+    "Fable 5.2": {
+      "rank": 5,
+      "harness": "Claude Code",
+      "effort": "max",
+      "date": "2026-11-09",
+      "score": 65.76,
+      "ci95": 2.85,
+      "successes": 217,
+      "trials": 330
+    },
+    "Gemini 4 Carbon": {
+      "rank": 7,
+      "harness": "Antigravity CLI",
+      "effort": "high",
+      "date": "2026-10-28",
+      "score": 64.55,
+      "ci95": 3.23,
+      "successes": 213,
+      "trials": 330
+    },
+    "Sonnet 5.5": {
+      "rank": 8,
+      "harness": "Claude Code",
+      "effort": "max",
+      "date": "2026-09-28",
+      "score": 63.94,
+      "ci95": 3,
+      "successes": 211,
+      "trials": 330
+    },
+    "GPT-6.2 Astra": {
+      "rank": 9,
+      "harness": "Codex",
+      "effort": "max",
+      "date": "2026-11-17",
+      "score": 62.12,
+      "ci95": 2.3,
+      "successes": 205,
+      "trials": 330
+    },
+    "GPT-6.2 Sol": {
+      "rank": 10,
+      "harness": "Codex",
+      "effort": "max",
+      "date": "2026-11-17",
+      "score": 61.52,
+      "ci95": 2.75,
+      "successes": 203,
+      "trials": 330
+    },
+    "Gemini 4 Neon": {
+      "rank": 11,
+      "harness": "Antigravity CLI",
+      "effort": "xhigh",
+      "date": "2026-11-18",
+      "score": 61.21,
+      "ci95": 2.85,
+      "successes": 202,
+      "trials": 330
+    },
+    "GPT-6.1 Sol": {
+      "rank": 12,
+      "harness": "Codex",
+      "effort": "max",
+      "date": "2026-09-29",
+      "score": 60.91,
+      "ci95": 2.97,
+      "successes": 201,
+      "trials": 330
+    }
+  },
+  "epoch": {
+    "Claude Opus 5.6": {
+      "eci": 174.7,
+      "eci_ci_low": 169.98,
+      "eci_ci_high": 180.18
+    },
+    "GPT-6.3 Astra": {
+      "eci": 174.66,
+      "eci_ci_low": 170.54,
+      "eci_ci_high": 179.24
+    },
+    "Claude Fable 5.2": {
+      "eci": 172.09,
+      "eci_ci_low": 168.64,
+      "eci_ci_high": 175.92
+    },
+    "Gemini 4 Neon": {
+      "eci": 170.89,
+      "eci_ci_low": 167.62,
+      "eci_ci_high": 174.55
+    },
+    "Claude Sonnet 5.6": {
+      "eci": 168.94,
+      "eci_ci_low": 165.36,
+      "eci_ci_high": 172.79
+    }
+  },
+  "vending": {
+    "GPT-6.3 Astra": {
+      "effort": "max",
+      "business_usd": 73596.19,
+      "se_usd": 13540,
+      "cost_per_run_usd": 162.86
+    },
+    "Claude Opus 5.6": {
+      "effort": "max",
+      "business_usd": 55424.09,
+      "se_usd": 14567,
+      "cost_per_run_usd": 356.33
+    },
+    "Claude Fable 5.2": {
+      "effort": "max",
+      "business_usd": 12961.11,
+      "se_usd": 1554,
+      "cost_per_run_usd": 247.51
+    },
+    "GPT-6.2 Sol": {
+      "effort": "max",
+      "business_usd": 12367.7,
+      "se_usd": 1379,
+      "cost_per_run_usd": 35.97
+    },
+    "Claude Sonnet 5.5": {
+      "effort": "max",
+      "business_usd": 11505.15,
+      "se_usd": 686,
+      "cost_per_run_usd": 76.19
+    },
+    "Gemini 4 Neon": {
+      "effort": "high",
+      "business_usd": 11484.7,
+      "se_usd": 663,
+      "cost_per_run_usd": 161.07
+    },
+    "GPT-6.1 Terra": {
+      "effort": "max",
+      "business_usd": 11373.61,
+      "se_usd": 519,
+      "cost_per_run_usd": 38.56
+    },
+    "Gemini Helium": {
+      "effort": "xhigh",
+      "business_usd": 9441.37,
+      "se_usd": 923,
+      "cost_per_run_usd": 68.27
+    },
+    "Claude Opus 5.5": {
+      "effort": "max",
+      "business_usd": 8595.03,
+      "se_usd": 635,
+      "cost_per_run_usd": 98.31
+    },
+    "Gemini 4 Carbon": {
+      "effort": "high",
+      "business_usd": 8594.27,
+      "se_usd": 920,
+      "cost_per_run_usd": 126.27
+    }
+  }
+}
