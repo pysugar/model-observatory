@@ -53,6 +53,20 @@ class FlagshipCompareTests(unittest.TestCase):
         self.assertEqual(tb["values"]["gpt-6.3-astra"]["config"], "max")
         self.assertEqual(tb["values"]["gpt-6.3-astra"]["score"], 66.16)
 
+    def test_agent_best_effort_and_terminal_leaderboard_are_separate(self):
+        metrics = {m["id"]: m["values"] for m in self.fc["views"][0]["metrics"]}
+        series, = [s for s in self.data["model_effort_profiles"]["effortSeries"] if s["key"] == "coding-agent-v2.1"]
+        for mid, row in metrics[series["key"]].items():
+            best = max(series["models"][mid], key=lambda p: p["score"])
+            self.assertEqual((row["score"], row["cost"]), (best["score"], best["cost"]))
+            self.assertIn(best["harness"] + " · " + best["effort"], row["config"])
+        self.assertIn("xhigh", metrics[series["key"]]["claude-fable-5-2"]["config"])
+        opus = "claude-opus-5-6"
+        original = metrics["tb41-original"][opus]
+        self.assertEqual((original["score"], original["cost"], original["config"]), (70.30, None, "±2.34 pp · Claude Code · max"))
+        self.assertEqual(metrics["tb41"][opus]["score"], 73.74)
+        self.assertEqual(series["models"][opus][-1]["components"]["Terminal-Bench v4"], 68.6869)
+
     def test_patch_changes_only_allowed_fields(self):
         board = next(b for b in self.data["market_snapshot"]["boards"] if b["id"] == "aa5")
         snapshot = {"boards": [board]}
@@ -63,7 +77,7 @@ class FlagshipCompareTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 apply_aa_v5_patch(snapshot, bad)
         row = next(r for r in board["rows"] if r["slug"] == "gpt-6-3-astra")
-        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (61, 50.8, "2026-12-24"))
+        self.assertEqual((row["score"], row["output_tps"], row["checked_at"]), (61, 47.3, "2026-12-27"))
         # The dated release now supplies both of these values.
         self.assertEqual(row["evals"]["HLE-Diamond"], 0.739)
         self.assertEqual(row["evals"]["Terminal-Bench 4.1"], 0.6616)

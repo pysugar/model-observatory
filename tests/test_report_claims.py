@@ -20,11 +20,17 @@ class NarrativeTests(unittest.TestCase):
 
     def test_all_numerical_references_resolve_and_follow_changed_records(self):
         rendered = render_claims(self.sources, self.data)
+        self.assertNotIn("{{series:", rendered)
+        self.assertIn("AA 编程代理指数仅从 59.75 升至 59.80，每任务从 $3.11 升至 $10.92", rendered)
+        self.assertNotIn("尚无 Opus 5.6", rendered)
         self.assertNotIn("{{aa:", rendered)
         self.assertNotIn("{{row:", rendered)
         self.assertIn("high 44.83 分", rendered)
         self.assertIn("84.61 分 / $0.328", rendered)
         changed = copy.deepcopy(self.data)
+        agents = next(s for s in changed["model_effort_profiles"]["effortSeries"] if s["key"] == "coding-agent-v2.1")
+        agents["models"]["claude-opus-5-6"][-1]["cost"] = 7.125
+        self.assertIn("每任务从 $3.11 升至 $7.13", render_claims(self.sources, changed))
         sol = next(r for r in changed["aa_release_series"]["releases"] if r["releaseSlug"] == "gpt-6-1-sol")
         next(v for v in sol["variants"] if v["effort"] == "high")["taskScores"]["knowledge"] = 40.25
         self.assertIn("high 40.25 分", render_claims(self.sources, changed))

@@ -41,7 +41,7 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual(self.snapshot, expected)
         self.assertEqual([b["id"] for b in raw["boards"]],
                          ["aa", "arena", "arena_webdev", "arena_agent", "livebench", "scale", "openrouter"])
-        self.assertEqual(sum(len(b["rows"]) for b in raw["boards"]), 256)
+        self.assertEqual(sum(len(b["rows"]) for b in raw["boards"]), 258)
         for board in raw["boards"]:
             self.assertEqual(urlsplit(board["source_url"]).scheme, "https")
             self.assertTrue(board["selection"] and board["cost_basis"])
@@ -108,7 +108,7 @@ class MarketSnapshotTests(unittest.TestCase):
         cs = self.snapshot["cross_source"]
         board_ids = {b["id"] for b in self.snapshot["boards"]}
         self.assertTrue({c["id"] for c in cs["columns"]} <= board_ids)
-        self.assertEqual(len(cs["models"]), 41)
+        self.assertEqual(len(cs["models"]), 42)
         for col in cs["columns"]:
             ranks = sorted(m["cells"][col["id"]]["rank"] for m in cs["models"] if col["id"] in m["cells"])
             self.assertEqual(len(ranks), col["covered"])
@@ -135,8 +135,8 @@ class MarketSnapshotTests(unittest.TestCase):
         for name in ("GPT-6 Astra", "Gemini 3.8 Flash", "DeepSeek V4.1 Flash 1017"):
             self.assertNotIn("aa5", by[name]["cells"])
         self.assertEqual({k: (c["rank"], c["value"], c["config"]) for k, c in by["GPT-6.3 Astra"]["cells"].items()},
-                         {"aa5": (3, 61.46, "max"), "arena": (1, 1551.54, "max"), "arena_webdev": (1, 1939.45, "max"),
-                          "arena_agent": (2, 1394.44, "max"), "livebench": (4, 85.0, "max")})
+                         {"aa5": (3, 61.46, "max"), "arena": (1, 1551.56, "max"), "arena_webdev": (1, 1938.40, "max"),
+                          "arena_agent": (2, 1395.01, "max"), "livebench": (4, 85.0, "max")})
         for m in cs["models"]:
             ranks = [c["rank"] for k, c in m["cells"].items() if k != "openrouter"]
             self.assertEqual(m["spread"], max(ranks) - min(ranks) if len(ranks) > 1 else None)
@@ -145,7 +145,7 @@ class MarketSnapshotTests(unittest.TestCase):
         cross = {m["model"]: m for m in self.snapshot["cross_source"]["models"]}
         self.assertEqual(set(cross["GLM-5.4"]["cells"]), {"aa5", "arena_webdev", "arena_agent", "livebench"})
         self.assertEqual({k: v["rank"] for k, v in cross["GLM-5.4"]["cells"].items()},
-                         {"aa5": 19, "arena_webdev": 20, "arena_agent": 23, "livebench": 21})
+                         {"aa5": 20, "arena_webdev": 21, "arena_agent": 24, "livebench": 21})
         self.assertEqual(cross["GLM-5.4"]["spread"], 4)
         self.assertEqual(set(cross["Step 5"]["cells"]), {"aa5"})
         self.assertFalse(cross["Step 5"]["open_weights"])
@@ -224,7 +224,7 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertIsNone(rows[("Muse Wonder Full", "max")]["cost_usd"])
         self.assertEqual(self.snapshot["highlights"][0]["board_id"], "aa5")
         titles = [c["title"] for c in self.snapshot["changes"]]
-        self.assertIn("AA v5.1.1 更换终端评测框架，总榜增至 98 个配置", titles)
+        self.assertIn("AA 新增 Ling 3.3 Flash，原有 98 个配置的综合分和费用未变", titles)
         self.assertEqual(len(titles), len(set(titles)))  # the AA note must not repeat a snapshot change
 
     def test_correct_model_costs_replace_old_panorama_estimates(self):
@@ -236,8 +236,8 @@ class MarketSnapshotTests(unittest.TestCase):
         self.assertEqual({r["scale_snapshot"] for r in rows.values()}, {BOARD_REFRESH.name + " 核验"})
         self.assertIn("64.2 · $4.765/成功任务", rows["Grok 4.7"]["livebench_2"])
         self.assertIn("67.5 · $1.367/成功任务", rows["Claude Haiku 5.5"]["livebench_2"])
-        self.assertIn("7.51T tokens", rows["Claude Opus 5.5"]["openrouter"])
-        self.assertIn("1523.02 ±4.55", rows["Gemini 4 Argon"]["arena"])
+        self.assertIn("5.85T tokens", rows["Claude Opus 5.5"]["openrouter"])
+        self.assertIn("1523.13 ±4.55", rows["Gemini 4 Argon"]["arena"])
         self.assertEqual(len(self.data["rows"]), 169)
         self.assertEqual(self.data["aa_effort_evals"]["fetched_at"],
                          json.loads((ROOT / "research/2026-10-20/aa-effort-evals.json").read_text())["fetched_at"])
@@ -260,7 +260,7 @@ assert.equal(marketExportRows(boards.scale,boards.scale.rows)[0].cost_usd,null);
 assert.equal(marketExportRows(boards.scale,boards.scale.rows)[0].source_updated_at,null);
 assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].source_updated_at,null);
 assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].task_release,'2026-12-16');
-assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].checked_at,'2026-12-24');
+assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].checked_at,'2026-12-27');
 assert.equal(marketExportRows(boards.livebench,boards.livebench.rows)[0].configuration,'max');
 const grok=data.models.find(m=>m.id==='grok-4-7'),haiku=data.models.find(m=>m.id==='claude-haiku-5-5');
 assert(!usesLongContextPrice(grok,199999));

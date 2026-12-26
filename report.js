@@ -2130,7 +2130,7 @@
   const MP=DATA.model_effort_profiles||{models:[],evidence:[],taskAxis:[]};
   // The profile rows follow the loaded AA version's task definitions.
   if(aaVersion==="v5"){
-    const v5Axis={ii:{sub:"AA 智能指数 v5"},coding:{sub:"Terminal-Bench + FrontierCode · Vulcan 23 题"},complex:{sub:"HLE-Diamond + FrontierPhysics"},
+    const v5Axis={ii:{sub:"AA 智能指数 v5"},coding:{sub:"Terminal-Bench + FrontierCode · 编程代理指数 · Vulcan"},complex:{sub:"HLE-Diamond + FrontierPhysics"},
       agentic:{label:"长程科研代理",sub:"Terminal-Bench-Science"},knowledge:{label:"文档 · 事实",sub:"PDF / Omniscience"}};
     MP.taskAxis=MP.taskAxis.map(t=>({...t,...(v5Axis[t.id]||{})}));
   }
@@ -2153,6 +2153,7 @@
     const best=Math.max(...pts.map(p=>p.score)), peak=pts.find(p=>p.score===best), top=pts[pts.length-1];
     return {pick:kneeOf(pts,threshold)||peak,peak,top,topDrop:pts.length>1&&top.score<best-tol,single:pts.length===1,threshold,priced:pts.filter(p=>finite(p.cost)&&p.cost>0).length};
   }
+  const mpPricedKnee=result=>result?.priced>=2?result.pick.effort:null;
   // Score drops within this margin are noise: about one standard error where the source allows an estimate.
   const mpRegressTol=s=>s.tol??(s.elo?10:0.5);
   const mpSpread=values=>{const v=values.filter(finite);return v.length?Math.max(...v)-Math.min(...v):0;};
@@ -2179,9 +2180,14 @@
         spread,threshold:tol=>tol.share*spread});
     };
     rowSeries("coding","coding","vulcan","Vulcan 编码 23 题","每次尝试费用");
-    // Dated effort curves outside AA. A dated writing revision replaces the frozen October series.
+    // The coding-agent index is independent of the Intelligence Index and Vulcan. Only ToneBench replaces its October series.
     const dated=(MP.effortSeries||[]).filter(s=>s.models[entry.id]);
-    dated.forEach(({models,...s})=>out.push({...s,elo:false,points:mpSort(models[entry.id].map(p=>({...p,url:s.url}))),threshold:tol=>tol.share*s.spread}));
+    dated.forEach(({models,...s})=>{
+      const points=mpSort(models[entry.id].map(p=>({...p,url:s.url})));
+      const tool=points[0]?.harness;
+      const bench=tool?[s.bench,tool,points.some(p=>p.fallback)?"含回退":""].filter(Boolean).join(" · "):s.bench;
+      out.push({...s,bench,elo:false,points,threshold:tol=>tol.share*s.spread});
+    });
     if(!dated.some(s=>s.task==="writing")) rowSeries("writing","writing","tonebench","ToneBench 英文写作","每篇费用");
     const cu=DATA.computer_use_evidence;
     if(cu){
@@ -2269,11 +2275,12 @@
       return {s,p,cheaper,stronger,unbounded,top,timed};
     }).filter(Boolean);
   }
+  const mpHarness=p=>p.harness?`<span class="task-detail">${esc(p.harness)}${p.fallback?" · 含回退":""}</span>`:"";
   function mpAltCell(x,c,mode,entry){
     if(!c) return '<span class="muted">无更优</span>';
     const s=x.s,u=s.unit==="%"||s.unit==="% 通过"?"%":" "+s.unit, alt=mpCat(c.o.id), self=c.o.id===entry.id;
     const delta=mode==="cheaper"?(x.p.cost>0?`省 ${Math.round((1-c.q.cost/x.p.cost)*100)}%`:""):`+${fmt(c.q.score-x.p.score,s.digits)}${u}`;
-    return `<b>${esc(self?"同模型":alt.short||alt.name)} ${esc(c.q.effort)}</b>${self?'<span class="mp-tag">降档/换档</span>':""}${alt.api_available===false?'<span class="mp-tag">访问受限</span>':""}<span class="mp-cost">${mpFmt(s,c.q.score)}${esc(u)} · ${money(c.q.cost)} · ${esc(delta)}</span>`;
+    return `<b>${esc(self?"同模型":alt.short||alt.name)} ${esc(c.q.effort)}</b>${mpHarness(c.q)}${self?'<span class="mp-tag">降档/换档</span>':""}${alt.api_available===false?'<span class="mp-tag">访问受限</span>':""}<span class="mp-cost">${mpFmt(s,c.q.score)}${esc(u)} · ${money(c.q.cost)} · ${esc(delta)}</span>`;
   }
   // Community voices: text-only context for dimensions the benchmarks miss; never used in calculations.
   function mpVoices(modelId,task,any){
@@ -2288,7 +2295,7 @@
     const head=isSelf?`<b>当前就是</b>`:`<b>${esc(name)} ${esc(c.q.effort)}</b>`;
     const diff=isSelf?"":` · ${c.q.score>=x.p.score?"+":""}${fmt(c.q.score-x.p.score,s.digits)}${esc(u)}`;
     const topNote=x.top!==c&&x.top.q.score>c.q.score?`<span class="task-detail">最高分 ${esc((x.top.o.id===entry.id?"同模型":mpCat(x.top.o.id).short||mpCat(x.top.o.id).name))} ${esc(x.top.q.effort)} ${mpFmt(s,x.top.q.score)}${esc(u)}，只高 ${fmt(x.top.q.score-c.q.score,s.digits)}${x.timed&&finite(x.top.q.time)&&c.q.time>0?`，慢 ${fmt(x.top.q.time/c.q.time,1)} 倍`:""}</span>`:"";
-    return `${head}${alt.api_available===false?'<span class="mp-tag">访问受限</span>':""}<span class="mp-cost">${mpFmt(s,c.q.score)}${esc(u)} · ${money(c.q.cost)} · ${esc(speed)}${diff}</span>${topNote}`;
+    return `${head}${mpHarness(c.q)}${alt.api_available===false?'<span class="mp-tag">访问受限</span>':""}<span class="mp-cost">${mpFmt(s,c.q.score)}${esc(u)} · ${money(c.q.cost)} · ${esc(speed)}${diff}</span>${topNote}`;
   }
   // When not to default to the top effort even without a budget. Measured signals come from this page's data.
   function renderProfileScenarios(entry,pits){
@@ -2412,7 +2419,8 @@
   function mpRowsFor(task,series){
     const aa=sweetTasks.find(t=>t.key===task);
     const fixed=[...(aa?[{key:"aa-"+task,bench:task==="ii"?"AA 智能指数":`AA · ${aa.sub}`,unit:aa.elo?"Elo":"分"}]:[]),
-      ...(task==="coding"?[{key:"vulcan",bench:"Vulcan 编码 23 题",unit:"% 通过"}]:[]),
+      ...(task==="coding"?[{key:"vulcan",bench:"Vulcan 编码 23 题",unit:"% 通过"},
+        ...(MP.effortSeries||[]).filter(s=>s.task==="coding").map(({key,bench,unit})=>({key,bench,unit}))]:[]),
       ...(task==="writing"&&!series.some(s=>s.task==="writing")?[{key:"tonebench",bench:"ToneBench 英文写作",unit:"分"}]:[])];
     const rows=fixed.map(f=>series.find(s=>s.key===f.key)||{...f,placeholder:true,points:[]});
     series.filter(s=>!fixed.some(f=>f.key===s.key)).forEach(s=>rows.push(s));
@@ -2438,7 +2446,13 @@
     const alt=mpCat(x.alt.id), ex=x.shared[0], s=ex.s, u=s.unit==="%"||s.unit==="% 通过"?"%":" "+s.unit, save=ex.p.cost>0?Math.round((1-ex.q.cost/ex.p.cost)*100):0;
     return `<b>${esc(x.effort)}</b> → 换 <b>${esc(alt.name)} ${esc(x.f)}</b>：在 ${x.shared.length} 项共同评测上分数都不低、费用都不高${x.shared.length===1?"（仅 1 项共同评测，证据较弱）":""}。例：${esc(mpSeriesName(s))} ${mpFmt(s,ex.p.score)}→${mpFmt(s,ex.q.score)}${esc(u)}，${money(ex.p.cost)}→${money(ex.q.cost)}${save>0?`（省 ${save}%）`:""}。<span class="task-detail">共同评测：${x.shared.map(y=>esc(mpSeriesName(y.s))).join("、")}</span>`;
   }
-  const mpCardPit=x=>`${x.p.effort} ${mpPitMeta[x.kind].label}`;
+  function mpCardPits(series,pits){
+    return series.map(s=>{
+      const alerts=pits.filter(x=>x.s===s).map(x=>`${x.p.effort} ${mpPitMeta[x.kind].label}`);
+      const label=series.length>1?`${s.bench} · `:"";
+      return alerts.length?esc(label+alerts.join("、")):"";
+    }).filter(Boolean).join("<br>");
+  }
   // Worked example of the sweet-spot rule on one of this model's series.
   function mpExplain(a,tol){
     const priced=x=>x.points.filter(p=>finite(p.cost)&&p.cost>0).length>1;
@@ -2497,7 +2511,7 @@
     $("profileHeader").innerHTML=`<div class="mp-head"><div><span class="eyebrow">${esc(cat.vendor)} · ${esc(tier?.label||"")}</span><h3>${link(cat.source,cat.name)}</h3><p class="small muted">${esc(cat.role||"")}${cat.availability_note ? ` · ${esc(cat.availability_note)}` : ""}${cat.lifecycle==="Retired"?" · <strong>已退役</strong>":cat.lifecycle==="Deprecated"?" · <strong>已弃用</strong>":""}</p></div>
       <dl class="mp-facts"><div><dt>原生档位</dt><dd>${a.efforts.listed.length?a.efforts.listed.map(e=>`<span class="mp-chip e-${esc(e)}">${esc(e)}</span>`).join(""):esc(cat.efforts)}${a.efforts.pending.map(e=>`<span class="mp-chip pending" title="待核验">${esc(e)}?</span>`).join("")}</dd></div>
       <div><dt>官方默认</dt><dd>${esc(cat.default_effort||"未提供")}</dd></div><div><dt>${cat.off_peak?"峰时单价":"Standard 单价"}</dt><dd>${price}</dd></div><div><dt>上下文</dt><dd>${finite(cat.context)?fmt(cat.context,0)+" tokens":"未提供"}</dd></div>
-      <div><dt>档位表覆盖</dt><dd>${entry.vendorReport?"独立榜单与厂商自测单列 · 无同协议逐档曲线":`${tasksCovered.size} / ${(MP.taskAxis||[]).length} 类任务有实测 · ${multi} 条逐档曲线 · ${single} 个单点`}</dd></div></dl></div>
+      <div><dt>档位表覆盖</dt><dd>${tasksCovered.size} / ${(MP.taskAxis||[]).length} 类任务有实测 · ${multi} 条逐档曲线 · ${single} 个单点</dd></div></dl></div>
       ${entry.provisional?`<p class="mp-note warn" data-mp-provisional><b>暂定</b> ${esc(entry.provisional.note)}</p>`:""}${entry.dataNote?`<p class="mp-note" data-mp-datanote><b>数据说明</b> ${esc(entry.dataNote.note)}</p>`:""}
       ${independentPanel(entry)}
       ${entry.effortDiscrepancy?`<p class="mp-note warn">档位待核验：${esc(entry.effortDiscrepancy.note)} ${entry.effortDiscrepancy.sources.map((u,i)=>link(u,"来源"+(i+1))).join(" · ")}</p>`:""}
@@ -2558,12 +2572,12 @@
     $("profileCards").innerHTML=(MP.taskAxis||[]).map(t=>{
       const ss=a.series.filter(s=>s.task===t.id), main=ss.find(s=>s.points.length>1)||ss.find(s=>s.points.length)||null;
       const r=main?.res[key], start=mpStart(a,t.id), ev=mpEvidence(entry.id,t.id);
-      const knee=x=>x&&!x.single&&x.priced>=2?x.pick.effort:null, pick=knee(r), thrifty=knee(main?.res.thrifty), perf=knee(main?.res.performance);
+      const pick=mpPricedKnee(r), thrifty=mpPricedKnee(main?.res.thrifty), perf=mpPricedKnee(main?.res.performance);
       const ceil=ev.find(x=>x.efforts?.ceiling)?.efforts.ceiling;
       const at=e=>main.points.find(p=>p.effort===e), shift=e=>`<span class="mp-shift">${esc(mpShift(main,r.pick,at(e)))}</span>`;
       const alt=pick?mpAlternatives(entry,pick,"all").find(x=>x.s.key===main.key):null;
       // How many other priced curves for this task put the sweet spot on the same effort.
-      const peers=pick?ss.filter(s=>s!==main).map(s=>knee(s.res[key])).filter(Boolean):[], agree=peers.filter(e=>e===pick).length;
+      const peers=pick?ss.filter(s=>s!==main).map(s=>mpPricedKnee(s.res[key])).filter(Boolean):[], agree=peers.filter(e=>e===pick).length;
       const basis=pick?`<div class="mp-basis" data-mp-basis="${esc(main.key)}"><h5>依据 · ${esc(main.bench)}</h5><ul>${mpSweetBasis(main,r.pick,r.threshold)}${peers.length?`<li><b>交叉核对：</b>${agree===peers.length?`另外 ${peers.length} 项评测的甜蜜点也是 ${esc(pick)}。`:agree?`另外 ${peers.length} 项评测中，${agree} 项同为 ${esc(pick)}，其余见下方。`:`另外 ${peers.length} 项评测的甜蜜点不是 ${esc(pick)}，见下方。`}</li>`:""}</ul></div>`:"";
       const swap=alt?`<div class="mp-swap" data-mp-swap><h5>和 ${esc(pick)} 相比，有没有更优替代</h5><dl><div><dt>同分更省</dt><dd>${mpAltCell(alt,alt.cheaper,"cheaper",entry)}</dd></div><div><dt>同预算更强</dt><dd>${mpAltCell(alt,alt.stronger,"stronger",entry)}</dd></div><div><dt>不限预算</dt><dd>${mpUnboundedCell(alt,entry)}</dd></div></dl></div>`:"";
       const rows=[
@@ -2579,7 +2593,7 @@
         ${basis}${swap}
         ${others?`<ul class="mp-others">${others}</ul>`:""}
         ${mpVoices(entry.id,t.id).filter(x=>!x.tasks.includes("all")).length?`<div class="mp-card-voice">${mpVoiceList(mpVoices(entry.id,t.id).filter(x=>!x.tasks.includes("all")))}</div>`:""}
-        ${cardPits.length?`<p class="mp-pits"><b>避坑：</b>${[...new Set(cardPits.map(mpCardPit))].map(esc).join(" · ")}</p>`:""}
+        ${cardPits.length?`<p class="mp-pits"><b>避坑：</b>${mpCardPits(ss,cardPits)}</p>`:""}
         ${ev.length?`<details class="mp-ev"><summary>相关证据 ${ev.length} 条</summary><ul>${ev.map(x=>`<li><span class="evidence-badge">${esc(x.kind)}</span>${esc(x.statement)} <b>动作：</b>${esc(x.action)} ${link(x.url,"来源")}${x.via?" · "+link(x.via,"转述"):""}<span class="task-detail">${x.verification==="search-summary"?"检索摘要，原页未直接打开":""} · ${esc(x.checkedAt)}</span></li>`).join("")}</ul></details>`:""}
         ${start?.note&&start.kind!=="官方默认"?`<p class="small muted">起步依据：${esc(start.note)} ${start.url?link(start.url,"来源"):""}</p>`:""}</article>`;
     }).join("");
@@ -2593,8 +2607,10 @@
       score:p.score,unit:s.unit,cost_usd:p.cost,cost_definition:s.costLabel,fallback:p.fallback,
       ...(s.checkedAt?{checked_at:s.checkedAt}:{}),
       ...(s.key.startsWith("aa-")?{aa_version:DATA.aa_release_series.version}:{generated_at:s.generatedAt}),
+      ...(p.harness?{harness:p.harness,agent_time_s:p.time,frontiercode_aa_2_pct:p.components["FrontierCode 2.0"],
+        terminal_bench_4_1_pct:p.components["Terminal-Bench v4"],swe_atlas_qna_aa_pct:p.components["SWE-Atlas-QnA"],methodology_url:s.methodologyUrl}:{}),
       ...(finite(p.elo)?{elo:p.elo,elo_ci:p.eloCI}:{}),
-      knee_thrifty:s.res.thrifty?.pick.effort,knee_balanced:s.res.balanced?.pick.effort,knee_performance:s.res.performance?.pick.effort,
+      knee_thrifty:mpPricedKnee(s.res.thrifty),knee_balanced:mpPricedKnee(s.res.balanced),knee_performance:mpPricedKnee(s.res.performance),
       start_effort:mpStart(a,s.task)?.effort,start_basis:mpStart(a,s.task)?.kind,
       pitfalls:pits.filter(x=>x.config?x.effort===p.effort:x.s.key===s.key&&x.p===p).map(x=>mpPitMeta[x.kind].label+(x.config?`→${mpCat(x.alt.id).name} ${x.f}`:"")).join("；"),source_url:p.url||s.url})));
     return out;
@@ -2686,10 +2702,11 @@
     const filtered=marketRows(board,query,"all","score").length>0;
     const astra=/6[.\s-]?3/i.test(query);
     const flash=/1214/i.test(query);
-    const note=(astra||flash) && market.changes.find(c=>c.boards?.includes(board.id) && (flash?c.id==="flash1214-dec24":c.id==="arena-dec22"));
+    const modelId=flash?"deepseek-v4.1-flash-1214":astra?"gpt-6.3-astra":null;
+    const note=!filtered && modelId && market.changes.find(c=>c.boards?.includes(board.id) && c.model_ids?.includes(modelId));
     const snapshot=board.source_updated_at?`原榜 ${board.source_updated_at}`:board.release?`题集 ${board.release}`:"原榜更新日未披露";
     const reason=filtered?"其他厂商有匹配项，请重置厂商筛选。":
-      flash?"当前快照未收录匹配的 DeepSeek 配置。1214 已在 AA v5.1 与 LiveBench 单列，不能沿用 1017 成绩。":
+      flash?"当前快照未收录匹配的 DeepSeek 配置。1214 已在 AA v5.1、LiveBench、WebDev 和 Agent Arena 单列，与 1017 分开统计。":
       astra&&board.id==="scale"?"本次核验的六张 Scale 专项榜均未收录 GPT-6.3 Astra。":
       "这份快照的选录中未找到匹配项。原榜可能已更新，缺项不代表零分。";
     return `<div class="market-empty"><b>没有匹配的模型</b><p>${esc(snapshot)} · 快照核验 ${esc(board.refreshed_at||board.checked_at)}</p><p>${reason}</p>

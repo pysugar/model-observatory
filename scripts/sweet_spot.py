@@ -83,7 +83,7 @@ def _norm(effort):
 
 
 def _dated_series(profiles, model_id):
-    """Dated effort curves outside AA (ToneBench, Vals Index, ARC-AGI-2) that cover this model."""
+    """Dated effort curves independent of the Intelligence Index that cover this model."""
     return [s for s in profiles.get("effortSeries", []) if model_id in s["models"]]
 
 
@@ -121,7 +121,7 @@ def profile_series(data, model_id, share):
     for s in dated:
         out[s["key"]] = _pick(s["models"][model_id], share * s["spread"])
     for bench, key in (("coding", "vulcan"), ("writing", "tonebench")):
-        if any(s["task"] == bench for s in dated):  # a dated revision replaces the frozen October series
+        if bench == "writing" and any(s["task"] == bench for s in dated):  # only ToneBench replaces an October series
             continue
         pool = [r for r in data["rows"] if r["benchmark"] == bench and _finite(r["score"])]
         mine = [r for r in pool if r["model"] == name and _norm(r["effort"]) in EFFORT_ORDER
@@ -170,7 +170,7 @@ def _profile_points(data, model_id):
     for bench, key in (("coding", "vulcan"), ("writing", "tonebench")):
         if bench == "writing":
             out.update({s["key"]: (order(s["models"][model_id]), s["tol"], s["spread"]) for s in dated})
-        if any(s["task"] == bench for s in dated):
+        if bench == "writing" and any(s["task"] == bench for s in dated):
             continue
         pool = [r for r in data["rows"] if r["benchmark"] == bench and _finite(r["score"])]
         mine = [r for r in pool if r["model"] == name and _norm(r["effort"]) in EFFORT_ORDER
