@@ -209,10 +209,10 @@ def download(artifact):
 
 
 def unpack(data, destination):
-    """Read exactly five bounded regular files; never extract arbitrary ZIP paths."""
+    """Read only the bounded release files; never extract arbitrary ZIP paths."""
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         entries = archive.infolist()
-        require(len(entries) == 5 and {i.filename for i in entries} == publish.FILES, "Expected exactly five public files")
+        require(len(entries) == len(publish.FILES) and {i.filename for i in entries} == publish.FILES, "Expected exactly the public release files")
         contents = {}
         for item in entries:
             mode = item.external_attr >> 16
@@ -259,7 +259,7 @@ def prepare(run_id, attempt, pr_number):
         name = item["filename"]
         if name.startswith("research/") or name == "report-content.json":
             categories.add("研究数据/说明")
-        elif name in {"report.js", "report.css", "report.template.html"}:
+        elif name.startswith("workbench/") or name in {"report.js", "report.css", "report.template.html"}:
             categories.add("页面")
         elif name.startswith(("scripts/", ".github/", "tests/", "wrangler")) or name in {"package.json", "package-lock.json", "build_report.py"}:
             categories.add("构建/发布")

@@ -118,10 +118,13 @@ class ReleaseTests(unittest.TestCase):
                     return
                 path = urlsplit(self.path).path
                 requested.append(path)
-                name = "index.html" if path == "/" else path.lstrip("/")
+                name = {"/": "index.html", "/workbench": "workbench.html"}.get(path, path.lstrip("/"))
                 self.send_response(200)
                 self.send_header("X-Content-Type-Options", "nosniff")
                 self.send_header("Cache-Control", "no-store")
+                if name.endswith(".html"):
+                    policy = publish.page_policy((site / name).read_text()).split(": ", 1)[1].strip()
+                    self.send_header("Content-Security-Policy", policy)
                 self.end_headers()
                 self.wfile.write((site / name).read_bytes())
 
@@ -131,7 +134,7 @@ class ReleaseTests(unittest.TestCase):
         try:
             result = publish.probe(f"http://127.0.0.1:{server.server_port}", site, attempts=1)
             self.assertEqual(result["status"], "PASS")
-            self.assertEqual(requested, ["/version.json", "/", "/report-data.json", "/report-data.csv"])
+            self.assertEqual(requested, ["/version.json", "/", "/workbench", "/report-data.json", "/report-data.csv"])
         finally:
             server.shutdown()
             server.server_close()

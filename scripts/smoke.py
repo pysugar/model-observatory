@@ -24,6 +24,7 @@ from selection_smoke import check_selection
 from scaling_smoke import check_scaling
 from sweet_spot import PRESETS, picks, profile_alternatives, profile_series, profile_pitfalls
 from v5_smoke import check_v5_views
+from workbench_smoke import check_workbench
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -350,6 +351,7 @@ def smoke(site, origin, output, channel=None, cloudflare=False):
         browser = p.chromium.launch(**options)
         browser_version = browser.version
         try:
+            check_workbench(browser, origin, output, cloudflare)
             page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
             page.on("pageerror", lambda error: errors.append(str(error)))
             def route(request_route):
@@ -482,7 +484,8 @@ def smoke(site, origin, output, channel=None, cloudflare=False):
     probe(origin, site, attempts=1, require_headers=cloudflare)
     result = {"status": "PASS", "browser_version": browser_version, "browser_channel": channel or "bundled-chromium",
               "viewports": [1440, 390, 320], "rows": len(data["rows"]),
-              "checks": ["dated Astra and Flash scores, export, snapshots, focus, multi-select, notices and budget boundaries at 1440/390/320",
+              "checks": ["independent workbench, tool availability, pins, local-only mode, storage and backups at 1440/390/320",
+                         "dated Astra and Flash scores, export, snapshots, focus, multi-select, notices and budget boundaries at 1440/390/320",
                          "fresh five-source search, filters, missing-cost export, dates, theme persistence and touch", "Grok 200k inclusive price boundary", "task-specific best variants in seven dimensions", "dataset-backed knowledge narrative and Elo differences", "effort filters and scaling charts", "pinned vs temporary highlight, missing gaps and singleton", "separate Computer Use protocols and scope-limited raw-precision alternatives", "three verified workflow cards, source boundaries and native disclosures on keyboard/touch",
                "capability missingness, tie ranks, per-domain denominators and CSV consistency",
                "reasoning charts, effort selection, nonmonotonic scores and keyboard access", "seven panels", "Claude filter", "CSV missing values", "budget boundaries", "four Opus evidence views",

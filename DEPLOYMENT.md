@@ -51,14 +51,17 @@ python scripts/smoke.py --base-url http://127.0.0.1:8787 --cloudflare
 
 ## 公开产物边界
 
-`python scripts/publish.py build` 在临时目录调用现有 `build_report.py`，不会改写根目录旧报告。`dist/` 只允许 5 个文件：
+`python scripts/publish.py build` 在临时目录调用现有 `build_report.py`，不会改写根目录旧报告。`dist/` 只允许 6 个文件：
 
 | 文件 | 用途 |
 | --- | --- |
 | `index.html` | 原报告的完整静态页面，数据、样式和脚本内嵌 |
+| `workbench.html` | 独立工程任务选型页面，自带数据、脚本与样式，Workers 路径为 `/workbench` |
 | `report-data.json`、`report-data.csv` | 报告已经展示的整理数据、来源及方法说明 |
 | `version.json` | Git 提交、提交时间、证据核验日期、dirty 标记与文件 SHA256 |
 | `_headers` | 缓存、内容类型保护、限制页面执行和外部请求；Cloudflare 不公开此控制文件 |
+
+两份 HTML 分别校验内嵌脚本的 CSP 哈希。工作台只在构建时读取本次生成的公开评测数据。浏览器验收在全新上下文中验证三种宽度的选型、首选、仅限本地、记录持久化和备份，并阻止页面请求额外资源。线上探测按正式路径核对两份 HTML 的内容和响应头。
 
 不复制 `.git`、凭据、README、研究网页/PDF 原件、截图、脚本或附件目录。白名单之外的文件、符号链接、明显密钥/邮箱/个人路径、数据不一致和哈希变化会阻止发布。扫描不能证明任意内容都适合公开；增加新字段或来源时仍须审阅其内容及再分发范围。当前整理数据保留原来源归属，不新增原始材料副本。
 
