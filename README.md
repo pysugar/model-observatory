@@ -8,6 +8,17 @@
 
 原生 PR 预览及 `preview` Environment 配置见 [PREVIEWS.md](PREVIEWS.md)；按需研究与独立轻量复核见 [RESEARCH_WORKFLOW.md](RESEARCH_WORKFLOW.md)；已验证版本与回滚见 [RELEASES.md](RELEASES.md)。原生 PR 预览已启用，创建/更新/清理权限 smoke 已通过；定时 LLM 调用和自动合并仍未开启。正式环境已切换为 `release`；旧 `cloudflare-preview` 保留备用，记录见 [环境迁移](RELEASE_ENVIRONMENT.md)。
 
+## 独立模型工作台
+
+直接访问 [模型工作台](https://models.localgpt.net/workbench)。首页和工作台不互相加载或注入导航。两页仅在构建时使用同一份公开数据，脚本、样式、交互状态和脚本执行白名单各自独立。
+
+- 选择架构、实现、调试、审查、长时执行或阅读仓库，再指定优先级和可用工具。均衡、质量策略见 [任务预设](workbench/defaults.json)。速度和 API 成本按候选配置的已知实测值排序。预设是试用建议，不能从总分直接推导任务成功率。
+- 可临时改选，或按任务、优先级与本地范围固定首选。停用某一工具后保留其首选设置。自定义网关和本地模型只填显示信息，无法套用其他运行工具的分数。仅限本地时没有符合条件的配置就停止推荐。
+- 评测来源为 AA 编程代理指数 v2.1。回退标记与实际触发分开记录。人工记录 API 实付费用或指定订阅窗口的已用额度增量，未知值留空。工作台不读取账户、不连接模型、不自动上传。
+- 偏好使用独立的 localStorage 键，工程记录使用单独的 IndexedDB 数据库。存储仅在当前浏览器的同一来源下可见。站点页面公开，浏览器同源存储不能当作私密隔离。请勿录入凭据或敏感信息。清理浏览器数据或更换设备前，分别导出偏好与记录 JSON。
+
+独立构建运行 `python3 scripts/workbench.py`，从仓库的离线 `report-data.json` 生成 `workbench.html`。正式构建运行 `python3 scripts/publish.py build`，从本次构建生成的数据提取快照。源文件见 [workbench/](workbench/)。测试使用 Node 24 和 Python，浏览器验收路径见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+
 ## 项目毕业与维护入口（2026-10-26）
 
 本项目已从孵化阶段毕业，以 **Model Observatory / 模型观测站** 独立维护。仓库为 [pysugar/model-observatory](https://github.com/pysugar/model-observatory)，标准 SSH 地址为 `git@github.com:pysugar/model-observatory.git`。

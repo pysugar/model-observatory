@@ -1,0 +1,126 @@
+{
+  "pool": {
+    "claude-opus-5-6": "Claude Code",
+    "claude-sonnet-5-6": "Claude Code",
+    "gpt-6.3-astra": "Codex",
+    "gpt-6.2-sol": "Codex",
+    "gemini-4-neon": "Antigravity CLI",
+    "gemini-4-hydrogen": "Antigravity CLI",
+    "gemini-helium": "Antigravity CLI",
+    "gemini-4-carbon": "Antigravity CLI"
+  },
+  "priority": "balanced",
+  "task": "debug",
+  "tasks": [
+    {
+      "id": "architecture",
+      "label": "架构设计",
+      "detail": "接口与约束",
+      "prompt": "列出系统边界、关键不变量与两条候选方案，给出最小反例、迁移步骤、验收与回滚条件。先交付设计，暂不改代码。",
+      "escalate": "遇到并发、幂等或回滚反例，再升 xhigh 验证。",
+      "switchTo": "若不清楚现有行为，先切到阅读仓库，核实调用链。",
+      "balanced": [
+        "claude-opus-5-6/high",
+        "gpt-6.3-astra/high",
+        "gemini-4-neon/xhigh"
+      ],
+      "quality": [
+        "claude-opus-5-6/xhigh",
+        "gemini-4-neon/xhigh",
+        "gpt-6.3-astra/high"
+      ]
+    },
+    {
+      "id": "implementation",
+      "label": "功能实现",
+      "detail": "代码与测试",
+      "prompt": "先确认验收条件，补一个失败测试，再用最小改动实现。运行相关测试，交付差异、验证结果及未覆盖风险。",
+      "escalate": "原会话已有大量上下文且需要跨文件定位时，再试 xhigh。",
+      "switchTo": "接口语义变化时回到架构设计，反复跑测试时切到问题调试。",
+      "balanced": [
+        "claude-sonnet-5-6/high",
+        "claude-opus-5-6/low",
+        "gpt-6.3-astra/high",
+        "gemini-4-neon/high"
+      ],
+      "quality": [
+        "claude-opus-5-6/xhigh",
+        "gpt-6.3-astra/high",
+        "gemini-4-neon/xhigh"
+      ]
+    },
+    {
+      "id": "debug",
+      "label": "问题调试",
+      "detail": "复现与修复",
+      "prompt": "先给出最小复现，列出两种可以用实验区分的假设，每轮只改变一个变量。保留失败证据，修复后重跑原命令和回归测试。",
+      "escalate": "固定命令可降到 medium，多轮实验先用 high。只有调用链难以交接时再试 xhigh。",
+      "switchTo": "两轮未排除任何假设就停止重试。缺日志先补探针，缺调用链切到阅读仓库。",
+      "balanced": [
+        "gpt-6.3-astra/high",
+        "claude-opus-5-6/high",
+        "claude-sonnet-5-6/xhigh",
+        "gemini-4-neon/high"
+      ],
+      "quality": [
+        "gpt-6.3-astra/high",
+        "claude-opus-5-6/xhigh",
+        "gemini-4-neon/xhigh"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "代码审查",
+      "detail": "独立复核",
+      "prompt": "在新会话独立检查变更和调用方。每项发现给出文件位置、触发输入、可观察后果和验证方式。区分已复现和仅推断，避免风格噪声。",
+      "escalate": "涉及隐含状态、跨服务契约或多个调用方时，升 xhigh 找遗漏路径。",
+      "switchTo": "把可疑分支交给调试工具写失败测试。高风险语义分歧再做架构复核。",
+      "balanced": [
+        "gemini-4-neon/high",
+        "claude-opus-5-6/high",
+        "gpt-6.3-astra/high"
+      ],
+      "quality": [
+        "gemini-4-neon/xhigh",
+        "claude-opus-5-6/xhigh",
+        "gpt-6.3-astra/high"
+      ]
+    },
+    {
+      "id": "long",
+      "label": "长时执行",
+      "detail": "分批与恢复",
+      "prompt": "把重复步骤交给可重入脚本。每批或每 30 分钟记录差异、最近通过的版本、恢复命令和下一步。连续两次无新进展时暂停并说明原因。",
+      "escalate": "只给卡住的子任务升档。持续编译和验证优先 high。",
+      "switchTo": "任务转为跨模块探索时换独立阅读工具。连续两个检查点无进展，停止并交接。",
+      "balanced": [
+        "gpt-6.3-astra/high",
+        "gemini-4-neon/xhigh",
+        "claude-sonnet-5-6/xhigh"
+      ],
+      "quality": [
+        "gemini-4-neon/xhigh",
+        "claude-opus-5-6/xhigh",
+        "gpt-6.3-astra/high"
+      ]
+    },
+    {
+      "id": "reading",
+      "label": "阅读仓库",
+      "detail": "调用链与依赖",
+      "prompt": "从真实入口沿调用链追踪到最终副作用，给出文件、符号和关键分支。标注证据缺口及待验证假设。只读，不改动仓库。",
+      "escalate": "追踪跨模块状态、兼容分支或多级调用链时再升 xhigh。",
+      "switchTo": "定位后交给实现或调试工具，避免把未经验证的推断当成现有行为。",
+      "balanced": [
+        "gemini-4-neon/high",
+        "claude-opus-5-6/low",
+        "gpt-6.3-astra/high"
+      ],
+      "quality": [
+        "gemini-4-neon/xhigh",
+        "claude-opus-5-6/xhigh",
+        "gpt-6.3-astra/high"
+      ]
+    }
+  ]
+}

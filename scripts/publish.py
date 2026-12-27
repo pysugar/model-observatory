@@ -20,10 +20,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 from report_claims import render_claims
+import workbench
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL_URL = "https://models.localgpt.net/"  # a canonical link is metadata, not a loaded resource
-ASSETS = {"index.html", "report-data.json", "report-data.csv", "_headers"}
+ASSETS = {"index.html", "workbench.html", "report-data.json", "report-data.csv", "_headers"}
 FILES = ASSETS | {"version.json"}
 PROBE_USER_AGENT = "model-observatory-release-probe/1.0 (+https://github.com/pysugar/model-observatory)"
 SENSITIVE = {
@@ -104,17 +105,28 @@ def validate_sources(data, html):
     require(html == expected, "Published HTML differs from current sources")
 
 
-def headers_for(html):
+def page_policy(html):
     scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S)
     hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(s.encode()).digest()).decode() + "'" for s in scripts)
+    return f"  Content-Security-Policy: default-src 'none'; script-src {hashes}; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\n"
+
+
+def headers_for(html, workbench_html):
+    # Permit each page's own script hashes only. Cover clean URLs and direct file paths.
+    report_policy = page_policy(html)
+    bench_policy = page_policy(workbench_html)
     return (
         "/*\n"
         "  Cache-Control: public, max-age=0, must-revalidate, no-transform\n"
         "  X-Content-Type-Options: nosniff\n"
         "  X-Frame-Options: DENY\n"
         "  Referrer-Policy: no-referrer\n"
-        f"  Content-Security-Policy: default-src 'none'; script-src {hashes}; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'\n"
-        "/version.json\n  Cache-Control: no-store\n"
+        f"/\n{report_policy}"
+        f"/index.html\n{report_policy}"
+        f"/workbench\n{bench_policy}"
+        f"/workbench.html\n{bench_policy}"
+        "/report-data.*\n  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\n"
+        "/version.json\n  Cache-Control: no-store\n  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'\n"
     ).encode()
 
 
@@ -207,7 +219,9 @@ def build(output, require_clean=False):
     require(html.count("<!-- BUILD_INFO -->") == 1, "Missing unique build footer slot")
     html = html.replace("<!-- BUILD_INFO -->", build_footer(identity))
     files["index.html"] = html.encode()
-    files["_headers"] = headers_for(html)
+    workbench_html = workbench.render(data)
+    files["workbench.html"] = workbench_html.encode()
+    files["_headers"] = headers_for(html, workbench_html)
     version = {"schema_version": 1, "deployment": identity, "source_commit": commit, "source_time": git("show", "-s", "--format=%cI", "HEAD"),
                "report_reviewed_at": data["meta"]["reviewed_at"], "dirty": dirty,
                "assets": {name: sha256(content) for name, content in sorted(files.items())}}
@@ -240,12 +254,18 @@ def check(output, expected_commit=None):
     for name in ASSETS:
         require(sha256(contents[name]) == version["assets"][name], f"Artifact checksum mismatch: {name}")
     html = contents["index.html"].decode()
-    require(contents["_headers"] == headers_for(html), "Headers differ from reviewed policy")
+    workbench_html = contents["workbench.html"].decode()
+    Resources().feed(workbench_html)
+    data = json.loads(contents["report-data.json"])
+    embedded = re.search(r'<script type="application/json" id="workbench-data">(.*?)</script>', workbench_html, re.S)
+    require(embedded and json.loads(embedded[1])["evidence"] == workbench.snapshot(data),
+            "Workbench evidence differs from JSON")
+    require(contents["_headers"] == headers_for(html, workbench_html), "Headers differ from reviewed policy")
     if "deployment" in version:
         identity = version["deployment"]
         require(identity["build_sha"] == version["source_commit"] and identity["dirty"] == version["dirty"], "Footer identity differs from release")
         require(html.count('id="build-info"') == 1 and build_footer(identity) in html, "Footer differs from version metadata")
-    counts = validate_data(json.loads(contents["report-data.json"]), contents["report-data.csv"], html)
+    counts = validate_data(data, contents["report-data.csv"], html)
     return {"status": "PASS", "commit": version["source_commit"], "dirty": version["dirty"], **counts,
             "files": {name: len(content) for name, content in sorted(contents.items())}}
 
@@ -261,8 +281,10 @@ def probe(url, output, attempts=6, delay=5, require_headers=True):
     last_error = None
     for attempt in range(attempts):
         try:
-            for name in ("version.json", "index.html", "report-data.json", "report-data.csv"):
+            for name in ("version.json", "index.html", "workbench.html", "report-data.json", "report-data.csv"):
                 path = "/" if name == "index.html" else "/" + name
+                if require_headers and name == "workbench.html":
+                    path = "/workbench"
                 request = Request(origin + path + "?release=" + expected["source_commit"],
                                   headers={"Cache-Control": "no-cache", "User-Agent": PROBE_USER_AGENT})
                 with urlopen(request, timeout=15) as response:
@@ -270,6 +292,10 @@ def probe(url, output, attempts=6, delay=5, require_headers=True):
                     require(response.status == 200, f"Unexpected HTTP status for {path}")
                     if require_headers:
                         require(response.headers.get("X-Content-Type-Options") == "nosniff", "Missing security headers")
+                        if name.endswith(".html"):
+                            policy = page_policy((Path(output) / name).read_text()).split(": ", 1)[1].strip()
+                            require(response.headers.get("Content-Security-Policy") == policy,
+                                    f"Unexpected page security policy for {path}")
                         if name == "version.json":
                             require("no-store" in response.headers.get("Cache-Control", ""), "Version probe must not be cached")
                 if name == "version.json":

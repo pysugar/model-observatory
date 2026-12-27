@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>模型工作台 · Model Workbench</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+<a href="#main" class="skip">进入工作区</a>
+<header><div class="wrap bar">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#116651"/>
+      <path d="M10 11h6l8 18h6M10 29h6l8-18h6" stroke="#9be8c8" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M10 11h6l8 18h6" stroke="#fff" fill="none" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+    <div>模型工作台<small>MODEL WORKBENCH</small></div>
+  </div>
+  <nav aria-label="工作区">
+    <button data-view="pick" aria-current="page">任务选型</button>
+    <button data-view="history">工程记录 <span id="count">0</span></button>
+    <button data-view="settings">个人偏好</button>
+  </nav>
+  <span id="storage">仅本机</span>
+</div></header>
+<main id="main" class="wrap">
+  <noscript>请启用 JavaScript，工作台在浏览器本地运行。</noscript>
+  <p id="warning" class="note" role="alert" hidden></p>
+  <section id="pick">
+    <div class="intro"><h1>这次要做什么？</h1><div class="meta" id="snapshot"></div></div>
+    <div class="layout">
+      <aside class="surface controls">
+        <div class="label">工程任务</div>
+        <div class="tasks" id="tasks" role="group" aria-label="工程任务"></div>
+        <div class="label">优先考虑</div>
+        <div id="priorities" role="group" aria-label="优先考虑" class="segments"></div>
+        <div class="between"><div class="label">可用工具</div><button class="link" data-view="settings">管理模型 ↗</button></div>
+        <div id="tools"></div>
+        <label class="switch"><input type="checkbox" id="local">仅限本地模型</label>
+        <p class="caption">按实际额度或权限手动选择评测工具。自定义配置独立管理。工作台不读取账户，也不会发起模型调用。</p>
+      </aside>
+      <div class="results">
+        <div class="surface output">
+          <div id="recommendation" aria-live="polite" aria-atomic="true"></div>
+          <div id="override-controls">
+            <div class="manual"><label for="override">临时改选</label><select id="override"></select>
+              <button class="plain" id="pin">设为首选</button></div>
+            <p class="caption" id="pin-hint"></p>
+          </div>
+          <div class="actions"><button class="primary" id="copy">复制任务提示词</button>
+            <button class="plain" id="log">记录结果</button></div>
+          <details id="prompt-details"><summary>预览与调整提示词</summary>
+            <textarea id="prompt" aria-label="任务提示词" rows="6"></textarea>
+            <p class="caption">仅保留在当前页面中，切换任务会替换模板。</p>
+          </details>
+        </div>
+        <div id="strategy" class="surface"></div>
+      </div>
+    </div>
+    <details class="surface sources"><summary>了解推荐依据和数据边界</summary>
+      <p>均衡与质量按任务预设顺序选择，个人首选优先。预设不可用时，优先匹配可用的 high 档，再参考同一评测的总分。速度与 API 成本模式在候选档中按已有实测值从小到大排序。默认候选排除 max，low 仅在任务预设明确列出时参与。手动改选或固定首选可指定任意可用档位。</p>
+      <p>分项分别来自 FrontierCode-AA 2.0、Terminal-Bench 4.1 与 SWE-Atlas-QnA-AA。三项等权，每题尝试三次。补丁、终端与仓库问答只能作为任务参考，无法直接代表架构可靠性、审查召回率或无人值守时长。</p>
+      <p>分数、估计 API 成本和代理运行时间对应同一运行工具和档位。回退标注不代表每次触发，未标注也无法排除回退。订阅额度独立记录。自定义网关和本地配置不借用其他工具的成绩。</p>
+      <p id="source-links"></p>
+    </details>
+  </section>
+  <section id="history" hidden>
+    <div class="intro"><h1>工程记录</h1><button id="export-logs" class="plain">导出记录 JSON</button></div>
+    <div class="surface block">
+      <div class="between"><label for="filter">按任务查看</label><select id="filter"></select></div>
+      <div id="stats"></div>
+      <p class="caption">环境阻塞单列。时长仅汇总已填写的值。订阅额度按窗口分别保留，不跨平台折算。</p>
+      <div id="entries"></div>
+    </div>
+  </section>
+  <section id="settings" hidden>
+    <div class="intro"><h1>个人偏好</h1><button class="primary" data-view="pick">返回选型</button></div>
+    <div class="settings-grid">
+      <div class="surface block">
+        <h2>常用模型</h2><p class="caption">仅展示选入的型号，保持各自运行工具、档位与回退信息。</p>
+        <div id="pool"></div>
+        <h2>固定首选</h2><div id="pins"></div>
+      </div>
+      <div class="stack">
+        <div class="surface block">
+          <h2>网关与本地模型</h2>
+          <p class="caption">只需一个显示名称，无需凭据或地址。配置仅供选型，不会连接服务。</p>
+          <div id="custom-list"></div>
+          <div class="fields">
+            <label>来源<select id="kind"><option value="gateway">自定义网关</option><option value="local">本地部署</option></select></label>
+            <label>运行工具<input id="custom-tool" placeholder="例如 CLI" maxlength="40"></label>
+            <label>模型名称<input id="custom-name" maxlength="50"></label>
+            <label>推理档位<select id="custom-effort"></select></label>
+          </div>
+          <button id="add" class="plain">＋ 添加配置</button>
+        </div>
+        <div class="surface block">
+          <div class="between"><h2>显示与备份</h2>
+            <select aria-label="外观" id="theme"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></div>
+          <p>偏好存入当前浏览器，工程记录单独保存在 IndexedDB。清理站点数据前请导出备份。导入偏好会替换已有设置，工程记录按标识去重合并。</p>
+          <div class="actions"><button class="plain" id="export-prefs">导出偏好 JSON</button>
+            <button class="plain" id="import">导入 JSON</button>
+            <input id="infile" type="file" accept=".json,application/json" hidden></div>
+          <button class="link" id="reset">恢复默认偏好</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>MODEL WORKBENCH <span>配置与记录仅在本机处理</span></footer>
+</main>
+<dialog id="record" aria-labelledby="record-heading">
+  <div class="between"><h2 id="record-heading">记录本次结果</h2><button class="plain" id="close" aria-label="关闭">×</button></div>
+  <p class="caption" id="record-summary"></p>
+  <div class="fields">
+    <label>项目代号（可选）<input id="project" maxlength="80" placeholder="请勿填写敏感内容"></label>
+    <label>验收结果<select id="result"><option value="">请选择</option><option value="first">首次通过</option><option value="retry">重试通过</option><option value="failed">未通过</option><option value="blocked">环境阻塞</option></select></label>
+    <label>总耗时（分钟）<input id="elapsed" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>人工介入（分钟）<input id="human" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label>实际模型与档位<input id="actual" maxlength="120" placeholder="不可见请留空"></label>
+    <label>实际触发回退<select id="fallback"><option value="unknown">未知</option><option value="yes">是</option><option value="no">否</option></select></label>
+    <label>计费方式<select id="billing"><option value="subscription">订阅</option><option value="api">API</option><option value="local">本地</option></select></label>
+    <label id="api-field" hidden>实际费用（美元）<input id="api" type="number" inputmode="decimal" min="0" step="any"></label>
+    <label id="window-field">额度窗口<input id="window" maxlength="40" placeholder="例如每周或 5 小时"></label>
+    <label id="quota-field">已用额度增量（百分点）<input id="quota" type="number" min="0" max="100" step="any" inputmode="decimal"></label>
+  </div>
+  <p class="caption">未测值请留空。若期间发生额度重置或有并行任务，请勿归因。</p>
+  <p id="invalid" role="alert" hidden></p>
+  <button id="save" class="primary">保存记录</button>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script type="application/json" id="workbench-data">WORKBENCH_DATA</script>
+<script>/* POLICY */</script>
+<script>/* APP */</script>
+</body></html>
